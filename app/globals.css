@@ -9,19 +9,501 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #fafafa;
-    --foreground: #0f0f0f;
+    --background: #131313;
+    --foreground: #ededed;
   }
 }
 
+* {
+  box-sizing: border-box;
+  margin: 0;
+  outline: none;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+  /* background: #888; */
+  background: rgba(168, 191, 255, 0.26);
+  transition: 1s all ease;
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(116, 126, 168, 0.653);
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 5px !important;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+
+/* Handle */
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  /* background: #888; */
+  background: rgba(23, 106, 231, 0.26) !important;
+  transition: 1s all ease !important;
+}
+
+/* Handle on hover */
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: rgba(23, 113, 231, 0.653) !important;
+}
+
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-plus-jakarta-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+}
+
+/* Login Page [start] */
+
+.login-bg {
+  background-color: #131313;
+  min-height: 100svh;
+  width: 100%;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
+}
+
+.login-bg .login-form {
+  grid-column: span 3;
+  display: flex;
+  flex-direction: column;
+  /* gap: 20px; */
+  padding: 12%;
+  max-height: 100svh;
+  overflow-y: auto;
+}
+
+.login-bg .login-image-bg {
+  grid-column: span 3;
+  background-color: transparent;
+  background-image: url("/backgrounds/login-img-bg-dark.png");
+  background-size: cover;
+  background-position: 0 0;
+  background-repeat: no-repeat;
+  height: 100svh;
+  width: 100%;
+  /* max-height: 100%; */
+  /* width: 100%; */
+  overflow: hidden;
+  position: relative;
+}
+.overlay-image {
+  height: 100%;
+  /* width: 1314px; */
+  max-width: unset;
+  object-fit: contain;
+  /* margin-block: 10%; */
+}
+.login-bg .login-form .heading {
+  font-size: 48px;
+  font-weight: 700;
+  color: white;
+  letter-spacing: -2.4px;
+}
+.login-bg .login-form .sub-heading {
+  font-size: 14px;
+  font-weight: 600;
+  color: white;
+  opacity: 0.5;
+  margin-bottom: 20px;
+}
+.login-bg .login-form .input-container {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 20px;
+}
+.login-bg .login-form .input-container label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #dedede;
+  /* opacity: 0.5; */
+}
+.login-bg .login-form .input-container input {
+  background-color: #ffffff0d;
+  border: 1px solid #424242;
+  border-radius: 40px;
+  padding: 12px 24px;
+  color: white;
+  font-size: 14px;
+  font-weight: 400;
+  outline: none;
+  /* opacity: 0.5; */
+}
+.login-bg .login-form .input-container input::placeholder {
+  color: #ffffff50;
+}
+.login-bg .login-form .forgot-password {
+  font-size: 14px;
+  font-weight: 400;
+  color: #a3a3a3;
+  text-align: left;
+  margin-top: 10px;
+  cursor: pointer;
+}
+.login-bg .login-form .forgot-password a {
+  color: #97bbf8;
+}
+.login-bg .login-form .error-message {
+  font-size: 12px;
+  font-weight: 500;
+  color: #ea3729;
+  text-align: left;
+  margin-top: 10px;
+}
+.login-bg .login-form .submit-btn {
+  background-color: #97bbf8;
+  color: #000;
+  border: none;
+  border-radius: 40px;
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 50px;
+}
+.login-bg .login-form .submit-btn:hover {
+  background-color: #80a3d8;
+  transition: all 0.3s ease;
+}
+.login-bg .login-form .divider-line {
+  font-size: 14px;
+  font-weight: 400;
+  color: #a3a3a3;
+  text-align: center;
+  margin-block: 40px;
+  border-bottom: 1px solid #424242;
+  position: relative;
+}
+.login-bg .login-form .divider-line span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #131313;
+  padding: 0 10px;
+}
+.login-bg .login-form .google-btn {
+  background-color: #181818;
+  color: #d6d6d6;
+  border: 1px solid #424242;
+  border-radius: 40px;
+  padding: 12px 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  /* margin-top: 20px; */
+}
+.login-bg .login-form .google-btn:hover {
+  background-color: #1f1f1f;
+  transition: all 0.3s ease;
+}
+.login-bg .login-form .signup-link {
+  font-size: 14px;
+  font-weight: 400;
+  color: #a3a3a3;
+  text-align: center;
+  margin-top: auto;
+  padding-top: 20px;
+}
+.login-bg .login-form .signup-link a {
+  color: #97bbf8;
+  cursor: pointer;
+}
+
+/* Toast [start] */
+
+.success-toast {
+  background-color: #131313;
+  color: #ededed;
+}
+
+.failed-toast {
+  background-color: #c45555;
+  color: #ededed;
+}
+
+/* Toast [end] */
+
+/* Login Page [end] */
+
+/* Search Page [start] */
+.search-page {
+  background-color: #131313;
+  color: #ededed;
+  min-height: 100svh;
+  width: 100%;
+  position: relative;
+  display: flex;
+}
+
+.search-page .sidebar {
+  background-color: #131313;
+  color: #ededed;
+  min-height: 100svh;
+  /* position: fixed; */
+  width: 100%;
+  position: relative;
+  left: 0;
+  top: 0;
+  max-width: 220px;
+  border-right: 1px solid #424242;
+}
+
+.search-page .sidebar .sidebar-content {
+  position: sticky;
+  top: 0;
+  left: 0;
+  /* width: 100%; */
+  /* height: 100%; */
+  padding: 10px;
+}
+
+.search-page .main {
+  /* background-color: #888888; */
+  color: #000000;
+  min-height: 100svh;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  background-image: url("/backgrounds/search-bg-dark.png");
+  background-size: cover;
+
+  /* background-image: url("/backgrounds/search-progress-bg.png");
+  background-size: 1224px;
+  background-position: center -50px;
+  background-repeat: no-repeat; */
+}
+
+.search-page .main .header {
+  /* background-color: #4242422f; */
+  color: #ededed;
+  height: 80px;
+  border-bottom: 1px solid #ffffff1a;
+}
+
+.search-page .main .content {
+  /* background-color: #292929; */
+  color: #ededed;
+  flex-grow: 1;
+  position: relative;
+}
+
+.search-page .sidebar .sidebar-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  /* margin-top: 20px; */
+  /* border: 1px solid red; */
+}
+.search-page .sidebar .sidebar-list .item {
+  padding: 14px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #737373;
+  border: 1px solid rgba(36, 36, 36, 0);
+}
+.search-page .sidebar .sidebar-list .item:hover {
+  background-color: #1a1a1a7e;
+  border: 1px solid rgb(36, 36, 36);
+  color: #a3a3a3;
+}
+.search-page .sidebar .sidebar-list .item.active {
+  color: #5d93ed;
+}
+
+.search-page .main .content .search-card-bg {
+  background-color: #ffffff0d;
+  border: 1px solid #ffffff0d;
+}
+.search-page .banner-card {
+  background-color: #ffffff0d;
+  border: 1px solid #ffffff1a;
+  border-radius: 32px;
+  padding: 40px;
+}
+
+.search-page .banner-card h1 {
+  font-size: 56px;
+  font-weight: 600;
+  color: white;
+  text-align: center;
+  line-height: 1.2;
+}
+.search-page .banner-card p {
+  font-size: 16px;
+  font-weight: 400;
+  color: #ffffffb2;
+  text-align: center;
+  line-height: 1.2;
+  margin-top: 10px;
+}
+
+/* Search Page [end] */
+
+/* Scanning Page [start] */
+
+.scanning-page {
+  background-color: #131313;
+  color: #ededed;
+  min-height: 100svh;
+  width: 100%;
+  position: relative;
+  display: flex;
+}
+
+.scanning-page .sidebar {
+  background-color: #131313;
+  color: #ededed;
+  min-height: 100svh;
+  /* position: fixed; */
+  width: 100%;
+  position: relative;
+  left: 0;
+  top: 0;
+  max-width: 100px;
+  border-right: 1px solid #ffffff1a;
+}
+
+.scanning-page .sidebar .sidebar-content {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  padding: 10px;
+}
+
+.scanning-page .main {
+  /* background-color: #888888; */
+  color: #000000;
+  min-height: 200svh;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  background-image: url("/backgrounds/search-progress-bg.png");
+  background-size: 1224px;
+  background-position: center -50px;
+  background-repeat: no-repeat;
+}
+
+.scanning-page .main .header {
+  background-color: #4242422f;
+  color: #ededed;
+  height: 80px;
+}
+
+.scanning-page .main .content {
+  /* background-color: #292929; */
+  color: #ededed;
+  flex-grow: 1;
+  position: relative;
+}
+.scanning-page .main .content .bg-image {
+  position: absolute;
+  top: -300px;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 1000px !important;
+  height: 1000px;
+  z-index: 0;
+}
+
+/* Scanning Page [end] */
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 0% 3.9%;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.5rem;
+  }
+  .dark {
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 0 0% 14.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 0 0% 83.1%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
   }
 }

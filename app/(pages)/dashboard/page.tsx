@@ -10,7 +10,7 @@ export default function Dashboard() {
 
   useEffect(() => {
     if (status === "loading") return; // Still loading
-    if (!session) router.push("/auth/signin"); // Not authenticated
+    if (!session) router.push("/login"); // Not authenticated
   }, [session, status, router]);
 
   if (status === "loading") {
@@ -90,6 +90,12 @@ export default function Dashboard() {
                   <div>
                     <span className="font-medium text-gray-700">Email:</span>{" "}
                     {session.user?.email}
+                  </div>
+                  <div>
+                    <span className="font-medium text-gray-700">
+                      is verified:
+                    </span>{" "}
+                    {session.user?.isVerified ? "yes" : "no"}
                   </div>
                   <div>
                     <span className="font-medium text-gray-700">User ID:</span>{" "}

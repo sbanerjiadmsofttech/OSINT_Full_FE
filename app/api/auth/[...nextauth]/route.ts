@@ -59,7 +59,8 @@ export const authOptions: NextAuthOptions = {
           return {
             id: "1",
             email: credentials.email,
-            name: credentials.email.split("@")[0],
+            name: credentials.name,
+            isVerified: credentials.isVerified,
             image: null,
           };
         } catch (error) {
@@ -145,7 +146,9 @@ export const authOptions: NextAuthOptions = {
     },
   },
   pages: {
-    signIn: "/auth/signin",
+    signIn: "/login",
+    newUser: "/signup",
+    error: "/error",
   },
   session: {
     strategy: "jwt",
