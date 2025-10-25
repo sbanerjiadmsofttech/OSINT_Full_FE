@@ -2,35 +2,36 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import React, { useEffect, useState } from "react";
-import { signIn, useSession, getSession } from "next-auth/react";
+import React, { useState } from "react";
+import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { FiEye, FiEyeOff } from "react-icons/fi";
-import { LuEyeClosed } from "react-icons/lu";
 import { toast } from "sonner";
-import { Info } from "lucide-react";
-import { cookies } from "next/headers";
 
 const SignUp = () => {
   const router = useRouter();
   // const { data: session, status } = getSession();
-  const [fullname, setFullName] = useState();
-  const [password, setPassword] = useState();
-  const [cnfPassword, setCnfPassword] = useState();
-  const [email, setEmail] = useState();
+  const [fullname, setFullName] = useState("");
+  const [password, setPassword] = useState("");
+  const [cnfPassword, setCnfPassword] = useState("");
+  const [email, setEmail] = useState("");
   const [passwordToggle, setPasswordToggle] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
+  // const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
 
-  const showToast = (title, description, type, action) => {
+  const showToast = (
+    title: string,
+    description: string,
+    type: string,
+    action?: () => void
+  ) => {
     toast(title, {
       description: description,
       duration: 4000,
       action: {
         label: "Close",
-        onClick: (toastId) => toast.dismiss(toastId),
+        onClick: action ? () => toast.dismiss() : () => {},
       },
-      type: type,
     });
   };
 
@@ -107,10 +108,12 @@ const SignUp = () => {
         } else {
           router.push("/dashboard");
         }
-      } catch (error) {
-        setError("An error occurred during registration. Please try again.");
-      } finally {
-        setIsLoading(false);
+      } catch (error: unknown) {
+        setError(
+          error instanceof Error
+            ? error.message
+            : "An error occurred during registration. Please try again."
+        );
       }
     } else {
       showToast(
@@ -129,7 +132,6 @@ const SignUp = () => {
   };
 
   const handleGoogleSignIn = async () => {
-    setIsLoading(true);
     // console.log("handleGoogleSignIn");
     try {
       await signIn("google", { callbackUrl: "/dashboard" });
@@ -141,10 +143,12 @@ const SignUp = () => {
           router.push("/dashboard");
         }
       );
-    } catch (error) {
-      setError("Google sign-in failed. Please try again.");
-    } finally {
-      setIsLoading(false);
+    } catch (error: unknown) {
+      setError(
+        error instanceof Error
+          ? error.message
+          : "Google sign-in failed. Please try again."
+      );
     }
   };
 

@@ -159,19 +159,17 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import React, { useEffect, useState } from "react";
-import { signIn, getSession } from "next-auth/react";
+import React, { useState } from "react";
+import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
-import { FiEye, FiEyeOff } from "react-icons/fi";
-import { LuEyeClosed } from "react-icons/lu";
 
 export default function SignIn() {
   // const { data: session, status } = getSession();
-  const [emailId, setEmailId] = useState();
-  const [password, setPassword] = useState();
+  const [emailId, setEmailId] = useState("");
+  const [password, setPassword] = useState("");
   const router = useRouter();
   // console.log(session);
-  const [showPassword, setShowPassword] = useState(false);
+  // const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -180,21 +178,27 @@ export default function SignIn() {
     // console.log("handleGoogleSignIn");
     try {
       await signIn("google", { callbackUrl: "" });
-    } catch (error) {
-      setError("Google sign-in failed. Please try again.");
+    } catch (error: unknown) {
+      setError(
+        error instanceof Error
+          ? error.message
+          : "Google sign-in failed. Please try again."
+      );
     } finally {
       setIsLoading(false);
     }
   };
+  console.log(isLoading);
+  console.log(error);
 
-  const submitLoginDetails = async (e) => {
+  const submitLoginDetails = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsLoading(true);
     setError("");
 
     try {
       const result = await signIn("credentials", {
-        email,
+        email: emailId,
         password,
         redirect: false,
       });
@@ -204,8 +208,8 @@ export default function SignIn() {
       } else {
         router.push("/dashboard");
       }
-    } catch (error) {
-      setError("An error occurred. Please try again.");
+    } catch (error: any) {
+      setError(error.message || "An error occurred. Please try again.");
     } finally {
       setIsLoading(false);
     }
@@ -242,7 +246,7 @@ export default function SignIn() {
         <button
           type="submit"
           className="submit-btn"
-          onClick={submitLoginDetails}
+          // onClick={submitLoginDetails}
         >
           Login
         </button>
@@ -259,7 +263,7 @@ export default function SignIn() {
           <span>Continue with Google</span>
         </button>
         <p className="signup-link">
-          Don't have an account? <Link href="/signup">Sign Up</Link>
+          Don&apos;t have an account? <Link href="/signup">Sign Up</Link>
         </p>
       </form>
       <div className="login-image-bg">

@@ -1,6 +1,7 @@
 "use client";
 
 import { useSession, signOut } from "next-auth/react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 
@@ -44,10 +45,12 @@ export default function Dashboard() {
             <div className="flex items-center space-x-4">
               <div className="flex items-center space-x-3">
                 {session.user?.image && (
-                  <img
+                  <Image
                     className="h-8 w-8 rounded-full"
                     src={session.user.image}
                     alt="Profile"
+                    width={32}
+                    height={32}
                   />
                 )}
                 <span className="text-sm font-medium text-gray-700">
@@ -101,12 +104,12 @@ export default function Dashboard() {
                     <span className="font-medium text-gray-700">User ID:</span>{" "}
                     {session.user?.id}
                   </div>
-                  {(session.user as any)?.googleId && (
+                  {session.user?.googleId && (
                     <div>
                       <span className="font-medium text-gray-700">
                         Google ID:
                       </span>{" "}
-                      {(session.user as any).googleId}
+                      {session.user.googleId}
                     </div>
                   )}
                 </div>
