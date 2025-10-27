@@ -84,78 +84,70 @@ export default function SignIn() {
     setIsLoading(true);
     setError("");
 
-    showToast(
-      "Login successful",
-      "You have successfully logged in.",
-      "success",
-      () => {
-        // router.push("/dashboard");
+    try {
+      if (validateInputs()) {
+        try {
+          const response = await fetch("/api/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              email: emailId,
+              password: password,
+            }),
+          });
+          if (!response.ok) {
+            const errorData = await response.json();
+            throw new Error(errorData.message || "Login failed");
+          }
+          const loginData = await response.json();
+          console.log(loginData);
+          showToast(
+            "Login successful",
+            "You have successfully logged in.",
+            "success",
+            () => {
+              // router.push("/dashboard");
+            }
+          );
+          const result = await signIn("credentials", {
+            email: emailId,
+            isVerified: loginData.isVerified,
+            name: loginData.name,
+            password: password,
+            redirect: false,
+          });
+          console.log("result", result);
+          if (result?.error) {
+            setError("Login failed. Please try again.");
+          } else {
+            router.push("/dashboard");
+          }
+        } catch (error: unknown) {
+          setError(
+            error instanceof Error
+              ? error.message
+              : "An error occurred during registration. Please try again."
+          );
+        }
+      } else {
+        showToast(
+          "Login failed!",
+          "Please enter a valid email address and password.",
+          "error",
+          () => {
+            // router.push("/dashboard");
+          }
+        );
       }
-    );
-    // try {
-    //   if (validateInputs()) {
-    //     try {
-    //       const response = await fetch("/api/login", {
-    //         method: "POST",
-    //         headers: { "Content-Type": "application/json" },
-    //         body: JSON.stringify({
-    //           email: emailId,
-    //           password: password,
-    //         }),
-    //       });
-    //       if (!response.ok) {
-    //         const errorData = await response.json();
-    //         throw new Error(errorData.message || "Login failed");
-    //       }
-    //       const loginData = await response.json();
-    //       console.log(loginData);
-    //       showToast(
-    //         "Login successful",
-    //         "You have successfully logged in.",
-    //         "success",
-    //         () => {
-    //           // router.push("/dashboard");
-    //         }
-    //       );
-    //       const result = await signIn("credentials", {
-    //         email: emailId,
-    //         isVerified: loginData.isVerified,
-    //         name: loginData.name,
-    //         password: password,
-    //         redirect: false,
-    //       });
-    //       console.log("result", result);
-    //       if (result?.error) {
-    //         setError("Login failed. Please try again.");
-    //       } else {
-    //         router.push("/dashboard");
-    //       }
-    //     } catch (error: unknown) {
-    //       setError(
-    //         error instanceof Error
-    //           ? error.message
-    //           : "An error occurred during registration. Please try again."
-    //       );
-    //     }
-    //   } else {
-    //     showToast(
-    //       "Login failed!",
-    //       "Please enter a valid email address and password.",
-    //       "error",
-    //       () => {
-    //         // router.push("/dashboard");
-    //       }
-    //     );
-    //   }
-    // } catch (error: unknown) {
-    //   setError(
-    //     error instanceof Error
-    //       ? error.message
-    //       : "An error occurred during login. Please try again."
-    //   );
-    // } finally {
-    //   setIsLoading(false);
-    // }
+    } catch (error: unknown) {
+      setError(
+        error instanceof Error
+          ? error.message
+          : "An error occurred during login. Please try again."
+      );
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -196,7 +188,11 @@ export default function SignIn() {
         <div className="divider-line">
           <span>or continue with</span>
         </div>
-        <button className="google-btn" onClick={handleGoogleSignIn}>
+        <button
+          className="google-btn"
+          type="button"
+          onClick={handleGoogleSignIn}
+        >
           <Image
             src="/icon/google-icon.svg"
             alt="Google"
