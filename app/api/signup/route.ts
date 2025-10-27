@@ -1,17 +1,19 @@
 import { NextResponse } from "next/server";
+import { encode } from "next-auth/jwt";
+import { cookies } from "next/headers";
 
 export async function POST(request: Request) {
   try {
     const payload = await request.json();
 
-    const AUTH_URL =
+    const AUTH_API =
       process.env.NODE_ENV === "development"
         ? "http://localhost:4000"
-        : process.env.AUTH_URL;
+        : process.env.AUTH_API;
 
-    if (!AUTH_URL) {
+    if (!AUTH_API) {
       return NextResponse.json(
-        { error: "AUTH_URL is not configured in environment variables." },
+        { error: "AUTH_API is not configured in environment variables." },
         { status: 500 }
       );
     }
@@ -23,7 +25,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const authResponse = await fetch(AUTH_URL + "/signup", {
+    const authResponse = await fetch(AUTH_API + "/signup", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -43,7 +45,27 @@ export async function POST(request: Request) {
       );
     }
 
-    // Forward any set-cookie headers from the API response to the frontend
+    // Create a proper JWT token structure that includes user data
+    const tokenData = {
+      sub: data.id || data.userId || data._id || String(Date.now()), // User ID
+      name: payload.name,
+      email: payload.email,
+      picture: data.image || data.picture || null,
+      isVerified: data.isVerified || false,
+    };
+
+    const token = await encode({
+      secret: process.env.NEXTAUTH_SECRET!,
+      token: tokenData,
+    });
+
+    cookies().set("next-auth.session-token", token, {
+      httpOnly: true,
+      path: "/",
+      maxAge: 60 * 60 * 24 * 30, // 30 days
+      // secure: process.env.NODE_ENV === "production", to be reviewed
+      sameSite: "lax",
+    });
     const setCookie = authResponse.headers.get("set-cookie");
     const response = NextResponse.json(data, { status: authResponse.status });
 

@@ -94,20 +94,21 @@ const SignUp = () => {
             // router.push("/dashboard");
           }
         );
+        router.push("/dashboard");
 
-        const result = await signIn("credentials", {
-          email: email,
-          isVerified: userData.isVerified,
-          name: userData.name,
-          password: password,
-          redirect: false,
-        });
+        // const result = await signIn("credentials", {
+        //   email: email,
+        //   isVerified: userData.isVerified,
+        //   name: userData.name,
+        //   password: password,
+        //   redirect: false,
+        // });
 
-        if (result?.error) {
-          setError("Registration failed. Please try again.");
-        } else {
-          router.push("/dashboard");
-        }
+        // if (result?.error) {
+        //   setError("Registration failed. Please try again.");
+        // } else {
+        //   router.push("/dashboard");
+        // }
       } catch (error: unknown) {
         setError(
           error instanceof Error
@@ -124,6 +125,7 @@ const SignUp = () => {
           // router.push("/dashboard");
         }
       );
+
       // alert(data.message);
       // setError(
       //   "Passwords do not match. Please verify they are identical and try again."
@@ -182,7 +184,7 @@ const SignUp = () => {
         <div className="input-container relative col-span-2">
           <label htmlFor="password">Password</label>
           <input
-            type={passwordToggle ? "password" : "text"}
+            type={passwordToggle ? "text" : "password"}
             id="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
@@ -220,6 +222,7 @@ const SignUp = () => {
         </div>
         <button
           className="google-btn disabled:opacity-50 disabled:cursor-not-allowed"
+          type="button"
           // disabled
           onClick={handleGoogleSignIn}
         >

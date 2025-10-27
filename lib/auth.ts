@@ -2,6 +2,7 @@ import { getServerSession } from "next-auth/next";
 import type { NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import GoogleProvider from "next-auth/providers/google";
+import { v4 as uuid } from "uuid";
 
 // export { PUT, OPTIONS } from "next-auth";
 
@@ -18,10 +19,22 @@ declare module "next-auth" {
   }
 
   interface JWT {
+    id?: string;
+    email?: string;
+    name?: string;
     googleId?: string;
     picture?: string;
+    isVerified?: boolean;
+  }
+  interface User {
+    isVerified?: boolean;
   }
 }
+
+const AUTH_API =
+  process.env.NODE_ENV === "development"
+    ? "http://localhost:4000"
+    : process.env.AUTH_API;
 
 export const authOptions: NextAuthOptions = {
   providers: [
@@ -30,21 +43,48 @@ export const authOptions: NextAuthOptions = {
       credentials: {
         email: { label: "Email", type: "email" },
         password: { label: "Password", type: "password" },
+        name: { label: "Name", type: "text" },
+        isVerified: { label: "Is Verified", type: "boolean" },
       },
       async authorize(credentials) {
         if (!credentials?.email || !credentials?.password) {
           return null;
         }
+        // throw new Error("Not implemented");
 
         try {
           console.log("Credentials:", credentials);
-          // For demo purposes, accept any email/password combination
+
+          if (!AUTH_API) {
+            throw new Error("AUTH_API is not configured");
+          }
+
+          const origin = process.env.APP_URL;
+          if (!origin) {
+            throw new Error("origin url is not set");
+          }
+
+          const authResponse = await fetch(origin + "/api/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Origin: origin },
+            body: JSON.stringify({
+              email: credentials.email,
+              password: credentials.password,
+            }),
+          });
+
+          const data = await authResponse.json();
+          if (!authResponse.ok) {
+            throw new Error(
+              data?.error || "Failed to login user via external API"
+            );
+          }
           return {
-            id: "1",
+            id: uuid(),
             email: credentials.email,
-            // name and isVerified do not exist on the credentials object; only email and password exist
-            // Remove them to satisfy types
-            image: null,
+            name: credentials.name,
+            isVerified: data.isVerified,
+            image: data.image,
           };
         } catch (error) {
           console.error("Auth error:", error);
@@ -66,26 +106,42 @@ export const authOptions: NextAuthOptions = {
             account: account,
             profile: profile,
           });
-          // TODO: Replace with your external API call for Google authentication
-          // Example:
-          // const response = await fetch('YOUR_API_ENDPOINT/auth/google', {
-          //   method: 'POST',
-          //   headers: { 'Content-Type': 'application/json' },
-          //   body: JSON.stringify({
-          //     email: user.email,
-          //     name: user.name,
-          //     image: user.image,
-          //     googleId: profile?.sub
-          //   })
-          // })
+
+          if (!AUTH_API) {
+            throw new Error("AUTH_API is not configured");
+          }
+
+          const origin = process.env.APP_URL;
+          if (!origin) {
+            throw new Error("origin url is not set");
+          }
+
+          const authResponse = await fetch(AUTH_API + "/social-auth", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Origin: origin },
+            body: JSON.stringify({
+              provider: "Google",
+              userToken: account?.access_token,
+            }),
+          });
+          const data = await authResponse.json();
+          if (!authResponse.ok) {
+            throw new Error(
+              data?.error || "Failed to login user via external API"
+            );
+          }
+          // return {
+          //   id: uuid(),
+          //   email: profile?.email,
+          //   name: profile?.name,
+          //   isVerified: data.isVerified,
+          //   image: profile?.picture,
+          // };
           //
           // if (!response.ok) return false
           // const userData = await response.json()
           //
-          // // Update user object with data from your API
-          // user.id = userData.id
-          // user.name = userData.name
-          // user.image = userData.image
+          user.isVerified = data?.isVerified;
 
           console.log("Google sign-in successful:", {
             email: user.email,
@@ -103,6 +159,9 @@ export const authOptions: NextAuthOptions = {
     async jwt({ token, user, account, profile }) {
       if (user) {
         token.id = user.id;
+        token.email = user.email;
+        token.name = user.name;
+        token.picture = user.image;
       }
 
       // Handle Google OAuth profile data
@@ -115,7 +174,9 @@ export const authOptions: NextAuthOptions = {
     },
     async session({ session, token }) {
       if (token && session.user) {
-        session.user.id = token.id as string;
+        session.user.id = (token.id as string) || (token.sub as string);
+        session.user.name = (token.name as string) || session.user.name;
+        session.user.email = (token.email as string) || session.user.email;
 
         // Add Google profile data to session
         if (token.googleId) {
@@ -123,6 +184,9 @@ export const authOptions: NextAuthOptions = {
         }
         if (token.picture) {
           session.user.image = token.picture as string;
+        }
+        if (token.isVerified !== undefined) {
+          session.user.isVerified = token.isVerified as boolean;
         }
       }
       return session;

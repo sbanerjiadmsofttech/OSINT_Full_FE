@@ -3,54 +3,54 @@
 import Image from "next/image";
 import Link from "next/link";
 import React, { useState } from "react";
-import { getSession, signIn, useSession } from "next-auth/react";
+import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
 export default function SignIn() {
-  const { data: session, status } = useSession();
+  // const { data: session, status } = useSession();
   const [emailId, setEmailId] = useState("");
   const [password, setPassword] = useState("");
   const router = useRouter();
-  console.log("session", session);
+  // console.log("session", session);
   // const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
 
-  const showToast = (
-    title: string,
-    description: string,
-    type: string,
-    action?: () => void
-  ) => {
-    // toast(title, {
-    //   description,
-    //   classNames: {
-    //     toast: "bg-green-500 text-white",
-    //     description: "text-white",
-    //     cancelButton: "text-white",
-    //   },
-    //   duration: 4000,
-    //   action: {
-    //     label: "Close",
-    //     onClick: action
-    //       ? () => {
-    //           action();
-    //           toast.dismiss();
-    //         }
-    //       : () => toast.dismiss(),
-    //   },
-    // });
-    toast("Custom Styled!", {
-      className:
-        "bg-green-50 border border-green-200 text-green-800 font-semibold",
-    });
-  };
+  // const showToast = (
+  //   title: string,
+  //   description: string,
+  //   type: string,
+  //   action?: () => void
+  // ) => {
+  //   toast(title, {
+  //     description,
+  //     classNames: {
+  //       toast: "bg-green-500 text-white",
+  //       description: "text-white",
+  //       cancelButton: "text-white",
+  //     },
+  //     duration: 4000,
+  //     action: {
+  //       label: "Close",
+  //       onClick: action
+  //         ? () => {
+  //             action();
+  //             toast.dismiss();
+  //           }
+  //         : () => toast.dismiss(),
+  //     },
+  //   });
+  //   toast("Custom Styled!", {
+  //     className:
+  //       "bg-green-50 border border-green-200 text-green-800 font-semibold",
+  //   });
+  // };
 
   const handleGoogleSignIn = async () => {
     setIsLoading(true);
     try {
-      await signIn("google", { callbackUrl: "" });
+      await signIn("google", { callbackUrl: "/dashboard" });
     } catch (error: unknown) {
       setError(
         error instanceof Error
@@ -87,64 +87,44 @@ export default function SignIn() {
     try {
       if (validateInputs()) {
         try {
-          const response = await fetch("/api/login", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              email: emailId,
-              password: password,
-            }),
-          });
-          if (!response.ok) {
-            const errorData = await response.json();
-            throw new Error(errorData.message || "Login failed");
-          }
-          const loginData = await response.json();
-          console.log(loginData);
-          showToast(
-            "Login successful",
-            "You have successfully logged in.",
-            "success",
-            () => {
-              // router.push("/dashboard");
-            }
-          );
           const result = await signIn("credentials", {
             email: emailId,
-            isVerified: loginData.isVerified,
-            name: loginData.name,
             password: password,
             redirect: false,
           });
           console.log("result", result);
+
           if (result?.error) {
-            setError("Login failed. Please try again.");
-          } else {
+            setError(result.error || "Invalid credentials. Please try again.");
+            toast.error("Login failed", {
+              description: result.error,
+            });
+          } else if (result?.ok) {
+            toast.success("Login successful", {
+              description: "You have successfully logged in.",
+            });
             router.push("/dashboard");
           }
         } catch (error: unknown) {
-          setError(
+          const errorMessage =
             error instanceof Error
               ? error.message
-              : "An error occurred during registration. Please try again."
-          );
+              : "An error occurred during registration. Please try again.";
+          setError(errorMessage);
+          toast.error("Login failed", {
+            description: errorMessage,
+          });
         }
-      } else {
-        showToast(
-          "Login failed!",
-          "Please enter a valid email address and password.",
-          "error",
-          () => {
-            // router.push("/dashboard");
-          }
-        );
       }
     } catch (error: unknown) {
-      setError(
+      const errorMessage =
         error instanceof Error
           ? error.message
-          : "An error occurred during login. Please try again."
-      );
+          : "An error occurred during login. Please try again.";
+      setError(errorMessage);
+      toast.error("Login failed", {
+        description: errorMessage,
+      });
     } finally {
       setIsLoading(false);
     }
@@ -175,15 +155,19 @@ export default function SignIn() {
             placeholder="Enter your password"
           />
         </div>
+        {error && (
+          <div
+            className="error-message"
+            style={{ color: "red", fontSize: "14px", marginBottom: "10px" }}
+          >
+            {error}
+          </div>
+        )}
         <p className="forgot-password">
           Forgot password? <Link href="/reset-password">Reset</Link>
         </p>
-        <button
-          type="submit"
-          className="submit-btn"
-          // onClick={submitLoginDetails}
-        >
-          Login
+        <button type="submit" className="submit-btn" disabled={isLoading}>
+          {isLoading ? "Logging in..." : "Login"}
         </button>
         <div className="divider-line">
           <span>or continue with</span>

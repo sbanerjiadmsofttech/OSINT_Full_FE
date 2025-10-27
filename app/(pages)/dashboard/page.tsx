@@ -27,6 +27,8 @@ export default function Dashboard() {
 
   if (!session) {
     return null; // Will redirect
+  } else {
+    console.log("session", session);
   }
 
   const handleSignOut = async () => {
@@ -47,7 +49,7 @@ export default function Dashboard() {
                 {session.user?.image && (
                   <Image
                     className="h-8 w-8 rounded-full"
-                    src={session.user.image}
+                    src={session.user.image || ""}
                     alt="Profile"
                     width={32}
                     height={32}

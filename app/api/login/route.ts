@@ -4,17 +4,18 @@ export async function POST(request: Request) {
   try {
     const payload = await request.json();
 
-    const AUTH_URL =
+    const AUTH_API =
       process.env.NODE_ENV === "development"
         ? "http://localhost:4000"
-        : process.env.AUTH_URL;
+        : process.env.AUTH_API;
 
-    if (!AUTH_URL) {
+    if (!AUTH_API) {
       return NextResponse.json(
-        { error: "AUTH_URL is not configured in environment variables." },
+        { error: "AUTH_API is not configured in environment variables." },
         { status: 500 }
       );
     }
+
     const origin = request.headers.get("origin");
     if (!origin) {
       return NextResponse.json(
@@ -23,7 +24,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const authResponse = await fetch(AUTH_URL + "/login", {
+    const authResponse = await fetch(AUTH_API + "/login", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
