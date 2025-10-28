@@ -94,7 +94,7 @@ const SignUp = () => {
             // router.push("/dashboard");
           }
         );
-        router.push("/dashboard");
+        router.push("/search");
 
         // const result = await signIn("credentials", {
         //   email: email,
@@ -142,7 +142,7 @@ const SignUp = () => {
         "You have successfully signed in with Google.",
         "success",
         () => {
-          router.push("/dashboard");
+          router.push("/search");
         }
       );
     } catch (error: unknown) {

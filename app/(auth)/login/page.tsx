@@ -50,7 +50,7 @@ export default function SignIn() {
   const handleGoogleSignIn = async () => {
     setIsLoading(true);
     try {
-      await signIn("google", { callbackUrl: "/dashboard" });
+      await signIn("google", { callbackUrl: "/search" });
     } catch (error: unknown) {
       setError(
         error instanceof Error
@@ -92,7 +92,7 @@ export default function SignIn() {
             password: password,
             redirect: false,
           });
-          console.log("result", result);
+          // console.log("result", result);
 
           if (result?.error) {
             setError(result.error || "Invalid credentials. Please try again.");
@@ -103,7 +103,7 @@ export default function SignIn() {
             toast.success("Login successful", {
               description: "You have successfully logged in.",
             });
-            router.push("/dashboard");
+            router.push("/search");
           }
         } catch (error: unknown) {
           const errorMessage =

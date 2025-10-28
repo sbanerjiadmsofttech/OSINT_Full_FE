@@ -53,7 +53,7 @@ export const authOptions: NextAuthOptions = {
         // throw new Error("Not implemented");
 
         try {
-          console.log("Credentials:", credentials);
+          // console.log("Credentials:", credentials);
 
           if (!AUTH_API) {
             throw new Error("AUTH_API is not configured");
@@ -87,8 +87,8 @@ export const authOptions: NextAuthOptions = {
             image: data.image,
           };
         } catch (error) {
-          console.error("Auth error:", error);
-          return null;
+          console.error("Auth error:", (error as Error).message);
+          throw new Error((error as Error).message || "Internal server error");
         }
       },
     }),
@@ -162,6 +162,7 @@ export const authOptions: NextAuthOptions = {
         token.email = user.email;
         token.name = user.name;
         token.picture = user.image;
+        token.isVerified = user.isVerified;
       }
 
       // Handle Google OAuth profile data
