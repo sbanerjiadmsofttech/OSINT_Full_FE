@@ -1,0 +1,24 @@
+.scanning-page {
+  background-color: #131313;
+  color: #ededed;
+  min-height: 100svh;
+  width: 100%;
+  position: relative;
+  display: flex;
+}
+
+.scanning-page .main {
+  color: #000000;
+  min-height: 100svh;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  background-image: url("/backgrounds/search-bg-dark.png");
+  background-size: cover;
+}
+.scanning-page .main .content {
+  width: min(100%, 1200px);
+
+  margin: 0 auto;
+  border: 1px solid red;
+}

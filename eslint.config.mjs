@@ -7,4 +7,5 @@ export default {
     "@next/next/no-page-custom-font": "off",
     "no-unused-vars": "off",
   },
+  files: ["**/*.{js,jsx,ts,tsx}"],
 };

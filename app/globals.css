@@ -459,11 +459,20 @@ body {
   gap: 10px;
   text-align: left;
 }
+
+.search-page .main .content .category-cards .card.inactive {
+  display: none;
+}
 .search-page .main .content .category-cards .card:hover {
   /* border: 1px solid #ffffff1a; */
   box-shadow: 0 0 5px 0 rgba(255, 255, 255, 0.11);
   background-color: #ffffff15;
   cursor: pointer;
+}
+.search-page .main .content .category-cards .card.selected {
+  background-color: #97bdff1a;
+  border: 1px solid #9abfff;
+  /* color: #5d93ed; */
 }
 .search-page .main .content .category-cards .card h4 {
   font-size: 14px;
@@ -527,7 +536,7 @@ body {
 }
 .search-page .main .content .search-input-bg h4 {
   flex-grow: 1;
-  font-size: 44px;
+  font-size: 18px;
   font-weight: 600;
   color: white;
   margin-bottom: 10px;
@@ -541,7 +550,7 @@ body {
 }
 
 .search-page .main .content .search-input-bg .search-input {
-  background-color: #21222433;
+  background-color: #12121360;
   border: 1px solid #424242;
   border-radius: 100px;
   padding: 12px 35px;
@@ -567,6 +576,73 @@ body {
   padding: 13px 33px;
   font-size: 16px;
   font-weight: 600;
+}
+
+.search-page .main .content .search-history {
+  padding: 0 40px;
+}
+.search-page .main .content .search-history h2 {
+  font-size: 24px;
+  font-weight: 600;
+  color: #ededed;
+}
+.custom-table {
+  /* border: 1px solid #6b6b6b88; */
+  overflow: hidden;
+  border-radius: 10px;
+  /* box-shadow: 0 0 5px 0 rgba(255, 255, 255, 0.459); */
+}
+.custom-table thead {
+  background-color: transparent;
+  color: #ffffff;
+}
+.custom-table thead tr {
+  background-color: #0000001f;
+  color: #ffffff;
+  border: none;
+
+  /* border-bottom: 1px solid #424242; */
+}
+.custom-table thead tr th {
+  padding: 5px 15px;
+  border: none !important;
+}
+.custom-table thead tr:hover {
+  background-color: #0000001f;
+  color: #ffffff;
+  border: none;
+  /* border-bottom: 1px solid #424242; */
+}
+.custom-table tbody {
+  background-color: transparent;
+}
+.custom-table tbody tr {
+  /* background-color: transparent; */
+  color: #edededd3;
+  border: none !important;
+  background-color: #0000001f;
+  transition: all 0.2s ease;
+}
+.custom-table tbody tr td {
+  padding: 10px 15px;
+  border: none;
+}
+
+.custom-table tbody tr:hover {
+  background-color: rgba(0, 0, 0, 0.199);
+  color: #ededede3;
+}
+.custom-table tbody tr:nth-child(even) {
+  /* background-color: #181818; */
+  /* color: #ededed; */
+}
+.custom-table tbody tr:nth-child(odd) {
+  /* background-color: #181818; */
+  /* color: #ededed; */
+}
+.custom-table tbody tr:last-child {
+  /* background-color: #181818; */
+  /* color: #ededed; */
 }
 /* Search Page [end] */
 

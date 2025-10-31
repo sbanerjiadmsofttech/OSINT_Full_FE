@@ -1,0 +1,31 @@
+[
+  {
+    "searchQuery": "",
+    "sessionId": "",
+    "steps": [
+      {
+        "name": "Scanning for Credential Exposure & Identity Leakage",
+        "description": "Scanning for Credential Exposure & Identity Leakage",
+        "estimated_time": "10 minutes",
+        "status": "COMPLETED",
+        "completed_at": "2025-10-31T07:57:45.568886"
+      },
+      {
+        "name": "Scanning for Spoofed Domain & Brand Impersonation Risk",
+        "description": "Scanning for Spoofed Domain & Brand Impersonation Risk",
+        "estimated_time": "10 minutes",
+        "status": "IN_PROGRESS",
+        "completed_at": null
+      },
+      {
+        "name": "Scanning for Threat Actor Infrastructure Mapping",
+        "description": "Scanning for Threat Actor Infrastructure Mapping",
+        "estimated_time": "10 minutes",
+        "status": "IN_PROGRESS",
+        "completed_at": null
+      }
+    ],
+    "status": "IN_PROGRESS",
+    "completed_at": null
+  }
+]

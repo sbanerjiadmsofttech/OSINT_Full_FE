@@ -1,0 +1,132 @@
+{
+  "29bc42f3c4b247ecaa3d9b23ec67140e": [
+    {
+      "sessionId": "5ea516aa295b49328cec33c96974b61c",
+      "useCase": "credential_exposure",
+      "domain": "sclowy.com",
+      "status": "COMPLETED",
+      "requested_at": "2025-10-31T07:57:29",
+      "completed_at": "2025-10-31T07:57:45.568886"
+    },
+    {
+      "sessionId": "20996749950d4a529499df805d2479f1",
+      "useCase": "infrastructure",
+      "domain": "sclowy.com",
+      "status": "RUNNING",
+      "requested_at": "2025-10-31T07:57:29",
+      "completed_at": null
+    },
+    {
+      "sessionId": "1f385919cf47454191b012c4db9071b8",
+      "useCase": "spoofed_domains",
+      "domain": "sclowy.com",
+      "status": "RUNNING",
+      "requested_at": "2025-10-31T07:57:29",
+      "completed_at": null
+    }
+  ],
+  "580a53c781634af2be59648d0fe66370": [
+    {
+      "sessionId": "4de2499d5aaa44269e379b97c4d6de0e",
+      "useCase": "credential_exposure",
+      "domain": "sclowy.com",
+      "status": "COMPLETED",
+      "requested_at": "2025-10-31T04:52:45",
+      "completed_at": "2025-10-31T04:53:09.887511"
+    },
+    {
+      "sessionId": "87127a3c32624a978a6259d7dcace733",
+      "useCase": "infrastructure",
+      "domain": "sclowy.com",
+      "status": "COMPLETED",
+      "requested_at": "2025-10-31T04:52:45",
+      "completed_at": "2025-10-31T04:55:41.606125"
+    },
+    {
+      "sessionId": "ae4cae9d88e44fabb0050ed5604fe071",
+      "useCase": "spoofed_domains",
+      "domain": "sclowy.com",
+      "status": "COMPLETED",
+      "requested_at": "2025-10-31T04:52:45",
+      "completed_at": "2025-10-31T04:55:29.430483"
+    }
+  ],
+  "2adeb6a910a04f35862404296b7e1130": [
+    {
+      "sessionId": "7ea9c50cefde43939181170cbc84c1e5",
+      "useCase": "credential_exposure",
+      "domain": "sclowy.com",
+      "status": "COMPLETED",
+      "requested_at": "2025-10-31T04:39:39",
+      "completed_at": "2025-10-31T04:39:49.160002"
+    },
+    {
+      "sessionId": "3876475a0031473e99fd87eb80cebac0",
+      "useCase": "infrastructure",
+      "domain": "sclowy.com",
+      "status": "COMPLETED",
+      "requested_at": "2025-10-31T04:39:39",
+      "completed_at": "2025-10-31T04:43:08.996542"
+    },
+    {
+      "sessionId": "bbf4f556ffe34d0388ec7760af806df6",
+      "useCase": "spoofed_domains",
+      "domain": "sclowy.com",
+      "status": "COMPLETED",
+      "requested_at": "2025-10-31T04:39:39",
+      "completed_at": "2025-10-31T04:42:34.589122"
+    }
+  ],
+  "f02a8e2fde894cf2bfc2e651ace98db5": [
+    {
+      "sessionId": "70c54e7197b24771aba18d082fc5bb1a",
+      "useCase": "credential_exposure",
+      "domain": "sclowy.com",
+      "status": "COMPLETED",
+      "requested_at": "2025-10-30T19:58:42",
+      "completed_at": "2025-10-30T20:00:31.137219"
+    },
+    {
+      "sessionId": "8dd7964c5fa84174a3ab8a82888f4e71",
+      "useCase": "infrastructure",
+      "domain": "sclowy.com",
+      "status": "COMPLETED",
+      "requested_at": "2025-10-30T19:58:42",
+      "completed_at": "2025-10-30T20:03:32.694770"
+    },
+    {
+      "sessionId": "8370d735b0204d9590a5ff70e985b0ff",
+      "useCase": "spoofed_domains",
+      "domain": "sclowy.com",
+      "status": "COMPLETED",
+      "requested_at": "2025-10-30T19:58:42",
+      "completed_at": "2025-10-30T20:06:05.416759"
+    }
+  ],
+  "47db15f2cb884c28aaa5be18e7c73652": [
+    {
+      "sessionId": "561fddfa40c5400c8412d0a4f3fbdc6c",
+      "useCase": "credential_exposure",
+      "domain": "sclowy.com",
+      "status": "COMPLETED",
+      "requested_at": "2025-10-30T19:51:02",
+      "completed_at": "2025-10-30T19:51:11.922835"
+    },
+    {
+      "sessionId": "9845f1982f91444f9994609cd37618f5",
+      "useCase": "infrastructure",
+      "domain": "sclowy.com",
+      "status": "COMPLETED",
+      "requested_at": "2025-10-30T19:51:02",
+      "completed_at": "2025-10-30T19:51:21.430554"
+    },
+    {
+      "sessionId": "ed596fedab1a4d7f8ce5ecdbf9795e0e",
+      "useCase": "spoofed_domains",
+      "domain": "sclowy.com",
+      "status": "COMPLETED",
+      "requested_at": "2025-10-30T19:51:02",
+      "completed_at": "2025-10-30T19:51:31.412661"
+    }
+  ]
+}

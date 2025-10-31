@@ -3,6 +3,7 @@ import type { NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import GoogleProvider from "next-auth/providers/google";
 import { v4 as uuid } from "uuid";
+import { cookies } from "next/headers";
 
 // export { PUT, OPTIONS } from "next-auth";
 
@@ -79,6 +80,46 @@ export const authOptions: NextAuthOptions = {
               data?.error || "Failed to login user via external API"
             );
           }
+
+          const setCookie = authResponse.headers.get("set-cookie");
+          const cookiePairs =
+            setCookie?.match(/(?:^|,\s*)([^=]+=[^;]+(?:;[^,]*)*)/g) || [];
+          const trueCookieStrings =
+            setCookie
+              ?.split(/,(?=\s*\w+=)/)
+              .map((c) => c.trim())
+              .filter(Boolean) || [];
+
+          for (const cookieStr of trueCookieStrings) {
+            // Ignore cookies with names that look like dates (e.g. "29 Sep 2081 ...") by checking for space in the name
+            const [cookiePair, ...attrParts] = cookieStr.split(";");
+            const [name, ...valueParts] = cookiePair.trim().split("=");
+            const value = valueParts.join("=");
+
+            // Filter out pseudo-cookie name that are dates (contains space or ":")
+            if (
+              name &&
+              value !== undefined &&
+              !/\d{1,2} [A-Za-z]{3} \d{4}/.test(name) && // pattern like '29 Sep 2081'
+              !/^\d{1,2}:\d{2}:\d{2}/.test(name)
+            ) {
+              // Always delete the existing cookie before setting the new one to ensure replacement
+              cookies().delete(name.trim());
+              cookies().set(name.trim(), value.trim(), {
+                path: "/",
+              });
+            }
+          }
+
+          // Ensure accessToken from API response is set if it exists
+          // if (data.accessToken) {
+          //   cookies().set("accessToken", data.accessToken, {
+          //     path: "/",
+          //     httpOnly: true,
+          //     sameSite: "lax",
+          //     // Optionally set secure based on NODE_ENV
+          //   });
+          // }
           return {
             id: uuid(),
             email: credentials.email,

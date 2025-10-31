@@ -1,0 +1,28 @@
+[
+  {
+    "searchQuery": "",
+    "sessionId": "",
+    "usecases": [
+      {
+        "sessionId": "",
+        "name": "Credential Exposure & Identity Leakage",
+        "status": "IN_PROGRESS",
+        "completed_at": null
+      },
+      {
+        "sessionId": "",
+        "name": "Spoofed Domain & Brand Impersonation Risk",
+        "status": "IN_PROGRESS",
+        "completed_at": null
+      },
+      {
+        "sessionId": "",
+        "name": "Threat Actor Infrastructure Mapping",
+        "status": "IN_PROGRESS",
+        "completed_at": null
+      }
+    ],
+    "status": "IN_PROGRESS",
+    "completed_at": null
+  }
+]

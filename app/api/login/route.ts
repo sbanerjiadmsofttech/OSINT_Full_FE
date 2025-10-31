@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+// import { cookies } from "next/headers";
 
 export async function POST(request: Request) {
   try {
@@ -48,8 +49,23 @@ export async function POST(request: Request) {
     const setCookie = authResponse.headers.get("set-cookie");
     const response = NextResponse.json(data, { status: authResponse.status });
 
+    // if (setCookie) {
+    //   const cookieHeaders =
+    //     setCookie.match(/(?:^|, )[^;]+=[^;]+(?:;[^,]*)*/g) || [];
+    //   for (const cookieStr of cookieHeaders) {
+    //     const [pair, ...attributes] = cookieStr.split(";");
+    //     const [name, ...valueParts] = pair.split("=");
+    //     const value = valueParts.join("=");
+
+    //     if (name && typeof value !== "undefined") {
+    //       cookies().set(name.trim(), value.trim(), {
+    //         path: "/",
+    //       });
+    //     }
+    //   }
+    // }
+
     if (setCookie) {
-      // If the API returns multiple Set-Cookie headers, split and append each one
       const cookieHeaders = setCookie
         .split(",")
         .map((cookieStr) => cookieStr.trim());

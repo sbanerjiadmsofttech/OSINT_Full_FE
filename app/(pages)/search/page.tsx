@@ -1,6 +1,6 @@
 "use client";
-import React, { useState } from "react";
-import { FaBell } from "react-icons/fa";
+import React, { useEffect, useState } from "react";
+import { FaBell, FaRegEnvelope, FaUser } from "react-icons/fa";
 import { IoMdMoon } from "react-icons/io";
 // import { FaUser } from "react-icons/fa";
 import Image from "next/image";
@@ -13,57 +13,79 @@ import { LuLogOut } from "react-icons/lu";
 // import { FaHistory } from "react-icons/fa";
 // import { IoIosHelpCircle } from "react-icons/io";
 
-const uniqueCategories = [
-  {
-    id: "cat1",
-    name: "Identity & Account Risks",
-    description:
-      "Identify and mitigate risks related to leaked credentials and exposed user accounts.",
-    active: true,
-    icon: "/icon/identity_theft.svg",
-  },
-  {
-    id: "cat2",
-    name: "Brand & Executive Protection",
-    description:
-      "Safeguard brand reputation and monitor executive-related threats online.",
-    active: true,
-    icon: "/icon/shield_exclaimation.svg",
-  },
-  {
-    id: "cat5",
-    name: "Threat & Attack Surface Mapping",
-    description:
-      "Visualize and track external threats and exposed infrastructure assets.",
-    active: true,
-    icon: "/icon/map_folded.svg",
-  },
-  {
-    id: "cat3",
-    name: "Acquisitions & Corporate Risk",
-    description:
-      "Assess digital exposure and regulatory risks during corporate events like mergers.",
-    active: false,
-    icon: "/icon/puzzle_piece.svg",
-  },
-  {
-    id: "cat4",
-    name: "Third-Party & Vendor Risk",
-    description:
-      "Monitor and benchmark cyber risks introduced by third-party vendors.",
-    active: false,
-    icon: "/icon/risk_analysis.svg",
-  },
+import {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 
-  {
-    id: "cat6",
-    name: "Insider & Emerging Threats",
-    description:
-      "Detect emerging and insider threats across the open, deep, and dark web.",
-    active: false,
-    icon: "/icon/exclaimation_circle.svg",
-  },
-];
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { FiGlobe } from "react-icons/fi";
+import { Checkbox } from "@/components/ui/checkbox";
+import { toast } from "sonner";
+import { useRouter } from "next/navigation";
+
+// const uniqueCategories = [
+//   {
+//     id: "cat1",
+//     name: "Identity & Account Risks",
+//     description:
+//       "Identify and mitigate risks related to leaked credentials and exposed user accounts.",
+//     active: true,
+//     icon: "/icon/identity_theft.svg",
+//   },
+//   {
+//     id: "cat2",
+//     name: "Brand & Executive Protection",
+//     description:
+//       "Safeguard brand reputation and monitor executive-related threats online.",
+//     active: true,
+//     icon: "/icon/shield_exclaimation.svg",
+//   },
+//   {
+//     id: "cat5",
+//     name: "Threat & Attack Surface Mapping",
+//     description:
+//       "Visualize and track external threats and exposed infrastructure assets.",
+//     active: true,
+//     icon: "/icon/map_folded.svg",
+//   },
+//   {
+//     id: "cat3",
+//     name: "Acquisitions & Corporate Risk",
+//     description:
+//       "Assess digital exposure and regulatory risks during corporate events like mergers.",
+//     active: false,
+//     icon: "/icon/puzzle_piece.svg",
+//   },
+//   {
+//     id: "cat4",
+//     name: "Third-Party & Vendor Risk",
+//     description:
+//       "Monitor and benchmark cyber risks introduced by third-party vendors.",
+//     active: false,
+//     icon: "/icon/risk_analysis.svg",
+//   },
+
+//   {
+//     id: "cat6",
+//     name: "Insider & Emerging Threats",
+//     description:
+//       "Detect emerging and insider threats across the open, deep, and dark web.",
+//     active: false,
+//     icon: "/icon/exclaimation_circle.svg",
+//   },
+// ];
 
 const useCasesList = [
   {
@@ -73,14 +95,10 @@ const useCasesList = [
     "Scan Time": "Short",
     Risks: "Account takeover, identity theft",
     category: "Identity & Account Risks",
-  },
-  {
-    name: "High-Value Role Risk Alerts",
-    Investigates: "Sensitive personnel threats",
-    Data: "Mentions, exposed info",
-    "Scan Time": "Medium",
-    Risks: "Targeted attacks, impersonation",
-    category: "Identity & Account Risks",
+    icon: "/icon/identity_theft.svg",
+    description:
+      "Identify and mitigate risks related to leaked credentials and exposed user accounts.",
+    active: true,
   },
   {
     name: "Spoofed Domain & Brand Impersonation Risk",
@@ -89,14 +107,10 @@ const useCasesList = [
     "Scan Time": "Medium",
     Risks: "Phishing, fraud, brand damage",
     category: "Brand & Executive Protection",
-  },
-  {
-    name: "Executive & VIP Brand Sentiment Monitoring",
-    Investigates: "Negative sentiment and threats toward executives",
-    Data: "Social posts, forums, dark-web mentions",
-    "Scan Time": "Medium",
-    Risks: "Harassment, doxxing, reputation harm",
-    category: "Brand & Executive Protection",
+    icon: "/icon/shield_exclaimation.svg",
+    description:
+      "Safeguard brand reputation and monitor executive-related threats online.",
+    active: true,
   },
   {
     name: "Threat Actor Infrastructure Mapping",
@@ -105,7 +119,36 @@ const useCasesList = [
     "Scan Time": "Long",
     Risks: "C2 discovery, attack staging, lateral exposure",
     category: "Threat & Attack Surface Mapping",
+    icon: "/icon/map_folded.svg",
+    description:
+      "Visualize and track external threats and exposed infrastructure assets.",
+    active: true,
   },
+  {
+    name: "High-Value Role Risk Alerts",
+    Investigates: "Sensitive personnel threats",
+    Data: "Mentions, exposed info",
+    "Scan Time": "Medium",
+    Risks: "Targeted attacks, impersonation",
+    category: "Identity & Account Risks",
+    icon: "/icon/shield_exclaimation.svg",
+    description:
+      "Identify and mitigate risks related to leaked credentials and exposed user accounts.",
+    active: false,
+  },
+  {
+    name: "Executive & VIP Brand Sentiment Monitoring",
+    Investigates: "Negative sentiment and threats toward executives",
+    Data: "Social posts, forums, dark-web mentions",
+    "Scan Time": "Medium",
+    Risks: "Harassment, doxxing, reputation harm",
+    category: "Brand & Executive Protection",
+    icon: "/icon/map_folded.svg",
+    description:
+      "Safeguard brand reputation and monitor executive-related threats online.",
+    active: false,
+  },
+
   {
     name: "Phishing Infrastructure Ecosystem Mapping",
     Investigates: "Phishing domains, kits, and hosting clusters",
@@ -113,6 +156,10 @@ const useCasesList = [
     "Scan Time": "Medium",
     Risks: "Credential theft, malware delivery",
     category: "Threat & Attack Surface Mapping",
+    icon: "/icon/map_folded.svg",
+    description:
+      "Visualize and track external threats and exposed infrastructure assets.",
+    active: false,
   },
   {
     name: "M&A Digital Exposure Assessment",
@@ -121,6 +168,10 @@ const useCasesList = [
     "Scan Time": "Medium",
     Risks: "Inherited risk, regulatory findings",
     category: "Acquisitions & Corporate Risk",
+    icon: "/icon/map_folded.svg",
+    description:
+      "Assess digital exposure and regulatory risks during corporate events like mergers.",
+    active: false,
   },
   {
     name: "Regulatory Exposure Mapping",
@@ -129,6 +180,10 @@ const useCasesList = [
     "Scan Time": "Short",
     Risks: "Fines, legal action, compliance gaps",
     category: "Acquisitions & Corporate Risk",
+    icon: "/icon/map_folded.svg",
+    description:
+      "Assess digital exposure and regulatory risks during corporate events like mergers.",
+    active: false,
   },
   {
     name: "Third-Party Risk Monitoring",
@@ -137,6 +192,10 @@ const useCasesList = [
     "Scan Time": "Medium",
     Risks: "Supply-chain compromise, outages",
     category: "Third-Party & Vendor Risk",
+    icon: "/icon/map_folded.svg",
+    description:
+      "Monitor and benchmark cyber risks introduced by third-party vendors.",
+    active: false,
   },
   {
     name: "Supply Chain Digital Exposure Benchmarking",
@@ -145,6 +204,10 @@ const useCasesList = [
     "Scan Time": "Medium",
     Risks: "Concentrated supplier risk, dependency blind spots",
     category: "Third-Party & Vendor Risk",
+    icon: "/icon/map_folded.svg",
+    description:
+      "Monitor and benchmark cyber risks introduced by third-party vendors.",
+    active: false,
   },
   {
     name: "Insider Threat Mapping",
@@ -153,6 +216,10 @@ const useCasesList = [
     "Scan Time": "Short",
     Risks: "Data exfiltration, sabotage",
     category: "Insider & Emerging Threats",
+    icon: "/icon/map_folded.svg",
+    description:
+      "Detect emerging and insider threats across the open, deep, and dark web.",
+    active: false,
   },
   {
     name: "Active Campaign Risk Alerts",
@@ -161,16 +228,112 @@ const useCasesList = [
     "Scan Time": "Short",
     Risks: "Rapidly evolving attacks, fraud",
     category: "Insider & Emerging Threats",
+    icon: "/icon/map_folded.svg",
+    description:
+      "Detect emerging and insider threats across the open, deep, and dark web.",
+    active: false,
   },
 ];
 
 const SearchPage = () => {
-  const [category, setCategory] = useState<string>("");
-  const [usecase, setUsecase] = useState<string>("");
+  // const [category, setCategory] = useState<string>("");
+  // const [usecase, setUsecase] = useState<string>("");
+  const [selectedUsecases, setSelectedUsecases] = useState<string[]>([]);
+  const [inputType, setInputType] = useState<string>("domain");
+  const [searchQuery, setSearchQuery] = useState<string>("");
   const { data: session } = useSession();
+  const router = useRouter();
   const handleLogout = async () => {
     await signOut({ callbackUrl: "/login" });
   };
+
+  const getScanHistory = async () => {
+    try {
+      const response = await fetch("/api/getScanHistory");
+      const data = await response.json();
+      if (response.ok) {
+        console.log(data);
+      } else {
+        console.error(data.error);
+      }
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  const getUseCases = async () => {
+    try {
+      const response = await fetch("/api/getUseCases");
+      const data = await response.json();
+      if (response.ok) {
+        console.log(data);
+      } else {
+        console.error(data.error);
+      }
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  const validateSearchQuery = () => {
+    if (inputType === "domain") {
+      const domainRegex = /^(?!:\/\/)([a-zA-Z0-9-]{1,63}\.)+[a-zA-Z]{2,}$/;
+      return domainRegex.test(searchQuery.trim());
+    } else if (inputType === "username") {
+      return searchQuery.trim().length > 0 && searchQuery.includes("@");
+    } else if (inputType === "email") {
+      return searchQuery.trim().length > 0 && searchQuery.includes("@");
+    }
+    return false;
+  };
+
+  const startSearch = async () => {
+    try {
+      if (!validateSearchQuery()) {
+        toast.error("Invalid search query", {
+          description: "Please enter a valid domain, username, or email",
+        });
+        return;
+      }
+      const payload = {
+        searchQuery: searchQuery,
+        searchType: inputType,
+        useCases: selectedUsecases,
+      };
+      const response = await fetch("/api/startSearch", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await response.json();
+      if (response.ok) {
+        console.log(data.sessionMapperId);
+        router.push(
+          `/scanning?searchQuery=${searchQuery}&inputType=${inputType}&useCases=${selectedUsecases.join(
+            ","
+          )}&sessionId=${data.sessionMapperId}`
+        );
+      } else {
+        console.error(data.error);
+        // router.push(
+        //   `/scanning?searchQuery=${searchQuery}&inputType=${inputType}&useCases=${selectedUsecases.join(
+        //     ","
+        //   )}`
+        // );
+      }
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  useEffect(() => {
+    console.log(session);
+    if (session && session.user?.email) {
+      getScanHistory();
+      getUseCases();
+    }
+  }, [session?.user?.email]);
+
   return (
     <div className="search-page">
       {/* <div className="sidebar relative">
@@ -216,10 +379,10 @@ const SearchPage = () => {
             <button className="text-xl text-[#A3A3A3] rounded-full p-2 border border-[#424242] bg-[#1D1F20]">
               <FaBell />
             </button>
-            {session && session.user?.name && (
+            {session && session.user?.email && (
               <>
                 <span className="text-lg pointer-events-none">
-                  {session.user?.name}
+                  {session.user?.email}
                 </span>
                 <button
                   className="text-lg mr-3"
@@ -244,38 +407,50 @@ const SearchPage = () => {
               Lorem ipsum dolor sit amet consectetur. Porttitor ssenectupuls
               volutpat egestas a enim commodo sed tellus ssenectus consectetur
             </p>
-            <div className="grid grid-cols-3 gap-4 p-[40px] category-cards">
-              <div className="col-span-3">
-                <h2 className="text-[20px] font-semibold">Select Category</h2>
-              </div>
-              {uniqueCategories.map((category) => (
-                <div
-                  className="card"
-                  key={category.id}
-                  onClick={() => setCategory(category.name)}
-                >
-                  <div className="flex justify-between items-center gap-3">
-                    <div className="flex justify-center items-center w-[40px] h-[40px] bg-[#FFFFFF1A] rounded-full">
-                      <Image
-                        src={category.icon}
-                        alt="identity"
-                        width={20}
-                        height={20}
-                        className="mb-1"
-                      />
-                    </div>
-                    <h4>
-                      <span>{category.name}</span>
-                    </h4>
-                  </div>
-                  <p>{category.description}</p>
+            {/* {category.length === 0 && (
+              <div className="grid grid-cols-3 gap-4 p-[40px] category-cards">
+                <div className="col-span-3">
+                  <h2 className="text-[20px] font-semibold">Select Category</h2>
                 </div>
-              ))}
-            </div>
-            {category && category.length > 0 && (
+                {uniqueCategories.map((catag) => (
+                  <div
+                    className="card"
+                    key={catag.id}
+                    onClick={() => setCategory(catag.name)}
+                  >
+                    <div className="flex justify-between items-center gap-3">
+                      <div className="flex justify-center items-center w-[40px] h-[40px] bg-[#FFFFFF1A] rounded-full">
+                        <Image
+                          src={catag.icon}
+                          alt="identity"
+                          width={20}
+                          height={20}
+                          className="mb-1"
+                        />
+                      </div>
+                      <h4>
+                        <span>{catag.name}</span>
+                      </h4>
+                    </div>
+                    <p>{catag.description}</p>
+                  </div>
+                ))}
+              </div>
+            )} */}
+
+            {/* {category && category.length > 0 && (
               <div className="grid grid-cols-3 gap-4 p-[40px] pt-0 usecase-cards">
                 <div className="col-span-3">
-                  <h2 className="text-[20px] font-semibold">Select Usecase</h2>
+                  <span
+                    className="text-sm text-[#5D93ED] flex items-center gap-2 cursor-pointer"
+                    onClick={() => {
+                      setCategory("");
+                      setUsecase("");
+                    }}
+                  >
+                    <FaArrowLeft /> Change Category
+                  </span>
+                  <h2 className="text-[20px] font-semibold">Select Usecase</h2>{" "}
                 </div>
                 {useCasesList
                   .filter((useCase) => useCase.category === category)
@@ -311,8 +486,9 @@ const SearchPage = () => {
                     </div>
                   ))}
               </div>
-            )}
-            {usecase && usecase.length > 0 && (
+            )} */}
+
+            {/* {usecase && usecase.length > 0 && (
               <div className="search-input-bg m-8">
                 <div className="flex justify-between items-center gap-3">
                   <div className="flex justify-center items-center w-[48px] h-[48px] bg-[#FFFFFF1A] rounded-full">
@@ -343,7 +519,28 @@ const SearchPage = () => {
                   }
                 </p>
                 <div className="flex justify-between items-center gap-3 mt-5">
-                  <span>Domain</span>
+                  <Select
+                    defaultValue=""
+                    onValueChange={(value) => setInputType(value)}
+                  >
+                    <SelectTrigger className="[&>span]:flex [&>span]:items-center [&>span]:gap-3 [&>span_svg]:shrink-0  w-[200px] outline-none border border-[#424242] h-full py-3 px-5 bg-black/20 rounded-full">
+                      <SelectValue placeholder="Select Input" />
+                    </SelectTrigger>
+                    <SelectContent className="[&_*[role=option]>span>svg]:shrink-0  [&_*[role=option]>span]:end-2 [&_*[role=option]>span]:start-auto [&_*[role=option]>span]:flex [&_*[role=option]>span]:items-center [&_*[role=option]>span]:gap-3 [&_*[role=option]]:pe-8 [&_*[role=option]]:ps-2 bg-[#181818] text-white border border-[#424242] rounded-lg">
+                      <SelectItem value="domain" className="px-5">
+                        <FiGlobe size={13} aria-hidden="true" />
+                        <span className="truncate">Domain</span>
+                      </SelectItem>
+                      <SelectItem value="username" disabled className="px-5">
+                        <FaUser size={13} aria-hidden="true" />
+                        <span className="truncate">Username</span>
+                      </SelectItem>
+                      <SelectItem value="email" disabled className="px-5">
+                        <FaRegEnvelope size={13} aria-hidden="true" />
+                        <span className="truncate">Email</span>
+                      </SelectItem>
+                    </SelectContent>
+                  </Select>
                   <input
                     type="text"
                     placeholder="Enter Domain"
@@ -352,7 +549,176 @@ const SearchPage = () => {
                   <button className="search-btn">Search</button>
                 </div>
               </div>
+            )} */}
+            <div className="grid grid-cols-3 gap-4 p-[40px] category-cards">
+              <div className="col-span-3">
+                <h2 className="text-[20px] font-semibold text-center text-[#ffffff8c]">
+                  Select the most relevant{" "}
+                  <span className="text-[#ffffff] font-semibold">
+                    Use Cases
+                  </span>{" "}
+                  to tailor your OSINT analysis
+                </h2>
+              </div>
+              {useCasesList.map((usecase) => (
+                <div
+                  className={`card ${usecase.active ? "" : "inactive"} ${
+                    selectedUsecases.includes(usecase.name) ? "selected" : ""
+                  }`}
+                  key={usecase.name}
+                  onClick={() => {
+                    if (selectedUsecases.includes(usecase.name)) {
+                      setSelectedUsecases(
+                        selectedUsecases.filter((name) => name !== usecase.name)
+                      );
+                    } else {
+                      setSelectedUsecases([...selectedUsecases, usecase.name]);
+                    }
+                  }}
+                >
+                  <div className="flex justify-between items-center gap-3">
+                    <div>
+                      <Checkbox
+                        id={usecase.name}
+                        className="w-5 h-5 border-white data-[state=checked]:border-slate-100 data-[state=checked]:bg-slate-100 data-[state=checked]:text-black dark:data-[state=checked]:border-slate-100 dark:data-[state=checked]:bg-slate-100"
+                        checked={selectedUsecases.includes(usecase.name)}
+                        onCheckedChange={(checked) => {
+                          if (checked) {
+                            setSelectedUsecases([
+                              ...selectedUsecases,
+                              usecase.name,
+                            ]);
+                          } else {
+                            setSelectedUsecases(
+                              selectedUsecases.filter(
+                                (name) => name !== usecase.name
+                              )
+                            );
+                          }
+                        }}
+                      />
+                    </div>
+                    <div className="flex justify-center items-center w-[40px] h-[40px] bg-[#FFFFFF1A] rounded-full">
+                      <Image
+                        src={usecase.icon}
+                        alt="identity"
+                        width={20}
+                        height={20}
+                        className="mb-1"
+                      />
+                    </div>
+                    <h4>
+                      <span>{usecase.name}</span>
+                    </h4>
+                  </div>
+                  <p>{usecase.description}</p>
+                </div>
+              ))}
+            </div>
+            {selectedUsecases.length > 0 && (
+              <div className="search-input-bg m-8">
+                <div className="flex justify-between items-center gap-3">
+                  <div className="flex justify-center items-center w-[48px] h-[48px] bg-[#FFFFFF1A] rounded-full">
+                    <Image
+                      src="/icon/globe-search.svg"
+                      alt="identity"
+                      width={23}
+                      height={23}
+                      className="mb-1"
+                    />
+                  </div>
+                  <h4>
+                    <span className="text-[#ffffff94]">
+                      Selected Use Cases:
+                    </span>{" "}
+                    {selectedUsecases.join(", ")}
+                  </h4>
+                </div>
+                {/* <p>
+                {
+                  useCasesList.find((useCase) => useCase.name === usecase)
+                    ?.Investigates
+                }
+              </p> */}
+                <div className="flex justify-between items-center gap-3 mt-5">
+                  <Select
+                    defaultValue="domain"
+                    onValueChange={(value) => setInputType(value)}
+                  >
+                    <SelectTrigger className="[&>span]:flex [&>span]:items-center [&>span]:gap-3 [&>span_svg]:shrink-0  w-[200px] outline-none border border-[#424242] h-full py-3 px-5 bg-black/20 rounded-full">
+                      <SelectValue placeholder="Select Input" />
+                    </SelectTrigger>
+                    <SelectContent className="[&_*[role=option]>span>svg]:shrink-0  [&_*[role=option]>span]:end-2 [&_*[role=option]>span]:start-auto [&_*[role=option]>span]:flex [&_*[role=option]>span]:items-center [&_*[role=option]>span]:gap-3 [&_*[role=option]]:pe-8 [&_*[role=option]]:ps-2 bg-[#181818] text-white border border-[#424242] rounded-lg">
+                      <SelectItem value="domain" className="px-5">
+                        <FiGlobe size={13} aria-hidden="true" />
+                        <span className="truncate">Domain</span>
+                      </SelectItem>
+                      <SelectItem value="username" disabled className="px-5">
+                        <FaUser size={13} aria-hidden="true" />
+                        <span className="truncate">Username</span>
+                      </SelectItem>
+                      <SelectItem value="email" disabled className="px-5">
+                        <FaRegEnvelope size={13} aria-hidden="true" />
+                        <span className="truncate">Email</span>
+                      </SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <input
+                    type="text"
+                    placeholder={`Enter ${
+                      inputType === "domain"
+                        ? "Domain in format example.com"
+                        : inputType === "username"
+                        ? "Username in format example"
+                        : "Email in format example@example.com"
+                    }`}
+                    className="search-input"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                  />
+                  <button className="search-btn" onClick={startSearch}>
+                    Search
+                  </button>
+                </div>
+              </div>
             )}
+            <div className="search-history">
+              <h2>Search History</h2>
+              <Table className="w-full custom-table mt-5">
+                <TableCaption>A list of your recent scans.</TableCaption>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead className="w-[120px]">Input Type</TableHead>
+                    <TableHead className="w-[250px]">Usecase</TableHead>
+                    <TableHead className="">Search Query</TableHead>
+                    <TableHead className="w-[120px] ">Status</TableHead>
+                    <TableHead className="w-[120px] text-right">
+                      Scan Time
+                    </TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  <TableRow>
+                    <TableCell className="font-medium">domain</TableCell>
+                    <TableCell>
+                      Credential Exposure & Identity Leakage
+                    </TableCell>
+                    <TableCell>https://www.google.com</TableCell>
+                    <TableCell className="">Completed</TableCell>
+                    <TableCell className="text-right">10s</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell className="font-medium">domain</TableCell>
+                    <TableCell>
+                      Credential Exposure & Identity Leakage
+                    </TableCell>
+                    <TableCell>https://www.google.com</TableCell>
+                    <TableCell className="">Completed</TableCell>
+                    <TableCell className="text-right">10s</TableCell>
+                  </TableRow>
+                </TableBody>
+              </Table>
+            </div>
           </div>
         </div>
       </div>

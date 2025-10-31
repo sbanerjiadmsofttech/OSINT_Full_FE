@@ -67,8 +67,8 @@ export async function POST(request: Request) {
       sameSite: "lax",
     });
     const setCookie = authResponse.headers.get("set-cookie");
-    const response = NextResponse.json(data, { status: authResponse.status });
 
+    const response = NextResponse.json(data, { status: authResponse.status });
     if (setCookie) {
       // If the API returns multiple Set-Cookie headers, split and append each one
       const cookieHeaders = setCookie
