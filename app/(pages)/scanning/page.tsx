@@ -7,6 +7,16 @@ import { IoMdMoon } from "react-icons/io";
 import { signOut, useSession } from "next-auth/react";
 import { IconCloud } from "@/components/ui/icon-cloud";
 import { useSearchParams } from "next/navigation";
+// import {
+//   Stepper,
+//   StepperDescription,
+//   StepperIndicator,
+//   StepperItem,
+//   StepperSeparator,
+//   StepperTitle,
+//   StepperTrigger,
+// } from "@/components/ui/stepper";
+import { TextShimmer } from "@/components/ui/text-shimmer";
 
 const icons = [
   "ai",
@@ -34,6 +44,24 @@ const icons = [
   "google",
   "html",
   "id-card",
+];
+
+const steps = [
+  {
+    step: 1,
+    title: "Step One",
+    description: "Desc for step one",
+  },
+  {
+    step: 2,
+    title: "Step Two",
+    description: "Desc for step two",
+  },
+  {
+    step: 3,
+    title: "Step Three",
+    description: "Desc for step three",
+  },
 ];
 
 const ScanningPage = () => {
@@ -90,9 +118,83 @@ const ScanningPage = () => {
           </div>
         </header>
         <div className="content">
-          <div className="w-full py-5 flex justify-center">
+          <div className="w-full py-5 flex flex-col items-center">
             {/* <CircleAnimationsGrid className="w-[300px] h-[300px] mx-auto" /> */}
             <IconCloud images={images} width={300} height={300} />
+            <div className="scanning-steps">
+              <div className="step">
+                <div className="step-number">
+                  <span>2</span>
+                </div>
+                <div className="step-content">
+                  {/* <h3 className="">Step One</h3> */}
+                  <TextShimmer
+                    duration={1.2}
+                    className="[--base-color:theme(colors.gray.500)] [--base-gradient-color:theme(colors.white)] dark:[--base-color:theme(colors.white)] dark:[--base-gradient-color:theme(colors.white)]"
+                    textClassName="step-title"
+                  >
+                    Step One
+                  </TextShimmer>
+                  <TextShimmer
+                    duration={1.3}
+                    className="[--base-color:theme(colors.gray.500)] [--base-gradient-color:theme(colors.white)] dark:[--base-color:theme(colors.white)] dark:[--base-gradient-color:theme(colors.white)]"
+                    textClassName="step-description"
+                  >
+                    Desc for step one
+                  </TextShimmer>
+                </div>
+              </div>
+              <div className="step">
+                <div className="step-number">
+                  <span>2</span>
+                </div>
+                <div className="step-content">
+                  {/* <h3 className="">Step One</h3> */}
+                  <TextShimmer
+                    duration={1.2}
+                    className="[--base-color:theme(colors.gray.500)] [--base-gradient-color:theme(colors.white)] dark:[--base-color:theme(colors.white)] dark:[--base-gradient-color:theme(colors.white)]"
+                    textClassName="step-title"
+                  >
+                    Step One
+                  </TextShimmer>
+                  <TextShimmer
+                    duration={1.3}
+                    className="[--base-color:theme(colors.gray.500)] [--base-gradient-color:theme(colors.white)] dark:[--base-color:theme(colors.white)] dark:[--base-gradient-color:theme(colors.white)]"
+                    textClassName="step-description"
+                  >
+                    Desc for step one
+                  </TextShimmer>
+                </div>
+              </div>
+              <div className="step">
+                <div className="step-number">
+                  <span>2</span>
+                </div>
+                <div className="step-content">
+                  {/* <h3 className="">Step One</h3> */}
+                  <TextShimmer
+                    duration={1.2}
+                    className="[--base-color:theme(colors.gray.500)] [--base-gradient-color:theme(colors.white)] dark:[--base-color:theme(colors.white)] dark:[--base-gradient-color:theme(colors.white)]"
+                    textClassName="step-title"
+                  >
+                    Step One
+                  </TextShimmer>
+                  <TextShimmer
+                    duration={1.3}
+                    className="[--base-color:theme(colors.gray.500)] [--base-gradient-color:theme(colors.white)] dark:[--base-color:theme(colors.white)] dark:[--base-gradient-color:theme(colors.white)]"
+                    textClassName="step-description"
+                  >
+                    Desc for step one this is a long description for the step
+                    one this is a long description for the step one this is a
+                    long description for the step one this is a long description
+                    for the step one this is a long
+                  </TextShimmer>
+                </div>
+              </div>
+            </div>
+            <div className="flex justify-center items-center w-full">
+              <button className="results-btn">View Results</button>
+            </div>
           </div>
         </div>
       </main>

@@ -89,6 +89,7 @@ import { useRouter } from "next/navigation";
 
 const useCasesList = [
   {
+    id: "credential_exposure",
     name: "Credential Exposure & Identity Leakage",
     Investigates: "Leaked credentials in public dumps",
     Data: "Credentials, user mentions",
@@ -101,6 +102,7 @@ const useCasesList = [
     active: true,
   },
   {
+    id: "spoofed_domains",
     name: "Spoofed Domain & Brand Impersonation Risk",
     Investigates: "Look-alike domains, fake profiles, brand misuse",
     Data: "New domains, SSL certificates, app/store listings",
@@ -113,6 +115,7 @@ const useCasesList = [
     active: true,
   },
   {
+    id: "threat_actor_infrastructure_mapping",
     name: "Threat Actor Infrastructure Mapping",
     Investigates: "Assets and infrastructure controlled by threat actors",
     Data: "Open ports, service banners, DNS/certificates",
@@ -241,6 +244,8 @@ const SearchPage = () => {
   const [selectedUsecases, setSelectedUsecases] = useState<string[]>([]);
   const [inputType, setInputType] = useState<string>("domain");
   const [searchQuery, setSearchQuery] = useState<string>("");
+  const [useCasesList, setUseCasesList] = useState<any[]>([]);
+  const [scanHistory, setScanHistory] = useState<any[]>([]);
   const { data: session } = useSession();
   const router = useRouter();
   const handleLogout = async () => {
@@ -252,7 +257,7 @@ const SearchPage = () => {
       const response = await fetch("/api/getScanHistory");
       const data = await response.json();
       if (response.ok) {
-        console.log(data);
+        setScanHistory(data?.data || []);
       } else {
         console.error(data.error);
       }
@@ -266,7 +271,7 @@ const SearchPage = () => {
       const response = await fetch("/api/getUseCases");
       const data = await response.json();
       if (response.ok) {
-        console.log(data);
+        setUseCasesList(data?.data || []);
       } else {
         console.error(data.error);
       }
@@ -562,37 +567,35 @@ const SearchPage = () => {
               </div>
               {useCasesList.map((usecase) => (
                 <div
-                  className={`card ${usecase.active ? "" : "inactive"} ${
-                    selectedUsecases.includes(usecase.name) ? "selected" : ""
-                  }`}
-                  key={usecase.name}
+                  className={`card ${
+                    usecase.status === "ACTIVE" ? "" : "inactive"
+                  } ${selectedUsecases.includes(usecase.id) ? "selected" : ""}`}
+                  key={usecase.id}
                   onClick={() => {
-                    if (selectedUsecases.includes(usecase.name)) {
+                    if (selectedUsecases.includes(usecase.id)) {
                       setSelectedUsecases(
-                        selectedUsecases.filter((name) => name !== usecase.name)
+                        selectedUsecases.filter((id) => id !== usecase.id)
                       );
                     } else {
-                      setSelectedUsecases([...selectedUsecases, usecase.name]);
+                      setSelectedUsecases([...selectedUsecases, usecase.id]);
                     }
                   }}
                 >
                   <div className="flex justify-between items-center gap-3">
                     <div>
                       <Checkbox
-                        id={usecase.name}
+                        id={usecase.id}
                         className="w-5 h-5 border-white data-[state=checked]:border-slate-100 data-[state=checked]:bg-slate-100 data-[state=checked]:text-black dark:data-[state=checked]:border-slate-100 dark:data-[state=checked]:bg-slate-100"
-                        checked={selectedUsecases.includes(usecase.name)}
+                        checked={selectedUsecases.includes(usecase.id)}
                         onCheckedChange={(checked) => {
                           if (checked) {
                             setSelectedUsecases([
                               ...selectedUsecases,
-                              usecase.name,
+                              usecase.id,
                             ]);
                           } else {
                             setSelectedUsecases(
-                              selectedUsecases.filter(
-                                (name) => name !== usecase.name
-                              )
+                              selectedUsecases.filter((id) => id !== usecase.id)
                             );
                           }
                         }}
@@ -684,38 +687,63 @@ const SearchPage = () => {
             )}
             <div className="search-history">
               <h2>Search History</h2>
+              {/* {
+    "searchQuery": "sclowy.com",
+    "sessionId": "2adeb6a910a04f35862404296b7e1130",
+    "usecases": [
+        {
+            "name": "Scanning sclowy.com for credential_exposure",
+            "status": "COMPLETED",
+            "completed_at": "2025-10-31T04:39:49.160002",
+            "description": null
+        },
+        {
+            "name": "Scanning sclowy.com for infrastructure",
+            "status": "COMPLETED",
+            "completed_at": "2025-10-31T04:43:08.996542",
+            "description": null
+        },
+        {
+            "name": "Scanning sclowy.com for spoofed_domains",
+            "status": "COMPLETED",
+            "completed_at": "2025-10-31T04:42:34.589122",
+            "description": null
+        }
+    ],
+    "status": "COMPLETED",
+    "completed_at": "2025-10-31T04:43:08.996542"
+} */}
               <Table className="w-full custom-table mt-5">
                 <TableCaption>A list of your recent scans.</TableCaption>
                 <TableHeader>
                   <TableRow>
-                    <TableHead className="w-[120px]">Input Type</TableHead>
-                    <TableHead className="w-[250px]">Usecase</TableHead>
-                    <TableHead className="">Search Query</TableHead>
-                    <TableHead className="w-[120px] ">Status</TableHead>
+                    <TableHead className="w-[120px]">Search Query</TableHead>
+                    <TableHead className="w-[250px]">Status</TableHead>
+                    <TableHead className="">Completed At</TableHead>
+                    <TableHead className="w-[120px] ">UseCases</TableHead>
                     <TableHead className="w-[120px] text-right">
-                      Scan Time
+                      Requested At
                     </TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  <TableRow>
-                    <TableCell className="font-medium">domain</TableCell>
-                    <TableCell>
-                      Credential Exposure & Identity Leakage
-                    </TableCell>
-                    <TableCell>https://www.google.com</TableCell>
-                    <TableCell className="">Completed</TableCell>
-                    <TableCell className="text-right">10s</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-medium">domain</TableCell>
-                    <TableCell>
-                      Credential Exposure & Identity Leakage
-                    </TableCell>
-                    <TableCell>https://www.google.com</TableCell>
-                    <TableCell className="">Completed</TableCell>
-                    <TableCell className="text-right">10s</TableCell>
-                  </TableRow>
+                  {scanHistory.map((history) => (
+                    <TableRow key={history.sessionId}>
+                      <TableCell className="font-medium">
+                        {history.searchQuery}
+                      </TableCell>
+                      <TableCell>{history.status}</TableCell>
+                      <TableCell>{history.completed_at || "-"}</TableCell>
+                      <TableCell>
+                        {history.usecases
+                          .map((usecase: any) => usecase.name)
+                          .join(", ")}
+                      </TableCell>
+                      <TableCell className="text-right">
+                        {history.requested_at || "-"}
+                      </TableCell>
+                    </TableRow>
+                  ))}
                 </TableBody>
               </Table>
             </div>

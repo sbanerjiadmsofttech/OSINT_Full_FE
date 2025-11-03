@@ -23,7 +23,12 @@ function easeOutCubic(t: number): number {
   return 1 - Math.pow(1 - t, 3);
 }
 
-export function IconCloud({ icons, images, width, height }: IconCloudProps) {
+export function IconCloud({
+  icons,
+  images,
+  width = 800,
+  height = 800,
+}: IconCloudProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [iconPositions, setIconPositions] = useState<Icon[]>([]);
   const [rotation, setRotation] = useState({ x: 0, y: 0 });
@@ -44,6 +49,11 @@ export function IconCloud({ icons, images, width, height }: IconCloudProps) {
   const iconCanvasesRef = useRef<HTMLCanvasElement[]>([]);
   const imagesLoadedRef = useRef<boolean[]>([]);
 
+  // Calculate scale factor based on canvas size (original was 400x400)
+  const baseSize = 400;
+  const scaleFactor = Math.min(width, height) / baseSize;
+  const iconSize = Math.round(40 * scaleFactor);
+
   // Create icon canvases once when icons/images change
   useEffect(() => {
     if (!icons && !images) return;
@@ -53,8 +63,8 @@ export function IconCloud({ icons, images, width, height }: IconCloudProps) {
 
     const newIconCanvases = items.map((item, index) => {
       const offscreen = document.createElement("canvas");
-      offscreen.width = 40;
-      offscreen.height = 40;
+      offscreen.width = iconSize;
+      offscreen.height = iconSize;
       const offCtx = offscreen.getContext("2d");
 
       if (offCtx) {
@@ -67,13 +77,14 @@ export function IconCloud({ icons, images, width, height }: IconCloudProps) {
             offCtx.clearRect(0, 0, offscreen.width, offscreen.height);
 
             // Create circular clipping path
+            const radius = iconSize / 2;
             offCtx.beginPath();
-            offCtx.arc(20, 20, 20, 0, Math.PI * 2);
+            offCtx.arc(radius, radius, radius, 0, Math.PI * 2);
             offCtx.closePath();
             offCtx.clip();
 
             // Draw the image
-            offCtx.drawImage(img, 0, 0, 40, 40);
+            offCtx.drawImage(img, 0, 0, iconSize, iconSize);
 
             imagesLoadedRef.current[index] = true;
           };
@@ -94,7 +105,7 @@ export function IconCloud({ icons, images, width, height }: IconCloudProps) {
     });
 
     iconCanvasesRef.current = newIconCanvases;
-  }, [icons, images]);
+  }, [icons, images, iconSize]);
 
   // Generate initial icon positions on a sphere
   useEffect(() => {
@@ -114,17 +125,20 @@ export function IconCloud({ icons, images, width, height }: IconCloudProps) {
       const x = Math.cos(phi) * r;
       const z = Math.sin(phi) * r;
 
+      // Scale sphere radius based on canvas size (base radius was 100 for 400x400 canvas)
+      const sphereRadius = 150 * scaleFactor;
+
       newIcons.push({
-        x: x * 100,
-        y: y * 100,
-        z: z * 100,
+        x: x * sphereRadius,
+        y: y * sphereRadius,
+        z: z * sphereRadius,
         scale: 1,
         opacity: 1,
         id: i,
       });
     }
     setIconPositions(newIcons);
-  }, [icons, images]);
+  }, [icons, images, scaleFactor]);
 
   // Handle mouse events
   const handleMouseDown = (e: React.MouseEvent<HTMLCanvasElement>) => {
@@ -150,8 +164,11 @@ export function IconCloud({ icons, images, width, height }: IconCloudProps) {
       const screenX = canvasRef.current!.width / 2 + rotatedX;
       const screenY = canvasRef.current!.height / 2 + rotatedY;
 
-      const scale = (rotatedZ + 200) / 300;
-      const radius = 20 * scale;
+      // Scale calculations based on canvas size
+      const baseZOffset = 200 * scaleFactor;
+      const baseZRange = 300 * scaleFactor;
+      const scale = (rotatedZ + baseZOffset) / baseZRange;
+      const radius = (iconSize / 2) * scale;
       const dx = x - screenX;
       const dy = y - screenY;
 
@@ -212,6 +229,15 @@ export function IconCloud({ icons, images, width, height }: IconCloudProps) {
     setIsDragging(false);
   };
 
+  // Update canvas size when dimensions change
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    canvas.width = width;
+    canvas.height = height;
+  }, [width, height]);
+
   // Animation and rendering
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -263,8 +289,17 @@ export function IconCloud({ icons, images, width, height }: IconCloudProps) {
         const rotatedZ = icon.x * sinY + icon.z * cosY;
         const rotatedY = icon.y * cosX + rotatedZ * sinX;
 
-        const scale = (rotatedZ + 200) / 300;
-        const opacity = Math.max(0.2, Math.min(1, (rotatedZ + 150) / 200));
+        // Scale calculations based on canvas size
+        const baseZOffset = 200 * scaleFactor;
+        const baseZRange = 300 * scaleFactor;
+        const baseZOpacityOffset = 150 * scaleFactor;
+        const baseZOpacityRange = 200 * scaleFactor;
+
+        const scale = (rotatedZ + baseZOffset) / baseZRange;
+        const opacity = Math.max(
+          0.2,
+          Math.min(1, (rotatedZ + baseZOpacityOffset) / baseZOpacityRange)
+        );
 
         ctx.save();
         ctx.translate(
@@ -280,18 +315,26 @@ export function IconCloud({ icons, images, width, height }: IconCloudProps) {
             iconCanvasesRef.current[index] &&
             imagesLoadedRef.current[index]
           ) {
-            ctx.drawImage(iconCanvasesRef.current[index], -20, -20, 40, 40);
+            const halfIconSize = iconSize / 2;
+            ctx.drawImage(
+              iconCanvasesRef.current[index],
+              -halfIconSize,
+              -halfIconSize,
+              iconSize,
+              iconSize
+            );
           }
         } else {
           // Show numbered circles if no icons/images are provided
+          const circleRadius = iconSize / 2;
           ctx.beginPath();
-          ctx.arc(0, 0, 20, 0, Math.PI * 2);
+          ctx.arc(0, 0, circleRadius, 0, Math.PI * 2);
           ctx.fillStyle = "#4444ff";
           ctx.fill();
           ctx.fillStyle = "white";
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
-          ctx.font = "16px Arial";
+          ctx.font = `${Math.round(16 * scaleFactor)}px Arial`;
           ctx.fillText(`${icon.id + 1}`, 0, 0);
         }
 
@@ -307,13 +350,25 @@ export function IconCloud({ icons, images, width, height }: IconCloudProps) {
         cancelAnimationFrame(animationFrameRef.current);
       }
     };
-  }, [icons, images, iconPositions, isDragging, mousePos, targetRotation]);
+  }, [
+    icons,
+    images,
+    iconPositions,
+    isDragging,
+    mousePos,
+    targetRotation,
+    width,
+    height,
+    iconSize,
+    scaleFactor,
+  ]);
 
   return (
     <canvas
       ref={canvasRef}
-      width={width || 400}
-      height={height || 400}
+      width={width}
+      height={height}
+      style={{ width: `${width}px`, height: `${height}px` }}
       onMouseDown={handleMouseDown}
       onMouseMove={handleMouseMove}
       onMouseUp={handleMouseUp}

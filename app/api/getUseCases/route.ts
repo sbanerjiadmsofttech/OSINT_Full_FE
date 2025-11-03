@@ -28,12 +28,7 @@ export async function GET(request: Request) {
     }
 
     // Forward any set-cookie headers from the API response to the frontend
-    const response = NextResponse.json(
-      {
-        result: data,
-      },
-      { status: resultResponse.status }
-    );
+    const response = NextResponse.json(data, { status: resultResponse.status });
 
     return response;
   } catch (error: unknown) {

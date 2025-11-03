@@ -648,7 +648,7 @@ body {
 
 /* Scanning Page [start] */
 
-.scanning-page {
+/* .scanning-page {
   background-color: #131313;
   color: #ededed;
   min-height: 100svh;
@@ -661,7 +661,6 @@ body {
   background-color: #131313;
   color: #ededed;
   min-height: 100svh;
-  /* position: fixed; */
   width: 100%;
   position: relative;
   left: 0;
@@ -680,7 +679,6 @@ body {
 }
 
 .scanning-page .main {
-  /* background-color: #888888; */
   color: #000000;
   min-height: 200svh;
   flex-grow: 1;
@@ -699,7 +697,6 @@ body {
 }
 
 .scanning-page .main .content {
-  /* background-color: #292929; */
   color: #ededed;
   flex-grow: 1;
   position: relative;
@@ -712,7 +709,7 @@ body {
   min-width: 1000px !important;
   height: 1000px;
   z-index: 0;
-}
+} */
 
 /* Scanning Page [end] */
 

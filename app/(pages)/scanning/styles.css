@@ -20,5 +20,91 @@
   width: min(100%, 1200px);
 
   margin: 0 auto;
-  border: 1px solid red;
+  /* border: 1px solid red; */
+}
+
+.scanning-page .main .header {
+  background-color: #4242422f;
+  color: #ededed;
+  height: 80px;
+}
+.scanning-page .main .content .scanning-steps {
+  /* width: min(100%); */
+  max-width: 700px;
+  /* border: 1px solid blue; */
+}
+.scanning-page .main .content .scanning-steps .step {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  /* border: 1px solid green; */
+  padding-bottom: 10px;
+  width: 100%;
+  position: relative;
+}
+.scanning-page .main .content .scanning-steps .step::after {
+  content: "";
+  position: absolute;
+  top: 31px;
+  left: 12px;
+  width: 2px;
+  height: calc(100% - 28px);
+  border-left: 2px dotted rgba(255, 255, 255, 0.397);
+}
+.scanning-page .main .content .scanning-steps .step:last-child:after {
+  height: 0;
+}
+.scanning-page .main .content .scanning-steps .step .step-number {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.39);
+  border: 2px solid rgba(255, 255, 255, 0.507);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 3px;
+}
+
+.scanning-page .main .content .scanning-steps .step .step-content {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  max-width: 90%;
+  /* gap: 5px; */
+  /* border: 1px solid red; */
+}
+.scanning-page .main .content .scanning-steps .step .step-content .step-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.5);
+  margin: 0;
+}
+.scanning-page
+  .main
+  .content
+  .scanning-steps
+  .step
+  .step-content
+  .step-description {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.507);
+  padding: 0;
+  line-height: 1.2;
+  margin: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  max-width: 100%;
+}
+.scanning-page .main .content .results-btn {
+  background-color: #4e90c72f;
+  color: #ededed;
+  padding: 10px 25px;
+  border-radius: 8px;
+  border: 2px solid #8181812f;
+  cursor: pointer;
 }

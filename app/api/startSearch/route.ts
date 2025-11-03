@@ -9,7 +9,7 @@ export async function POST(request: Request) {
       return match ? decodeURIComponent(match[1]) : undefined;
     })();
 
-    const resultResponse = await fetch(process.env.DATA_API + "/startSearch", {
+    const resultResponse = await fetch(process.env.DATA_API + "/startScan", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

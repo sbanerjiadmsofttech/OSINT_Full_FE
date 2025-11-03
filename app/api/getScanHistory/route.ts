@@ -7,17 +7,19 @@ export async function GET(request: Request) {
       const match = cookieHeader.match(/(?:^|;\s*)accessToken=([^;]+)/);
       return match ? decodeURIComponent(match[1]) : undefined;
     })();
+    const options = {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+        Cookie: accessToken
+          ? `accessToken=${encodeURIComponent(accessToken)}`
+          : "",
+      },
+    };
+    console.log(options);
     const resultResponse = await fetch(
       process.env.DATA_API + "/getScanHistory",
-      {
-        method: "GET",
-        headers: {
-          "Content-Type": "application/json",
-          Cookie: accessToken
-            ? `accessToken=${encodeURIComponent(accessToken)}`
-            : "",
-        },
-      }
+      options
     );
     const data = await resultResponse.json();
 
