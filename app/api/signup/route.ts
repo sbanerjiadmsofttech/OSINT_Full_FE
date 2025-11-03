@@ -6,10 +6,7 @@ export async function POST(request: Request) {
   try {
     const payload = await request.json();
 
-    const AUTH_API =
-      process.env.NODE_ENV === "development"
-        ? "http://localhost:4000"
-        : process.env.AUTH_API;
+    const AUTH_API = process.env.AUTH_API || "http://localhost:4000";
 
     if (!AUTH_API) {
       return NextResponse.json(
