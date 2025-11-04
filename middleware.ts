@@ -10,9 +10,9 @@ export default withAuth(
     const isVerified = (userToken as { isVerified?: boolean })?.isVerified;
 
     // If user is authenticated but not verified, redirect to verify-email page
-    // if (userToken && isVerified === false) {
-    //   return NextResponse.redirect(new URL("/verify-email", req.url));
-    // }
+    if (userToken && isVerified === false) {
+      return NextResponse.redirect(new URL("/verify-email", req.url));
+    }
 
     // Allow the request to proceed
     return NextResponse.next();

@@ -720,9 +720,9 @@ const SearchPage = () => {
                     <TableHead className="w-[120px]">Search Query</TableHead>
                     <TableHead className="w-[250px]">Status</TableHead>
                     <TableHead className="">Completed At</TableHead>
-                    <TableHead className="w-[120px] ">UseCases</TableHead>
+                    <TableHead className="w-[350px] ">UseCases</TableHead>
                     <TableHead className="w-[120px] text-right">
-                      Requested At
+                      View Results
                     </TableHead>
                   </TableRow>
                 </TableHeader>
@@ -734,13 +734,32 @@ const SearchPage = () => {
                       </TableCell>
                       <TableCell>{history.status}</TableCell>
                       <TableCell>{history.completed_at || "-"}</TableCell>
-                      <TableCell>
-                        {history.usecases
-                          .map((usecase: any) => usecase.name)
-                          .join(", ")}
+                      <TableCell className="max-w-[350px]">
+                        {history.usecases.map((usecase: any) => (
+                          <>
+                            <span>{usecase.name}</span>
+                            <br />
+                          </>
+                        ))}
+                        {/* // .join(", ")} */}
                       </TableCell>
                       <TableCell className="text-right">
-                        {history.requested_at || "-"}
+                        <button
+                          className="text-blue-400 hover:underline"
+                          onClick={() => {
+                            router.push(
+                              `/dashboard?sessionId=${
+                                history.sessionId
+                              }&inputType=domain&searchQuery=${
+                                history.searchQuery
+                              }&useCases=${history.usecases
+                                .map((usecase: any) => usecase.name)
+                                .join(",")}`
+                            );
+                          }}
+                        >
+                          View Results
+                        </button>
                       </TableCell>
                     </TableRow>
                   ))}

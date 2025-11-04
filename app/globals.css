@@ -304,6 +304,40 @@ body {
 
 /* Verify Email Page [end] */
 
+/* Reset Password Page [start] */
+.verify-email-bg .verify-email-form .input {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  margin-top: 20px;
+  width: min(100%, 370px);
+  position: relative;
+}
+.verify-email-bg .verify-email-form .input label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #dedede;
+  text-align: left;
+}
+.verify-email-bg .verify-email-form .input input {
+  background-color: #ffffff0d;
+  width: 100%;
+  border: 1px solid #424242;
+  border-radius: 40px;
+  padding: 12px 24px;
+  color: white;
+  font-size: 14px;
+  font-weight: 400;
+  outline: none;
+  /* opacity: 0.5; */
+}
+.verify-email-bg .verify-email-form .input input::placeholder {
+  color: #ffffff50;
+}
+
+/* Reset Password Page [end] */
+
 /* Search Page [start] */
 .search-page {
   background-color: #131313;

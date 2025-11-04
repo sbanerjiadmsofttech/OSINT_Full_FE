@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { IoIosArrowBack, IoMdMail } from "react-icons/io";
 import { GrLinkNext } from "react-icons/gr";
 // import {
@@ -47,7 +47,7 @@ const showToast = (
 
 const VerifyEmail = () => {
   const [otp, setOtp] = useState("");
-  const { data: session } = useSession();
+  const { data: session, update } = useSession();
   const router = useRouter();
 
   const handleVerifyEmail = async () => {
@@ -67,15 +67,21 @@ const VerifyEmail = () => {
           throw new Error(errorData.message || "Verification failed");
         }
         const data = await response.json();
-        console.log(data);
-        showToast(
-          "Email verified successfully!",
-          "Your email has been verified successfully.",
-          "success",
-          () => {
-            router.push("/dashboard");
+        if (data?.verified) {
+          if (session && session.user) {
+            await update({
+              user: { ...session.user, isVerified: true },
+            });
           }
-        );
+          showToast(
+            "Email verified successfully!",
+            "Your email has been verified successfully.",
+            "success",
+            () => {
+              router.push("/search");
+            }
+          );
+        }
       } catch (error) {
         showToast(
           "Error verifying email!",
@@ -88,6 +94,37 @@ const VerifyEmail = () => {
       }
     }
   };
+
+  const handleResendEmail = async () => {
+    try {
+      const response = await fetch("/api/resendVerificationCode", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: session?.user?.email || "" }),
+      });
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.message || "Resending email failed");
+      }
+      const data = await response.json();
+      console.log(data);
+      showToast(
+        "Email resend successfully!",
+        "A new code has been sent to your email.",
+        "success"
+      );
+    } catch (error) {
+      showToast("Error resending email!", "Please try again.", "error", () => {
+        console.error("Error resending email:", error);
+      });
+    }
+  };
+
+  useEffect(() => {
+    if (session && session.user && session.user.isVerified) {
+      router.replace("/search");
+    }
+  }, [session, router]);
 
   return (
     <main className="verify-email-bg">
@@ -110,7 +147,7 @@ const VerifyEmail = () => {
         </Link>
         <Link href="/signup" className="flex items-center gap-1">
           <span className="text-[14px] text-[#DEDEDE]">
-            Already part of K2K Discovery?
+            New to K2K Discovery?
           </span>
           <span className="font-semibold text-[16px] hover:underline">
             Sign Up
@@ -159,7 +196,10 @@ const VerifyEmail = () => {
         />
         <p className="text-[14px] text-[#A3A3A3]">
           Didn’t get a code?{" "}
-          <span className="text-[#97BBF8] cursor-pointer">
+          <span
+            className="text-[#97BBF8] cursor-pointer"
+            onClick={handleResendEmail}
+          >
             Click to resend.
           </span>
         </p>

@@ -136,7 +136,7 @@ const SignUp = () => {
   const handleGoogleSignIn = async () => {
     // console.log("handleGoogleSignIn");
     try {
-      await signIn("google", { callbackUrl: "/dashboard" });
+      await signIn("google", { callbackUrl: "/search" });
       showToast(
         "Google sign-in successful",
         "You have successfully signed in with Google.",

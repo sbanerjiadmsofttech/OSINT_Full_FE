@@ -1,6 +1,15 @@
+"use client";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 
 export default function LandingPage() {
+  // const { data: session } = useSession();
+  const router = useRouter();
+  useEffect(() => {
+    router.replace("/login");
+  }, [router]);
+  return null;
   return (
     <div className="min-h-screen bg-gradient-to-br from-indigo-50 to-white">
       {/* Navigation */}

@@ -1,12 +1,12 @@
 "use client";
-import React, { Suspense, useEffect } from "react";
+import React, { Suspense, useEffect, useState } from "react";
 import "./styles.css";
 import { LuLogOut } from "react-icons/lu";
 import { FaBell } from "react-icons/fa";
-import { IoMdMoon } from "react-icons/io";
+import { IoMdCheckmarkCircle, IoMdMoon } from "react-icons/io";
 import { signOut, useSession } from "next-auth/react";
 import { IconCloud } from "@/components/ui/icon-cloud";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 // import {
 //   Stepper,
 //   StepperDescription,
@@ -64,13 +64,26 @@ const steps = [
   },
 ];
 
+const statusIndicators = {
+  COMPLETED: "COMPLETED",
+  RUNNING: "RUNNING",
+  FAILED: "FAILED",
+};
+
 const ScanningPage = () => {
   const { data: session } = useSession();
+
+  const [scanProgress, setScanProgress] = useState<any>({});
+  const router = useRouter();
+
   const handleLogout = async () => {
     await signOut({ callbackUrl: "/login" });
   };
   const searchParams = useSearchParams();
   const sessionId = searchParams.get("sessionId") || "";
+  const inputType = searchParams.get("inputType") || "";
+  const searchQuery = searchParams.get("searchQuery") || "";
+  const useCases = searchParams.get("useCases") || "";
 
   const getScanStatus = async (id: string) => {
     const response = await fetch(`/api/getScanStatus`, {
@@ -78,7 +91,16 @@ const ScanningPage = () => {
       body: JSON.stringify({ sessionId: id }),
     });
     const data = await response.json();
-    console.log(data);
+    if (response.ok) {
+      setScanProgress(data);
+      // console.log(data);
+    }
+  };
+
+  const navigateToDashboard = () => {
+    router.push(
+      `/dashboard?sessionId=${sessionId}&inputType=${inputType}&searchQuery=${searchQuery}&useCases=${useCases}`
+    );
   };
 
   useEffect(() => {
@@ -122,12 +144,39 @@ const ScanningPage = () => {
             {/* <CircleAnimationsGrid className="w-[300px] h-[300px] mx-auto" /> */}
             <IconCloud images={images} width={300} height={300} />
             <div className="scanning-steps">
-              <div className="step">
+              {scanProgress?.steps?.map((step: any, stepIndex: number) => (
+                <div className="step" key={stepIndex}>
+                  {step.status === statusIndicators.COMPLETED ? (
+                    <IoMdCheckmarkCircle className="check-icon" />
+                  ) : (
+                    <div className="step-number">
+                      <span>{stepIndex + 1}</span>
+                    </div>
+                  )}
+                  {/* <span>{stepIndex + 1}</span> */}
+                  <div className="step-content">
+                    <TextShimmer
+                      duration={1.2}
+                      className="[--base-color:theme(colors.gray.600)] [--base-gradient-color:theme(colors.white)] dark:[--base-color:theme(colors.white)] dark:[--base-gradient-color:theme(colors.white)]"
+                      textClassName="step-title"
+                    >
+                      {step?.name || ""}
+                    </TextShimmer>
+                    <TextShimmer
+                      duration={1.3}
+                      className="[--base-color:theme(colors.gray.600)] [--base-gradient-color:theme(colors.white)] dark:[--base-color:theme(colors.white)] dark:[--base-gradient-color:theme(colors.white)]"
+                      textClassName="step-description"
+                    >
+                      {step?.description || ""}
+                    </TextShimmer>
+                  </div>
+                </div>
+              ))}
+              {/* <div className="step">
                 <div className="step-number">
                   <span>2</span>
                 </div>
                 <div className="step-content">
-                  {/* <h3 className="">Step One</h3> */}
                   <TextShimmer
                     duration={1.2}
                     className="[--base-color:theme(colors.gray.500)] [--base-gradient-color:theme(colors.white)] dark:[--base-color:theme(colors.white)] dark:[--base-gradient-color:theme(colors.white)]"
@@ -149,7 +198,6 @@ const ScanningPage = () => {
                   <span>2</span>
                 </div>
                 <div className="step-content">
-                  {/* <h3 className="">Step One</h3> */}
                   <TextShimmer
                     duration={1.2}
                     className="[--base-color:theme(colors.gray.500)] [--base-gradient-color:theme(colors.white)] dark:[--base-color:theme(colors.white)] dark:[--base-gradient-color:theme(colors.white)]"
@@ -171,7 +219,6 @@ const ScanningPage = () => {
                   <span>2</span>
                 </div>
                 <div className="step-content">
-                  {/* <h3 className="">Step One</h3> */}
                   <TextShimmer
                     duration={1.2}
                     className="[--base-color:theme(colors.gray.500)] [--base-gradient-color:theme(colors.white)] dark:[--base-color:theme(colors.white)] dark:[--base-gradient-color:theme(colors.white)]"
@@ -190,10 +237,14 @@ const ScanningPage = () => {
                     for the step one this is a long
                   </TextShimmer>
                 </div>
-              </div>
+              </div> */}
             </div>
             <div className="flex justify-center items-center w-full">
-              <button className="results-btn">View Results</button>
+              {scanProgress?.status === statusIndicators.COMPLETED && (
+                <button className="results-btn" onClick={navigateToDashboard}>
+                  View Results
+                </button>
+              )}
             </div>
           </div>
         </div>
