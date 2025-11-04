@@ -1,6 +1,4 @@
 import { NextResponse } from "next/server";
-// import { encode } from "next-auth/jwt";
-// import { cookies } from "next/headers";
 
 export async function POST(request: Request) {
   try {
