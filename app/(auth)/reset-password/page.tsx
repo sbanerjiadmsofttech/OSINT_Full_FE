@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import React, { useState } from "react";
+import React, { Suspense, useState } from "react";
 import { IoIosArrowBack, IoMdKey, IoMdMail } from "react-icons/io";
 import { GrLinkNext } from "react-icons/gr";
 import { MdKey } from "react-icons/md";
@@ -16,7 +16,7 @@ import { OTPInput, SlotProps } from "input-otp";
 import { cn } from "@/lib/utils";
 import { useSession } from "next-auth/react";
 import { toast } from "sonner";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { FiEye, FiEyeOff } from "react-icons/fi";
 
 function Slot(props: SlotProps) {
@@ -47,11 +47,56 @@ const showToast = (
   });
 };
 
-const VerifyEmail = () => {
+const ResetPassword = () => {
   const router = useRouter();
   const [password, setPassword] = useState("");
   const [cnfPassword, setCnfPassword] = useState("");
   const [viewPassword, setViewPassword] = useState(false);
+  const searchParams = useSearchParams();
+  const token = searchParams.get("token");
+
+  const resetPassword = async () => {
+    try {
+      if (!token) {
+        throw new Error("Token is required");
+      }
+      if (password !== cnfPassword) {
+        throw new Error("Passwords do not match");
+      }
+      if (password.length < 8) {
+        throw new Error("Password must be at least 8 characters long");
+      }
+      const response = await fetch("/api/resetPassword", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password, token }),
+      });
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.message || "Failed to reset password");
+      }
+      const data = await response.json();
+      if (data.success) {
+        showToast(
+          "Password reset successfully!",
+          "Your password has been reset successfully.",
+          "success",
+          () => {
+            // router.push("/login");
+          }
+        );
+        router.push("/login");
+      } else {
+        throw new Error(data.message || "Failed to reset password");
+      }
+    } catch (error: unknown) {
+      showToast(
+        "Error resetting password!",
+        error instanceof Error ? error.message : "Please try again.",
+        "error"
+      );
+    }
+  };
 
   return (
     <main className="verify-email-bg">
@@ -98,7 +143,7 @@ const VerifyEmail = () => {
             Create new password
           </label>
           <input
-            type="password"
+            type={viewPassword ? "text" : "password"}
             id="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
@@ -106,36 +151,29 @@ const VerifyEmail = () => {
           />
           <div className="password-toggle text-white absolute right-[20px] top-[0] translate-y-[42px] cursor-pointer">
             {viewPassword ? (
-              <FiEye onClick={() => setViewPassword(!viewPassword)} />
-            ) : (
               <FiEyeOff onClick={() => setViewPassword(!viewPassword)} />
+            ) : (
+              <FiEye onClick={() => setViewPassword(!viewPassword)} />
             )}
           </div>
         </div>
         <div className="input">
           <label htmlFor="password" className="text-[30px]">
-            Create new password
+            Confirm new password
           </label>
           <input
             type="password"
-            id="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
+            id="cnfPassword"
+            value={cnfPassword}
+            onChange={(e) => setCnfPassword(e.target.value)}
             placeholder="Enter your new password"
           />
-          <div className="password-toggle text-white absolute right-[20px] top-[0] translate-y-[42px] cursor-pointer">
-            {viewPassword ? (
-              <FiEye onClick={() => setViewPassword(!viewPassword)} />
-            ) : (
-              <FiEyeOff onClick={() => setViewPassword(!viewPassword)} />
-            )}
-          </div>
         </div>
 
         <div className="flex w-[370px]  gap-2 mt-3">
           <button
             className="w-full bg-[#97BBF8] mt-3 text-black font-semibold text-[15px] p-2 flex items-center justify-center rounded-full"
-            onClick={() => {}}
+            onClick={resetPassword}
           >
             Reset Password
           </button>
@@ -145,4 +183,12 @@ const VerifyEmail = () => {
   );
 };
 
-export default VerifyEmail;
+const Page = () => {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <ResetPassword />
+    </Suspense>
+  );
+};
+
+export default Page;
