@@ -164,7 +164,10 @@ export default function SignIn() {
           </div>
         )}
         <p className="forgot-password">
-          Forgot password? <Link href="/reset-password">Reset</Link>
+          Forgot password?{" "}
+          <Link href="/forgot-password" className=" hover:underline">
+            Reset
+          </Link>
         </p>
         <button type="submit" className="submit-btn" disabled={isLoading}>
           {isLoading ? "Logging in..." : "Login"}
