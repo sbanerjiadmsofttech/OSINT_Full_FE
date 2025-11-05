@@ -1,67 +1,134 @@
 "use client";
+import { Button } from "@/components/ui/button";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
 
 export default function LandingPage() {
   // const { data: session } = useSession();
   const router = useRouter();
-  useEffect(() => {
-    router.replace("/login");
-  }, [router]);
-  return null;
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-50 to-white">
+    <div className="min-h-screen bg-[#131313] w-full overflow-hidden  ">
       {/* Navigation */}
-      <nav className="bg-white shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between h-16">
-            <div className="flex items-center">
-              <h1 className="text-xl font-bold text-indigo-600">
-                Demo Authentication
-              </h1>
-            </div>
-            <div className="flex items-center space-x-4">
-              <Link
-                href="/login"
-                className="text-gray-700 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium"
-              >
-                Sign In
-              </Link>
-              <Link
-                href="/signup"
-                className="bg-indigo-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
-              >
-                Get Started
-              </Link>
+      <div className="hero-section min-h-screen">
+        <nav className=" ">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex justify-between h-16">
+              <div className="flex items-center z-10">
+                {/* <h1 className="text-3xl font-bold text-white">K2K Discovery</h1> */}
+                <Image
+                  src="/icon/logo-dark.svg"
+                  alt="logo"
+                  width={130}
+                  height={60}
+                  className="mt-5 z-10"
+                />
+              </div>
+              <div className="flex items-center space-x-4">
+                <div className="p-[1px] rounded-full bg-gradient-border">
+                  <Link
+                    href="/login"
+                    className="block text-base font-bold px-6 py-2 bg-[#131313] text-[#77A9FF] rounded-full"
+                  >
+                    Log In
+                  </Link>
+                </div>
+                <Link href="/signup">
+                  <button className="w-full h-[44px] bg-PrimaryBlue500 text-Neutral900 font-semibold text-[15px] px-8 flex items-center justify-center rounded-full border border-[#424242]">
+                    Get Started
+                  </button>
+                </Link>
+              </div>
             </div>
           </div>
-        </div>
-      </nav>
+        </nav>
 
-      {/* Hero Section */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <div className="text-center">
-          <h1 className="text-4xl font-bold text-gray-900 sm:text-5xl md:text-6xl">
-            Welcome to <span className="text-indigo-600">OSINT</span>
-          </h1>
-
-          <div className="mt-5 max-w-md mx-auto sm:flex sm:justify-center md:mt-8">
-            <div className="rounded-md shadow">
-              <Link
-                href="/signup"
-                className="w-full flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 md:py-4 md:text-lg md:px-10"
-              >
-                Get started
-              </Link>
+        {/* Hero Section */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 ">
+          <div className="text-center  flex flex-col gap-[14px] relative">
+            <div className="flex justify-center">
+              <span className="z-10  border border-white/50 flex justify-center items-center rounded-full px-4 bg-gradient-to-r from-white/10  to-white/5 ">
+                <Image
+                  src="/icon/Frame.svg"
+                  alt="logo"
+                  width={24}
+                  height={24}
+                  className="m-2"
+                />
+                <span className="text-white text-sm ">Data Intelligence</span>
+              </span>
             </div>
-            <div className="mt-3 rounded-md shadow sm:mt-0 sm:ml-3">
-              <Link
-                href="/login"
-                className="w-full flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-indigo-600 bg-white hover:bg-gray-50 md:py-4 md:text-lg md:px-10"
+
+            <div>
+              <h1 className="text-7xl font-bold  text-transparent bg-clip-text bg-gradient-to-r from-white to-[#77A9FF]  sm:text-5xl md:text-6xl">
+                Empower Your
+              </h1>
+              <h1 className="text-7xl mt-2 font-bold text-transparent bg-clip-text bg-gradient-to-r from-white to-[#77A9FF]  sm:text-5xl md:text-6xl">
+                Digital Intelligence
+              </h1>
+            </div>
+
+            <p className="text-xl font-light text-white">
+              Simplify{" "}
+              <span className="text-[#77A9FF] font-bold"> data discovery</span>{" "}
+              and{" "}
+              <span className="text-[#77A9FF] font-bold ">
+                {" "}
+                enhance security
+              </span>{" "}
+              with our intuitive platform.
+            </p>
+
+            <div>
+              <Button
+                appearance="primary"
+                onClick={() => router.push("/signup")}
+                className="font-bold z-10"
               >
-                Sign in
-              </Link>
+                Try It Free
+              </Button>
+
+              <Button
+                appearance="secondary"
+                onClick={() => router.push("/login")}
+                className="ml-4 px-10 bg-transparent border border-white"
+              >
+                Log In
+              </Button>
+            </div>
+
+            {/* <div className="mt-5 max-w-md mx-auto sm:flex sm:justify-center md:mt-8">
+              <div className="rounded-md shadow">
+                <Link
+                  href="/signup"
+                  className="w-full flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 md:py-4 md:text-lg md:px-10"
+                >
+                  Get started
+                </Link>
+              </div>
+              <div className="mt-3 rounded-md shadow sm:mt-0 sm:ml-3">
+                <Link
+                  href="/login"
+                  className="w-full flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-indigo-600 bg-white hover:bg-gray-50 md:py-4 md:text-lg md:px-10"
+                >
+                  Sign in
+                </Link>
+              </div>
+            </div> */}
+            <div className="absolute -inset-4 w-full h-1/3 top-[150px] left-1/2 -translate-x-1/2 bg-blue-500/40 blur-3xl rounded-full"></div>
+
+            <div className="mt-8 relative justify-items-center">
+              {/* Glowing background behind image */}
+              <div className="absolute -inset-4 bg-blue-500/20 blur-3xl rounded-[32px]"></div>
+
+              <Image
+                src="/icon/hero.png"
+                alt="Credential Exposure Intelligence Dashboard"
+                width={1000}
+                height={600}
+                className="relative rounded-[24px] border border-white/10 shadow-lg shadow-blue-500/10"
+              />
             </div>
           </div>
         </div>
