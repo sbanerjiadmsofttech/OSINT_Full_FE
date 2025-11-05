@@ -104,9 +104,20 @@ const ScanningPage = () => {
   };
 
   useEffect(() => {
-    const intervalId = setInterval(() => getScanStatus(sessionId), 10000);
+    let intervalId: NodeJS.Timeout;
+    console.log(scanProgress.status);
+    if (scanProgress?.status !== "COMPLETED") {
+      intervalId = setInterval(() => getScanStatus(sessionId), 10000);
+    }
 
-    return () => clearInterval(intervalId);
+    return () => {
+      if (intervalId) clearInterval(intervalId);
+    };
+  }, [scanProgress?.status]);
+  useEffect(() => {
+    if (sessionId) {
+      getScanStatus(sessionId);
+    }
   }, [sessionId]);
 
   const images = icons.map((icon) => `/icon/custom/${icon}.svg`);
