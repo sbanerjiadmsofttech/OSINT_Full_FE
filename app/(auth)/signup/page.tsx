@@ -86,23 +86,18 @@ const SignUp = () => {
         const userData = await response.json();
         console.log(userData);
 
-        showToast(
-          "Registration successful",
-          "You have successfully signed up.",
-          "success",
-          () => {
-            // router.push("/dashboard");
-          }
-        );
-        router.push("/search");
+        const result = await signIn("credentials", {
+          email: email,
+          password: password,
+          redirect: false,
+        });
 
-        // const result = await signIn("credentials", {
-        //   email: email,
-        //   isVerified: userData.isVerified,
-        //   name: userData.name,
-        //   password: password,
-        //   redirect: false,
-        // });
+        // console.log("result", result);
+
+        if (result?.error) {
+          throw new Error(result.error || "Login failed");
+        }
+        router.push("/search");
 
         // if (result?.error) {
         //   setError("Registration failed. Please try again.");

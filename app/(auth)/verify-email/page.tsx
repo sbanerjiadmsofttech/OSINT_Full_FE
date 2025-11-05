@@ -13,7 +13,7 @@ import { GrLinkNext } from "react-icons/gr";
 import { REGEXP_ONLY_DIGITS_AND_CHARS } from "input-otp";
 import { OTPInput, SlotProps } from "input-otp";
 import { cn } from "@/lib/utils";
-import { useSession } from "next-auth/react";
+import { getSession, signOut, useSession } from "next-auth/react";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 
@@ -40,17 +40,26 @@ const showToast = (
     duration: 4000,
     action: {
       label: "Close",
-      onClick: action ? () => toast.dismiss() : () => {},
+      onClick: action
+        ? () => {
+            action();
+            toast.dismiss();
+          }
+        : () => toast.dismiss(),
     },
   });
 };
 
 const VerifyEmail = () => {
   const [otp, setOtp] = useState("");
-  const { data: session, update } = useSession();
+  const { data: session, update, status } = useSession();
   const router = useRouter();
-
   const handleVerifyEmail = async () => {
+    const freshSession = await getSession();
+    if (!freshSession || !freshSession?.user) {
+      console.warn("Session not ready yet");
+      return;
+    }
     const otpStr = otp.trim();
     if (otpStr.length !== 6) {
       alert("Please enter a 6-digit OTP");
@@ -67,20 +76,41 @@ const VerifyEmail = () => {
           throw new Error(errorData.message || "Verification failed");
         }
         const data = await response.json();
+        // if (data?.verified) {
+        //   if (!session || !session?.user) {
+        //     console.warn("Session not ready yet");
+        //     return;
+        //   }
+        //   const updatedSession = await update({
+        //     user: { ...session?.user, isVerified: true },
+        //   });
+        //   console.log("updatedSession", updatedSession);
+        //   showToast(
+        //     "Email verified successfully!",
+        //     "Your email has been verified successfully.",
+        //     "success",
+        //     () => {
+        //       // router.push("/search");
+        //     }
+        //   );
+        // }
         if (data?.verified) {
-          if (session && session.user) {
-            await update({
-              user: { ...session.user, isVerified: true },
-            });
+          console.log("Calling update() now...");
+          if (!freshSession || !freshSession?.user) {
+            console.warn("Session not ready yet");
+            return;
           }
-          showToast(
-            "Email verified successfully!",
-            "Your email has been verified successfully.",
-            "success",
-            () => {
-              router.push("/search");
-            }
-          );
+          const updated = await update({
+            user: { ...freshSession.user, isVerified: true },
+          });
+          console.log("Updated session:", updated);
+
+          // showToast(
+          //   "Email verified successfully!",
+          //   "Your email has been verified successfully.",
+          //   "success"
+          // );
+          window.location.reload();
         }
       } catch (error) {
         showToast(
@@ -121,10 +151,20 @@ const VerifyEmail = () => {
   };
 
   useEffect(() => {
+    console.log("session", session);
     if (session && session.user && session.user.isVerified) {
-      router.replace("/search");
+      // window.location.reload();
+      showToast(
+        "Email verified successfully!",
+        "Your email has been verified successfully.",
+        "success",
+        () => {
+          router.push("/search");
+        }
+      );
+      router.push("/search");
     }
-  }, [session, router]);
+  }, [session?.user?.isVerified]);
 
   return (
     <main className="verify-email-bg">
@@ -165,21 +205,7 @@ const VerifyEmail = () => {
           We&apos;ve sent a code to{" "}
           <span className="text-[#ffffffd8]">{session?.user?.email}</span>
         </p>
-        {/* <InputOTP
-          maxLength={6}
-          pattern={REGEXP_ONLY_DIGITS_AND_CHARS}
-          value={otp}
-          onChange={(value: string) => setOtp(value)}
-        >
-          <InputOTPGroup className="gap-2">
-            <InputOTPSlot index={0} className="input-slot-otp" />
-            <InputOTPSlot index={1} className="input-slot-otp" />
-            <InputOTPSlot index={2} className="input-slot-otp" />
-            <InputOTPSlot index={3} className="input-slot-otp" />
-            <InputOTPSlot index={4} className="input-slot-otp" />
-            <InputOTPSlot index={5} className="input-slot-otp" />
-          </InputOTPGroup>
-        </InputOTP> */}
+
         <OTPInput
           containerClassName="flex items-center gap-3 has-[:disabled]:opacity-50 my-2"
           maxLength={6}
@@ -204,7 +230,10 @@ const VerifyEmail = () => {
           </span>
         </p>
         <div className="flex w-[370px]  gap-2 mt-3">
-          <button className="w-1/2 bg-[#191919] text-white font-semibold text-[15px] p-2 flex items-center justify-center rounded-full border border-[#424242]">
+          <button
+            className="w-1/2 bg-[#191919] text-white font-semibold text-[15px] p-2 flex items-center justify-center rounded-full border border-[#424242]"
+            onClick={() => signOut({ callbackUrl: "/login" })}
+          >
             Logout
           </button>
           <button
