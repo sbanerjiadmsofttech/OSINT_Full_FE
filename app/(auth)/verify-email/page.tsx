@@ -105,12 +105,8 @@ const VerifyEmail = () => {
           });
           console.log("Updated session:", updated);
 
-          // showToast(
-          //   "Email verified successfully!",
-          //   "Your email has been verified successfully.",
-          //   "success"
-          // );
-          window.location.reload();
+          // Reload the page using the current domain and redirect to /search
+          window.location.href = `${window.location.origin}/search`;
         }
       } catch (error) {
         showToast(
