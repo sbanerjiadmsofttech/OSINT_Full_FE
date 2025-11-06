@@ -5,9 +5,10 @@
   width: 100%;
   position: relative;
   background-color: #131313;
+  background-image: linear-gradient(200deg, #17479b25, #1313132f);
 }
 .dashboard .sidebar {
-  width: 100px;
+  width: 80px;
   height: 100%;
   background-color: #1313133b;
   color: #ededed;
@@ -16,8 +17,8 @@
   top: 0;
   border-right: 1px solid #ffffff1a;
   transition: 0.2s all ease-out;
-  min-width: 100px;
-  max-width: 100px;
+  min-width: 80px;
+  max-width: 80px;
 }
 .dashboard .sidebar.expanded {
   min-width: 250px;
@@ -44,8 +45,8 @@
 }
 .dashboard .sidebar .content .header .toggle-sidebar {
   position: absolute;
-  right: -60px;
-  top: 10px;
+  right: -40px;
+  top: 0px;
   z-index: 100;
   background-color: transparent;
   border: none;
@@ -55,3 +56,156 @@
   padding: 5px;
   border-radius: 50%;
 }
+.dashboard .sidebar .content .list {
+  display: flex;
+  flex-direction: column;
+  /* gap: 10px; */
+}
+.dashboard .sidebar .content .list .link {
+  padding: 14px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border: 1px solid transparent;
+  background-color: transparent;
+  transition: all 0.2s ease;
+  margin-top: 20px;
+}
+.dashboard .sidebar .content .list .link.active {
+  border: 1px solid rgba(106, 159, 238, 0.233);
+  background-color: rgba(106, 159, 238, 0.089);
+}
+.dashboard .sidebar .content .list .link .icon {
+  font-size: 21px;
+  min-width: 27px;
+  /* max-height: 27px; */
+}
+.dashboard .sidebar.expanded .content .list .link {
+  padding: 14px 24px;
+}
+.dashboard .sidebar.expanded .content .list .link .icon {
+  font-size: 25px;
+  min-width: 20px;
+}
+.dashboard .sidebar .content .list .link .text {
+  font-size: 14px;
+  font-weight: 500;
+  color: #ededed;
+  /* width: 100%; */
+  overflow: hidden;
+}
+.dashboard .sidebar .content .list .sub-menu {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0px;
+  /* gap: 10px; */
+  margin-left: 60px;
+  overflow: hidden;
+  max-height: 0px;
+  transition: all 0.2s ease;
+  opacity: 0;
+}
+.dashboard .sidebar.expanded .content .list .sub-menu {
+  margin-top: 10px;
+  margin-left: 30px;
+  max-height: 200px;
+  opacity: 1;
+}
+.dashboard .sidebar .content .list .sub-menu .item {
+  padding: 3px 24px;
+  /* border-radius: 6px; */
+  cursor: pointer;
+  border: none;
+  background-color: transparent;
+  transition: all 0.2s ease;
+}
+.dashboard .sidebar .content .list .sub-menu .item.active {
+  background-color: transparent;
+  border: none;
+}
+.dashboard .sidebar .content .list .sub-menu .item .icon {
+  font-size: 16px;
+}
+.dashboard .sidebar .content .list .sub-menu .item .text {
+  font-size: 12px;
+  transition: all 0.2s ease;
+}
+.dashboard .sidebar .content .list .sub-menu .item.active .text {
+  color: #5d93ed;
+}
+
+/* dashboard header {start} */
+.dashboard .main .header {
+  color: #ededed;
+  height: 80px;
+  border-bottom: 1px solid #ffffff1a;
+}
+/* dashboard header {end} */
+
+/* dashboard content {start} */
+.dashboard .main .content {
+  color: #ededed;
+  padding: 25px;
+}
+/* dashboard content {end} */
+
+/* usecase heading {start} */
+.dashboard .main .content .usecase-heading {
+  font-size: 38px;
+  font-weight: 700;
+  color: #ededed;
+}
+.dashboard .main .content .usecase-description {
+  font-size: 16px;
+  font-weight: 400;
+  color: #ededed;
+}
+
+.dashboard .main .content .kpi-card {
+  padding: 20px;
+  border-radius: 24px;
+  background-color: #1313134d;
+  border: 1px solid #292929;
+  border-radius: 20px;
+  transition: all 0.2s ease;
+  position: relative;
+  cursor: pointer;
+}
+.dashboard .main .content .kpi-card .symbol {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: #77a9ff1a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.dashboard .main .content .kpi-card .value {
+  font-size: 48px;
+  font-weight: 700;
+  color: #ededed;
+  line-height: 1;
+  margin-bottom: 10px;
+}
+.dashboard .main .content .kpi-card .title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #ededed;
+}
+.dashboard .main .content .kpi-card .description {
+  font-size: 12px;
+  font-weight: 400;
+  color: #a8a8a8;
+}
+.dashboard .main .content .kpi-card .tags {
+  font-size: 14px;
+  font-weight: 500;
+  color: #ededed;
+}
+
+/* usecase heading {end} */

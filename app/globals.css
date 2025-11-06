@@ -431,14 +431,14 @@ body {
 }
 
 .search-page .main .content .search-card-bg {
-  background-color: #ffffff0d;
-  border: 1px solid #ffffff0d;
+  /* background-color: #ffffff0d; */
+  /* border: 1px solid #ffffff0d; */
 }
 .search-page .banner-card {
-  background-color: #ffffff0d;
+  /* background-color: #ffffff0d;
   border: 1px solid #ffffff1a;
   border-radius: 32px;
-  padding: 40px;
+  padding: 40px; */
 }
 
 /* .search-page .banner-card h1 {
@@ -458,12 +458,15 @@ body {
 } */
 
 .search-page .main .content .main-heading {
-  font-size: 56px;
-  font-weight: 600;
-  color: white;
+  font-size: 55px;
+  font-weight: 700;
+  color: transparent;
+  background-image: linear-gradient(to top right, #ffffff, #77a9ff);
+  background-clip: text;
+  -webkit-background-clip: text;
   text-align: center;
   line-height: 1.2;
-  max-width: 800px;
+  max-width: 900px;
   margin: 0 auto;
 }
 

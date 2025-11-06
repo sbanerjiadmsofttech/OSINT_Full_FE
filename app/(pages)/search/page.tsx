@@ -404,14 +404,13 @@ const SearchPage = () => {
           </div>
         </header>
         <div className="content flex-grow p-8">
-          <div className="search-card-bg p-[40px] border border-[#FFFFFF1A] rounded-[32px] banner-card">
+          <div className="search-card-bg p-[40px]">
             <h1 className="main-heading">
-              Get Free Instant Tests On Your Security Posture
+              See What the Internet Knows About You
             </h1>
-            <p className="main-description">
-              Lorem ipsum dolor sit amet consectetur. Porttitor ssenectupuls
-              volutpat egestas a enim commodo sed tellus ssenectus consectetur
-            </p>
+            {/* <p className="main-description">
+              Choose the use case that aligns with your investigation goals
+            </p> */}
             {/* {category.length === 0 && (
               <div className="grid grid-cols-3 gap-4 p-[40px] category-cards">
                 <div className="col-span-3">
@@ -555,8 +554,8 @@ const SearchPage = () => {
                 </div>
               </div>
             )} */}
-            <div className="grid grid-cols-3 gap-4 p-[40px] category-cards">
-              <div className="col-span-3">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 p-[40px] category-cards">
+              <div className="col-span-1 md:col-span-2 lg:col-span-3">
                 <h2 className="text-[20px] font-semibold text-center text-[#ffffff8c]">
                   Select the most relevant{" "}
                   <span className="text-[#ffffff] font-semibold">
@@ -753,7 +752,7 @@ const SearchPage = () => {
                               }&inputType=domain&searchQuery=${
                                 history.searchQuery
                               }&useCases=${history.usecases
-                                .map((usecase: any) => usecase.name)
+                                .map((usecase: any) => usecase.usecaseId)
                                 .join(",")}`
                             );
                           }}
