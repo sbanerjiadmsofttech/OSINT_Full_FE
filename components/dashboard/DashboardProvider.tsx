@@ -37,9 +37,7 @@ type DashboardProviderProps = {
   children: ReactNode;
 };
 
-export const DashboardProvider: React.FC<DashboardProviderProps> = ({
-  children,
-}) => {
+const DashboardProvider: React.FC<DashboardProviderProps> = ({ children }) => {
   const [data, setData] = useState<DataObject>(defaultData);
   const searchParams = useSearchParams();
   const sessionId = searchParams.get("sessionId") || "";
@@ -118,10 +116,18 @@ export const DashboardProvider: React.FC<DashboardProviderProps> = ({
     }
   }, [useCases]);
   return (
-    <Suspense>
-      <DashboardContext.Provider value={{ data, updateData }}>
-        {children}
-      </DashboardContext.Provider>
+    <DashboardContext.Provider value={{ data, updateData }}>
+      {children}
+    </DashboardContext.Provider>
+  );
+};
+
+const Page = ({ children }: { children: React.ReactNode }) => {
+  return (
+    <Suspense fallback={<div>Dashboard Loading...</div>}>
+      <DashboardProvider children={children} />
     </Suspense>
   );
 };
+
+export default Page;

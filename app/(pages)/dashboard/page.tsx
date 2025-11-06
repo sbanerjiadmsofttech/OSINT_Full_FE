@@ -6,7 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import CredentialExposure from "@/components/dashboard/CredentialExposure";
 import SpoofedDomains from "@/components/dashboard/SpoofedDomains";
 import InfrastructureMapping from "@/components/dashboard/InfrastructureMapping";
-import History from "@/components/dashboard/History";
+// import History from "@/components/dashboard/History";
 
 const Dashboard = () => {
   const { data: session } = useSession();
@@ -36,11 +36,11 @@ const Dashboard = () => {
   );
 };
 
-const Page = () => {
-  return (
-    <Suspense fallback={<div>Loading...</div>}>
-      <Dashboard />
-    </Suspense>
-  );
-};
-export default Page;
+// const Page = () => {
+//   return (
+//     <Suspense fallback={<div>Dashboard Loading...</div>}>
+//       <Dashboard />
+//     </Suspense>
+//   );
+// };
+export default Dashboard;

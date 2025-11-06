@@ -3,7 +3,7 @@ import "./dashboard-styles.css";
 import Sidebar from "@/components/dashboard/Sidebar";
 
 import Header from "@/components/dashboard/Header";
-import { DashboardProvider } from "@/components/dashboard/DashboardProvider";
+import DashboardProvider from "@/components/dashboard/DashboardProvider";
 
 export default function DashboardLayout({
   children,
