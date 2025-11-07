@@ -5,7 +5,7 @@
   width: 100%;
   position: relative;
   background-color: #131313;
-  background-image: linear-gradient(200deg, #17479b25, #1313132f);
+  background-image: linear-gradient(200deg, #17479b25, #131313a9, #131313ef);
 }
 .dashboard .sidebar {
   width: 80px;
@@ -27,6 +27,7 @@
 .dashboard .main {
   flex-grow: 1;
   height: 100%;
+  overflow: auto;
   /* width: 100%; */
   position: relative;
   right: 0;
@@ -172,6 +173,8 @@
   transition: all 0.2s ease;
   position: relative;
   cursor: pointer;
+  display: flex;
+  flex-direction: column;
 }
 .dashboard .main .content .kpi-card .symbol {
   position: absolute;
@@ -180,7 +183,7 @@
   width: 60px;
   height: 60px;
   border-radius: 50%;
-  background-color: #77a9ff1a;
+  /* background-color: #77a9ff1a; */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -209,3 +212,12 @@
 }
 
 /* usecase heading {end} */
+
+/* custom sheet {start} */
+.custom-sheet {
+  background-color: #252525;
+  border-left: 1px solid #333333;
+  /* border-radius: 20px; */
+  /* padding: 20px; */
+}
+/* custom sheet {end} */

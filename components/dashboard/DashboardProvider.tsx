@@ -16,17 +16,19 @@ type DataObject = {
 };
 
 type DashboardContextType = {
+  sessionId: string | null;
   data: DataObject;
   updateData: (usecase: UsecaseKey, newData: any) => void;
 };
 
 const defaultData: DataObject = {
-  credential_exposure: {},
-  spoofed_domains: {},
-  infrastructure: {},
+  credential_exposure: null,
+  spoofed_domains: null,
+  infrastructure: null,
 };
 
 const DashboardContext = createContext<DashboardContextType>({
+  sessionId: null,
   data: defaultData,
   updateData: () => {},
 });
@@ -89,7 +91,7 @@ const DashboardProvider: React.FC<DashboardProviderProps> = ({ children }) => {
   const getCredentialExposureData = async () => {
     const data = await getDashboardData("credential_exposure");
     if (data) {
-      //   updateData("credential_exposure", data);
+      updateData("credential_exposure", data?.data);
     }
   };
   const getSpoofedDomainsData = async () => {
@@ -114,9 +116,9 @@ const DashboardProvider: React.FC<DashboardProviderProps> = ({ children }) => {
     if (useCases.includes("infrastructure")) {
       getInfrastructureData();
     }
-  }, [useCases]);
+  }, [useCases, sessionId]);
   return (
-    <DashboardContext.Provider value={{ data, updateData }}>
+    <DashboardContext.Provider value={{ sessionId, data, updateData }}>
       {children}
     </DashboardContext.Provider>
   );

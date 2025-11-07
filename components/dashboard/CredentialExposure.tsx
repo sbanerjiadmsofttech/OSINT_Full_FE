@@ -1,62 +1,923 @@
-import React from "react";
+"use client";
+import React, { useEffect, useState } from "react";
 import { useDashboard } from "./DashboardProvider";
 import { FaRegLightbulb } from "react-icons/fa";
 import { IoIosBulb } from "react-icons/io";
+import { BsPersonFillExclamation } from "react-icons/bs";
 
-import dashboardData from "./data.json";
+import { ChevronLeft, Clock, Loader2 } from "lucide-react";
+import { RiErrorWarningFill } from "react-icons/ri";
+import { MdOutlineKey } from "react-icons/md";
+
+import { Progress } from "@/components/ui/progress";
+import {
+  Table,
+  TableCaption,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableCell,
+  TableHead,
+} from "@/components/ui/table";
+
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+} from "@/components/ui/sheet";
+import {
+  Drawer,
+  DrawerContent,
+  DrawerHeader,
+  DrawerTitle,
+} from "@/components/ui/drawer";
+import { Button } from "@/components/ui/button";
+import { X } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Target } from "lucide-react";
+import { TrendingUp } from "lucide-react";
+import { CheckCircle } from "lucide-react";
+import { AlertTriangle } from "lucide-react";
+import { AlertCircle } from "lucide-react";
+// import credentialExposureData from "./data.json";
 
 const CredentialExposure = () => {
-  const { data, updateData } = useDashboard();
-  console.log(data);
+  const { sessionId, data, updateData } = useDashboard();
+  const [dashboard, setDashboard] = useState<any>(null);
+  const [loading, setLoading] = useState<boolean>(true);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [kpiSidePanel, setKpiSidePanel] = useState<any>(null);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [selectedRecommendation, setSelectedRecommendation] =
+    useState<any>(null);
+  const [listDataOpen, setListDataOpen] = useState(false);
+
+  const handleKPIClick = (kpiTitle: string, sidepanel: any) => {
+    // sidepanel = sidepanel || {};
+    // sidepanel.title = kpiTitle;
+    // setSelectedKPI(kpiTitle);
+    // setKpiSidePanel(sidepanel);
+    // setSidebarOpen(true);
+  };
+
+  const handleRecommendationClick = (recommendation: any) => {
+    // setSelectedRecommendation(recommendation);
+    // setDrawerOpen(true);
+  };
+
+  useEffect(() => {
+    if (data?.credential_exposure && sessionId) {
+      // console.log(credentialExposureData);
+      setDashboard(data?.credential_exposure);
+      // setDashboard(credentialExposureData?.data);
+    }
+  }, [data?.credential_exposure]);
+
+  console.log(dashboard);
+  useEffect(() => {
+    if (dashboard) {
+      setLoading(false);
+    }
+  }, [dashboard]);
   return (
     <div className="content">
-      <h1 className="usecase-heading">Credential Exposure & Identity Leaks</h1>
-      <p className="usecase-description">
-        Identify and mitigate risks related to leaked credentials and exposed
-        user accounts.
-      </p>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-10">
-        <div className="kpi-card">
-          <div className="symbol">
-            <IoIosBulb size={24} className="text-[#77a9ff]" />
-          </div>
-          <h5 className="value">90</h5>
-          <p className="title">Total Exposures</p>
-          <p className="description">
-            Total number of exposures found for the domain
-          </p>
-          <div className="flex items-center gap-2 tags mt-2">
-            <span className="p-1 px-3 bg-[#77a9ff1a] border border-[#77a9ff] rounded-full">
-              Info
-            </span>
-          </div>
+      {loading ? (
+        <div className="flex justify-center items-center h-full">
+          <Loader2 className="animate-spin" />
         </div>
-      </div>
-      {/* Sections start */}
+      ) : (
+        <>
+          <h1 className="usecase-heading">
+            Credential Exposure & Identity Leaks
+          </h1>
+          <p className="usecase-description">
+            Identify and mitigate risks related to leaked credentials and
+            exposed user accounts.
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mt-10">
+            {dashboard?.kpiCards.map((kpi: any, kpiIndex: number) => (
+              <div
+                className="kpi-card"
+                key={kpiIndex}
+                onClick={() => handleKPIClick(kpi.title, kpi.sidepanel)}
+              >
+                {kpi.title === "Total Exposures" ? (
+                  <div className="symbol bg-[#77a9ff1a]">
+                    <IoIosBulb size={24} className="text-[#77a9ff]" />
+                  </div>
+                ) : kpi.title === "Critical Risk" ? (
+                  <div className="symbol bg-[#ff00001a]">
+                    <RiErrorWarningFill size={24} className="text-[#ff0000]" />
+                  </div>
+                ) : kpi.title === "Password Exposures" ? (
+                  <div className="symbol bg-[#ffa5001a]">
+                    <MdOutlineKey size={24} className="text-[#ffa500]" />
+                  </div>
+                ) : kpi.title === "Top Repeated breached Accounts" ? (
+                  <div className="symbol bg-[#ffa5001a]">
+                    <BsPersonFillExclamation
+                      size={24}
+                      className="text-[#ffa500]"
+                    />
+                  </div>
+                ) : (
+                  <div className="symbol">
+                    <IoIosBulb size={24} className="text-[#77a9ff]" />
+                  </div>
+                )}
+                <h5 className="value">{kpi.value}</h5>
+                <p className="title">{kpi.title}</p>
+                <p className="description h-full">{kpi.description}</p>
+                <div className="flex items-center gap-2 tags mt-2">
+                  {kpi.tags.map((tag: any, tagIndex: number) => (
+                    <span
+                      className="p-1 px-3 bg-[#77a9ff1a] border border-[#77a9ff] rounded-full"
+                      key={tagIndex}
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+          {/* Sections start */}
 
-      {/* Overview Section start */}
+          {/* Overview Section start */}
 
-      {/* Overview Section end */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-10">
+            <div className="p-[24px] bg-[#191919] rounded-[24px]">
+              <h2 className="text-[24px] font-semibold text-[#fff]">
+                Breach Sources by Criticality
+              </h2>
+              <p className="text-[16px] font-normal text-[#A8A8A8] mt-2">
+                Sources sorted by recency and impact
+              </p>
+              <div className="max-h-[400px] overflow-y-auto pr-3">
+                {dashboard?.overview?.breachSourcesByCriticality?.data?.map(
+                  (source: any) => (
+                    <div className="w-full flex flex-col gap-2 mt-4 ">
+                      <p className="flex items-center gap-3 mb-1">
+                        <span className="text-[#fff] text-[16px] font-normal">
+                          {source?.Title}
+                        </span>
+                        {source.Recent && (
+                          <span className="text-[#FFFFFF] text-[14px] font-medium bg-gradient-to-r from-[#ffffff33] to-[#ffffff05] rounded-full px-3 py-1 border border-[#FFFFFF80]">
+                            Recent
+                          </span>
+                        )}
 
-      {/* Detailed Accounts Section start */}
+                        <span className="text-[#FFFFFF] text-[14px] font-medium ml-auto">
+                          {source?.Value}
+                        </span>
+                      </p>
+                      <Progress
+                        // value={
+                        //   (source?.Value /
+                        //     (dashboard.overview.breachSourcesByCriticality.data.filter(
+                        //       (item: any) => !item.Recent
+                        //     )[0]?.Value >
+                        //     dashboard.overview.breachSourcesByCriticality.data.filter(
+                        //       (item: any) => item.Recent
+                        //     )[0]?.Value
+                        //       ? dashboard.overview.breachSourcesByCriticality.data.filter(
+                        //           (item: any) => !item.Recent
+                        //         )[0]?.Value
+                        //       : dashboard.overview.breachSourcesByCriticality.data.filter(
+                        //           (item: any) => item.Recent
+                        //         )[0]?.Value)) *
+                        //   100
+                        // }
+                        color="#fff"
+                        gradient="linear-gradient(to right, #FFFFFF, #B2AEAE,#898383)"
+                        value={80}
+                        className="h-[8px] w-full bg-[#3172e41a]"
+                      />
+                    </div>
+                  )
+                )}
+              </div>
+            </div>
+            <div className="p-[24px] bg-[#191919] rounded-[24px]">
+              <h2 className="text-[24px] font-semibold text-[#fff]">
+                Password Security Analysis
+              </h2>
+              <p className="text-[16px] font-normal text-[#A8A8A8] mt-2">
+                Analyzing credentials for potential vulnerabilities
+              </p>
+              <div className="grid grid-cols-3 gap-4 mt-5">
+                <div className="flex flex-col gap-1 items-center justify-center">
+                  <div className="rounded-full bg-[#FF00001A] border border-[#ff6363] w-[60px] h-[60px] flex items-center justify-center">
+                    44
+                  </div>
+                  <p className="text-[16px] font-normal text-[#fff] mt-2">
+                    High Risk
+                  </p>
+                  <p className="text-[16px] font-normal text-[#A8A8A8]">
+                    Weak Passwords
+                  </p>
+                </div>
+                <div className="flex flex-col gap-1 items-center justify-center">
+                  <div className="rounded-full bg-[#ffa6001a] border border-[#ffc863c7] w-[60px] h-[60px] flex items-center justify-center">
+                    44
+                  </div>
+                  <p className="text-[16px] font-normal text-[#fff] mt-2">
+                    Medium Risk
+                  </p>
+                  <p className="text-[16px] font-normal text-[#A8A8A8]">
+                    Medium Strength
+                  </p>
+                </div>
+                <div className="flex flex-col gap-1 items-center justify-center">
+                  <div className="rounded-full bg-[#0066ff1a] border border-[#6e77f7] w-[60px] h-[60px] flex items-center justify-center">
+                    44
+                  </div>
+                  <p className="text-[16px] font-normal text-[#fff] mt-2">
+                    Low Risk
+                  </p>
+                  <p className="text-[16px] font-normal text-[#A8A8A8]">
+                    Strong Passwords
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
 
-      {/* Detailed Accounts Section end */}
+          <div className="p-[24px]">
+            <h2 className="text-[24px] font-semibold text-[#fff]">
+              Critical Findings
+            </h2>
+            <p className="text-[16px] font-normal text-[#A8A8A8] mt-2">
+              Attention required to address these critical issues
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
+              {/* {dashboard?.criticalFindings?.attentionRequired?.map(
+                (item: any, index: number) => (
+                  <span
+                    className="text-[#fff] text-[16px] font-normal"
+                    key={index}
+                  >
+                    {item}
+                  </span>
+                )
+              )} */}
+              <span> 0 critical risk exposures (email+password &lt;1yr)</span>
+              <span> 0 high risk exposures (email+password &lt;1yr)</span>
+              <span> 0 exposures in the last 12 months</span>
+              <span> 0 accounts with exposed passwords</span>
+            </div>
+          </div>
 
-      {/* Breach Sources Section start */}
+          <div className="p-[24px]">
+            <h2 className="text-[24px] font-semibold text-[#fff]">
+              Risk Indicators
+            </h2>
+            <p className="text-[16px] font-normal text-[#A8A8A8] mt-2">
+              Potential indicators of ongoing threats
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
+              <div className="p-[24px] bg-[#191919] border border-[#BB2C21] rounded-[24px]">
+                <p className="text-[#fff] text-[16px] font-semibold mb-2">
+                  Multiple breach sources targeting organization
+                </p>
+                <p className="text-[#A8A8A8] text-[14px] font-normal">
+                  Multiple breach sources targeting organization
+                </p>
+              </div>
+              <div className="p-[24px] bg-[#191919] border border-[#BB2C21] rounded-[24px]">
+                <p className="text-[#fff] text-[16px] font-semibold mb-2">
+                  Multiple breach sources targeting organization
+                </p>
+                <p className="text-[#A8A8A8] text-[14px] font-normal">
+                  Multiple breach sources targeting organization
+                </p>
+              </div>
+              <div className="p-[24px] bg-[#191919] border border-[#BB2C21] rounded-[24px]">
+                <p className="text-[#fff] text-[16px] font-semibold mb-2">
+                  Multiple breach sources targeting organization
+                </p>
+                <p className="text-[#A8A8A8] text-[14px] font-normal">
+                  Multiple breach sources targeting organization
+                </p>
+              </div>
+              <div className="p-[24px] bg-[#191919] border border-[#BB2C21] rounded-[24px]">
+                <p className="text-[#fff] text-[16px] font-semibold mb-2">
+                  Multiple breach sources targeting organization
+                </p>
+                <p className="text-[#A8A8A8] text-[14px] font-normal">
+                  Multiple breach sources targeting organization
+                </p>
+              </div>
+            </div>
+          </div>
+          <div className="p-[24px]">
+            <h2 className="text-[24px] font-semibold text-[#fff]">
+              Exposed Accounts
+            </h2>
+            <p className="text-[16px] font-normal text-[#A8A8A8] mt-2">
+              Detailed view of exposed accounts
+            </p>
+            <Table className="w-full custom-table mt-5">
+              {/* <TableCaption>A list of your recent scans.</TableCaption> */}
+              <TableHeader>
+                <TableRow>
+                  <TableHead className="w-[130px]">Email</TableHead>
+                  <TableHead className="w-[150px]">Password</TableHead>
+                  <TableHead className="w-[200px]">Source</TableHead>
+                  <TableHead className="w-[150px] ">Date</TableHead>
+                  <TableHead className="">Address</TableHead>
+                  <TableHead className="w-[100px] text-right">
+                    Criticality
+                  </TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                <TableRow>
+                  <TableCell>sjoshi@cynergybank.co.uk</TableCell>
+                  <TableCell>********</TableCell>
+                  <TableCell>DemandScience</TableCell>
+                  <TableCell>2021-01-01</TableCell>
+                  <TableCell>London, UK</TableCell>
+                  <TableCell>Low</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell>sjoshi@cynergybank.co.uk</TableCell>
+                  <TableCell>********</TableCell>
+                  <TableCell>DemandScience</TableCell>
+                  <TableCell>2021-01-01</TableCell>
+                  <TableCell>London, UK</TableCell>
+                  <TableCell>Low</TableCell>
+                </TableRow>
+              </TableBody>
+            </Table>
+          </div>
+          <div className="p-[24px]">
+            <h2 className="text-[24px] font-semibold text-[#fff]">
+              Breach Sources Analysis
+            </h2>
+            <p className="text-[16px] font-normal text-[#A8A8A8] mt-2">
+              Click on a source to view detailed account information
+            </p>
+            <Table className="w-full custom-table mt-5">
+              <TableHeader>
+                <TableRow>
+                  <TableHead className="w-[200px]">Source</TableHead>
+                  <TableHead className="w-[120px]">Account Count</TableHead>
+                  <TableHead className="w-[100px]">Year</TableHead>
+                  <TableHead className="w-[220px]">Data Types</TableHead>
+                  <TableHead className="w-[120px] text-right">
+                    Risk Level
+                  </TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                <TableRow>
+                  <TableCell>
+                    <span className="text-[#97BBF8] cursor-pointer">
+                      AlienStealerLogs
+                    </span>
+                  </TableCell>
+                  <TableCell>5</TableCell>
+                  <TableCell>2025</TableCell>
+                  <TableCell>email addresses, passwords</TableCell>
+                  <TableCell className="text-right">
+                    <span className="bg-[#FF2B55]/10 text-[#FF2B55] rounded-full px-4 py-2 text-[12px] font-medium border border-[#e04a68]">
+                      Critical
+                    </span>
+                  </TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell>
+                    <span className="text-[#97BBF8] cursor-pointer">
+                      DataTrollStealerLogs
+                    </span>
+                  </TableCell>
+                  <TableCell>5</TableCell>
+                  <TableCell>2025</TableCell>
+                  <TableCell>email addresses, passwords</TableCell>
+                  <TableCell className="text-right">
+                    <span className="bg-[#FF2B55]/10 text-[#FF2B55] rounded-full px-4 py-2 text-[12px] font-medium border border-[#e04a68]">
+                      Critical
+                    </span>
+                  </TableCell>
+                </TableRow>
+              </TableBody>
+            </Table>
+          </div>
 
-      {/* Breach Sources Section end */}
+          <Sheet open={sidebarOpen} onOpenChange={setSidebarOpen}>
+            <SheetContent className="w-[400px] sm:w-[540px] overflow-y-auto custom-sheet">
+              <SheetHeader>
+                <SheetTitle className="flex items-center justify-between">
+                  <span>{kpiSidePanel?.title} - Detailed Analysis</span>
+                  <Button
+                    // variant="ghost"
+                    // size="sm"
+                    onClick={() => setSidebarOpen(false)}
+                  >
+                    <X className="h-4 w-4" />
+                  </Button>
+                </SheetTitle>
+              </SheetHeader>
 
-      {/* Geographic Distribution Section start */}
+              {kpiSidePanel && (
+                <div className="mt-6 space-y-6">
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="text-lg">
+                        OSINT Data Overview
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      {/* {kpiSidePanel?.title === "Total Exposures" && ( */}
+                      <div>
+                        <div className="text-3xl font-bold mb-2">
+                          {kpiSidePanel.total}
+                        </div>
+                        <p className="text-sm text-muted-foreground">
+                          Total unique credential exposures detected
+                        </p>
+                        {kpiSidePanel.list.length > 0 ? (
+                          <div className="mt-4 grid grid-cols-2 gap-4">
+                            {kpiSidePanel.list.map((item: any, index: any) => (
+                              <div
+                                className="p-3 bg-muted/50 rounded-lg"
+                                key={index}
+                              >
+                                <p className="text-sm font-medium">
+                                  {item.title}
+                                </p>
+                                <p className="text-lg font-bold">
+                                  {item.value}
+                                </p>
+                              </div>
+                            ))}
+                          </div>
+                        ) : (
+                          <div className="mt-4 p-3 bg-red-50 rounded-lg border border-red-200">
+                            <p className="text-sm font-medium text-red-800">
+                              {kpiSidePanel.riskText.title}
+                            </p>
+                            <p className="text-xs text-red-600">
+                              {kpiSidePanel.riskText.description}
+                            </p>
+                          </div>
+                        )}
+                      </div>
+                      {/* //   )} */}
+                      {/* {selectedKPI === "Critical Risk" && (
+                        <div>
+                        <div className="text-3xl font-bold mb-2">
+                          {kpiSidePanel.total}
+                        </div>
+                        <p className="text-sm text-muted-foreground">
+                          Total unique credential exposures detected
+                        </p>
+                        {
+                          kpiSidePanel.list.length > 0 ? (
+                           <div className="mt-4 grid grid-cols-2 gap-4">
+                            {kpiSidePanel.list.map((item: any, index: any) => (
+                          <div className="p-3 bg-muted/50 rounded-lg">
+                            <p className="text-sm font-medium">
+                              {item.title}
+                            </p>
+                            <p className="text-lg font-bold">
+                              {item.value}    
+                            </p>
+                          </div>
+                            ))}                           
+                        </div>
+                          ) : ( <div className="mt-4 p-3 bg-red-50 rounded-lg border border-red-200">
+                              <p className="text-sm font-medium text-red-800">
+                                {kpiSidePanel.riskText.title}
+                              </p>
+                              <p className="text-xs text-red-600">
+                                {kpiSidePanel.riskText.description}
+                              </p>
+                            </div>)
+                        }
+                        
+                      </div>
+                      ) }
+                      {selectedKPI === "Password Exposures" && (
+                        <div>
+                          <div className="text-3xl font-bold mb-2">
+                            {passwordExposures}
+                          </div>
+                          <p className="text-sm text-muted-foreground">
+                            Accounts with exposed passwords
+                          </p>
+                          <div className="mt-4 grid grid-cols-2 gap-4">
+                            {passwordComplexity.map((item, index) => (
+                              <div
+                                key={index}
+                                className="p-3 bg-muted/50 rounded-lg"
+                              >
+                                <p className="text-sm font-medium">
+                                  {item.Category}
+                                </p>
+                                <p className="text-xs text-muted-foreground">
+                                  {item.Count} passwords
+                                </p>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                      {selectedKPI === "Recent Exposures" && (
+                        <div>
+                          <div className="text-3xl font-bold mb-2">
+                            {recentExposures}
+                          </div>
+                          <p className="text-sm text-muted-foreground">
+                            Exposures in the last 12 months
+                          </p>
+                          <div className="mt-4 p-3 bg-orange-50 rounded-lg border border-orange-200">
+                            <p className="text-sm font-medium text-orange-800">
+                              Active Threat Window
+                            </p>
+                            <p className="text-xs text-orange-600">
+                              Recent exposures indicate ongoing targeting and
+                              require response
+                            </p>
+                          </div>
+                        </div>
+                      )} */}
+                    </CardContent>
+                  </Card>
 
-      {/* Geographic Distribution Section end */}
+                  {/* KPI-Specific Recommendations */}
+                  {kpiSidePanel && (
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="text-lg">
+                          Advisory Recommendations
+                        </CardTitle>
+                        <p className="text-sm text-muted-foreground">
+                          Consider these actions based on the OSINT findings for{" "}
+                          {kpiSidePanel.title}
+                        </p>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="space-y-6">
+                          {/* Actions */}
+                          <div>
+                            <h4 className="font-semibold text-red-600 mb-3 flex items-center gap-2">
+                              <AlertCircle className="h-4 w-4" />
+                              Considerations
+                            </h4>
+                            <div className="space-y-3">
+                              {kpiSidePanel?.recommendations?.considerations?.map(
+                                (consideration: any, index: number) => (
+                                  <div
+                                    key={index}
+                                    className="p-3 bg-red-50 rounded-lg border-l-4 border-l-red-500"
+                                  >
+                                    <div className="flex items-start justify-between mb-2">
+                                      <h5 className="font-medium text-red-800 text-sm">
+                                        {consideration.title}
+                                      </h5>
+                                      <div className="flex gap-1">
+                                        <Button
+                                          // variant="ghost"
+                                          // size="sm"
+                                          onClick={() =>
+                                            handleRecommendationClick(
+                                              consideration
+                                            )
+                                          }
+                                          className="h-6 w-6 p-0"
+                                        >
+                                          <ChevronLeft className="h-3 w-3" />
+                                        </Button>
+                                        <Badge
+                                          variant="outline"
+                                          className="text-xs"
+                                        >
+                                          {consideration.priority}
+                                        </Badge>
+                                      </div>
+                                    </div>
+                                    <p className="text-sm text-red-700">
+                                      {consideration.description}
+                                    </p>
+                                  </div>
+                                )
+                              )}
+                            </div>
+                          </div>
 
-      {/* Mitre Att&ck Section start */}
+                          {/* Strategic Actions */}
+                          <div>
+                            <h4 className="font-semibold text-blue-600 mb-3 flex items-center gap-2">
+                              <Clock className="h-4 w-4" />
+                              Strategic Initiatives
+                            </h4>
+                            <div className="space-y-3">
+                              {kpiSidePanel?.recommendations?.strategicInitiatives?.map(
+                                (strInt: any, index: number) => (
+                                  <div
+                                    key={index}
+                                    className="p-3 bg-blue-50 rounded-lg border-l-4 border-l-blue-500"
+                                  >
+                                    <div className="flex items-start justify-between mb-2">
+                                      <h5 className="font-medium text-blue-800 text-sm">
+                                        {strInt.title}
+                                      </h5>
+                                      <div className="flex gap-1">
+                                        <Button
+                                          // variant="ghost"
+                                          // size="sm"
+                                          onClick={() =>
+                                            handleRecommendationClick(strInt)
+                                          }
+                                          className="h-6 w-6 p-0"
+                                        >
+                                          <ChevronLeft className="h-3 w-3" />
+                                        </Button>
+                                      </div>
+                                    </div>
+                                    <p className="text-sm text-blue-700">
+                                      {strInt.description}
+                                    </p>
+                                  </div>
+                                )
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  )}
+                </div>
+              )}
+            </SheetContent>
+          </Sheet>
+          <Drawer open={drawerOpen} onOpenChange={setDrawerOpen}>
+            <DrawerContent className="max-h-[80vh] animate-in slide-in-from-right duration-300">
+              <DrawerHeader>
+                <DrawerTitle className="flex items-center justify-between">
+                  <span>Implementation Details</span>
+                  <Button
+                    // variant="ghost"
+                    // size="sm"
+                    onClick={() => setDrawerOpen(false)}
+                  >
+                    <X className="h-4 w-4" />
+                  </Button>
+                </DrawerTitle>
+              </DrawerHeader>
 
-      {/* Mitre Att&ck Section end */}
+              {selectedRecommendation && (
+                <div className="p-6 space-y-6 overflow-y-auto">
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="text-lg">
+                        {selectedRecommendation.title}
+                      </CardTitle>
+                      <p className="text-sm text-muted-foreground">
+                        {selectedRecommendation.description}
+                      </p>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="flex gap-2 mb-4">
+                        {selectedRecommendation.priority && (
+                          <Badge variant="outline">
+                            {selectedRecommendation.priority}
+                          </Badge>
+                        )}
+                      </div>
+                    </CardContent>
+                  </Card>
 
-      {/* Recommendations Section start */}
+                  {selectedRecommendation.implementationSteps && (
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="text-lg flex items-center gap-2">
+                          <Target className="h-5 w-5 text-blue-600" />
+                          Implementation Steps
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="space-y-3">
+                          {selectedRecommendation.implementationSteps.map(
+                            (step: string, index: number) => (
+                              <div
+                                key={index}
+                                className="flex items-start gap-3 p-3 bg-blue-50 rounded-lg"
+                              >
+                                <div className="flex-shrink-0 w-6 h-6 bg-blue-600 text-white rounded-full flex items-center justify-center text-xs font-bold">
+                                  {index + 1}
+                                </div>
+                                <p className="text-sm">{step}</p>
+                              </div>
+                            )
+                          )}
+                        </div>
+                      </CardContent>
+                    </Card>
+                  )}
 
-      {/* Recommendations Section end */}
+                  {selectedRecommendation.successMetrics && (
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="text-lg flex items-center gap-2">
+                          <TrendingUp className="h-5 w-5 text-green-600" />
+                          Success Metrics
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="space-y-2">
+                          {selectedRecommendation.successMetrics.map(
+                            (metric: string, index: number) => (
+                              <div
+                                key={index}
+                                className="flex items-center gap-2 p-2 bg-green-50 rounded"
+                              >
+                                <CheckCircle className="h-4 w-4 text-green-600" />
+                                <span className="text-sm">{metric}</span>
+                              </div>
+                            )
+                          )}
+                        </div>
+                      </CardContent>
+                    </Card>
+                  )}
+
+                  {selectedRecommendation.riskMitigation && (
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="text-lg flex items-center gap-2">
+                          <AlertTriangle className="h-5 w-5 text-red-600" />
+                          Risk Mitigation
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="space-y-2">
+                          {selectedRecommendation.riskMitigation.map(
+                            (risk: string, index: number) => (
+                              <div
+                                key={index}
+                                className="flex items-center gap-2 p-2 bg-red-50 rounded"
+                              >
+                                <AlertCircle className="h-4 w-4 text-red-600" />
+                                <span className="text-sm">{risk}</span>
+                              </div>
+                            )
+                          )}
+                        </div>
+                      </CardContent>
+                    </Card>
+                  )}
+                </div>
+              )}
+            </DrawerContent>
+          </Drawer>
+          <Drawer open={listDataOpen} onOpenChange={setListDataOpen}>
+            <DrawerContent className="max-h-[80vh] animate-in slide-in-from-right duration-300">
+              <DrawerHeader>
+                <DrawerTitle className="flex items-center justify-between">
+                  <span>Implementation Details</span>
+                  <Button
+                    // variant="ghost"
+                    // size="sm"
+                    onClick={() => setDrawerOpen(false)}
+                  >
+                    <X className="h-4 w-4" />
+                  </Button>
+                </DrawerTitle>
+              </DrawerHeader>
+
+              {selectedRecommendation && (
+                <div className="p-6 space-y-6 overflow-y-auto">
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="text-lg">
+                        {selectedRecommendation.title}
+                      </CardTitle>
+                      <p className="text-sm text-muted-foreground">
+                        {selectedRecommendation.description}
+                      </p>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="flex gap-2 mb-4">
+                        {selectedRecommendation.priority && (
+                          <Badge variant="outline">
+                            {selectedRecommendation.priority}
+                          </Badge>
+                        )}
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {selectedRecommendation.implementationSteps && (
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="text-lg flex items-center gap-2">
+                          <Target className="h-5 w-5 text-blue-600" />
+                          Implementation Steps
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="space-y-3">
+                          {selectedRecommendation.implementationSteps.map(
+                            (step: string, index: number) => (
+                              <div
+                                key={index}
+                                className="flex items-start gap-3 p-3 bg-blue-50 rounded-lg"
+                              >
+                                <div className="flex-shrink-0 w-6 h-6 bg-blue-600 text-white rounded-full flex items-center justify-center text-xs font-bold">
+                                  {index + 1}
+                                </div>
+                                <p className="text-sm">{step}</p>
+                              </div>
+                            )
+                          )}
+                        </div>
+                      </CardContent>
+                    </Card>
+                  )}
+
+                  {selectedRecommendation.successMetrics && (
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="text-lg flex items-center gap-2">
+                          <TrendingUp className="h-5 w-5 text-green-600" />
+                          Success Metrics
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="space-y-2">
+                          {selectedRecommendation.successMetrics.map(
+                            (metric: string, index: number) => (
+                              <div
+                                key={index}
+                                className="flex items-center gap-2 p-2 bg-green-50 rounded"
+                              >
+                                <CheckCircle className="h-4 w-4 text-green-600" />
+                                <span className="text-sm">{metric}</span>
+                              </div>
+                            )
+                          )}
+                        </div>
+                      </CardContent>
+                    </Card>
+                  )}
+
+                  {selectedRecommendation.riskMitigation && (
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="text-lg flex items-center gap-2">
+                          <AlertTriangle className="h-5 w-5 text-red-600" />
+                          Risk Mitigation
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="space-y-2">
+                          {selectedRecommendation.riskMitigation.map(
+                            (risk: string, index: number) => (
+                              <div
+                                key={index}
+                                className="flex items-center gap-2 p-2 bg-red-50 rounded"
+                              >
+                                <AlertCircle className="h-4 w-4 text-red-600" />
+                                <span className="text-sm">{risk}</span>
+                              </div>
+                            )
+                          )}
+                        </div>
+                      </CardContent>
+                    </Card>
+                  )}
+                </div>
+              )}
+            </DrawerContent>
+          </Drawer>
+          {/* Overview Section end */}
+
+          {/* Detailed Accounts Section start */}
+
+          {/* Detailed Accounts Section end */}
+
+          {/* Breach Sources Section start */}
+
+          {/* Breach Sources Section end */}
+
+          {/* Geographic Distribution Section start */}
+
+          {/* Geographic Distribution Section end */}
+
+          {/* Mitre Att&ck Section start */}
+
+          {/* Mitre Att&ck Section end */}
+
+          {/* Recommendations Section start */}
+
+          {/* Recommendations Section end */}
+        </>
+      )}
     </div>
   );
 };
