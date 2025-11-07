@@ -1,7 +1,6 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import { useDashboard } from "./DashboardProvider";
-import { FaRegLightbulb } from "react-icons/fa";
 import { IoIosBulb } from "react-icons/io";
 import { BsPersonFillExclamation } from "react-icons/bs";
 
@@ -32,7 +31,7 @@ import {
   DrawerHeader,
   DrawerTitle,
 } from "@/components/ui/drawer";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/button";
 import { X } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -42,6 +41,11 @@ import { CheckCircle } from "lucide-react";
 import { AlertTriangle } from "lucide-react";
 import { AlertCircle } from "lucide-react";
 // import credentialExposureData from "./data.json";
+
+import GeographicDistribution from "./GeographicDistribution";
+import dashboardData from "./data.json";
+import MittreAttack from "./MittreAttack";
+import CExRecommendations from "./CExRecommendations";
 
 const CredentialExposure = () => {
   const { sessionId, data, updateData } = useDashboard();
@@ -81,6 +85,7 @@ const CredentialExposure = () => {
       setLoading(false);
     }
   }, [dashboard]);
+
   return (
     <div className="content">
       {loading ? (
@@ -144,9 +149,7 @@ const CredentialExposure = () => {
             ))}
           </div>
           {/* Sections start */}
-
           {/* Overview Section start */}
-
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-10">
             <div className="p-[24px] bg-[#191919] rounded-[24px]">
               <h2 className="text-[24px] font-semibold text-[#fff]">
@@ -244,7 +247,6 @@ const CredentialExposure = () => {
               </div>
             </div>
           </div>
-
           <div className="p-[24px]">
             <h2 className="text-[24px] font-semibold text-[#fff]">
               Critical Findings
@@ -269,7 +271,6 @@ const CredentialExposure = () => {
               <span> 0 accounts with exposed passwords</span>
             </div>
           </div>
-
           <div className="p-[24px]">
             <h2 className="text-[24px] font-semibold text-[#fff]">
               Risk Indicators
@@ -406,7 +407,6 @@ const CredentialExposure = () => {
               </TableBody>
             </Table>
           </div>
-
           <Sheet open={sidebarOpen} onOpenChange={setSidebarOpen}>
             <SheetContent className="w-[400px] sm:w-[540px] overflow-y-auto custom-sheet">
               <SheetHeader>
@@ -896,25 +896,29 @@ const CredentialExposure = () => {
             </DrawerContent>
           </Drawer>
           {/* Overview Section end */}
-
           {/* Detailed Accounts Section start */}
-
           {/* Detailed Accounts Section end */}
-
           {/* Breach Sources Section start */}
-
           {/* Breach Sources Section end */}
-
           {/* Geographic Distribution Section start */}
-
-          {/* Geographic Distribution Section end */}
-
-          {/* Mitre Att&ck Section start */}
-
+          <div className="mt-10"></div>
+          <GeographicDistribution
+            geographicData={dashboardData.data.geographicDistribution?.data}
+          />
+          ={/* Mitre Att&ck Section start */}
+          <div className="mt-10"></div>
+          <MittreAttack mitreAttackData={dashboardData.data.mitreAttack} />
           {/* Mitre Att&ck Section end */}
-
           {/* Recommendations Section start */}
-
+          <div className="mt-10"></div>
+          <CExRecommendations
+            recommendations={dashboardData?.data?.reccomendations}
+            handleRecommendationClick={() => {}}
+          />
+          {/* Geographic Distribution Section end */}
+          {/* Mitre Att&ck Section start */}
+          {/* Mitre Att&ck Section end */}
+          {/* Recommendations Section start */}
           {/* Recommendations Section end */}
         </>
       )}
