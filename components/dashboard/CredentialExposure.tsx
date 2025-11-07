@@ -74,7 +74,7 @@ const CredentialExposure = () => {
   useEffect(() => {
     if (data?.credential_exposure && sessionId) {
       // console.log(credentialExposureData);
-      setDashboard(data?.credential_exposure);
+      setDashboard(data?.credential_exposure || dashboardData);
       // setDashboard(credentialExposureData?.data);
     }
   }, [data?.credential_exposure]);

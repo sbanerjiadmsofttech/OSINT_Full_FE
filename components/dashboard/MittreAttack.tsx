@@ -1,14 +1,20 @@
 import React from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "../customComponents/card";
 import { Shield } from "lucide-react";
 import { Badge } from "../ui/badge";
 import { capitalizeFirstLetter } from "@/lib/utils";
+import { RiskBadge } from "../customComponents/riskbadges";
 
 const MittreAttack = ({ mitreAttackData }: { mitreAttackData: any }) => {
   return (
     <Card>
-      <CardHeader className="bg-[---card-background]">
-        <CardTitle className="text-2xl font-semibold">
+      <CardHeader className="bg-transparent">
+        <CardTitle className="text-2xl font-semibold ">
           MITRE ATT&CK Framework Mapping
         </CardTitle>
         <p className="text-sm text-muted-foreground font-normal">
@@ -18,7 +24,7 @@ const MittreAttack = ({ mitreAttackData }: { mitreAttackData: any }) => {
       </CardHeader>
       <CardContent>
         <div className="space-y-6">
-          <div className="p-4">
+          <div className="py-4">
             <div className="flex items-center gap-2 mb-4">
               {/* <Shield className="h-5 w-5 text-blue-600" /> */}
               <h3 className="text-2xl font-semibold">Initial Access</h3>
@@ -33,7 +39,7 @@ const MittreAttack = ({ mitreAttackData }: { mitreAttackData: any }) => {
                       technique.severity === "critical"
                         ? "border-[--Error600] bg-red-400/5"
                         : technique.severity === "high"
-                        ? "border-[--Error600] bg-transparent"
+                        ? "border-[--Error600] bg-[#97BBF80D]"
                         : technique.severity === "medium"
                         ? "border-[--Blue800] bg-[#97BBF80D]"
                         : "border-gray-500/40 bg-transparent"
@@ -50,20 +56,20 @@ const MittreAttack = ({ mitreAttackData }: { mitreAttackData: any }) => {
                           Use of legitimate credentials from breaches
                         </p>
                       </div>
-                      <Badge
+                      <RiskBadge
                         variant={
-                          technique.severity === "critical"
+                          technique.severity?.toLowerCase() === "critical"
                             ? "destructive"
-                            : technique.severity === "medium"
+                            : technique.severity?.toLowerCase() === "medium"
                             ? "secondary"
-                            : technique.severity === "high"
+                            : technique.severity?.toLowerCase() === "high"
                             ? "destructive"
                             : "outline"
                         }
                         className="text-xs rounded-full"
                       >
                         {capitalizeFirstLetter(technique.severity)}
-                      </Badge>
+                      </RiskBadge>
                     </div>
 
                     <div className=" flex flex-col gap-2 ">
@@ -83,7 +89,7 @@ const MittreAttack = ({ mitreAttackData }: { mitreAttackData: any }) => {
                         {(technique.relatedSources || [])
                           .slice(0, 3)
                           .map((source: any, idx: number) => (
-                            <Badge
+                            <RiskBadge
                               key={idx}
                               variant="outline"
                               className="text-xs rounded-full border-white/20 text-white/20"
@@ -91,7 +97,7 @@ const MittreAttack = ({ mitreAttackData }: { mitreAttackData: any }) => {
                               {typeof source === "object" && source.Name
                                 ? source.Name
                                 : String(source)}
-                            </Badge>
+                            </RiskBadge>
                           ))}
                       </div>
                     </div>
@@ -102,7 +108,7 @@ const MittreAttack = ({ mitreAttackData }: { mitreAttackData: any }) => {
           </div>
         </div>
         <div className="space-y-6">
-          <div className=" p-4">
+          <div className=" py-4">
             <div className="flex items-center gap-2 mb-4">
               <h3 className="text-2xl font-semibold">Credential Access</h3>
             </div>
@@ -116,7 +122,7 @@ const MittreAttack = ({ mitreAttackData }: { mitreAttackData: any }) => {
                       technique.severity === "critical"
                         ? "border-[--Error600] bg-red-400/5"
                         : technique.severity === "high"
-                        ? "border-red-500  bg-transparent"
+                        ? "border-red-500  bg-[#97BBF80D]"
                         : technique.severity === "medium"
                         ? "border-[--Blue800] bg-[#97BBF80D]"
                         : "border-gray-500/40 bg-gray-700/10"
@@ -133,20 +139,20 @@ const MittreAttack = ({ mitreAttackData }: { mitreAttackData: any }) => {
                           Use of legitimate credentials from breaches
                         </p>
                       </div>
-                      <Badge
+                      <RiskBadge
                         variant={
-                          technique.severity === "critical"
+                          technique.severity?.toLowerCase() === "critical"
                             ? "destructive"
-                            : technique.severity === "medium"
+                            : technique.severity?.toLowerCase() === "medium"
                             ? "secondary"
-                            : technique.severity === "high"
+                            : technique.severity?.toLowerCase() === "high"
                             ? "destructive"
                             : "outline"
                         }
                         className="text-xs rounded-full"
                       >
                         {capitalizeFirstLetter(technique.severity)}
-                      </Badge>
+                      </RiskBadge>
                     </div>
 
                     <div className="flex flex-col gap-2">
@@ -162,7 +168,7 @@ const MittreAttack = ({ mitreAttackData }: { mitreAttackData: any }) => {
                         {(technique.relatedSources || [])
                           .slice(0, 3)
                           .map((source: any, idx: number) => (
-                            <Badge
+                            <RiskBadge
                               key={idx}
                               variant="outline"
                               className="text-xs border-white/20 text-white/20 rounded-full "
@@ -170,7 +176,7 @@ const MittreAttack = ({ mitreAttackData }: { mitreAttackData: any }) => {
                               {typeof source === "object" && source.Name
                                 ? source.Name
                                 : String(source)}
-                            </Badge>
+                            </RiskBadge>
                           ))}
                       </div>
                     </div>
@@ -181,7 +187,7 @@ const MittreAttack = ({ mitreAttackData }: { mitreAttackData: any }) => {
           </div>
         </div>
         <div className="space-y-6">
-          <div className="rounded-lg p-4">
+          <div className="rounded-lg py-4">
             <div className="flex items-center gap-2 mb-4">
               <h3 className="text-2xl font-semibold">Collection</h3>
             </div>
@@ -201,7 +207,7 @@ const MittreAttack = ({ mitreAttackData }: { mitreAttackData: any }) => {
                       technique.severity === "critical"
                         ? "border-[--Error600] bg-red-400/5"
                         : technique.severity === "high"
-                        ? "border-red-500 bg-transparent"
+                        ? "border-red-500 bg-[#97BBF80D]"
                         : technique.severity === "medium"
                         ? "border-[--Blue800] bg-[#97BBF80D]"
                         : "border-gray-500/40 bg-transparent"
@@ -218,20 +224,20 @@ const MittreAttack = ({ mitreAttackData }: { mitreAttackData: any }) => {
                           Use of legitimate credentials from breaches
                         </p>
                       </div>
-                      <Badge
+                      <RiskBadge
                         variant={
-                          technique.severity === "critical"
+                          technique.severity?.toLowerCase() === "critical"
                             ? "destructive"
-                            : technique.severity === "medium"
+                            : technique.severity?.toLowerCase() === "medium"
                             ? "secondary"
-                            : technique.severity === "high"
+                            : technique.severity?.toLowerCase() === "high"
                             ? "destructive"
                             : "outline"
                         }
                         className="text-xs rounded-full"
                       >
                         {capitalizeFirstLetter(technique.severity)}
-                      </Badge>
+                      </RiskBadge>
                     </div>
 
                     <div className="flex flex-col gap-2">
@@ -249,7 +255,7 @@ const MittreAttack = ({ mitreAttackData }: { mitreAttackData: any }) => {
                         {(technique.relatedSources || [])
                           .slice(0, 3)
                           .map((source: any, idx: number) => (
-                            <Badge
+                            <RiskBadge
                               key={idx}
                               variant="outline"
                               className="text-xs border-white/20 text-white/20 rounded-full "
@@ -257,7 +263,7 @@ const MittreAttack = ({ mitreAttackData }: { mitreAttackData: any }) => {
                               {typeof source === "object" && source.Name
                                 ? source.Name
                                 : String(source)}
-                            </Badge>
+                            </RiskBadge>
                           ))}
                       </div>
                     </div>
