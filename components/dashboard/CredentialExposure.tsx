@@ -81,10 +81,10 @@ const CredentialExposure = () => {
 
   console.log(dashboard);
   useEffect(() => {
-    // if (dashboard) {
-    setLoading(false);
-    // }
-  }, []);
+    if (dashboard) {
+      setLoading(false);
+    }
+  }, [dashboard]);
 
   return (
     <div className="content">
@@ -164,7 +164,7 @@ const CredentialExposure = () => {
                     <div className="w-full flex flex-col gap-2 mt-4 ">
                       <p className="flex items-center gap-3 mb-1">
                         <span className="text-[#fff] text-[16px] font-normal">
-                          {source?.Title}
+                          {source["Breach Name"] || "Unknown"}
                         </span>
                         {source.Recent && (
                           <span className="text-[#FFFFFF] text-[14px] font-medium bg-gradient-to-r from-[#ffffff33] to-[#ffffff05] rounded-full px-3 py-1 border border-[#FFFFFF80]">
@@ -173,7 +173,7 @@ const CredentialExposure = () => {
                         )}
 
                         <span className="text-[#FFFFFF] text-[14px] font-medium ml-auto">
-                          {source?.Value}
+                          {source["Count"] || 0}
                         </span>
                       </p>
                       <Progress
@@ -195,7 +195,7 @@ const CredentialExposure = () => {
                         // }
                         color="#fff"
                         gradient="linear-gradient(to right, #FFFFFF, #B2AEAE,#898383)"
-                        value={80}
+                        value={source["Count"] || 0}
                         className="h-[8px] w-full bg-[#3172e41a]"
                       />
                     </div>
@@ -213,35 +213,44 @@ const CredentialExposure = () => {
               <div className="grid grid-cols-3 gap-4 mt-5">
                 <div className="flex flex-col gap-1 items-center justify-center">
                   <div className="rounded-full bg-[#FF00001A] border border-[#ff6363] w-[60px] h-[60px] flex items-center justify-center">
-                    44
+                    {dashboard?.overview?.passwordSecurityAnalysis
+                      ?.categories[0]?.value || 0}
                   </div>
                   <p className="text-[16px] font-normal text-[#fff] mt-2">
-                    High Risk
+                    {dashboard?.overview?.passwordSecurityAnalysis
+                      ?.categories[0]?.severity || "Unknown"}
                   </p>
                   <p className="text-[16px] font-normal text-[#A8A8A8]">
-                    Weak Passwords
+                    {dashboard?.overview?.passwordSecurityAnalysis
+                      ?.categories[0]?.title || "Unknown"}
                   </p>
                 </div>
                 <div className="flex flex-col gap-1 items-center justify-center">
                   <div className="rounded-full bg-[#ffa6001a] border border-[#ffc863c7] w-[60px] h-[60px] flex items-center justify-center">
-                    44
+                    {dashboard?.overview?.passwordSecurityAnalysis
+                      ?.categories[1]?.value || 0}
                   </div>
                   <p className="text-[16px] font-normal text-[#fff] mt-2">
-                    Medium Risk
+                    {dashboard?.overview?.passwordSecurityAnalysis
+                      ?.categories[1]?.severity || "Unknown"}
                   </p>
                   <p className="text-[16px] font-normal text-[#A8A8A8]">
-                    Medium Strength
+                    {dashboard?.overview?.passwordSecurityAnalysis
+                      ?.categories[1]?.title || "Unknown"}
                   </p>
                 </div>
                 <div className="flex flex-col gap-1 items-center justify-center">
                   <div className="rounded-full bg-[#0066ff1a] border border-[#6e77f7] w-[60px] h-[60px] flex items-center justify-center">
-                    44
+                    {dashboard?.overview?.passwordSecurityAnalysis
+                      ?.categories[2]?.value || 0}
                   </div>
                   <p className="text-[16px] font-normal text-[#fff] mt-2">
-                    Low Risk
+                    {dashboard?.overview?.passwordSecurityAnalysis
+                      ?.categories[2]?.severity || "Unknown"}
                   </p>
                   <p className="text-[16px] font-normal text-[#A8A8A8]">
-                    Strong Passwords
+                    {dashboard?.overview?.passwordSecurityAnalysis
+                      ?.categories[2]?.title || "Unknown"}
                   </p>
                 </div>
               </div>
@@ -279,40 +288,21 @@ const CredentialExposure = () => {
               Potential indicators of ongoing threats
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
-              <div className="p-[24px] bg-[#191919] border border-[#BB2C21] rounded-[24px]">
-                <p className="text-[#fff] text-[16px] font-semibold mb-2">
-                  Multiple breach sources targeting organization
-                </p>
-                <p className="text-[#A8A8A8] text-[14px] font-normal">
-                  Multiple breach sources targeting organization
-                </p>
-              </div>
-              <div className="p-[24px] bg-[#191919] border border-[#BB2C21] rounded-[24px]">
-                <p className="text-[#fff] text-[16px] font-semibold mb-2">
-                  Multiple breach sources targeting organization
-                </p>
-                <p className="text-[#A8A8A8] text-[14px] font-normal">
-                  Multiple breach sources targeting organization
-                </p>
-              </div>
-              <div className="p-[24px] bg-[#191919] border border-[#BB2C21] rounded-[24px]">
-                <p className="text-[#fff] text-[16px] font-semibold mb-2">
-                  Multiple breach sources targeting organization
-                </p>
-                <p className="text-[#A8A8A8] text-[14px] font-normal">
-                  Multiple breach sources targeting organization
-                </p>
-              </div>
-              <div className="p-[24px] bg-[#191919] border border-[#BB2C21] rounded-[24px]">
-                <p className="text-[#fff] text-[16px] font-semibold mb-2">
-                  Multiple breach sources targeting organization
-                </p>
-                <p className="text-[#A8A8A8] text-[14px] font-normal">
-                  Multiple breach sources targeting organization
-                </p>
-              </div>
+              {dashboard?.overview?.criticalFindings?.riskIndicators?.map(
+                (indicator: any, index: number) => (
+                  <div className="p-[24px] bg-[#191919] border border-[#BB2C21] rounded-[24px]">
+                    <p className="text-[#fff] text-[16px] font-semibold mb-2">
+                      {indicator?.title || "Unknown"}
+                    </p>
+                    <p className="text-[#A8A8A8] text-[14px] font-normal">
+                      {indicator?.description || "Unknown"}
+                    </p>
+                  </div>
+                )
+              )}
             </div>
           </div>
+          {/* Detailed Accounts Section start */}
           <div className="p-[24px]">
             <h2 className="text-[24px] font-semibold text-[#fff]">
               Exposed Accounts
@@ -320,7 +310,7 @@ const CredentialExposure = () => {
             <p className="text-[16px] font-normal text-[#A8A8A8] mt-2">
               Detailed view of exposed accounts
             </p>
-            <Table className="w-full custom-table mt-5">
+            <Table className="w-full custom-table mt-5 max-h-[400px] overflow-y-auto">
               {/* <TableCaption>A list of your recent scans.</TableCaption> */}
               <TableHeader>
                 <TableRow>
@@ -335,25 +325,29 @@ const CredentialExposure = () => {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                <TableRow>
-                  <TableCell>sjoshi@cynergybank.co.uk</TableCell>
-                  <TableCell>********</TableCell>
-                  <TableCell>DemandScience</TableCell>
-                  <TableCell>2021-01-01</TableCell>
-                  <TableCell>London, UK</TableCell>
-                  <TableCell>Low</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>sjoshi@cynergybank.co.uk</TableCell>
-                  <TableCell>********</TableCell>
-                  <TableCell>DemandScience</TableCell>
-                  <TableCell>2021-01-01</TableCell>
-                  <TableCell>London, UK</TableCell>
-                  <TableCell>Low</TableCell>
-                </TableRow>
+                {dashboard?.detailedAccounts?.exposedAccounts?.data?.map(
+                  (account: any, index: number) => (
+                    <TableRow>
+                      <TableCell>{account["Email"] || "Unknown"}</TableCell>
+                      <TableCell>{account["Password"] || "Unknown"}</TableCell>
+                      <TableCell>
+                        {account["Breach Name"] || "Unknown"}
+                      </TableCell>
+                      <TableCell>
+                        {account["Breachdate"] || "Unknown"}
+                      </TableCell>
+                      <TableCell>{account["Address"] || "Unknown"}</TableCell>
+                      <TableCell>
+                        {account["Criticality"] || "Unknown"}
+                      </TableCell>
+                    </TableRow>
+                  )
+                )}
               </TableBody>
             </Table>
           </div>
+          {/* Detailed Accounts Section end */}
+          {/* Breach Sources Analysis Section start */}
           <div className="p-[24px]">
             <h2 className="text-[24px] font-semibold text-[#fff]">
               Breach Sources Analysis
@@ -367,46 +361,34 @@ const CredentialExposure = () => {
                   <TableHead className="w-[200px]">Source</TableHead>
                   <TableHead className="w-[120px]">Account Count</TableHead>
                   <TableHead className="w-[100px]">Year</TableHead>
-                  <TableHead className="w-[220px]">Data Types</TableHead>
                   <TableHead className="w-[120px] text-right">
                     Risk Level
                   </TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
-                <TableRow>
-                  <TableCell>
-                    <span className="text-[#97BBF8] cursor-pointer">
-                      AlienStealerLogs
-                    </span>
-                  </TableCell>
-                  <TableCell>5</TableCell>
-                  <TableCell>2025</TableCell>
-                  <TableCell>email addresses, passwords</TableCell>
-                  <TableCell className="text-right">
-                    <span className="bg-[#FF2B55]/10 text-[#FF2B55] rounded-full px-4 py-2 text-[12px] font-medium border border-[#e04a68]">
-                      Critical
-                    </span>
-                  </TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <span className="text-[#97BBF8] cursor-pointer">
-                      DataTrollStealerLogs
-                    </span>
-                  </TableCell>
-                  <TableCell>5</TableCell>
-                  <TableCell>2025</TableCell>
-                  <TableCell>email addresses, passwords</TableCell>
-                  <TableCell className="text-right">
-                    <span className="bg-[#FF2B55]/10 text-[#FF2B55] rounded-full px-4 py-2 text-[12px] font-medium border border-[#e04a68]">
-                      Critical
-                    </span>
-                  </TableCell>
-                </TableRow>
+                {dashboard?.breachSourcesAnalysis?.breachSourcesAnalysis?.data?.map(
+                  (source: any, index: number) => (
+                    <TableRow>
+                      <TableCell>
+                        <span className="text-[#97BBF8] cursor-pointer">
+                          {source.Source}
+                        </span>
+                      </TableCell>
+                      <TableCell>{source["Account Count"] || 0}</TableCell>
+                      <TableCell>{source["Year"] || "Unknown"}</TableCell>
+                      <TableCell className="text-right">
+                        <span className="bg-[#FF2B55]/10 text-[#FF2B55] rounded-full px-4 py-2 text-[12px] font-medium border border-[#e04a68]">
+                          {source["Risk Level"] || "Unknown"}
+                        </span>
+                      </TableCell>
+                    </TableRow>
+                  )
+                )}
               </TableBody>
             </Table>
           </div>
+          {/* Breach Sources Analysis Section end */}
           <Sheet open={sidebarOpen} onOpenChange={setSidebarOpen}>
             <SheetContent className="w-[400px] sm:w-[540px] overflow-y-auto custom-sheet">
               <SheetHeader>
@@ -895,17 +877,12 @@ const CredentialExposure = () => {
               )}
             </DrawerContent>
           </Drawer>
-          {/* Overview Section end */}
-          {/* Detailed Accounts Section start */}
-          {/* Detailed Accounts Section end */}
-          {/* Breach Sources Section start */}
-          {/* Breach Sources Section end */}
           {/* Geographic Distribution Section start */}
           <div className="mt-10"></div>
           <GeographicDistribution
             geographicData={dashboardData.data.geographicDistribution?.data}
           />
-          ={/* Mitre Att&ck Section start */}
+          {/* Mitre Att&ck Section start */}
           <div className="mt-10"></div>
           <MittreAttack mitreAttackData={dashboardData.data.mitreAttack} />
           {/* Mitre Att&ck Section end */}
@@ -915,10 +892,6 @@ const CredentialExposure = () => {
             recommendations={dashboardData?.data?.reccomendations}
             handleRecommendationClick={() => {}}
           />
-          {/* Geographic Distribution Section end */}
-          {/* Mitre Att&ck Section start */}
-          {/* Mitre Att&ck Section end */}
-          {/* Recommendations Section start */}
           {/* Recommendations Section end */}
         </>
       )}
