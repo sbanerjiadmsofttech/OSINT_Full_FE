@@ -4962,13 +4962,13 @@
           "accounts": [
             {
               "Email": "sjoshi@cynergybank.co.uk",
-              "Password": "",
+              "Password": "Admin123",
               "Criticality": "low"
             },
             {
               "Email": "pbisset@cynergybank.co.uk",
               "Password": "",
-              "Criticality": "low"
+              "Criticality": "High"
             },
             {
               "Email": "jlaskar@cynergybank.co.uk",
@@ -5039,7 +5039,7 @@
           "countryCode": "ST",
           "lat": 0,
           "lng": 0,
-          "riskLevel": "low"
+          "riskLevel": "high"
         },
         {
           "country": "United Kingdom",
@@ -5347,7 +5347,7 @@
           "countryCode": "NU",
           "lat": 0,
           "lng": 0,
-          "riskLevel": "low"
+          "riskLevel": "medium"
         }
       ]
     },
@@ -5374,14 +5374,14 @@
           "techniqueName": "Credentials from Password Stores",
           "evidence": "Evidence from Antioch, SQLiteBase, and other breach sources - 3 breach sources identified",
           "relatedSources": ["Collections", "ALIEN TXTBASE", "AntiPublic"],
-          "severity": "critical"
+          "severity": "high"
         },
         {
           "techniqueId": "T1110",
           "techniqueName": "Brute Force",
           "evidence": "0 evidence of cracking using password collections",
           "relatedSources": ["Collections", "AntiPublic"],
-          "severity": "high"
+          "severity": "low"
         }
       ],
       "collection": [
@@ -5410,14 +5410,14 @@
         {
           "title": "Audit account access logs",
           "description": "Review recent login activities for signs of unauthorized access",
-          "priority": "high"
+          "priority": "medium"
         }
       ],
       "strategicInitiatives": [
         {
           "title": "Implement zero trust architecture",
           "description": "Deploy zero trust security model for credential protection",
-          "priority": "high"
+          "priority": "low"
         },
         {
           "title": "Deploy passwordless authentication",

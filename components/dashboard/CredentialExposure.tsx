@@ -1,13 +1,16 @@
 import React from "react";
 import { useDashboard } from "./DashboardProvider";
-import { FaRegLightbulb } from "react-icons/fa";
 import { IoIosBulb } from "react-icons/io";
 
+import GeographicDistribution from "./GeographicDistribution";
 import dashboardData from "./data.json";
+import MittreAttack from "./MittreAttack";
+import CExRecommendations from "./CExRecommendations";
 
 const CredentialExposure = () => {
   const { data, updateData } = useDashboard();
   console.log(data);
+
   return (
     <div className="content">
       <h1 className="usecase-heading">Credential Exposure & Identity Leaks</h1>
@@ -47,14 +50,24 @@ const CredentialExposure = () => {
       {/* Breach Sources Section end */}
 
       {/* Geographic Distribution Section start */}
+      <div className="mt-10"></div>
+      <GeographicDistribution
+        geographicData={dashboardData.data.geographicDistribution?.data}
+      />
 
       {/* Geographic Distribution Section end */}
 
       {/* Mitre Att&ck Section start */}
-
+      <div className="mt-10"></div>
+      <MittreAttack mitreAttackData={dashboardData.data.mitreAttack} />
       {/* Mitre Att&ck Section end */}
 
       {/* Recommendations Section start */}
+      <div className="mt-10"></div>
+      <CExRecommendations
+        recommendations={dashboardData?.data?.reccomendations}
+        handleRecommendationClick={() => {}}
+      />
 
       {/* Recommendations Section end */}
     </div>

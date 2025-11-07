@@ -764,7 +764,7 @@ body {
     --background: 0 0% 100%;
     --foreground: 0 0% 3.9%;
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 3.9%;
+    --card-foreground: #f7f7f7;
     --popover: 0 0% 100%;
     --popover-foreground: 0 0% 3.9%;
     --primary: 0 0% 9%;
@@ -794,10 +794,19 @@ body {
     --PrimaryBlue800: #536788;
 
     --Gray50: #f7f7f7;
+    --Gray400: #737373;
     --Gray600: #424242;
     --Gray700: #292929;
 
     --Neutral900: #191919;
+    --Neutral600: #666666;
+    --Neutral400: #a8a8a8;
+    --Neutral300: #e5e5e5;
+
+    --Error600: #bb2c21;
+
+    --Blue800: #536788;
+    --Blue500: #97bbf8;
   }
   .dark {
     --background: 0 0% 3.9%;
