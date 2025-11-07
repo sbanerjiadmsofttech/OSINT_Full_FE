@@ -35,6 +35,7 @@ const CExRecommendations = ({}: {}) => {
   const searchParams = useSearchParams();
   const sessionId = searchParams.get("sessionId") || "";
   const useCases = searchParams.get("useCases") || "";
+  const activePage = searchParams.get("activePage") || "";
 
   const [recommendations, setRecommendations] = useState<Recommendation[]>([]);
 
@@ -113,7 +114,7 @@ const CExRecommendations = ({}: {}) => {
         },
         body: JSON.stringify({
           sessionId: sessionId,
-          useCase: useCases,
+          useCase: activePage,
         }),
       });
       const data = await response.json();
@@ -141,7 +142,7 @@ const CExRecommendations = ({}: {}) => {
       },
       body: JSON.stringify({
         sessionId: sessionId,
-        useCase: useCases,
+        useCase: activePage,
         recommendationId: recommendationId,
         status: newStatus,
       }),
@@ -173,7 +174,7 @@ const CExRecommendations = ({}: {}) => {
         </p>
       </CardHeader>
       <CardContent>
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-4 grid-cols-2 md:grid-cols-3">
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between">
               <h4 className="font-semibold text-2xl  flex items-center gap-2">

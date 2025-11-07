@@ -164,6 +164,12 @@ const ScanningPage = () => {
           <div className="w-full py-5 flex flex-col items-center">
             {/* <CircleAnimationsGrid className="w-[300px] h-[300px] mx-auto" /> */}
             <IconCloud images={images} width={300} height={300} />
+            <h1 className="text-2xl font-semibold text-white">
+              Scanning in Progress...
+            </h1>
+            <p className="text-sm text-gray-300 my-2 mb-4">
+              Please wait while we collectdata. This may take a few minutes.
+            </p>
             <div className="scanning-steps">
               {scanProgress?.steps?.map((step: any, stepIndex: number) => (
                 <div className="step" key={stepIndex}>

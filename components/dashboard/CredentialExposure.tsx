@@ -89,8 +89,8 @@ const CredentialExposure = () => {
   return (
     <div className="content">
       {loading ? (
-        <div className="flex justify-center items-center h-full">
-          <Loader2 className="animate-spin" />
+        <div className="flex justify-center items-center h-full py-10">
+          <Loader2 className="animate-spin text-[#77a9ff] w-20 h-20" />
         </div>
       ) : (
         <>

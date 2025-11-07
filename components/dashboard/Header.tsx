@@ -22,6 +22,7 @@ const Header = () => {
         <TbHomeSearch className="w-4 h-4 mr-2" />
         Home
       </button> */}
+      <h1></h1>
       <div className="flex items-center gap-4 px-5">
         <button>Dark Mode</button>
         <button className="text-xl text-[#A3A3A3] rounded-full p-2 border border-[#424242] bg-[#1D1F20]">
