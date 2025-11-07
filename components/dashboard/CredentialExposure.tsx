@@ -74,7 +74,7 @@ const CredentialExposure = () => {
   useEffect(() => {
     if (data?.credential_exposure && sessionId) {
       // console.log(credentialExposureData);
-      setDashboard(data?.credential_exposure);
+      setDashboard(data?.credential_exposure || dashboardData);
       // setDashboard(credentialExposureData?.data);
     }
   }, [data?.credential_exposure]);
@@ -905,7 +905,7 @@ const CredentialExposure = () => {
           <GeographicDistribution
             geographicData={dashboardData.data.geographicDistribution?.data}
           />
-          ={/* Mitre Att&ck Section start */}
+          {/* Mitre Att&ck Section start */}
           <div className="mt-10"></div>
           <MittreAttack mitreAttackData={dashboardData.data.mitreAttack} />
           {/* Mitre Att&ck Section end */}

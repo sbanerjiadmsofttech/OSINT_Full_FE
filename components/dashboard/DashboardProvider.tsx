@@ -89,10 +89,10 @@ const DashboardProvider: React.FC<DashboardProviderProps> = ({ children }) => {
   };
 
   const getCredentialExposureData = async () => {
-    const data = await getDashboardData("credential_exposure");
-    if (data) {
-      updateData("credential_exposure", data?.data);
-    }
+    // const data = await getDashboardData("credential_exposure");
+    // if (data) {
+    //   updateData("credential_exposure", data?.data);
+    // }
   };
   const getSpoofedDomainsData = async () => {
     const data = await getDashboardData("spoofed_domains");

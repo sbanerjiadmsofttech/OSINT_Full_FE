@@ -1,6 +1,11 @@
 "use client";
 import React from "react";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardContent,
+} from "../customComponents/card";
 import { MapPin } from "lucide-react";
 import {
   Accordion,
@@ -57,7 +62,7 @@ const GeographicDistribution = ({
               className="w-full bg-[#FFFFFF08] py-[10px] px-[20px] rounded-xl border border-[#FFFFFF1A]"
               defaultValue=""
             >
-              <AccordionItem value="item-1">
+              <AccordionItem value="item-1" className="border-b-0">
                 <AccordionTrigger className="p-0 m-0">
                   <div className="flex flex-col gap-4 w-full">
                     <div className="flex items-center justify-between text-sm">
@@ -82,7 +87,7 @@ const GeographicDistribution = ({
                       >
                         {country.riskLevel}
                       </span> */}
-                      <Badge
+                      <RiskBadge
                         variant={
                           country.riskLevel === "critical"
                             ? "destructive"
@@ -95,7 +100,7 @@ const GeographicDistribution = ({
                         className="text-xs rounded-full px-3"
                       >
                         {capitalizeFirstLetter(country.riskLevel)}
-                      </Badge>
+                      </RiskBadge>
                     </div>
                     <Progress
                       value={
@@ -103,7 +108,7 @@ const GeographicDistribution = ({
                           geographicData[0].accounts.length) *
                         100
                       }
-                      className="h-2 w-full"
+                      className="h-2 w-full "
                     />
                   </div>
                 </AccordionTrigger>
@@ -144,7 +149,7 @@ const GeographicDistribution = ({
                               {account["Criticality"]}
                             </span> */}
 
-                            <Badge
+                            <RiskBadge
                               variant={
                                 account["Criticality"].toLowerCase() ===
                                 "critical"
@@ -160,7 +165,7 @@ const GeographicDistribution = ({
                               className="text-xs rounded-full px-3"
                             >
                               {capitalizeFirstLetter(account["Criticality"])}
-                            </Badge>
+                            </RiskBadge>
                           </TableCell>
                         </TableRow>
                       ))}
@@ -181,7 +186,7 @@ export default GeographicDistribution;
 import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import { capitalizeFirstLetter } from "@/lib/utils";
-import { Badge } from "../ui/badge";
+import { RiskBadge } from "../customComponents/riskbadges";
 
 const ShowPassword = ({ password }: { password: string }) => {
   const [show, setShow] = useState(false);

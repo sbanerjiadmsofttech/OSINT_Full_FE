@@ -1,7 +1,10 @@
 "use client";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { Info, AlertCircle, ChevronLeft } from "lucide-react";
-import { Badge } from "../ui/badge";
+import {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardContent,
+} from "../customComponents/card";
 import { useEffect, useState } from "react";
 import {
   Select,
@@ -14,6 +17,7 @@ import {
 } from "@/components/ui/select";
 import { Progress } from "../ui/progress";
 import { capitalizeFirstLetter } from "@/lib/utils";
+import { RiskBadge } from "../customComponents/riskbadges";
 
 const CExRecommendations = ({
   recommendations = {
@@ -124,7 +128,7 @@ const CExRecommendations = ({
                     rec.priority.toLowerCase() === "critical"
                       ? "border-[--Error600] bg-[#BB2C210D]"
                       : rec.priority.toLowerCase() === "high"
-                      ? "border-[--Error600] bg-transparent"
+                      ? "border-[--Error600] bg-[#97BBF80D]"
                       : rec.priority.toLowerCase() === "medium"
                       ? "border-[--Blue800] bg-[#97BBF80D]"
                       : "border-gray-500/40 bg-gray-700/10"
@@ -139,20 +143,20 @@ const CExRecommendations = ({
                       )} */}
                       {rec.title}
                     </h5>
-                    <Badge
+                    <RiskBadge
                       variant={
-                        rec.priority === "critical"
+                        rec.priority?.toLowerCase() === "critical"
                           ? "destructive"
-                          : rec.priority === "medium"
+                          : rec.priority?.toLowerCase() === "medium"
                           ? "secondary"
-                          : rec.priority === "high"
+                          : rec.priority?.toLowerCase() === "high"
                           ? "destructive"
                           : "outline"
                       }
-                      className="text-xs rounded-full px-3"
+                      className="text-xs rounded-full px-3 ml-1"
                     >
                       {capitalizeFirstLetter(rec.priority)}
-                    </Badge>
+                    </RiskBadge>
                     <div className="flex gap-1">
                       {/* <Button
                           variant="ghost"
@@ -209,7 +213,7 @@ const CExRecommendations = ({
                     rec.priority.toLowerCase() === "critical"
                       ? "border-[--Error600] bg-[#BB2C210D]"
                       : rec.priority.toLowerCase() === "high"
-                      ? "border-[--Error600] bg-transparent"
+                      ? "border-[--Error600] bg-[#97BBF80D]"
                       : rec.priority.toLowerCase() === "medium"
                       ? "border-[--Blue800] bg-[#97BBF80D]"
                       : "border-gray-500/40 bg-gray-700/10"
@@ -225,20 +229,20 @@ const CExRecommendations = ({
                       )} */}
                       {rec.title}
                     </h5>
-                    <Badge
+                    <RiskBadge
                       variant={
-                        rec.priority === "critical"
+                        rec.priority?.toLowerCase() === "critical"
                           ? "destructive"
-                          : rec.priority === "medium"
+                          : rec.priority?.toLowerCase() === "medium"
                           ? "secondary"
-                          : rec.priority === "high"
+                          : rec.priority?.toLowerCase() === "high"
                           ? "destructive"
                           : "outline"
                       }
-                      className="text-xs rounded-full"
+                      className="text-xs rounded-full px-3 ml-1"
                     >
-                      {rec.priority}
-                    </Badge>
+                      {capitalizeFirstLetter(rec.priority)}
+                    </RiskBadge>
                     <div className="flex gap-1">
                       {/* <Button
                           variant="ghost"
@@ -315,7 +319,7 @@ const CExRecommendations = ({
                     rec.priority.toLowerCase() === "critical"
                       ? "border-[--Error600] bg-[#BB2C210D]"
                       : rec.priority.toLowerCase() === "high"
-                      ? "border-[--Error600] bg-transparent"
+                      ? "border-[--Error600] bg-[#97BBF80D]"
                       : rec.priority.toLowerCase() === "medium"
                       ? "border-[--Blue800] bg-[#97BBF80D]"
                       : "border-gray-500/40 bg-gray-700/10"
@@ -331,20 +335,20 @@ const CExRecommendations = ({
                       )} */}
                       {rec.title}
                     </h5>
-                    <Badge
+                    <RiskBadge
                       variant={
-                        rec.priority === "critical"
+                        rec.priority?.toLowerCase() === "critical"
                           ? "destructive"
-                          : rec.priority === "medium"
+                          : rec.priority?.toLowerCase() === "medium"
                           ? "secondary"
-                          : rec.priority === "high"
+                          : rec.priority?.toLowerCase() === "high"
                           ? "destructive"
                           : "outline"
                       }
-                      className="text-xs rounded-full"
+                      className="text-xs rounded-full px-3 ml-1"
                     >
-                      {rec.priority}
-                    </Badge>
+                      {capitalizeFirstLetter(rec.priority)}
+                    </RiskBadge>
 
                     <div className="flex gap-1">
                       {/* <Button
