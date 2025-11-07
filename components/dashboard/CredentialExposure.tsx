@@ -415,10 +415,7 @@ const CredentialExposure = () => {
           {/* Mitre Att&ck Section end */}
           {/* Recommendations Section start */}
           <div className="mt-10"></div>
-          <CExRecommendations
-            recommendations={dashboardData?.data?.reccomendations}
-            handleRecommendationClick={() => {}}
-          />
+          <CExRecommendations />
           {/* Recommendations Section end */}
 
           <Sheet open={sidebarOpen} onOpenChange={setSidebarOpen}>
@@ -909,6 +906,28 @@ const CredentialExposure = () => {
               )}
             </DrawerContent>
           </Drawer>
+          {/* Overview Section end */}
+          {/* Detailed Accounts Section start */}
+          {/* Detailed Accounts Section end */}
+          {/* Breach Sources Section start */}
+          {/* Breach Sources Section end */}
+          {/* Geographic Distribution Section start */}
+          <div className="mt-10"></div>
+          <GeographicDistribution
+            geographicData={dashboardData.data.geographicDistribution?.data}
+          />
+          {/* Mitre Att&ck Section start */}
+          <div className="mt-10"></div>
+          <MittreAttack mitreAttackData={dashboardData.data.mitreAttack} />
+          {/* Mitre Att&ck Section end */}
+          {/* Recommendations Section start */}
+          <div className="mt-10"></div>
+          <CExRecommendations />
+          {/* Geographic Distribution Section end */}
+          {/* Mitre Att&ck Section start */}
+          {/* Mitre Att&ck Section end */}
+          {/* Recommendations Section start */}
+          {/* Recommendations Section end */}
         </>
       )}
     </div>

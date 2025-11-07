@@ -11,96 +11,155 @@ import {
   SelectContent,
   SelectGroup,
   SelectItem,
-  SelectLabel,
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Progress } from "../ui/progress";
 import { capitalizeFirstLetter } from "@/lib/utils";
 import { RiskBadge } from "../customComponents/riskbadges";
+import { useSearchParams } from "next/navigation";
+import { Toaster } from "../ui/sonner";
+import { toast } from "sonner";
 
-const CExRecommendations = ({
-  recommendations = {
-    description: "",
-    considerations: [],
-    shortTermInitiatives: [],
-    strategicInitiatives: [],
-    monitoringMetrics: [],
-  },
-  handleRecommendationClick,
-}: {
-  recommendations: {
-    description: string;
-    considerations: any[];
-    shortTermInitiatives: any[];
-    strategicInitiatives: any[];
-    monitoringMetrics: string[];
-  };
-  handleRecommendationClick: (rec: any) => void;
-}) => {
-  if (!recommendations) return null;
-  const [allConsiderations, setAllConsiderations] = useState<any[]>([]);
-  const [allShortTermInitiatives, setAllShortTermInitiatives] = useState<any[]>(
+// TypeScript interfaces for recommendation data
+interface Recommendation {
+  recommendationId: number;
+  name: string;
+  type: "Considerations" | "Short-term Initiatives" | "Strategic Initiatives";
+  description: string;
+  status: "PLANNED" | "IN_PROGRESS" | "COMPLETED";
+}
+
+const CExRecommendations = ({}: {}) => {
+  // if (!recommendations) return null;
+
+  const searchParams = useSearchParams();
+  const sessionId = searchParams.get("sessionId") || "";
+  const useCases = searchParams.get("useCases") || "";
+
+  const [recommendations, setRecommendations] = useState<Recommendation[]>([]);
+
+  const [allConsiderations, setAllConsiderations] = useState<Recommendation[]>(
     []
   );
-  const [allStrategicInitiatives, setAllStrategicInitiatives] = useState<any[]>(
-    []
-  );
+  const [allShortTermInitiatives, setAllShortTermInitiatives] = useState<
+    Recommendation[]
+  >([]);
+  const [allStrategicInitiatives, setAllStrategicInitiatives] = useState<
+    Recommendation[]
+  >([]);
 
   const changeRecommendationStatus = (
     type: string,
     index: number,
-    value: string
+    value: string,
+    recommendationId: number
   ) => {
-    if (type === "considerations") {
-      setAllConsiderations(
-        allConsiderations.map((c, i) =>
-          i === index ? { ...c, completed: value } : c
-        )
+    const newStatus = value.toUpperCase() as Recommendation["status"];
+
+    handleStatusChange(type, index, value, recommendationId);
+
+    // if (type === "considerations") {
+    //   setAllConsiderations(
+    //     allConsiderations.map((c, i) =>
+    //       i === index ? { ...c, status: newStatus } : c
+    //     )
+    //   );
+    // }
+    // if (type === "shortTermInitiatives") {
+    //   setAllShortTermInitiatives(
+    //     allShortTermInitiatives.map((c, i) =>
+    //       i === index ? { ...c, status: newStatus } : c
+    //     )
+    //   );
+    // }
+    // if (type === "strategicInitiatives") {
+    //   setAllStrategicInitiatives(
+    //     allStrategicInitiatives.map((c, i) =>
+    //       i === index ? { ...c, status: newStatus } : c
+    //     )
+    //   );
+    // }
+  };
+
+  // Filter recommendations by type when data is fetched
+  useEffect(() => {
+    if (recommendations && Array.isArray(recommendations)) {
+      const considerations = recommendations.filter(
+        (rec) => rec.type === "Considerations"
       );
+      const shortTerm = recommendations.filter(
+        (rec) => rec.type === "Short-term Initiatives"
+      );
+      const strategic = recommendations.filter(
+        (rec) => rec.type === "Strategic Initiatives"
+      );
+
+      setAllConsiderations(considerations);
+      setAllShortTermInitiatives(shortTerm);
+      setAllStrategicInitiatives(strategic);
     }
-    if (type === "shortTermInitiatives") {
-      setAllShortTermInitiatives(
-        allShortTermInitiatives.map((c, i) =>
-          i === index ? { ...c, completed: value } : c
-        )
-      );
-    }
-    if (type === "strategicInitiatives") {
-      setAllStrategicInitiatives(
-        allStrategicInitiatives.map((c, i) =>
-          i === index ? { ...c, completed: value } : c
-        )
-      );
+  }, [recommendations]);
+
+  useEffect(() => {
+    fetchRecommendations();
+  }, []);
+
+  const fetchRecommendations = async () => {
+    try {
+      const response = await fetch("/api/fetchRecommendation", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          sessionId: sessionId,
+          useCase: useCases,
+        }),
+      });
+      const data = await response.json();
+      if (response.ok) {
+        setRecommendations(data);
+      } else {
+        console.error("Recc ERROR", data.error);
+      }
+    } catch (error) {
+      console.error("Recc ERROR", error);
     }
   };
 
-  useEffect(() => {
-    if (recommendations.considerations) {
-      const newConsiderations =
-        recommendations?.considerations?.map((c) => ({
-          ...c,
-          completed: "toAddress",
-        })) || [];
-      setAllConsiderations(newConsiderations);
+  const handleStatusChange = async (
+    type: string,
+    index: number,
+    value: string,
+    recommendationId: number
+  ) => {
+    const newStatus = value.toUpperCase() as Recommendation["status"];
+    const response = await fetch("/api/updateRecommendationStatus", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        sessionId: sessionId,
+        useCase: useCases,
+        recommendationId: recommendationId,
+        status: newStatus,
+      }),
+    });
+    const data = await response.json();
+
+    if (response.ok) {
+      fetchRecommendations();
+      toast.success("Status updated successfully");
+    } else {
+      toast.error("Failed to update status");
+      console.error("Recc ERROR", data.error);
     }
-    if (recommendations.shortTermInitiatives) {
-      const newShortTermInitiatives =
-        recommendations?.shortTermInitiatives?.map((c) => ({
-          ...c,
-          completed: "toAddress",
-        })) || [];
-      setAllShortTermInitiatives(newShortTermInitiatives);
-    }
-    if (recommendations.strategicInitiatives) {
-      const newStrategicInitiatives =
-        recommendations?.strategicInitiatives?.map((c) => ({
-          ...c,
-          completed: "toAddress",
-        })) || [];
-      setAllStrategicInitiatives(newStrategicInitiatives);
-    }
-  }, [recommendations]);
+  };
+
+  console.log("recommendations", recommendations);
+
+  if (!recommendations || recommendations.length === 0) return null;
 
   return (
     <Card className="">
@@ -109,7 +168,8 @@ const CExRecommendations = ({
           Security Recommendations
         </CardTitle>
         <p className=" text-[--Gray400] font-normal">
-          {recommendations?.description}
+          Based on credential exposure analysis, consider implementing these
+          security measures.
         </p>
       </CardHeader>
       <CardContent>
@@ -125,61 +185,46 @@ const CExRecommendations = ({
                 <div
                   key={index}
                   className={`p-6  border rounded-lg ${
-                    rec.priority.toLowerCase() === "critical"
+                    rec?.priority.toLowerCase() === "critical"
                       ? "border-[--Error600] bg-[#BB2C210D]"
-                      : rec.priority.toLowerCase() === "high"
+                      : rec?.priority.toLowerCase() === "high"
                       ? "border-[--Error600] bg-[#97BBF80D]"
-                      : rec.priority.toLowerCase() === "medium"
+                      : rec?.priority.toLowerCase() === "medium"
                       ? "border-[--Blue800] bg-[#97BBF80D]"
                       : "border-gray-500/40 bg-gray-700/10"
                   }`}
                 >
                   <div className="flex items-start justify-between mb-2">
                     <h5 className="font-medium text-lg leading-6">
-                      {/* {rec.completed === "resolved" ? (
-                        <span className="text-green-500">✓</span>
-                      ) : (
-                        <span className="text-red-500"> </span>
-                      )} */}
-                      {rec.title}
+                      {rec?.name}
                     </h5>
                     <RiskBadge
                       variant={
-                        rec.priority?.toLowerCase() === "critical"
+                        rec?.priority?.toLowerCase() === "critical"
                           ? "destructive"
-                          : rec.priority?.toLowerCase() === "medium"
+                          : rec?.priority?.toLowerCase() === "medium"
                           ? "secondary"
-                          : rec.priority?.toLowerCase() === "high"
+                          : rec?.priority?.toLowerCase() === "high"
                           ? "destructive"
                           : "outline"
                       }
                       className="text-xs rounded-full px-3 ml-1"
                     >
-                      {capitalizeFirstLetter(rec.priority)}
+                      {capitalizeFirstLetter(rec?.priority)}
                     </RiskBadge>
-                    <div className="flex gap-1">
-                      {/* <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => handleRecommendationClick(rec)}
-                          className="h-6 w-6 p-0"
-                        >
-                          <ChevronLeft className="h-3 w-3" />
-                        </Button> */}
-                    </div>
                   </div>
                   <p className="text-sm text-[--Neutral400]">
-                    {rec.description}
+                    {rec?.description}
                   </p>
-                  <div className="flex gap-2 mt-2">
-                    {/* <Badge variant="secondary" className="text-xs">
-                                  {rec.timeline}
-                                </Badge> */}
-                  </div>
                   <Select
-                    defaultValue="toAddress"
+                    value={rec?.status?.toLowerCase() || "planned"}
                     onValueChange={(value) =>
-                      changeRecommendationStatus("considerations", index, value)
+                      changeRecommendationStatus(
+                        "considerations",
+                        index,
+                        value,
+                        rec?.recommendationId
+                      )
                     }
                   >
                     <SelectTrigger className="w-[180px] mt-3 border border-[--Neutral600] rounded-full text-[--Neutral400]">
@@ -187,10 +232,9 @@ const CExRecommendations = ({
                     </SelectTrigger>
                     <SelectContent className="bg-[--Neutral900] text-[--Neutral400] rounded-2xl border-Gray600">
                       <SelectGroup>
-                        {/* <SelectLabel >Status</SelectLabel> */}
-                        <SelectItem value="toAddress">To address</SelectItem>
                         <SelectItem value="planned">Planned</SelectItem>
-                        <SelectItem value="resolved">Resolved</SelectItem>
+                        <SelectItem value="started">Started</SelectItem>
+                        <SelectItem value="completed">Completed</SelectItem>
                       </SelectGroup>
                     </SelectContent>
                   </Select>
@@ -210,68 +254,45 @@ const CExRecommendations = ({
                 <div
                   key={index}
                   className={`p-6  border rounded-lg ${
-                    rec.priority.toLowerCase() === "critical"
+                    rec?.priority.toLowerCase() === "critical"
                       ? "border-[--Error600] bg-[#BB2C210D]"
-                      : rec.priority.toLowerCase() === "high"
+                      : rec?.priority.toLowerCase() === "high"
                       ? "border-[--Error600] bg-[#97BBF80D]"
-                      : rec.priority.toLowerCase() === "medium"
+                      : rec?.priority.toLowerCase() === "medium"
                       ? "border-[--Blue800] bg-[#97BBF80D]"
                       : "border-gray-500/40 bg-gray-700/10"
                   }`}
                 >
-                  {" "}
                   <div className="flex items-start justify-between mb-2">
-                    <h5 className="font-medium   text-lg leading-6">
-                      {/* {rec.completed === "resolved" ? (
-                        <span className="text-green-500">✓</span>
-                      ) : (
-                        <span className="text-red-500"> </span>
-                      )} */}
-                      {rec.title}
+                    <h5 className="font-medium text-lg leading-6">
+                      {rec.name}
                     </h5>
                     <RiskBadge
                       variant={
-                        rec.priority?.toLowerCase() === "critical"
+                        rec?.priority?.toLowerCase() === "critical"
                           ? "destructive"
-                          : rec.priority?.toLowerCase() === "medium"
+                          : rec?.priority?.toLowerCase() === "medium"
                           ? "secondary"
-                          : rec.priority?.toLowerCase() === "high"
+                          : rec?.priority?.toLowerCase() === "high"
                           ? "destructive"
                           : "outline"
                       }
                       className="text-xs rounded-full px-3 ml-1"
                     >
-                      {capitalizeFirstLetter(rec.priority)}
+                      {capitalizeFirstLetter(rec?.priority)}
                     </RiskBadge>
-                    <div className="flex gap-1">
-                      {/* <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => handleRecommendationClick(rec)}
-                          className="h-6 w-6 p-0"
-                        >
-                          <ChevronLeft className="h-3 w-3" />
-                        </Button> */}
-                    </div>
                   </div>
                   <p className="text-sm text-[--Neutral400]">
                     {rec.description}
                   </p>
-                  <div className="flex gap-2 mt-2">
-                    {/* <Badge
-                                    variant="secondary"
-                                    className="text-xs"
-                                  >
-                                    {rec.timeline}
-                                  </Badge> */}
-                  </div>
                   <Select
-                    defaultValue="toAddress"
+                    value={rec?.status?.toLowerCase() || "planned"}
                     onValueChange={(value) =>
                       changeRecommendationStatus(
                         "shortTermInitiatives",
                         index,
-                        value
+                        value,
+                        rec?.recommendationId
                       )
                     }
                   >
@@ -280,10 +301,9 @@ const CExRecommendations = ({
                     </SelectTrigger>
                     <SelectContent className="bg-[--Neutral900] text-[--Neutral400] rounded-2xl border-Gray600">
                       <SelectGroup>
-                        {/* <SelectLabel >Status</SelectLabel> */}
-                        <SelectItem value="toAddress">To address</SelectItem>
                         <SelectItem value="planned">Planned</SelectItem>
-                        <SelectItem value="resolved">Resolved</SelectItem>
+                        <SelectItem value="started">Started</SelectItem>
+                        <SelectItem value="completed">Completed</SelectItem>
                       </SelectGroup>
                     </SelectContent>
                   </Select>
@@ -316,64 +336,45 @@ const CExRecommendations = ({
                 <div
                   key={index}
                   className={`p-6  border rounded-lg ${
-                    rec.priority.toLowerCase() === "critical"
+                    rec?.priority.toLowerCase() === "critical"
                       ? "border-[--Error600] bg-[#BB2C210D]"
-                      : rec.priority.toLowerCase() === "high"
+                      : rec?.priority.toLowerCase() === "high"
                       ? "border-[--Error600] bg-[#97BBF80D]"
-                      : rec.priority.toLowerCase() === "medium"
+                      : rec?.priority.toLowerCase() === "medium"
                       ? "border-[--Blue800] bg-[#97BBF80D]"
                       : "border-gray-500/40 bg-gray-700/10"
                   }`}
                 >
-                  {" "}
                   <div className="flex items-start justify-between mb-2">
                     <h5 className="font-medium text-lg leading-6">
-                      {/* {rec.completed === "resolved" ? (
-                        <span className="text-green-500">✓</span>
-                      ) : (
-                        <span className="text-red-500"> </span>
-                      )} */}
-                      {rec.title}
+                      {rec.name}
                     </h5>
                     <RiskBadge
                       variant={
-                        rec.priority?.toLowerCase() === "critical"
+                        rec?.priority?.toLowerCase() === "critical"
                           ? "destructive"
-                          : rec.priority?.toLowerCase() === "medium"
+                          : rec?.priority?.toLowerCase() === "medium"
                           ? "secondary"
-                          : rec.priority?.toLowerCase() === "high"
+                          : rec?.priority?.toLowerCase() === "high"
                           ? "destructive"
                           : "outline"
                       }
                       className="text-xs rounded-full px-3 ml-1"
                     >
-                      {capitalizeFirstLetter(rec.priority)}
+                      {capitalizeFirstLetter(rec?.priority)}
                     </RiskBadge>
-
-                    <div className="flex gap-1">
-                      {/* <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => handleRecommendationClick(rec)}
-                          className="h-6 w-6 p-0"
-                        >
-                          <ChevronLeft className="h-3 w-3" />
-                        </Button> */}
-                      {/* <Badge variant="outline" className="text-xs">
-                                    {rec.timeline}
-                                  </Badge> */}
-                    </div>
                   </div>
                   <p className="text-sm text-[--Neutral400]">
-                    {rec.description}
+                    {rec?.description}
                   </p>
                   <Select
-                    defaultValue="toAddress"
+                    value={rec?.status?.toLowerCase() || "planned"}
                     onValueChange={(value) =>
                       changeRecommendationStatus(
                         "strategicInitiatives",
                         index,
-                        value
+                        value,
+                        rec?.recommendationId
                       )
                     }
                   >
@@ -382,10 +383,9 @@ const CExRecommendations = ({
                     </SelectTrigger>
                     <SelectContent className="bg-[--Neutral900] text-[--Neutral400] rounded-2xl border-Gray600">
                       <SelectGroup>
-                        {/* <SelectLabel >Status</SelectLabel> */}
-                        <SelectItem value="toAddress">To address</SelectItem>
                         <SelectItem value="planned">Planned</SelectItem>
-                        <SelectItem value="resolved">Resolved</SelectItem>
+                        <SelectItem value="started">Started</SelectItem>
+                        <SelectItem value="completed">Completed</SelectItem>
                       </SelectGroup>
                     </SelectContent>
                   </Select>

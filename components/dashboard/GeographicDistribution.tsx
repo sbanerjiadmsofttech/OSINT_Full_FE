@@ -62,7 +62,10 @@ const GeographicDistribution = ({
               className="w-full bg-[#FFFFFF08] py-[10px] px-[20px] rounded-xl border border-[#FFFFFF1A]"
               defaultValue=""
             >
-              <AccordionItem value="item-1" className="border-b-0">
+              <AccordionItem
+                value="item-1"
+                className="border-b-0 items-baseline"
+              >
                 <AccordionTrigger className="p-0 m-0 no-underline hover:no-underline focus:no-underline">
                   <div className="flex flex-col gap-4 w-full">
                     <div className="flex items-center justify-between text-sm">
