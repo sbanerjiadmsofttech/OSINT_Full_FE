@@ -310,7 +310,10 @@ const CredentialExposure = () => {
             <p className="text-[16px] font-normal text-[#A8A8A8] mt-2">
               Detailed view of exposed accounts
             </p>
-            <Table className="w-full custom-table mt-5 max-h-[400px] overflow-y-auto">
+            <Table
+              className="w-full custom-table"
+              containerClassName="max-h-[400px] overflow-y-auto mt-3"
+            >
               {/* <TableCaption>A list of your recent scans.</TableCaption> */}
               <TableHeader>
                 <TableRow>
@@ -324,7 +327,7 @@ const CredentialExposure = () => {
                   </TableHead>
                 </TableRow>
               </TableHeader>
-              <TableBody>
+              <TableBody className="max-h-[400px] overflow-y-auto">
                 {dashboard?.detailedAccounts?.exposedAccounts?.data?.map(
                   (account: any, index: number) => (
                     <TableRow>
@@ -337,7 +340,7 @@ const CredentialExposure = () => {
                         {account["Breachdate"] || "Unknown"}
                       </TableCell>
                       <TableCell>{account["Address"] || "Unknown"}</TableCell>
-                      <TableCell>
+                      <TableCell className="text-right">
                         {account["Criticality"] || "Unknown"}
                       </TableCell>
                     </TableRow>
@@ -355,7 +358,10 @@ const CredentialExposure = () => {
             <p className="text-[16px] font-normal text-[#A8A8A8] mt-2">
               Click on a source to view detailed account information
             </p>
-            <Table className="w-full custom-table mt-5">
+            <Table
+              className="w-full custom-table"
+              containerClassName="max-h-[400px] overflow-y-auto mt-3"
+            >
               <TableHeader>
                 <TableRow>
                   <TableHead className="w-[200px]">Source</TableHead>
@@ -366,7 +372,7 @@ const CredentialExposure = () => {
                   </TableHead>
                 </TableRow>
               </TableHeader>
-              <TableBody>
+              <TableBody className="">
                 {dashboard?.breachSourcesAnalysis?.breachSourcesAnalysis?.data?.map(
                   (source: any, index: number) => (
                     <TableRow>
@@ -389,6 +395,32 @@ const CredentialExposure = () => {
             </Table>
           </div>
           {/* Breach Sources Analysis Section end */}
+
+          {/* Geographic Distribution Section start */}
+          <div className="mt-10"></div>
+          <GeographicDistribution
+            geographicData={dashboard?.geographicDistribution?.data || []}
+          />
+          {/* Mitre Att&ck Section start */}
+          <div className="mt-10"></div>
+          <MittreAttack
+            mitreAttackData={
+              dashboard?.mitreAttack || {
+                initialAccess: [],
+                credentialAccess: [],
+                collection: [],
+              }
+            }
+          />
+          {/* Mitre Att&ck Section end */}
+          {/* Recommendations Section start */}
+          <div className="mt-10"></div>
+          <CExRecommendations
+            recommendations={dashboardData?.data?.reccomendations}
+            handleRecommendationClick={() => {}}
+          />
+          {/* Recommendations Section end */}
+
           <Sheet open={sidebarOpen} onOpenChange={setSidebarOpen}>
             <SheetContent className="w-[400px] sm:w-[540px] overflow-y-auto custom-sheet">
               <SheetHeader>
@@ -877,22 +909,6 @@ const CredentialExposure = () => {
               )}
             </DrawerContent>
           </Drawer>
-          {/* Geographic Distribution Section start */}
-          <div className="mt-10"></div>
-          <GeographicDistribution
-            geographicData={dashboardData.data.geographicDistribution?.data}
-          />
-          {/* Mitre Att&ck Section start */}
-          <div className="mt-10"></div>
-          <MittreAttack mitreAttackData={dashboardData.data.mitreAttack} />
-          {/* Mitre Att&ck Section end */}
-          {/* Recommendations Section start */}
-          <div className="mt-10"></div>
-          <CExRecommendations
-            recommendations={dashboardData?.data?.reccomendations}
-            handleRecommendationClick={() => {}}
-          />
-          {/* Recommendations Section end */}
         </>
       )}
     </div>

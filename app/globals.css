@@ -626,18 +626,26 @@ body {
 }
 .custom-table {
   /* border: 1px solid #6b6b6b88; */
-  overflow: hidden;
   border-radius: 10px;
+  position: relative;
+  border-collapse: separate;
+  width: 100%;
   /* box-shadow: 0 0 5px 0 rgba(255, 255, 255, 0.459); */
 }
 .custom-table thead {
-  background-color: transparent;
+  background-color: rgb(26, 26, 27);
   color: #ffffff;
+  position: sticky;
+  /* display: block; */
+  top: 0px;
+  z-index: 1;
+  width: 100%;
 }
 .custom-table thead tr {
   background-color: #0000001f;
   color: #ffffff;
   border: none;
+  width: 100%;
 
   /* border-bottom: 1px solid #424242; */
 }
@@ -653,6 +661,10 @@ body {
 }
 .custom-table tbody {
   background-color: transparent;
+  /* display: block; */
+  /* position: relative; */
+  /* top: 0px; */
+  width: 100%;
 }
 .custom-table tbody tr {
   /* background-color: transparent; */
@@ -660,6 +672,7 @@ body {
   border: none !important;
   background-color: #0000001f;
   transition: all 0.2s ease;
+  width: 100%;
 }
 .custom-table tbody tr td {
   padding: 10px 15px;

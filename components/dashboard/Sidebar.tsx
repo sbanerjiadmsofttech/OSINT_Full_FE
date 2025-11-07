@@ -39,19 +39,23 @@ const Sidebar = () => {
       <div className="content">
         <div className="header">
           {sidebarExpanded ? (
-            <Image
-              src={"/icon/logo-dark.svg"}
-              alt="logo"
-              width={130}
-              height={60}
-            />
+            <Link href="/search">
+              <Image
+                src={"/icon/logo-dark.svg"}
+                alt="logo"
+                width={130}
+                height={60}
+              />
+            </Link>
           ) : (
-            <Image
-              src={"/icon/logo-dark-small.svg"}
-              alt="logo"
-              width={46}
-              height={46}
-            />
+            <Link href="/search">
+              <Image
+                src={"/icon/logo-dark-small.svg"}
+                alt="logo"
+                width={46}
+                height={46}
+              />
+            </Link>
           )}
 
           <button className="toggle-sidebar" onClick={toggleSidebar}>

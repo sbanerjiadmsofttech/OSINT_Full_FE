@@ -10,7 +10,15 @@ import { Badge } from "../ui/badge";
 import { capitalizeFirstLetter } from "@/lib/utils";
 import { RiskBadge } from "../customComponents/riskbadges";
 
-const MittreAttack = ({ mitreAttackData }: { mitreAttackData: any }) => {
+const MittreAttack = ({
+  mitreAttackData,
+}: {
+  mitreAttackData: {
+    initialAccess: any[];
+    credentialAccess: any[];
+    collection: any[];
+  };
+}) => {
   return (
     <Card>
       <CardHeader className="bg-transparent">

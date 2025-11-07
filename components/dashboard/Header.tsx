@@ -15,13 +15,13 @@ const Header = () => {
   };
   return (
     <header className="header flex justify-between items-center">
-      <button
+      {/* <button
         className="text-base text-white border border-[#ffffff23] rounded-lg p-2 px-3 ml-24 flex items-center"
         onClick={() => router.push("/search")}
       >
         <TbHomeSearch className="w-4 h-4 mr-2" />
         Home
-      </button>
+      </button> */}
       <div className="flex items-center gap-4 px-5">
         <button>Dark Mode</button>
         <button className="text-xl text-[#A3A3A3] rounded-full p-2 border border-[#424242] bg-[#1D1F20]">

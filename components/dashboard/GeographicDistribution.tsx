@@ -54,8 +54,8 @@ const GeographicDistribution = ({
         {/* Map Visualization */}
 
         {/* Country List */}
-        <div className="space-y-3">
-          {geographicData.slice(0, 8).map((country, index) => (
+        <div className="space-y-3 max-h-[600px] overflow-y-auto pr-2">
+          {geographicData.map((country, index) => (
             <Accordion
               type="single"
               collapsible
@@ -97,12 +97,15 @@ const GeographicDistribution = ({
                             ? "destructive"
                             : "outline"
                         }
-                        className="text-xs rounded-full px-3"
+                        className="text-xs rounded-full px-3 mr-3"
                       >
                         {capitalizeFirstLetter(country.riskLevel)}
                       </RiskBadge>
                     </div>
                     <Progress
+                      gradient={
+                        "linear-gradient(to right, #FFFFFF, #B2AEAE,#898383)"
+                      }
                       value={
                         (country.accounts.length /
                           geographicData[0].accounts.length) *
@@ -113,7 +116,10 @@ const GeographicDistribution = ({
                   </div>
                 </AccordionTrigger>
                 <AccordionContent className="flex flex-col gap-4 text-balance">
-                  <Table>
+                  <Table
+                    className="w-full custom-table"
+                    containerClassName="max-h-[200px] overflow-y-auto"
+                  >
                     <TableHeader>
                       <TableRow className="border-[#FFFFFF1A]">
                         <TableHead>Email</TableHead>
