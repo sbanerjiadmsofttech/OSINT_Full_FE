@@ -81,10 +81,10 @@ const CredentialExposure = () => {
 
   console.log(dashboard);
   useEffect(() => {
-    if (dashboard) {
-      setLoading(false);
-    }
-  }, [dashboard]);
+    // if (dashboard) {
+    setLoading(false);
+    // }
+  }, []);
 
   return (
     <div className="content">
