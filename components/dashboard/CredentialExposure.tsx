@@ -151,14 +151,14 @@ const CredentialExposure = () => {
           {/* Sections start */}
           {/* Overview Section start */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-10">
-            <div className="p-[24px] bg-[#191919] rounded-[24px]">
+            <div className="p-[24px] bg-[#19191954] rounded-[24px] border border-[#474747a6]">
               <h2 className="text-[24px] font-semibold text-[#fff]">
                 Breach Sources by Criticality
               </h2>
               <p className="text-[16px] font-normal text-[#A8A8A8] mt-2">
                 Sources sorted by recency and impact
               </p>
-              <div className="max-h-[400px] overflow-y-auto pr-3">
+              <div className="max-h-[300px] overflow-y-auto pr-3">
                 {dashboard?.overview?.breachSourcesByCriticality?.data?.map(
                   (source: any) => (
                     <div className="w-full flex flex-col gap-2 mt-4 ">
@@ -196,21 +196,21 @@ const CredentialExposure = () => {
                         color="#fff"
                         gradient="linear-gradient(to right, #FFFFFF, #B2AEAE,#898383)"
                         value={source["Count"] || 0}
-                        className="h-[8px] w-full bg-[#3172e41a]"
+                        className="h-[8px] w-full bg-[#5c65754b]"
                       />
                     </div>
                   )
                 )}
               </div>
             </div>
-            <div className="p-[24px] bg-[#191919] rounded-[24px]">
+            <div className="p-[24px] bg-[#19191954] rounded-[24px] border border-[#474747a6]">
               <h2 className="text-[24px] font-semibold text-[#fff]">
                 Password Security Analysis
               </h2>
               <p className="text-[16px] font-normal text-[#A8A8A8] mt-2">
                 Analyzing credentials for potential vulnerabilities
               </p>
-              <div className="grid grid-cols-3 gap-4 mt-5">
+              <div className="grid grid-cols-3 gap-4 mt-20">
                 <div className="flex flex-col gap-1 items-center justify-center">
                   <div className="rounded-full bg-[#FF00001A] border border-[#ff6363] w-[60px] h-[60px] flex items-center justify-center">
                     {dashboard?.overview?.passwordSecurityAnalysis
@@ -263,21 +263,22 @@ const CredentialExposure = () => {
             <p className="text-[16px] font-normal text-[#A8A8A8] mt-2">
               Attention required to address these critical issues
             </p>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
-              {/* {dashboard?.criticalFindings?.attentionRequired?.map(
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-5">
+              {dashboard?.overview?.criticalFindings?.attentionRequired?.map(
                 (item: any, index: number) => (
-                  <span
-                    className="text-[#fff] text-[16px] font-normal"
-                    key={index}
-                  >
-                    {item}
-                  </span>
+                  <div className="flex flex-col  items-center justify-center p-[24px] bg-[#14171bc0] border border-[#2145bba6] rounded-[24px]">
+                    <p className="text-[#fff] text-[46px] font-bold mb-2">
+                      {item.value || 0}
+                    </p>
+                    <p className="text-[#fff] text-[16px] font-semibold mb-2 text-center">
+                      {item.title}
+                    </p>
+                    <p className="text-[#A8A8A8] text-[14px] font-normal text-center">
+                      {item.description}
+                    </p>
+                  </div>
                 )
-              )} */}
-              <span> 0 critical risk exposures (email+password &lt;1yr)</span>
-              <span> 0 high risk exposures (email+password &lt;1yr)</span>
-              <span> 0 exposures in the last 12 months</span>
-              <span> 0 accounts with exposed passwords</span>
+              )}
             </div>
           </div>
           <div className="p-[24px]">
@@ -290,7 +291,7 @@ const CredentialExposure = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
               {dashboard?.overview?.criticalFindings?.riskIndicators?.map(
                 (indicator: any, index: number) => (
-                  <div className="p-[24px] bg-[#191919] border border-[#BB2C21] rounded-[24px]">
+                  <div className="p-[24px] bg-[#191919] border border-[#bb732194] rounded-[24px]">
                     <p className="text-[#fff] text-[16px] font-semibold mb-2">
                       {indicator?.title || "Unknown"}
                     </p>
@@ -395,6 +396,25 @@ const CredentialExposure = () => {
             </Table>
           </div>
           {/* Breach Sources Analysis Section end */}
+
+          {/* Overview Section end */}
+          {/* Detailed Accounts Section start */}
+          {/* Detailed Accounts Section end */}
+          {/* Breach Sources Section start */}
+          {/* Breach Sources Section end */}
+          {/* Geographic Distribution Section start */}
+          <div className="mt-10"></div>
+          <GeographicDistribution
+            geographicData={dashboard?.geographicDistribution?.data || []}
+          />
+          {/* Mitre Att&ck Section start */}
+          <div className="mt-10"></div>
+          <MittreAttack mitreAttackData={dashboard.mitreAttack} />
+          {/* Mitre Att&ck Section end */}
+          {/* Recommendations Section start */}
+          <div className="mt-10"></div>
+          <CExRecommendations />
+          {/* Recommendations Section end */}
 
           <Sheet open={sidebarOpen} onOpenChange={setSidebarOpen}>
             <SheetContent className="w-[400px] sm:w-[540px] overflow-y-auto custom-sheet">
@@ -884,28 +904,6 @@ const CredentialExposure = () => {
               )}
             </DrawerContent>
           </Drawer>
-          {/* Overview Section end */}
-          {/* Detailed Accounts Section start */}
-          {/* Detailed Accounts Section end */}
-          {/* Breach Sources Section start */}
-          {/* Breach Sources Section end */}
-          {/* Geographic Distribution Section start */}
-          <div className="mt-10"></div>
-          <GeographicDistribution
-            geographicData={dashboard?.geographicDistribution?.data || []}
-          />
-          {/* Mitre Att&ck Section start */}
-          <div className="mt-10"></div>
-          <MittreAttack mitreAttackData={dashboard.mitreAttack} />
-          {/* Mitre Att&ck Section end */}
-          {/* Recommendations Section start */}
-          <div className="mt-10"></div>
-          <CExRecommendations />
-          {/* Geographic Distribution Section end */}
-          {/* Mitre Att&ck Section start */}
-          {/* Mitre Att&ck Section end */}
-          {/* Recommendations Section start */}
-          {/* Recommendations Section end */}
         </>
       )}
     </div>
