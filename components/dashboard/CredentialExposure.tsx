@@ -396,28 +396,6 @@ const CredentialExposure = () => {
           </div>
           {/* Breach Sources Analysis Section end */}
 
-          {/* Geographic Distribution Section start */}
-          <div className="mt-10"></div>
-          <GeographicDistribution
-            geographicData={dashboard?.geographicDistribution?.data || []}
-          />
-          {/* Mitre Att&ck Section start */}
-          <div className="mt-10"></div>
-          <MittreAttack
-            mitreAttackData={
-              dashboard?.mitreAttack || {
-                initialAccess: [],
-                credentialAccess: [],
-                collection: [],
-              }
-            }
-          />
-          {/* Mitre Att&ck Section end */}
-          {/* Recommendations Section start */}
-          <div className="mt-10"></div>
-          <CExRecommendations />
-          {/* Recommendations Section end */}
-
           <Sheet open={sidebarOpen} onOpenChange={setSidebarOpen}>
             <SheetContent className="w-[400px] sm:w-[540px] overflow-y-auto custom-sheet">
               <SheetHeader>
@@ -914,11 +892,11 @@ const CredentialExposure = () => {
           {/* Geographic Distribution Section start */}
           <div className="mt-10"></div>
           <GeographicDistribution
-            geographicData={dashboardData.data.geographicDistribution?.data}
+            geographicData={dashboard?.geographicDistribution?.data || []}
           />
           {/* Mitre Att&ck Section start */}
           <div className="mt-10"></div>
-          <MittreAttack mitreAttackData={dashboardData.data.mitreAttack} />
+          <MittreAttack mitreAttackData={dashboard.mitreAttack} />
           {/* Mitre Att&ck Section end */}
           {/* Recommendations Section start */}
           <div className="mt-10"></div>
