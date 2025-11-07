@@ -1,8 +1,9 @@
-"use client";
-import Image from "next/image";
 import React from "react";
 import "./dashboard-styles.css";
-import Sidebar from "@/components/dashbaord/Sidebar";
+import Sidebar from "@/components/dashboard/Sidebar";
+
+import Header from "@/components/dashboard/Header";
+import DashboardProvider from "@/components/dashboard/DashboardProvider";
 
 export default function DashboardLayout({
   children,
@@ -13,10 +14,8 @@ export default function DashboardLayout({
     <div className="dashboard">
       <Sidebar />
       <main className="main">
-        <header className="header">
-          <h1>Dashboard</h1>
-        </header>
-        {children}
+        <Header />
+        <DashboardProvider>{children}</DashboardProvider>
       </main>
     </div>
   );

@@ -1,0 +1,135 @@
+"use client";
+import { useSearchParams } from "next/navigation";
+import React, {
+  createContext,
+  useContext,
+  useState,
+  ReactNode,
+  Suspense,
+  useEffect,
+} from "react";
+
+type UsecaseKey = "credential_exposure" | "spoofed_domains" | "infrastructure";
+
+type DataObject = {
+  [key in UsecaseKey]: any; // You can replace 'any' with a more specific type if known
+};
+
+type DashboardContextType = {
+  sessionId: string | null;
+  data: DataObject;
+  updateData: (usecase: UsecaseKey, newData: any) => void;
+};
+
+const defaultData: DataObject = {
+  credential_exposure: null,
+  spoofed_domains: null,
+  infrastructure: null,
+};
+
+const DashboardContext = createContext<DashboardContextType>({
+  sessionId: null,
+  data: defaultData,
+  updateData: () => {},
+});
+
+export const useDashboard = () => useContext(DashboardContext);
+
+type DashboardProviderProps = {
+  children: ReactNode;
+};
+
+const DashboardProvider: React.FC<DashboardProviderProps> = ({ children }) => {
+  const [data, setData] = useState<DataObject>(defaultData);
+  const searchParams = useSearchParams();
+  const sessionId = searchParams.get("sessionId") || "";
+  const inputType = searchParams.get("inputType") || "";
+  const searchQuery = searchParams.get("searchQuery") || "";
+  const useCases = searchParams.get("useCases") || "";
+
+  const updateData = (usecase: UsecaseKey, newData: any) => {
+    setData((prevData) => ({
+      ...prevData,
+      [usecase]: {
+        ...prevData[usecase],
+        ...newData,
+      },
+    }));
+  };
+
+  const getDashboardData = async (usecaseId: string) => {
+    try {
+      const response = await fetch(`/api/fetchDashboard`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          sessionId: sessionId,
+          useCase: usecaseId,
+        }),
+      });
+      const data = await response.json();
+      if (response.ok) {
+        return data;
+      } else {
+        throw new Error(
+          data?.error ||
+            "Failed to fetch dashboard data for usecase: " + usecaseId
+        );
+      }
+    } catch (error) {
+      console.error(
+        error,
+        "Error fetching dashboard data for usecase: ",
+        usecaseId
+      );
+      return null;
+    }
+  };
+
+  const getCredentialExposureData = async () => {
+    const data = await getDashboardData("credential_exposure");
+    if (data) {
+      updateData("credential_exposure", data?.data);
+    }
+  };
+  const getSpoofedDomainsData = async () => {
+    const data = await getDashboardData("spoofed_domains");
+    if (data) {
+      //   updateData("spoofed_domains", data);
+    }
+  };
+  const getInfrastructureData = async () => {
+    const data = await getDashboardData("infrastructure");
+    if (data) {
+      //   updateData("infrastructure", data);
+    }
+  };
+  useEffect(() => {
+    if (useCases.includes("credential_exposure")) {
+      getCredentialExposureData();
+    }
+    if (useCases.includes("spoofed_domains")) {
+      getSpoofedDomainsData();
+    }
+    if (useCases.includes("infrastructure")) {
+      getInfrastructureData();
+    }
+  }, [useCases, sessionId]);
+  return (
+    <DashboardContext.Provider value={{ sessionId, data, updateData }}>
+      {children}
+    </DashboardContext.Provider>
+  );
+};
+
+const Page = ({ children }: { children: React.ReactNode }) => {
+  return (
+    <Suspense fallback={<div>Dashboard Loading...</div>}>
+      <DashboardProvider children={children} />
+    </Suspense>
+  );
+};
+
+export default Page;

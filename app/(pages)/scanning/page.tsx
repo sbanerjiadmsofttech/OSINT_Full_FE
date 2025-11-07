@@ -17,6 +17,8 @@ import { useRouter, useSearchParams } from "next/navigation";
 //   StepperTrigger,
 // } from "@/components/ui/stepper";
 import { TextShimmer } from "@/components/ui/text-shimmer";
+import Image from "next/image";
+import Link from "next/link";
 
 const icons = [
   "ai",
@@ -125,7 +127,15 @@ const ScanningPage = () => {
     <div className="scanning-page">
       <main className="main relative">
         <header className="header flex justify-between items-center">
-          <h1></h1>
+          <Link href="/search">
+            <Image
+              src="/icon/logo-dark.svg"
+              alt="logo"
+              width={100}
+              height={100}
+              className="w-[130px] ml-20"
+            />
+          </Link>
           <div className="flex items-center gap-4 px-5">
             <button>Dark Mode</button>
             <button className="text-xl text-[#A3A3A3] rounded-full p-2 border border-[#424242] bg-[#1D1F20]">
@@ -154,6 +164,12 @@ const ScanningPage = () => {
           <div className="w-full py-5 flex flex-col items-center">
             {/* <CircleAnimationsGrid className="w-[300px] h-[300px] mx-auto" /> */}
             <IconCloud images={images} width={300} height={300} />
+            <h1 className="text-2xl font-semibold text-white">
+              Scanning in Progress...
+            </h1>
+            <p className="text-sm text-gray-300 my-2 mb-4">
+              Please wait while we collectdata. This may take a few minutes.
+            </p>
             <div className="scanning-steps">
               {scanProgress?.steps?.map((step: any, stepIndex: number) => (
                 <div className="step" key={stepIndex}>

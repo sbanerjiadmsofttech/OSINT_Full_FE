@@ -1,13 +1,46 @@
 "use client";
-import React from "react";
+import React, { Suspense, useEffect } from "react";
 
 import { useSession } from "next-auth/react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
+import CredentialExposure from "@/components/dashboard/CredentialExposure";
+import SpoofedDomains from "@/components/dashboard/SpoofedDomains";
+import InfrastructureMapping from "@/components/dashboard/InfrastructureMapping";
+// import History from "@/components/dashboard/History";
 
 const Dashboard = () => {
   const { data: session } = useSession();
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const activePage = searchParams.get("activePage") || "";
 
-  return <div>test</div>;
+  const setActivePage = (page: string) => {
+    const params = new URLSearchParams(Array.from(searchParams.entries()));
+    params.set("activePage", page);
+    router.push(`/dashboard?${params.toString()}`);
+  };
+
+  useEffect(() => {
+    if (!activePage) {
+      setActivePage("credential_exposure");
+    }
+  }, [activePage]);
+
+  return (
+    <>
+      {activePage === "credential_exposure" && <CredentialExposure />}
+      {activePage === "spoofed_domains" && <SpoofedDomains />}
+      {activePage === "infrastructure" && <InfrastructureMapping />}
+      {/* {activePage === "search-history" && <History />} */}
+    </>
+  );
 };
 
+// const Page = () => {
+//   return (
+//     <Suspense fallback={<div>Dashboard Loading...</div>}>
+//       <Dashboard />
+//     </Suspense>
+//   );
+// };
 export default Dashboard;

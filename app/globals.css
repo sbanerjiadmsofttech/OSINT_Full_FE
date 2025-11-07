@@ -5,6 +5,7 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  ---card-background: #131313;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -431,14 +432,14 @@ body {
 }
 
 .search-page .main .content .search-card-bg {
-  background-color: #ffffff0d;
-  border: 1px solid #ffffff0d;
+  /* background-color: #ffffff0d; */
+  /* border: 1px solid #ffffff0d; */
 }
 .search-page .banner-card {
-  background-color: #ffffff0d;
+  /* background-color: #ffffff0d;
   border: 1px solid #ffffff1a;
   border-radius: 32px;
-  padding: 40px;
+  padding: 40px; */
 }
 
 /* .search-page .banner-card h1 {
@@ -458,12 +459,15 @@ body {
 } */
 
 .search-page .main .content .main-heading {
-  font-size: 56px;
-  font-weight: 600;
-  color: white;
+  font-size: 55px;
+  font-weight: 700;
+  color: transparent;
+  background-image: linear-gradient(to top right, #ffffff, #77a9ff);
+  background-clip: text;
+  -webkit-background-clip: text;
   text-align: center;
   line-height: 1.2;
-  max-width: 800px;
+  max-width: 900px;
   margin: 0 auto;
 }
 
@@ -622,18 +626,26 @@ body {
 }
 .custom-table {
   /* border: 1px solid #6b6b6b88; */
-  overflow: hidden;
   border-radius: 10px;
+  position: relative;
+  border-collapse: separate;
+  width: 100%;
   /* box-shadow: 0 0 5px 0 rgba(255, 255, 255, 0.459); */
 }
 .custom-table thead {
-  background-color: transparent;
+  background-color: rgb(26, 26, 27);
   color: #ffffff;
+  position: sticky;
+  /* display: block; */
+  top: 0px;
+  z-index: 1;
+  width: 100%;
 }
 .custom-table thead tr {
   background-color: #0000001f;
   color: #ffffff;
   border: none;
+  width: 100%;
 
   /* border-bottom: 1px solid #424242; */
 }
@@ -649,6 +661,10 @@ body {
 }
 .custom-table tbody {
   background-color: transparent;
+  /* display: block; */
+  /* position: relative; */
+  /* top: 0px; */
+  width: 100%;
 }
 .custom-table tbody tr {
   /* background-color: transparent; */
@@ -656,6 +672,7 @@ body {
   border: none !important;
   background-color: #0000001f;
   transition: all 0.2s ease;
+  width: 100%;
 }
 .custom-table tbody tr td {
   padding: 10px 15px;
@@ -761,7 +778,7 @@ body {
     --background: 0 0% 100%;
     --foreground: 0 0% 3.9%;
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 3.9%;
+    --card-foreground: #f7f7f7;
     --popover: 0 0% 100%;
     --popover-foreground: 0 0% 3.9%;
     --primary: 0 0% 9%;
@@ -791,10 +808,19 @@ body {
     --PrimaryBlue800: #536788;
 
     --Gray50: #f7f7f7;
+    --Gray400: #737373;
     --Gray600: #424242;
     --Gray700: #292929;
 
     --Neutral900: #191919;
+    --Neutral600: #666666;
+    --Neutral400: #a8a8a8;
+    --Neutral300: #e5e5e5;
+
+    --Error600: #bb2c21;
+
+    --Blue800: #536788;
+    --Blue500: #97bbf8;
   }
   .dark {
     --background: 0 0% 3.9%;
