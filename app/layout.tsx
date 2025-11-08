@@ -3,7 +3,8 @@
 import "./globals.css";
 import Providers from "../components/providers";
 import { Montserrat, Plus_Jakarta_Sans, Poppins } from "next/font/google";
-import { Toaster } from "@/components/ui/sonner";
+// import { Toaster } from "@/components/ui/sonner";
+import toast, { Toaster } from "react-hot-toast";
 // import { TooltipProvider } from "@/components/ui/tooltip";
 
 // const geistSans = localFont({
@@ -67,13 +68,14 @@ export default function RootLayout({
         className={`${poppins.className} ${montserrat.className} ${plusJakartaSans.className} antialiased`}
       >
         <Providers>{children}</Providers>
-        <Toaster
+        {/* <Toaster
           toastOptions={{
             className: "bg-red-500 text-white border border-neutral-700",
             descriptionClassName: "text-sm text-neutral-400",
             duration: 4000,
-          }}
-        />
+          }} 
+        />*/}
+        <Toaster />
       </body>
     </html>
   );

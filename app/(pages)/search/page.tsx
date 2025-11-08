@@ -32,8 +32,14 @@ import {
 } from "@/components/ui/select";
 import { FiGlobe } from "react-icons/fi";
 import { Checkbox } from "@/components/ui/checkbox";
-import { toast } from "sonner";
+// import { toast } from "sonner";
 import { useRouter } from "next/navigation";
+import { showToast } from "@/components/customComponents/toast";
+import {
+  IoCheckmarkCircleOutline,
+  IoCloseCircleOutline,
+  IoGlobeOutline,
+} from "react-icons/io5";
 
 // const uniqueCategories = [
 //   {
@@ -295,8 +301,9 @@ const SearchPage = () => {
   const startSearch = async () => {
     try {
       if (!validateSearchQuery()) {
-        toast.error("Invalid search query", {
-          description: "Please enter a valid domain, username, or email",
+        showToast("Invalid search query", {
+          type: "error",
+          icon: <IoCloseCircleOutline className="text-2xl text-red-500" />,
         });
         return;
       }
@@ -312,22 +319,31 @@ const SearchPage = () => {
       });
       const data = await response.json();
       if (response.ok) {
-        console.log(data.sessionMapperId);
+        showToast("Search started successfully", {
+          type: "success",
+          icon: (
+            <IoCheckmarkCircleOutline className="text-2xl text-green-500" />
+          ),
+        });
         router.push(
           `/scanning?searchQuery=${searchQuery}&inputType=${inputType}&useCases=${selectedUsecases.join(
             ","
           )}&sessionId=${data.sessionMapperId}`
         );
       } else {
-        console.error(data.error);
-        // router.push(
-        //   `/scanning?searchQuery=${searchQuery}&inputType=${inputType}&useCases=${selectedUsecases.join(
-        //     ","
-        //   )}`
-        // );
+        showToast("Search failed", {
+          type: "error",
+          icon: <IoCloseCircleOutline className="text-2xl text-red-500" />,
+        });
       }
     } catch (error) {
-      console.error(error);
+      showToast(
+        error instanceof Error ? error.message : "Error starting search",
+        {
+          type: "error",
+          icon: <IoCloseCircleOutline className="text-2xl text-red-500" />,
+        }
+      );
     }
   };
 

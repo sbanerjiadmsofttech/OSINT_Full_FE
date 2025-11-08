@@ -5,47 +5,20 @@ import Link from "next/link";
 import React, { useState } from "react";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
-import { toast } from "sonner";
+import { showToast } from "@/components/customComponents/toast";
+import {
+  IoCheckmarkCircleOutline,
+  IoCloseCircleOutline,
+} from "react-icons/io5";
 
 export default function SignIn() {
   // const { data: session, status } = useSession();
   const [emailId, setEmailId] = useState("");
   const [password, setPassword] = useState("");
   const router = useRouter();
-  // console.log("session", session);
   // const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
-
-  // const showToast = (
-  //   title: string,
-  //   description: string,
-  //   type: string,
-  //   action?: () => void
-  // ) => {
-  //   toast(title, {
-  //     description,
-  //     classNames: {
-  //       toast: "bg-green-500 text-white",
-  //       description: "text-white",
-  //       cancelButton: "text-white",
-  //     },
-  //     duration: 4000,
-  //     action: {
-  //       label: "Close",
-  //       onClick: action
-  //         ? () => {
-  //             action();
-  //             toast.dismiss();
-  //           }
-  //         : () => toast.dismiss(),
-  //     },
-  //   });
-  //   toast("Custom Styled!", {
-  //     className:
-  //       "bg-green-50 border border-green-200 text-green-800 font-semibold",
-  //   });
-  // };
 
   const handleGoogleSignIn = async () => {
     setIsLoading(true);
@@ -96,12 +69,16 @@ export default function SignIn() {
 
           if (result?.error) {
             setError(result.error || "Invalid credentials. Please try again.");
-            toast.error("Login failed", {
-              description: result.error,
+            showToast(`Login failed: ${result.error}`, {
+              type: "error",
+              icon: <IoCloseCircleOutline className="text-2xl text-red-500" />,
             });
           } else if (result?.ok) {
-            toast.success("Login successful", {
-              description: "You have successfully logged in.",
+            showToast("Login successful", {
+              type: "success",
+              icon: (
+                <IoCheckmarkCircleOutline className="text-2xl text-green-500" />
+              ),
             });
             router.push("/search");
           }
@@ -111,8 +88,9 @@ export default function SignIn() {
               ? error.message
               : "An error occurred during registration. Please try again.";
           setError(errorMessage);
-          toast.error("Login failed", {
-            description: errorMessage,
+          showToast(`Login failed: ${errorMessage}`, {
+            type: "error",
+            icon: <IoCloseCircleOutline className="text-2xl text-red-500" />,
           });
         }
       }
@@ -122,8 +100,9 @@ export default function SignIn() {
           ? error.message
           : "An error occurred during login. Please try again.";
       setError(errorMessage);
-      toast.error("Login failed", {
-        description: errorMessage,
+      showToast(`Login failed: ${errorMessage}`, {
+        type: "error",
+        icon: <IoCloseCircleOutline className="text-2xl text-red-500" />,
       });
     } finally {
       setIsLoading(false);
