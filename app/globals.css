@@ -633,7 +633,8 @@ body {
   /* box-shadow: 0 0 5px 0 rgba(255, 255, 255, 0.459); */
 }
 .custom-table thead {
-  background-color: rgb(26, 26, 27);
+  background-color: rgba(33, 33, 37, 0.712);
+  backdrop-filter: blur(10px);
   color: #ffffff;
   position: sticky;
   /* display: block; */

@@ -2,11 +2,15 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { FiEye, FiEyeOff } from "react-icons/fi";
-import { toast } from "sonner";
+import { showToast } from "@/components/customComponents/toast";
+import {
+  IoCheckmarkCircleOutline,
+  IoCloseCircleOutline,
+} from "react-icons/io5";
 
 const SignUp = () => {
   const router = useRouter();
@@ -16,24 +20,8 @@ const SignUp = () => {
   const [cnfPassword, setCnfPassword] = useState("");
   const [email, setEmail] = useState("");
   const [passwordToggle, setPasswordToggle] = useState(false);
-  // const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
-
-  const showToast = (
-    title: string,
-    description: string,
-    type: string,
-    action?: () => void
-  ) => {
-    toast(title, {
-      description: description,
-      duration: 4000,
-      action: {
-        label: "Close",
-        onClick: action ? () => toast.dismiss() : () => {},
-      },
-    });
-  };
 
   const validateInputs = () => {
     if (
@@ -65,9 +53,45 @@ const SignUp = () => {
 
   const onSignUp = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-
+    setIsLoading(true);
+    setError("");
     if (validateInputs()) {
       try {
+        // showToast("Signing up...", {
+        //   type: "promise",
+        //   promiseResult: {
+        //     loading: "Signing up...",
+        //     success: "Registration successful",
+        //     error: "Registration failed",
+        //   },
+        //   action: async () => {
+        //     const response = await fetch("/api/signup", {
+        //       method: "POST",
+        //       headers: { "Content-Type": "application/json" },
+        //       body: JSON.stringify({
+        //         name: fullname,
+        //         email: email,
+        //         password: password,
+        //       }),
+        //     });
+        //     if (!response.ok) {
+        //       const errorData = await response.json();
+        //       throw new Error(errorData.message || "Registration failed");
+        //     }
+        //     const userData = await response.json();
+        //     const result = await signIn("credentials", {
+        //       email: email,
+        //       password: password,
+        //       redirect: false,
+        //     });
+        //     if (result?.error) {
+        //       throw new Error(result.error || "Login failed");
+        //     }
+        //     router.push("/search");
+        //     return userData;
+        //   },
+        // });
+
         const response = await fetch("/api/signup", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -77,69 +101,83 @@ const SignUp = () => {
             password: password,
           }),
         });
-
         if (!response.ok) {
           const errorData = await response.json();
           throw new Error(errorData.message || "Registration failed");
         }
-
         const userData = await response.json();
-        console.log(userData);
-
         const result = await signIn("credentials", {
           email: email,
           password: password,
           redirect: false,
         });
-
-        // console.log("result", result);
-
         if (result?.error) {
           throw new Error(result.error || "Login failed");
         }
-        router.push("/search");
+        showToast("Registration successful", {
+          type: "success",
+          icon: (
+            <IoCheckmarkCircleOutline className="text-2xl text-green-500 w-8 h-8" />
+          ),
+        });
 
-        // if (result?.error) {
-        //   setError("Registration failed. Please try again.");
-        // } else {
-        //   router.push("/dashboard");
-        // }
+        if (result?.error) {
+          setError("Registration failed. Please try again.");
+          showToast("Registration failed. Please try again.", {
+            type: "error",
+            icon: (
+              <IoCloseCircleOutline className="text-2xl text-red-500 w-8 h-8" />
+            ),
+          });
+        } else {
+          router.push("/search");
+        }
       } catch (error: unknown) {
         setError(
           error instanceof Error
             ? error.message
             : "An error occurred during registration. Please try again."
         );
+        showToast(
+          error instanceof Error
+            ? error.message
+            : "An error occurred during registration. Please try again.",
+          {
+            type: "error",
+            icon: (
+              <IoCloseCircleOutline className="text-2xl text-red-500 w-8 h-8" />
+            ),
+          }
+        );
+      } finally {
+        setIsLoading(false);
       }
     } else {
-      showToast(
-        "Registration failed!",
-        "Please enter all the fields correctly.",
-        "error",
-        () => {
-          // router.push("/dashboard");
-        }
-      );
-
-      // alert(data.message);
-      // setError(
-      //   "Passwords do not match. Please verify they are identical and try again."
-      // );
+      showToast("Please Enter Valid Details.", {
+        type: "error",
+        icon: <IoCloseCircleOutline className="text-2xl text-red-500" />,
+      });
     }
+    setIsLoading(false);
   };
 
   const handleGoogleSignIn = async () => {
     // console.log("handleGoogleSignIn");
     try {
-      await signIn("google", { callbackUrl: "/search" });
-      showToast(
-        "Google sign-in successful",
-        "You have successfully signed in with Google.",
-        "success",
-        () => {
-          router.push("/search");
-        }
-      );
+      showToast("Signing in with Google...", {
+        type: "promise",
+        promiseResult: {
+          loading: "Signing in with Google...",
+          success: "Google sign-in successful",
+          error: "Google sign-in failed",
+        },
+        action: async () => {
+          const result = await signIn("google", { callbackUrl: "/search" });
+          if (result?.error) {
+            throw new Error(result.error || "Google sign-in failed");
+          }
+        },
+      });
     } catch (error: unknown) {
       setError(
         error instanceof Error
@@ -209,7 +247,7 @@ const SignUp = () => {
         {/* <p className="forgot-password">
           Forgot password? <span>Reset</span>
         </p> */}
-        <button type="submit" className="submit-btn">
+        <button type="submit" className="submit-btn" disabled={isLoading}>
           Sign Up
         </button>
         <div className="divider-line">

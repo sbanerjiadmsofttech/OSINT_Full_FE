@@ -14,8 +14,13 @@ import { REGEXP_ONLY_DIGITS_AND_CHARS } from "input-otp";
 import { OTPInput, SlotProps } from "input-otp";
 import { cn } from "@/lib/utils";
 import { getSession, signOut, useSession } from "next-auth/react";
-import { toast } from "sonner";
+import { showToast } from "@/components/customComponents/toast";
+
 import { useRouter } from "next/navigation";
+import {
+  IoCheckmarkCircleOutline,
+  IoCloseCircleOutline,
+} from "react-icons/io5";
 
 function Slot(props: SlotProps) {
   return (
@@ -28,27 +33,6 @@ function Slot(props: SlotProps) {
     </div>
   );
 }
-
-const showToast = (
-  title: string,
-  description: string,
-  type: string,
-  action?: () => void
-) => {
-  toast(title, {
-    description: description,
-    duration: 4000,
-    action: {
-      label: "Close",
-      onClick: action
-        ? () => {
-            action();
-            toast.dismiss();
-          }
-        : () => toast.dismiss(),
-    },
-  });
-};
 
 const VerifyEmail = () => {
   const [otp, setOtp] = useState("");
@@ -105,18 +89,17 @@ const VerifyEmail = () => {
           });
           console.log("Updated session:", updated);
 
+          router.refresh(); // invalidate the RSC cache
+          router.replace("/search");
+
           // Reload the page using the current domain and redirect to /search
-          window.location.href = `${window.location.origin}/search`;
+          // window.location.href = `${window.location.origin}/search`;
         }
       } catch (error) {
-        showToast(
-          "Error verifying email!",
-          "Please try again.",
-          "error",
-          () => {
-            console.error("Error verifying email:", error);
-          }
-        );
+        showToast("Error verifying email!", {
+          type: "error",
+          icon: <IoCloseCircleOutline className="text-2xl text-red-500" />,
+        });
       }
     }
   };
@@ -134,14 +117,14 @@ const VerifyEmail = () => {
       }
       const data = await response.json();
       console.log(data);
-      showToast(
-        "Email resend successfully!",
-        "A new code has been sent to your email.",
-        "success"
-      );
+      showToast("Email resend successfully!", {
+        type: "success",
+        icon: <IoCheckmarkCircleOutline className="text-2xl text-green-500" />,
+      });
     } catch (error) {
-      showToast("Error resending email!", "Please try again.", "error", () => {
-        console.error("Error resending email:", error);
+      showToast("Error resending email!", {
+        type: "error",
+        icon: <IoCloseCircleOutline className="text-2xl text-red-500" />,
       });
     }
   };
@@ -150,14 +133,10 @@ const VerifyEmail = () => {
     console.log("session", session);
     if (session && session.user && session.user.isVerified) {
       // window.location.reload();
-      showToast(
-        "Email verified successfully!",
-        "Your email has been verified successfully.",
-        "success",
-        () => {
-          router.push("/search");
-        }
-      );
+      showToast("Email verified successfully!", {
+        type: "success",
+        icon: <IoCheckmarkCircleOutline className="text-2xl text-green-500" />,
+      });
       router.push("/search");
     }
   }, [session?.user?.isVerified]);

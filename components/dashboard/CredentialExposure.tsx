@@ -46,6 +46,7 @@ import GeographicDistribution from "./GeographicDistribution";
 import dashboardData from "./data.json";
 import MittreAttack from "./MittreAttack";
 import CExRecommendations from "./CExRecommendations";
+import ClassicLoader from "../loader";
 
 const CredentialExposure = () => {
   const { sessionId, data, updateData } = useDashboard();
@@ -89,8 +90,8 @@ const CredentialExposure = () => {
   return (
     <div className="content">
       {loading ? (
-        <div className="flex justify-center items-center h-full py-10">
-          <Loader2 className="animate-spin text-[#77a9ff] w-20 h-20" />
+        <div className="flex justify-center items-center  py-10 min-h-[calc(100vh-200px)]">
+          <ClassicLoader />
         </div>
       ) : (
         <>
