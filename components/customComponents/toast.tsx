@@ -44,7 +44,7 @@ export const showToast = (title: string, options: Options) => {
     },
     icon = <IoGlobeOutline className="text-2xl text-blue-500" />,
     iconTheme = { primary: "#fff", secondary: "#333" },
-    duration = 10000,
+    duration = 3000,
     position = "bottom-center",
     action = async () => await Promise.resolve(),
     promiseResult = {
