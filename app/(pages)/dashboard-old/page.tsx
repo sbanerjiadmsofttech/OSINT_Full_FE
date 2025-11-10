@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 
 export default function Dashboard() {
-  const { data: session, status } = useSession();
+  const { data: session, status } = useSession({ required: true });
   const router = useRouter();
 
   useEffect(() => {
@@ -56,7 +56,7 @@ export default function Dashboard() {
                   />
                 )}
                 <span className="text-sm font-medium text-gray-700">
-                  {session.user?.name || session.user?.email}
+                  {session.user?.name}
                 </span>
               </div>
               <button
@@ -94,7 +94,7 @@ export default function Dashboard() {
                   </div>
                   <div>
                     <span className="font-medium text-gray-700">Email:</span>{" "}
-                    {session.user?.email}
+                    {/* {session.user?.email} */}
                   </div>
                   <div>
                     <span className="font-medium text-gray-700">

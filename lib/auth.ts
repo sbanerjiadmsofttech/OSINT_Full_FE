@@ -4,9 +4,24 @@ import CredentialsProvider from "next-auth/providers/credentials";
 import GoogleProvider from "next-auth/providers/google";
 import { v4 as uuid } from "uuid";
 import { cookies } from "next/headers";
-import { setBrowserCookie } from "./set_cookie";
+import {
+  parseBackendExpiryFromSetCookie,
+  setBrowserCookie,
+} from "./set_cookie";
 
 // export { PUT, OPTIONS } from "next-auth";
+
+// add to your module augmentation
+declare module "next-auth" {
+  interface JWT {
+    backendExp?: number; // seconds since epoch
+    userCookieExpires?: string; // ISO if you want to keep it too
+  }
+}
+
+function toSeconds(dateIso: string) {
+  return Math.floor(new Date(dateIso).getTime() / 1000);
+}
 
 declare module "next-auth" {
   interface Session {
@@ -17,6 +32,7 @@ declare module "next-auth" {
       image?: string | null;
       googleId?: string;
       isVerified?: boolean;
+      expires?: string;
     };
   }
 
@@ -30,6 +46,7 @@ declare module "next-auth" {
   }
   interface User {
     isVerified?: boolean;
+    userCookieExpires?: string;
   }
 }
 
@@ -43,93 +60,50 @@ export const authOptions: NextAuthOptions = {
     CredentialsProvider({
       name: "credentials",
       credentials: {
-        email: { label: "Email", type: "email" },
-        password: { label: "Password", type: "password" },
         name: { label: "Name", type: "text" },
         isVerified: { label: "Is Verified", type: "boolean" },
       },
       async authorize(credentials) {
-        if (!credentials?.email || !credentials?.password) {
+        if (!credentials?.name) {
           return null;
         }
-        // throw new Error("Not implemented");
+
+        const accessToken = cookies().get("accessToken")?.value;
+        const refreshToken = cookies().get("refreshToken")?.value;
+
+        if (!accessToken) {
+          throw new Error("Access token not found");
+          return null;
+        }
+        let expires: string | null = null;
+        try {
+          if (accessToken) {
+            const payloadBase64 = accessToken.split(".")[1];
+            if (payloadBase64) {
+              const payloadJson = Buffer.from(payloadBase64, "base64").toString(
+                "utf8"
+              );
+              const payload = JSON.parse(payloadJson);
+              if (payload && typeof payload.exp === "number") {
+                expires = new Date(payload.exp * 1000).toISOString();
+              }
+            }
+          }
+        } catch (err) {
+          console.error("Failed to extract JWT expiry:", err);
+          expires = null;
+        }
+        // const expiresMatch = accessToken?.match(/Expires=([^;]+)/i);
+        // const expires = expiresMatch
+        //   ? new Date(expiresMatch[1]).toISOString()
+        //   : null;
 
         try {
-          // console.log("Credentials:", credentials);
-
-          if (!AUTH_API) {
-            throw new Error("AUTH_API is not configured");
-          }
-
-          const origin = process.env.APP_URL;
-          if (!origin) {
-            throw new Error("origin url is not set");
-          }
-
-          const authResponse = await fetch(origin + "/api/login", {
-            method: "POST",
-            headers: { "Content-Type": "application/json", Origin: origin },
-            body: JSON.stringify({
-              email: credentials.email,
-              password: credentials.password,
-            }),
-          });
-
-          const data = await authResponse.json();
-          if (!authResponse.ok) {
-            throw new Error(
-              data?.error || "Failed to login user via external API"
-            );
-          }
-
-          const headerCookies = authResponse.headers.get("set-cookie");
-          if (headerCookies) {
-            setBrowserCookie(headerCookies);
-          }
-          // const cookiePairs =
-          //   setCookie?.match(/(?:^|,\s*)([^=]+=[^;]+(?:;[^,]*)*)/g) || [];
-          // const trueCookieStrings =
-          //   setCookie
-          //     ?.split(/,(?=\s*\w+=)/)
-          //     .map((c) => c.trim())
-          //     .filter(Boolean) || [];
-
-          // for (const cookieStr of trueCookieStrings) {
-          //   // Ignore cookies with names that look like dates (e.g. "29 Sep 2081 ...") by checking for space in the name
-          //   const [cookiePair, ...attrParts] = cookieStr.split(";");
-          //   const [name, ...valueParts] = cookiePair.trim().split("=");
-          //   const value = valueParts.join("=");
-
-          //   // Filter out pseudo-cookie name that are dates (contains space or ":")
-          //   if (
-          //     name &&
-          //     value !== undefined &&
-          //     !/\d{1,2} [A-Za-z]{3} \d{4}/.test(name) && // pattern like '29 Sep 2081'
-          //     !/^\d{1,2}:\d{2}:\d{2}/.test(name)
-          //   ) {
-          //     // Always delete the existing cookie before setting the new one to ensure replacement
-          //     cookies().delete(name.trim());
-          //     cookies().set(name.trim(), value.trim(), {
-          //       path: "/",
-          //     });
-          //   }
-          // }
-
-          // Ensure accessToken from API response is set if it exists
-          // if (data.accessToken) {
-          //   cookies().set("accessToken", data.accessToken, {
-          //     path: "/",
-          //     httpOnly: true,
-          //     sameSite: "lax",
-          //     // Optionally set secure based on NODE_ENV
-          //   });
-          // }
           return {
             id: uuid(),
-            email: credentials.email,
             name: credentials.name,
-            isVerified: data.isVerified,
-            image: data.image,
+            isVerified: credentials.isVerified as unknown as boolean,
+            userCookieExpires: expires,
           };
         } catch (error) {
           console.error("Auth error:", (error as Error).message);
@@ -146,57 +120,46 @@ export const authOptions: NextAuthOptions = {
     async signIn({ user, account, profile }) {
       if (account?.provider === "google") {
         try {
-          console.log("Google sign-in successful:", {
-            user: user,
-            account: account,
-            profile: profile,
-          });
-
-          if (!AUTH_API) {
-            throw new Error("AUTH_API is not configured");
-          }
-
-          const origin = process.env.APP_URL;
-          if (!origin) {
-            throw new Error("origin url is not set");
-          }
-
-          const authResponse = await fetch(AUTH_API + "/social-auth", {
+          const AUTH_API = process.env.AUTH_API || "http://localhost:4000";
+          const payload = {
+            provider: "Google",
+            userToken: account?.access_token ?? "",
+          };
+          const socialAuthResponse = await fetch(AUTH_API + "/social-auth", {
             method: "POST",
-            headers: { "Content-Type": "application/json", Origin: origin },
-            body: JSON.stringify({
-              provider: "Google",
-              userToken: account?.access_token,
-            }),
+            headers: {
+              "Content-Type": "application/json",
+              Origin: process.env.APP_URL || "http://localhost:3000",
+            },
+            body: JSON.stringify(payload),
+            credentials: "include",
           });
-          const data = await authResponse.json();
-          if (!authResponse.ok) {
+          const data = await socialAuthResponse.json();
+          if (!socialAuthResponse.ok) {
             throw new Error(
               data?.error || "Failed to login user via external API"
             );
           }
-          const headerCookies = authResponse.headers.get("set-cookie");
-          if (headerCookies) {
-            setBrowserCookie(headerCookies);
+          const setCookie = socialAuthResponse.headers.get("set-cookie");
+          if (setCookie) {
+            setBrowserCookie(setCookie);
           }
-          // return {
-          //   id: uuid(),
-          //   email: profile?.email,
-          //   name: profile?.name,
-          //   isVerified: data.isVerified,
-          //   image: profile?.picture,
-          // };
-          //
-          // if (!response.ok) return false
-          // const userData = await response.json()
-          //
+          const backendExp = parseBackendExpiryFromSetCookie(setCookie ?? "");
+          if (backendExp) {
+            // stash both ISO (for session.expires) and seconds (for middleware)
+            (user as any).userCookieExpires = new Date(
+              (backendExp - 60) * 1000
+            ).toISOString(); // skew
+            (user as any).backendExp = backendExp - 60;
+          }
+
           user.isVerified = data?.isVerified;
 
-          console.log("Google sign-in successful:", {
-            email: user.email,
-            name: user.name,
-            googleId: profile?.sub,
-          });
+          // console.log("Google sign-in successful:", {
+          //   email: user.email,
+          //   name: user.name,
+          //   googleId: profile?.sub,
+          // });
           return true;
         } catch (error) {
           console.error("Google auth error:", error);
@@ -212,6 +175,17 @@ export const authOptions: NextAuthOptions = {
         token.name = user.name;
         token.picture = user.image;
         token.isVerified = user.isVerified;
+        if (user?.userCookieExpires) {
+          token.userCookieExpires = user?.userCookieExpires;
+          token.backendExp = toSeconds(user.userCookieExpires) - 60;
+        }
+        // hard-expire based on backendExp
+        if (
+          typeof token?.backendExp === "number" &&
+          Date.now() / 1000 >= token?.backendExp
+        ) {
+          return null; // ends session cleanly
+        }
       }
       if (trigger === "update" && session?.user) {
         token.isVerified = session.user.isVerified;
@@ -231,6 +205,15 @@ export const authOptions: NextAuthOptions = {
         session.user.name = (token.name as string) || session.user.name;
         session.user.email = (token.email as string) || session.user.email;
         session.user.isVerified = token.isVerified as boolean;
+
+        if (token.userCookieExpires) {
+          session.expires = token.userCookieExpires as string;
+        }
+
+        if (typeof token.backendExp === "number") {
+          // Optional: keep both in sync even if client reads only session.expires
+          session.expires = new Date(token.backendExp * 1000).toISOString();
+        }
 
         // Add Google profile data to session
         if (token.googleId) {
@@ -253,7 +236,6 @@ export const authOptions: NextAuthOptions = {
   },
   session: {
     strategy: "jwt",
-    maxAge: 30 * 24 * 60 * 60, // 30 days
   },
   secret: process.env.NEXTAUTH_SECRET,
 };

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 export default function LandingPage() {
-  // const { data: session } = useSession();
+  // const { data: session } = useSession({ required: true })
   const router = useRouter();
 
   return (

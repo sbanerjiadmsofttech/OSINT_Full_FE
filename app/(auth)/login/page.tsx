@@ -12,7 +12,6 @@ import {
 } from "react-icons/io5";
 
 export default function SignIn() {
-  // const { data: session, status } = useSession();
   const [emailId, setEmailId] = useState("");
   const [password, setPassword] = useState("");
   const router = useRouter();
@@ -60,12 +59,27 @@ export default function SignIn() {
     try {
       if (validateInputs()) {
         try {
+          const response = await fetch("/api/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              email: emailId,
+              password: password,
+            }),
+          });
+          if (!response.ok) {
+            const errorData = await response.json();
+            throw new Error(errorData.error || "Login failed");
+          }
+          const userData = await response.json();
+          console.log("userData", userData);
+
           const result = await signIn("credentials", {
-            email: emailId,
-            password: password,
+            name: userData.name,
+            isVerified: userData.isVerified,
             redirect: false,
           });
-          // console.log("result", result);
+          console.log("result from next-auth", result);
 
           if (result?.error) {
             setError(result.error || "Invalid credentials. Please try again.");
@@ -111,7 +125,16 @@ export default function SignIn() {
 
   return (
     <main className="login-bg">
-      <form onSubmit={submitLoginDetails} className="login-form">
+      <form onSubmit={submitLoginDetails} className="login-form relative">
+        <Link href="/">
+          <Image
+            src="/icon/logo-dark.svg"
+            alt="Login Image"
+            width={100}
+            height={40}
+            className="logo-k2k"
+          />
+        </Link>
         <h1 className="heading">Login</h1>
         <p className="sub-heading">Welcome back! Please sign in to continue.</p>
         <div className="input-container">

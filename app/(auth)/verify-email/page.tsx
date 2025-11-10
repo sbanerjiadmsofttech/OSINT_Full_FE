@@ -36,7 +36,7 @@ function Slot(props: SlotProps) {
 
 const VerifyEmail = () => {
   const [otp, setOtp] = useState("");
-  const { data: session, update, status } = useSession();
+  const { data: session, update, status } = useSession({ required: true });
   const router = useRouter();
   const handleVerifyEmail = async () => {
     const freshSession = await getSession();
