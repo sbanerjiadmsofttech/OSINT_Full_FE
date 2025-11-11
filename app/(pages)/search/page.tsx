@@ -40,6 +40,7 @@ import {
   IoCloseCircleOutline,
   IoGlobeOutline,
 } from "react-icons/io5";
+import Link from "next/link";
 
 // const uniqueCategories = [
 //   {
@@ -252,7 +253,7 @@ const SearchPage = () => {
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [useCasesList, setUseCasesList] = useState<any[]>([]);
   const [scanHistory, setScanHistory] = useState<any[]>([]);
-  const { data: session } = useSession();
+  const { data: session } = useSession({ required: true });
   const router = useRouter();
   const handleLogout = async () => {
     await signOut({ callbackUrl: "/login" });
@@ -349,14 +350,23 @@ const SearchPage = () => {
 
   useEffect(() => {
     console.log(session);
-    if (session && session.user?.email) {
+    if (session && session.user?.name) {
       getScanHistory();
       getUseCases();
     }
-  }, [session?.user?.email]);
+  }, [session?.user?.name]);
 
   return (
     <div className="search-page">
+      <Link href="/">
+        <Image
+          src="/icon/logo-dark.svg"
+          alt="Login Image"
+          width={100}
+          height={40}
+          className="logo-k2k"
+        />
+      </Link>
       {/* <div className="sidebar relative">
         <div className="sidebar-content">
           <Image
@@ -400,10 +410,10 @@ const SearchPage = () => {
             <button className="text-xl text-[#A3A3A3] rounded-full p-2 border border-[#424242] bg-[#1D1F20]">
               <FaBell />
             </button>
-            {session && session.user?.email && (
+            {session && session.user?.name && (
               <>
                 <span className="text-lg pointer-events-none">
-                  {session.user?.email}
+                  {session.user?.name}
                 </span>
                 <button
                   className="text-lg mr-3"

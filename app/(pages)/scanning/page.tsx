@@ -73,7 +73,7 @@ const statusIndicators = {
 };
 
 const ScanningPage = () => {
-  const { data: session } = useSession();
+  const { data: session } = useSession({ required: true });
 
   const [scanProgress, setScanProgress] = useState<any>({});
   const router = useRouter();
@@ -144,10 +144,10 @@ const ScanningPage = () => {
             <button className="text-xl text-[#A3A3A3] rounded-full p-2 border border-[#424242] bg-[#1D1F20]">
               <FaBell />
             </button>
-            {session && session.user?.email && (
+            {session && session.user?.name && (
               <>
                 <span className="text-lg pointer-events-none">
-                  {session.user?.email}
+                  {session.user?.name}
                 </span>
                 <button
                   className="text-lg mr-3"
