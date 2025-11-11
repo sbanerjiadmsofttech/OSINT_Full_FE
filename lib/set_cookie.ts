@@ -107,10 +107,6 @@ export const setBrowserCookie = (setCookie: string) => {
 };
 
 export const parseBackendExpiryFromSetCookie = (setCookieHeader: string) => {
-  // Parse all cookies in the header
-  // setCookieParser.parse doesn't always properly parse multiple cookies in a single header string,
-  // especially when separated by commas and with attributes containing commas (like Expires).
-  // We'll manually parse the string for robustness.
   const cookiePairs: Record<string, any> = {};
   // This regex matches cookies even if Expires attribute contains a comma
   const pattern = /([^=]+)=([^;]+);([^,]*,?([^=]+=[^;]+;[^,]*)*)/g;
@@ -145,11 +141,11 @@ export const parseBackendExpiryFromSetCookie = (setCookieHeader: string) => {
 
   // Prefer Expires/Max-Age from the cookie attributes
   if (access) {
-    if (access.expires) {
-      return Math.floor(new Date(access.expires).getTime() / 1000);
-    }
+    // if (access.expires) {
+    //   return Math.floor(new Date(access.expires).getTime() / 1000);
+    // }
     if (typeof access.maxAge !== "undefined") {
-      return Math.floor(Date.now() / 1000) + Number(access.maxAge);
+      return Number(access.maxAge);
     }
     // Fallback: if cookie value is a JWT, decode `exp`
     if (access.value && access.value.includes(".")) {
