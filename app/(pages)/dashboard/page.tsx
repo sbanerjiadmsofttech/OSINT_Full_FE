@@ -9,7 +9,7 @@ import InfrastructureMapping from "@/components/dashboard/InfrastructureMapping"
 // import History from "@/components/dashboard/History";
 
 const Dashboard = () => {
-  const { data: session } = useSession();
+  const { data: session } = useSession({ required: true });
   const router = useRouter();
   const searchParams = useSearchParams();
   const activePage = searchParams.get("activePage") || "";

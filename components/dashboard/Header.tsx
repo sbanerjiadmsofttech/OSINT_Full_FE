@@ -8,7 +8,7 @@ import { useRouter } from "next/navigation";
 import { TbHomeSearch } from "react-icons/tb";
 
 const Header = () => {
-  const { data: session } = useSession();
+  const { data: session } = useSession({ required: true });
   const router = useRouter();
   const handleLogout = async () => {
     await signOut({ callbackUrl: "/login" });
@@ -31,10 +31,10 @@ const Header = () => {
         <button className="text-xl text-[#A3A3A3] rounded-full p-2 border border-[#424242] bg-[#1D1F20]">
           <FaBell />
         </button>
-        {session && session.user?.email && (
+        {session && session.user?.name && (
           <>
             <span className="text-lg pointer-events-none">
-              {session.user?.email}
+              {session.user?.name}
             </span>
             <button
               className="text-lg mr-3"

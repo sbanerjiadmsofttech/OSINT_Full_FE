@@ -10,7 +10,7 @@ import { RiArrowDropDownLine } from "react-icons/ri";
 import { MdHistory } from "react-icons/md";
 
 const Sidebar = () => {
-  const { data: session } = useSession();
+  const { data: session } = useSession({ required: true });
   const router = useRouter();
   const [sidebarExpanded, setSidebarExpanded] = useState(true);
   const pathname = usePathname();

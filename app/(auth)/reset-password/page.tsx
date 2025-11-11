@@ -14,7 +14,6 @@ import { MdKey } from "react-icons/md";
 import { REGEXP_ONLY_DIGITS_AND_CHARS } from "input-otp";
 import { OTPInput, SlotProps } from "input-otp";
 import { cn } from "@/lib/utils";
-import { useSession } from "next-auth/react";
 import { toast } from "sonner";
 import { useRouter, useSearchParams } from "next/navigation";
 import { FiEye, FiEyeOff } from "react-icons/fi";

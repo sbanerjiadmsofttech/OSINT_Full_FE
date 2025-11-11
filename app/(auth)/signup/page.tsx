@@ -103,33 +103,29 @@ const SignUp = () => {
         });
         if (!response.ok) {
           const errorData = await response.json();
-          throw new Error(errorData.message || "Registration failed");
+          throw new Error(errorData.error || "Registration failed");
         }
         const userData = await response.json();
+        // console.log("userData", userData);
+
         const result = await signIn("credentials", {
-          email: email,
-          password: password,
+          name: userData.name,
+          isVerified: userData.isVerified,
           redirect: false,
         });
         if (result?.error) {
-          throw new Error(result.error || "Login failed");
-        }
-        showToast("Registration successful", {
-          type: "success",
-          icon: (
-            <IoCheckmarkCircleOutline className="text-2xl text-green-500 w-8 h-8" />
-          ),
-        });
-
-        if (result?.error) {
-          setError("Registration failed. Please try again.");
-          showToast("Registration failed. Please try again.", {
+          setError(result.error || "Invalid credentials. Please try again.");
+          showToast(`Login failed: ${result.error}`, {
             type: "error",
+            icon: <IoCloseCircleOutline className="text-2xl text-red-500" />,
+          });
+        } else if (result?.ok) {
+          showToast("Registration successful", {
+            type: "success",
             icon: (
-              <IoCloseCircleOutline className="text-2xl text-red-500 w-8 h-8" />
+              <IoCheckmarkCircleOutline className="text-2xl text-green-500" />
             ),
           });
-        } else {
           router.push("/search");
         }
       } catch (error: unknown) {
@@ -189,7 +185,19 @@ const SignUp = () => {
 
   return (
     <main className="login-bg">
-      <form onSubmit={onSignUp} className="login-form grid grid-cols-2">
+      <form
+        onSubmit={onSignUp}
+        className="login-form grid grid-cols-2 relative"
+      >
+        <Link href="/">
+          <Image
+            src="/icon/logo-dark.svg"
+            alt="Login Image"
+            width={100}
+            height={40}
+            className="logo-k2k"
+          />
+        </Link>
         <h1 className="heading col-span-2">Sign Up</h1>
         <p className="sub-heading col-span-2">
           Welcome back! Please sign in to continue.
