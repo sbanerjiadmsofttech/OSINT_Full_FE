@@ -1,5 +1,5 @@
 import { getServerSession } from "next-auth/next";
-import type { NextAuthOptions } from "next-auth";
+import type { DefaultSession, NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import GoogleProvider from "next-auth/providers/google";
 import { v4 as uuid } from "uuid";
@@ -11,13 +11,12 @@ import {
 
 // export { PUT, OPTIONS } from "next-auth";
 
-// add to your module augmentation
-declare module "next-auth" {
-  interface JWT {
-    backendExp?: number; // seconds since epoch
-    userCookieExpires?: string; // ISO if you want to keep it too
-  }
-}
+// declare module "next-auth" {
+//   interface JWT {
+//     backendExp?: number; // seconds since epoch
+//     userCookieExpires?: string; // ISO if you want to keep it too
+//   }
+// }
 
 function toSeconds(dateIso: string) {
   return Math.floor(new Date(dateIso).getTime() / 1000);
@@ -25,17 +24,25 @@ function toSeconds(dateIso: string) {
 
 declare module "next-auth" {
   interface Session {
-    user: {
+    user: DefaultSession["user"] & {
       id: string;
-      name?: string | null;
-      email?: string | null;
-      image?: string | null;
       googleId?: string;
       isVerified?: boolean;
-      expires?: string;
+      userCookieExpires?: string;
     };
+    // NextAuth v4 keeps expires on Session (not on user)
+    expires: string;
   }
 
+  interface User {
+    id: string;
+    googleId?: string;
+    isVerified?: boolean;
+    userCookieExpires?: string;
+  }
+}
+
+declare module "next-auth/jwt" {
   interface JWT {
     id?: string;
     email?: string;
@@ -43,10 +50,8 @@ declare module "next-auth" {
     googleId?: string;
     picture?: string;
     isVerified?: boolean;
-  }
-  interface User {
-    isVerified?: boolean;
     userCookieExpires?: string;
+    backendExp?: number;
   }
 }
 
@@ -63,7 +68,7 @@ export const authOptions: NextAuthOptions = {
         name: { label: "Name", type: "text" },
         isVerified: { label: "Is Verified", type: "boolean" },
       },
-      async authorize(credentials) {
+      async authorize(credentials, _req) {
         if (!credentials?.name) {
           return null;
         }
@@ -73,9 +78,8 @@ export const authOptions: NextAuthOptions = {
 
         if (!accessToken) {
           throw new Error("Access token not found");
-          return null;
         }
-        let expires: string | null = null;
+        let expires: string | undefined = undefined;
         try {
           if (accessToken) {
             const payloadBase64 = accessToken.split(".")[1];
@@ -91,7 +95,7 @@ export const authOptions: NextAuthOptions = {
           }
         } catch (err) {
           console.error("Failed to extract JWT expiry:", err);
-          expires = null;
+          expires = undefined;
         }
         // const expiresMatch = accessToken?.match(/Expires=([^;]+)/i);
         // const expires = expiresMatch
@@ -171,9 +175,9 @@ export const authOptions: NextAuthOptions = {
     async jwt({ token, user, account, profile, session, trigger }) {
       if (user) {
         token.id = user.id;
-        token.email = user.email;
-        token.name = user.name;
-        token.picture = user.image;
+        token.email = user.email ?? undefined;
+        token.name = user.name ?? undefined;
+        token.picture = user.image ?? undefined;
         token.isVerified = user.isVerified;
         if (user?.userCookieExpires) {
           token.userCookieExpires = user?.userCookieExpires;
@@ -184,7 +188,11 @@ export const authOptions: NextAuthOptions = {
           typeof token?.backendExp === "number" &&
           Date.now() / 1000 >= token?.backendExp
         ) {
-          return null; // ends session cleanly
+          // Instead of returning null (type-incompatible), mark as expired
+          token.backendExp = Math.floor(Date.now() / 1000) - 1;
+          token.userCookieExpires = new Date(
+            Date.now() - 60 * 1000
+          ).toISOString();
         }
       }
       if (trigger === "update" && session?.user) {

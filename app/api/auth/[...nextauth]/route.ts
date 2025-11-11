@@ -4,24 +4,6 @@ import { authOptions } from "@/lib/auth";
 
 // export { PUT, OPTIONS } from "next-auth";
 
-declare module "next-auth" {
-  interface Session {
-    user: {
-      id: string;
-      name?: string | null;
-      email?: string | null;
-      image?: string | null;
-      googleId?: string;
-      isVerified?: boolean;
-    };
-  }
-
-  interface JWT {
-    googleId?: string;
-    picture?: string;
-  }
-}
-
 // const authOptions: NextAuthOptions = {
 //   providers: [
 //     CredentialsProvider({
