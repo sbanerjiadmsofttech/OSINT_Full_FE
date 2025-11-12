@@ -52,6 +52,33 @@ const GeographicDistribution = ({
       </CardHeader>
       <CardContent>
         {/* Map Visualization */}
+        <div className="grid grid-cols-3 gap-4 w-full">
+          <div className="col-span-2 mb-6 p-4 bg-transparent rounded-lg border-2 border-dashed border-slate-200/10">
+            <div className="text-center text-sm text-muted-foreground mb-4">
+              🗺️ Global Exposure Heat Map
+            </div>
+            <WorldMapAcceternity
+              dots={dots}
+              showLines={false}
+              // highlightColor="#ffffff" // Bright indigo for better visibility
+              containerClassName="col-span-3"
+            />
+            <div className="flex justify-center gap-4 mt-4 text-xs">
+              <div className="flex items-center gap-1">
+                <div className="w-3 h-3 bg-red-200 rounded"></div>
+                <span>High (&gt;50)</span>
+              </div>
+              <div className="flex items-center gap-1">
+                <div className="w-3 h-3 bg-orange-200 rounded"></div>
+                <span>Medium (20-50)</span>
+              </div>
+              <div className="flex items-center gap-1">
+                <div className="w-3 h-3 bg-blue-200 rounded"></div>
+                <span>Low (&lt;20)</span>
+              </div>
+            </div>
+          </div>
+        </div>
 
         {/* Country List */}
         <div className="space-y-3 max-h-[600px] overflow-y-auto pr-2">
@@ -202,6 +229,7 @@ import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import { capitalizeFirstLetter } from "@/lib/utils";
 import { RiskBadge } from "../customComponents/riskbadges";
+import { WorldMapAcceternity } from "../customComponents/WorldMapAcceternity";
 
 const ShowPassword = ({ password }: { password: string }) => {
   const [show, setShow] = useState(false);
