@@ -31,7 +31,20 @@ import {
   DrawerHeader,
   DrawerTitle,
 } from "@/components/ui/drawer";
-import { Button } from "@/components/button";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Button as CustomButton } from "@/components/button";
 import { X } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -59,12 +72,13 @@ const CredentialExposure = () => {
     useState<any>(null);
   const [listDataOpen, setListDataOpen] = useState(false);
 
-  const handleKPIClick = (kpiTitle: string, sidepanel: any) => {
-    // sidepanel = sidepanel || {};
-    // sidepanel.title = kpiTitle;
+  const handleKPIClick = (kpiTitle: string, sidepanel: any, kpiId: string) => {
+    sidepanel = sidepanel || {};
+    sidepanel.title = kpiTitle;
+    sidepanel.kpiId = kpiId;
     // setSelectedKPI(kpiTitle);
-    // setKpiSidePanel(sidepanel);
-    // setSidebarOpen(true);
+    setKpiSidePanel(sidepanel);
+    setSidebarOpen(true);
   };
 
   const handleRecommendationClick = (recommendation: any) => {
@@ -102,13 +116,10 @@ const CredentialExposure = () => {
             Identify and mitigate risks related to leaked credentials and
             exposed user accounts.
           </p>
+          {/* kpi cards  */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mt-10">
             {dashboard?.kpiCards.map((kpi: any, kpiIndex: number) => (
-              <div
-                className="kpi-card"
-                key={kpiIndex}
-                onClick={() => handleKPIClick(kpi.title, kpi.sidepanel)}
-              >
+              <div className="kpi-card" key={kpiIndex}>
                 {kpi.title === "Total Exposures" ? (
                   <div className="symbol bg-[#77a9ff1a]">
                     <IoIosBulb size={24} className="text-[#77a9ff]" />
@@ -136,7 +147,15 @@ const CredentialExposure = () => {
                 <h5 className="value">{kpi.value}</h5>
                 <p className="title">{kpi.title}</p>
                 <p className="description h-full">{kpi.description}</p>
-                <div className="flex items-center gap-2 tags mt-2">
+                <button
+                  className="text-[#77a9ff] text-[14px] font-medium cursor-pointer mt-2 hover:underline text-left"
+                  onClick={() =>
+                    handleKPIClick(kpi.title, kpi.sidepanel, kpi.id)
+                  }
+                >
+                  Show more details
+                </button>
+                {/* <div className="flex items-center gap-2 tags mt-2">
                   {kpi.tags.map((tag: any, tagIndex: number) => (
                     <span
                       className="p-1 px-3 bg-[#77a9ff1a] border border-[#77a9ff] rounded-full"
@@ -145,7 +164,7 @@ const CredentialExposure = () => {
                       {tag}
                     </span>
                   ))}
-                </div>
+                </div> */}
               </div>
             ))}
           </div>
@@ -417,14 +436,14 @@ const CredentialExposure = () => {
           <CExRecommendations />
           {/* Recommendations Section end */}
 
-          <Sheet open={sidebarOpen} onOpenChange={setSidebarOpen}>
+          {/* <Sheet open={sidebarOpen} onOpenChange={setSidebarOpen}>
             <SheetContent className="w-[400px] sm:w-[540px] overflow-y-auto custom-sheet">
               <SheetHeader>
                 <SheetTitle className="flex items-center justify-between">
                   <span>{kpiSidePanel?.title} - Detailed Analysis</span>
                   <Button
-                    // variant="ghost"
-                    // size="sm"
+                    variant="ghost"
+                    size="sm"
                     onClick={() => setSidebarOpen(false)}
                   >
                     <X className="h-4 w-4" />
@@ -441,7 +460,6 @@ const CredentialExposure = () => {
                       </CardTitle>
                     </CardHeader>
                     <CardContent>
-                      {/* {kpiSidePanel?.title === "Total Exposures" && ( */}
                       <div>
                         <div className="text-3xl font-bold mb-2">
                           {kpiSidePanel.total}
@@ -476,89 +494,9 @@ const CredentialExposure = () => {
                           </div>
                         )}
                       </div>
-                      {/* //   )} */}
-                      {/* {selectedKPI === "Critical Risk" && (
-                        <div>
-                        <div className="text-3xl font-bold mb-2">
-                          {kpiSidePanel.total}
-                        </div>
-                        <p className="text-sm text-muted-foreground">
-                          Total unique credential exposures detected
-                        </p>
-                        {
-                          kpiSidePanel.list.length > 0 ? (
-                           <div className="mt-4 grid grid-cols-2 gap-4">
-                            {kpiSidePanel.list.map((item: any, index: any) => (
-                          <div className="p-3 bg-muted/50 rounded-lg">
-                            <p className="text-sm font-medium">
-                              {item.title}
-                            </p>
-                            <p className="text-lg font-bold">
-                              {item.value}    
-                            </p>
-                          </div>
-                            ))}                           
-                        </div>
-                          ) : ( <div className="mt-4 p-3 bg-red-50 rounded-lg border border-red-200">
-                              <p className="text-sm font-medium text-red-800">
-                                {kpiSidePanel.riskText.title}
-                              </p>
-                              <p className="text-xs text-red-600">
-                                {kpiSidePanel.riskText.description}
-                              </p>
-                            </div>)
-                        }
-                        
-                      </div>
-                      ) }
-                      {selectedKPI === "Password Exposures" && (
-                        <div>
-                          <div className="text-3xl font-bold mb-2">
-                            {passwordExposures}
-                          </div>
-                          <p className="text-sm text-muted-foreground">
-                            Accounts with exposed passwords
-                          </p>
-                          <div className="mt-4 grid grid-cols-2 gap-4">
-                            {passwordComplexity.map((item, index) => (
-                              <div
-                                key={index}
-                                className="p-3 bg-muted/50 rounded-lg"
-                              >
-                                <p className="text-sm font-medium">
-                                  {item.Category}
-                                </p>
-                                <p className="text-xs text-muted-foreground">
-                                  {item.Count} passwords
-                                </p>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      )}
-                      {selectedKPI === "Recent Exposures" && (
-                        <div>
-                          <div className="text-3xl font-bold mb-2">
-                            {recentExposures}
-                          </div>
-                          <p className="text-sm text-muted-foreground">
-                            Exposures in the last 12 months
-                          </p>
-                          <div className="mt-4 p-3 bg-orange-50 rounded-lg border border-orange-200">
-                            <p className="text-sm font-medium text-orange-800">
-                              Active Threat Window
-                            </p>
-                            <p className="text-xs text-orange-600">
-                              Recent exposures indicate ongoing targeting and
-                              require response
-                            </p>
-                          </div>
-                        </div>
-                      )} */}
                     </CardContent>
                   </Card>
 
-                  {/* KPI-Specific Recommendations */}
                   {kpiSidePanel && (
                     <Card>
                       <CardHeader>
@@ -572,7 +510,6 @@ const CredentialExposure = () => {
                       </CardHeader>
                       <CardContent>
                         <div className="space-y-6">
-                          {/* Actions */}
                           <div>
                             <h4 className="font-semibold text-red-600 mb-3 flex items-center gap-2">
                               <AlertCircle className="h-4 w-4" />
@@ -591,8 +528,8 @@ const CredentialExposure = () => {
                                       </h5>
                                       <div className="flex gap-1">
                                         <Button
-                                          // variant="ghost"
-                                          // size="sm"
+                                          variant="ghost"
+                                          size="sm"
                                           onClick={() =>
                                             handleRecommendationClick(
                                               consideration
@@ -619,7 +556,6 @@ const CredentialExposure = () => {
                             </div>
                           </div>
 
-                          {/* Strategic Actions */}
                           <div>
                             <h4 className="font-semibold text-blue-600 mb-3 flex items-center gap-2">
                               <Clock className="h-4 w-4" />
@@ -638,8 +574,8 @@ const CredentialExposure = () => {
                                       </h5>
                                       <div className="flex gap-1">
                                         <Button
-                                          // variant="ghost"
-                                          // size="sm"
+                                          variant="ghost"
+                                          size="sm"
                                           onClick={() =>
                                             handleRecommendationClick(strInt)
                                           }
@@ -664,15 +600,15 @@ const CredentialExposure = () => {
                 </div>
               )}
             </SheetContent>
-          </Sheet>
+          </Sheet> */}
           <Drawer open={drawerOpen} onOpenChange={setDrawerOpen}>
             <DrawerContent className="max-h-[80vh] animate-in slide-in-from-right duration-300">
               <DrawerHeader>
                 <DrawerTitle className="flex items-center justify-between">
                   <span>Implementation Details</span>
                   <Button
-                    // variant="ghost"
-                    // size="sm"
+                    variant="ghost"
+                    size="sm"
                     onClick={() => setDrawerOpen(false)}
                   >
                     <X className="h-4 w-4" />
@@ -791,8 +727,8 @@ const CredentialExposure = () => {
                 <DrawerTitle className="flex items-center justify-between">
                   <span>Implementation Details</span>
                   <Button
-                    // variant="ghost"
-                    // size="sm"
+                    variant="ghost"
+                    size="sm"
                     onClick={() => setDrawerOpen(false)}
                   >
                     <X className="h-4 w-4" />
@@ -905,6 +841,111 @@ const CredentialExposure = () => {
               )}
             </DrawerContent>
           </Drawer>
+
+          <Dialog open={sidebarOpen} onOpenChange={setSidebarOpen}>
+            {kpiSidePanel && (
+              <form>
+                {/* <DialogTrigger asChild>
+                <Button variant="outline">Open Dialog</Button>
+              </DialogTrigger> */}
+                <DialogContent className="sm:max-w-[425px] custom-dialog">
+                  <div className="grid grid-cols-2 gap-4 mr-5">
+                    <DialogHeader>
+                      <DialogTitle>{kpiSidePanel.title}</DialogTitle>
+                      <p className="text-2xl font-bold pt-1">
+                        {kpiSidePanel.total}
+                      </p>
+                      <DialogDescription>
+                        Total unique credential exposures detected
+                      </DialogDescription>
+                    </DialogHeader>
+                    <div className="grid grid-cols-2 gap-2">
+                      {kpiSidePanel.list.map((item: any, index: number) => (
+                        <p
+                          className="  border border-gray-400/10 rounded-lg p-2"
+                          key={index}
+                        >
+                          <p className="text-sm text-gray-100 mb-1">
+                            {item.title}
+                          </p>
+                          <p className="text-2xl text-gray-100">{item.value}</p>
+                        </p>
+                      ))}
+                      {/* <p className="text-center  border border-gray-400/10 rounded-lg p-2">
+                        With Passwords : 80
+                      </p>
+                      <p className="text-center  border border-gray-400/10 rounded-lg p-2">
+                        Email Only : 10
+                      </p> */}
+                    </div>
+                  </div>
+
+                  <Table
+                    className="w-full custom-table"
+                    containerClassName="max-h-[300px] overflow-y-auto mt-3"
+                  >
+                    {/* <TableCaption>A list of your recent scans.</TableCaption> */}
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead className="w-[130px]">Email</TableHead>
+                        <TableHead className="w-[150px]">Password</TableHead>
+                        {/* <TableHead className="w-[200px]">Source</TableHead> */}
+                        <TableHead className="w-[150px] ">Date</TableHead>
+                        {/* <TableHead className="">Address</TableHead> */}
+                        {/* <TableHead className="w-[100px] text-right">
+                        Criticality
+                      </TableHead> */}
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody className="">
+                      {dashboard?.detailedAccounts?.exposedAccounts?.data?.map(
+                        (account: any, index: number) => (
+                          <TableRow>
+                            <TableCell>
+                              {account["Email"] || "Unknown"}
+                            </TableCell>
+                            <TableCell>
+                              {account["Password"] || "Unknown"}
+                            </TableCell>
+                            {/* <TableCell>
+                            {account["Breach Name"] || "Unknown"}
+                          </TableCell> */}
+                            <TableCell>
+                              {account["Breachdate"] || "Unknown"}
+                            </TableCell>
+                            {/* <TableCell>
+                            {account["Address"] || "Unknown"}
+                          </TableCell> */}
+                            {/* <TableCell className="text-right">
+                            {account["Criticality"] || "Unknown"}
+                          </TableCell> */}
+                          </TableRow>
+                        )
+                      )}
+                    </TableBody>
+                  </Table>
+
+                  <div className="p-2">
+                    <h3 className="text-lg font-semibold mt-3">
+                      Advisory Recommendations
+                    </h3>
+                    <p className="text-sm text-muted-foreground mt-1">
+                      Consider these actions based on the OSINT findings
+                      for Total Exposures
+                    </p>
+                  </div>
+                  <CExRecommendations view="kpi" kpiId={kpiSidePanel.kpiId} />
+
+                  {/* <DialogFooter>
+                  <DialogClose asChild>
+                    <Button variant="outline">Cancel</Button>
+                  </DialogClose>
+                  <Button type="submit">Save changes</Button>
+                </DialogFooter> */}
+                </DialogContent>
+              </form>
+            )}
+          </Dialog>
         </>
       )}
     </div>
