@@ -60,6 +60,7 @@ import dashboardData from "./data.json";
 import MittreAttack from "./MittreAttack";
 import CExRecommendations from "./CExRecommendations";
 import ClassicLoader from "../loader";
+import { FaDownload } from "react-icons/fa";
 
 const CredentialExposure = () => {
   const { sessionId, data, updateData } = useDashboard();
@@ -109,8 +110,12 @@ const CredentialExposure = () => {
         </div>
       ) : (
         <>
-          <h1 className="usecase-heading">
+          <h1 className="usecase-heading flex justify-between items-center gap-2">
             Credential Exposure & Identity Leaks
+            <button className="text-[#77a9ff] text-[14px] font-medium cursor-pointer mt-2 mr-5 hover:underline text-left flex items-center gap-2">
+              <FaDownload />
+              Download Report
+            </button>
           </h1>
           <p className="usecase-description">
             Identify and mitigate risks related to leaked credentials and
@@ -132,7 +137,7 @@ const CredentialExposure = () => {
                   <div className="symbol bg-[#ffa5001a]">
                     <MdOutlineKey size={24} className="text-[#ffa500]" />
                   </div>
-                ) : kpi.title === "Top Repeated breached Accounts" ? (
+                ) : kpi.title === "Breached Accounts" ? (
                   <div className="symbol bg-[#ffa5001a]">
                     <BsPersonFillExclamation
                       size={24}
@@ -225,7 +230,7 @@ const CredentialExposure = () => {
             </div>
             <div className="p-[24px] bg-[#19191954] rounded-[24px] border border-[#474747a6]">
               <h2 className="text-[24px] font-semibold text-[#fff]">
-                Password Security Analysis
+                Breached Password Strength Analysis
               </h2>
               <p className="text-[16px] font-normal text-[#A8A8A8] mt-2">
                 Analyzing credentials for potential vulnerabilities

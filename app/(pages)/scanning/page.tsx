@@ -108,7 +108,10 @@ const ScanningPage = () => {
   useEffect(() => {
     let intervalId: NodeJS.Timeout;
     console.log(scanProgress.status);
-    if (scanProgress?.status !== "COMPLETED") {
+    if (
+      scanProgress?.status !== "COMPLETED" ||
+      scanProgress?.status !== "FAILED"
+    ) {
       intervalId = setInterval(() => getScanStatus(sessionId), 10000);
     }
 
