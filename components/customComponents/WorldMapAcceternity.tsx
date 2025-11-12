@@ -199,23 +199,26 @@ export const WorldMapAcceternity = ({
   // then scaled to fit the 800-unit width.
   // Latitude is transformed by subtracting from 90 to invert the y-axis (since maps usually
   // have the origin at the top-left), then scaled to fit the 400-unit height.
-  const projectPoint = (lat, lng) => {
+  const projectPoint = (lat: number, lng: number) => {
     const x = (lng + 180) * (800 / 360);
     const y = (90 - lat) * (400 / 180);
     return { x, y };
   };
 
-  const createCurvedPath = (start, end) => {
+  const createCurvedPath = (
+    start: { x: number; y: number },
+    end: { x: number; y: number }
+  ) => {
     const midX = (start.x + end.x) / 2;
     const midY = Math.min(start.y, end.y) - 50;
     return `M ${start.x} ${start.y} Q ${midX} ${midY} ${end.x} ${end.y}`;
   };
 
   // Get color based on frequency
-  const getColorByFrequency = (frequency) => {
+  const getColorByFrequency = (frequency: string) => {
     console.log(frequency);
     if (!frequency) return frequencyColors.low;
-    return frequencyColors[frequency];
+    return frequencyColors[frequency as keyof typeof frequencyColors];
   };
 
   // Extract all unique points from the dots array
@@ -349,7 +352,7 @@ export const WorldMapAcceternity = ({
                 <text
                   x={pointX + 12}
                   y={pointY + 18}
-                  zindex="100"
+                  style={{ zIndex: 100 }}
                   fontSize="14"
                   fontWeight="normal"
                   fill="#fff"
