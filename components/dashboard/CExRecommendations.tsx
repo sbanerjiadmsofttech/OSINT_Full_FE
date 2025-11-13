@@ -182,11 +182,8 @@ const CExRecommendations = ({
       toast.success("Status updated successfully");
     } else {
       toast.error("Failed to update status");
-      console.error("Recc ERROR", data.error);
     }
   };
-
-  console.log("recommendations", recommendations);
 
   if (!recommendations || recommendations.length === 0) return null;
 
@@ -220,7 +217,7 @@ const CExRecommendations = ({
                   {allConsiderations.map((rec: any, index: any) => (
                     <div
                       key={index}
-                      className={`p-6 flex flex-col justify-between border rounded-lg ${
+                      className={`p-6 flex flex-col justify-between border rounded-lg relative ${
                         rec?.priority.toLowerCase() === "critical"
                           ? "border-[--Error600] bg-[#BB2C210D]"
                           : rec?.priority.toLowerCase() === "high"
@@ -230,6 +227,9 @@ const CExRecommendations = ({
                           : "border-gray-500/40 bg-gray-700/10"
                       }`}
                     >
+                      {rec?.status?.toLowerCase() !== "completed" && (
+                        <span className="absolute top-[7px] right-[7px] w-[8px] h-[8px] bg-[--Error600] rounded-full"></span>
+                      )}
                       <div className="flex items-start justify-between mb-2">
                         <h5 className="font-medium text-sm leading-1">
                           {rec?.name}
@@ -306,7 +306,7 @@ const CExRecommendations = ({
                 {allShortTermInitiatives.map((rec: any, index: any) => (
                   <div
                     key={index}
-                    className={`p-6 flex flex-col justify-between border rounded-lg ${
+                    className={`p-6 flex flex-col justify-between border rounded-lg relative ${
                       rec?.priority.toLowerCase() === "critical"
                         ? "border-[--Error600] bg-[#BB2C210D]"
                         : rec?.priority.toLowerCase() === "high"
@@ -316,6 +316,9 @@ const CExRecommendations = ({
                         : "border-gray-500/40 bg-gray-700/10"
                     }`}
                   >
+                    {rec?.status?.toLowerCase() !== "completed" && (
+                      <span className="absolute top-[7px] right-[7px] w-[8px] h-[8px] bg-[--Error600] rounded-full"></span>
+                    )}
                     <div className="flex items-start justify-between mb-2">
                       <h5 className="font-medium text-sm leading-1">
                         {rec.name}
@@ -388,7 +391,7 @@ const CExRecommendations = ({
                 {allStrategicInitiatives.map((rec: any, index: any) => (
                   <div
                     key={index}
-                    className={`p-6 flex flex-col justify-between border rounded-lg ${
+                    className={`p-6 flex flex-col justify-between border rounded-lg relative ${
                       rec?.priority.toLowerCase() === "critical"
                         ? "border-[--Error600] bg-[#BB2C210D]"
                         : rec?.priority.toLowerCase() === "high"
@@ -398,6 +401,9 @@ const CExRecommendations = ({
                         : "border-gray-500/40 bg-gray-700/10"
                     }`}
                   >
+                    {rec?.status?.toLowerCase() !== "completed" && (
+                      <span className="absolute top-[7px] right-[7px] w-[8px] h-[8px] bg-[--Error600] rounded-full"></span>
+                    )}
                     <div className="flex items-start justify-between mb-2">
                       <h5 className="font-medium text-sm leading-1">
                         {rec.name}
