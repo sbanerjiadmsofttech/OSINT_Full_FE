@@ -257,6 +257,7 @@ const SearchPage = () => {
   const [useCasesList, setUseCasesList] = useState<any[]>([]);
   const [scanHistory, setScanHistory] = useState<any[]>([]);
   const { data: session } = useSession({ required: true });
+  const [isLoading, setIsLoading] = useState<boolean>(false);
   const router = useRouter();
   const handleLogout = async () => {
     await signOut({ callbackUrl: "/login" });
@@ -304,6 +305,7 @@ const SearchPage = () => {
 
   const startSearch = async () => {
     try {
+      setIsLoading(true);
       if (!validateSearchQuery()) {
         showToast("Invalid search query", {
           type: "error",
@@ -348,6 +350,8 @@ const SearchPage = () => {
           icon: <IoCloseCircleOutline className="text-2xl text-red-500" />,
         }
       );
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -754,8 +758,13 @@ const SearchPage = () => {
                     className="search-input"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
+                    disabled={isLoading}
                   />
-                  <button className="search-btn" onClick={startSearch}>
+                  <button
+                    className="search-btn"
+                    onClick={startSearch}
+                    disabled={isLoading}
+                  >
                     Search
                   </button>
                 </div>
