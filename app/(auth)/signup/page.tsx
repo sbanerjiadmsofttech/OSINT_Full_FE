@@ -158,28 +158,17 @@ const SignUp = () => {
   };
 
   const handleGoogleSignIn = async () => {
-    // console.log("handleGoogleSignIn");
+    setIsLoading(true);
     try {
-      showToast("Signing in with Google...", {
-        type: "promise",
-        promiseResult: {
-          loading: "Signing in with Google...",
-          success: "Google sign-in successful",
-          error: "Google sign-in failed",
-        },
-        action: async () => {
-          const result = await signIn("google", { callbackUrl: "/search" });
-          if (result?.error) {
-            throw new Error(result.error || "Google sign-in failed");
-          }
-        },
-      });
+      await signIn("google", { callbackUrl: "/search" });
     } catch (error: unknown) {
       setError(
         error instanceof Error
           ? error.message
           : "Google sign-in failed. Please try again."
       );
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -255,7 +244,11 @@ const SignUp = () => {
         {/* <p className="forgot-password">
           Forgot password? <span>Reset</span>
         </p> */}
-        <button type="submit" className="submit-btn" disabled={isLoading}>
+        <button
+          type="submit"
+          className="submit-btn disabled:opacity-50 disabled:cursor-progress"
+          disabled={isLoading}
+        >
           Sign Up
         </button>
         <div className="divider-line">
@@ -264,7 +257,7 @@ const SignUp = () => {
         <button
           className="google-btn disabled:opacity-50 disabled:cursor-not-allowed"
           type="button"
-          // disabled
+          disabled={isLoading}
           onClick={handleGoogleSignIn}
         >
           <Image
