@@ -4,7 +4,7 @@ import { useDashboard } from "./DashboardProvider";
 import { IoIosBulb } from "react-icons/io";
 import { BsPersonFillExclamation } from "react-icons/bs";
 
-import { ChevronLeft, Clock, Loader2 } from "lucide-react";
+import { ChevronLeft, Clock, Loader2, X } from "lucide-react";
 import { RiErrorWarningFill } from "react-icons/ri";
 import { MdOutlineKey } from "react-icons/md";
 
@@ -42,17 +42,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Button as CustomButton } from "@/components/button";
-import { X } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Target } from "lucide-react";
-import { TrendingUp } from "lucide-react";
-import { CheckCircle } from "lucide-react";
-import { AlertTriangle } from "lucide-react";
-import { AlertCircle } from "lucide-react";
+
 // import credentialExposureData from "./data.json";
 
 import GeographicDistribution from "./GeographicDistribution";
@@ -61,6 +51,9 @@ import MittreAttack from "./MittreAttack";
 import CExRecommendations from "./CExRecommendations";
 import ClassicLoader from "../loader";
 import { FaDownload } from "react-icons/fa";
+import ExposedAccountsTable from "./ExposedAccountsTable";
+import ApoloData from "./ApoloData";
+import BreachExposureTimeline from "./BreachExposureTimeline";
 
 const CredentialExposure = () => {
   const { sessionId, data, updateData } = useDashboard();
@@ -72,14 +65,24 @@ const CredentialExposure = () => {
   const [selectedRecommendation, setSelectedRecommendation] =
     useState<any>(null);
   const [listDataOpen, setListDataOpen] = useState(false);
-
-  const handleKPIClick = (kpiTitle: string, sidepanel: any, kpiId: string) => {
+  const [listData, setListData] = useState<any>(null);
+  const handleKPIClick = (
+    kpiTitle: string,
+    sidepanel: any,
+    kpiId: string,
+    description: string
+  ) => {
     sidepanel = sidepanel || {};
     sidepanel.title = kpiTitle;
     sidepanel.kpiId = kpiId;
-    // setSelectedKPI(kpiTitle);
+    sidepanel.description = description;
     setKpiSidePanel(sidepanel);
     setSidebarOpen(true);
+  };
+
+  const handleBreachExposureTimelineClick = (data: any[] = []) => {
+    setListData(data);
+    setListDataOpen(true);
   };
 
   const handleRecommendationClick = (recommendation: any) => {
@@ -95,7 +98,6 @@ const CredentialExposure = () => {
     }
   }, [data?.credential_exposure]);
 
-  console.log(dashboard);
   useEffect(() => {
     if (dashboard) {
       setLoading(false);
@@ -114,7 +116,7 @@ const CredentialExposure = () => {
             Credential Exposure & Identity Leaks
             <button className="text-[#77a9ff] text-[14px] font-medium cursor-pointer mt-2 mr-5 hover:underline text-left flex items-center gap-2">
               <FaDownload />
-              Download Report
+              Download Report (coming soon)
             </button>
           </h1>
           <p className="usecase-description">
@@ -155,7 +157,12 @@ const CredentialExposure = () => {
                 <button
                   className="text-[#77a9ff] text-[14px] font-medium cursor-pointer mt-2 hover:underline text-left"
                   onClick={() =>
-                    handleKPIClick(kpi.title, kpi.sidepanel, kpi.id)
+                    handleKPIClick(
+                      kpi.title,
+                      kpi.sidepanel,
+                      kpi.id,
+                      kpi.description
+                    )
                   }
                 >
                   Show more details
@@ -174,6 +181,10 @@ const CredentialExposure = () => {
             ))}
           </div>
           {/* Sections start */}
+          <BreachExposureTimeline
+            data={dashboard?.breachTimeline?.data}
+            onValueClick={handleBreachExposureTimelineClick}
+          />
           {/* Overview Section start */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-10">
             <div className="p-[24px] bg-[#19191954] rounded-[24px] border border-[#474747a6]">
@@ -185,8 +196,11 @@ const CredentialExposure = () => {
               </p>
               <div className="max-h-[300px] overflow-y-auto pr-3">
                 {dashboard?.overview?.breachSourcesByCriticality?.data?.map(
-                  (source: any) => (
-                    <div className="w-full flex flex-col gap-2 mt-4 ">
+                  (source: any, index: number) => (
+                    <div
+                      className="w-full flex flex-col gap-2 mt-4 "
+                      key={index}
+                    >
                       <p className="flex items-center gap-3 mb-1">
                         <span className="text-[#fff] text-[16px] font-normal">
                           {source["Breach Name"] || "Unknown"}
@@ -281,53 +295,7 @@ const CredentialExposure = () => {
               </div>
             </div>
           </div>
-          <div className="p-[24px]">
-            <h2 className="text-[24px] font-semibold text-[#fff]">
-              Critical Findings
-            </h2>
-            <p className="text-[16px] font-normal text-[#A8A8A8] mt-2">
-              Attention required to address these critical issues
-            </p>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-5">
-              {dashboard?.overview?.criticalFindings?.attentionRequired?.map(
-                (item: any, index: number) => (
-                  <div className="flex flex-col  items-center justify-center p-[24px] bg-[#14171bc0] border border-[#2145bba6] rounded-[24px]">
-                    <p className="text-[#fff] text-[46px] font-bold mb-2">
-                      {item.value || 0}
-                    </p>
-                    <p className="text-[#fff] text-[16px] font-semibold mb-2 text-center">
-                      {item.title}
-                    </p>
-                    <p className="text-[#A8A8A8] text-[14px] font-normal text-center">
-                      {item.description}
-                    </p>
-                  </div>
-                )
-              )}
-            </div>
-          </div>
-          <div className="p-[24px]">
-            <h2 className="text-[24px] font-semibold text-[#fff]">
-              Risk Indicators
-            </h2>
-            <p className="text-[16px] font-normal text-[#A8A8A8] mt-2">
-              Potential indicators of ongoing threats
-            </p>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
-              {dashboard?.overview?.criticalFindings?.riskIndicators?.map(
-                (indicator: any, index: number) => (
-                  <div className="p-[24px] bg-[#191919] border border-[#bb732194] rounded-[24px]">
-                    <p className="text-[#fff] text-[16px] font-semibold mb-2">
-                      {indicator?.title || "Unknown"}
-                    </p>
-                    <p className="text-[#A8A8A8] text-[14px] font-normal">
-                      {indicator?.description || "Unknown"}
-                    </p>
-                  </div>
-                )
-              )}
-            </div>
-          </div>
+          <ApoloData apolloData={dashboard?.apolloResponse} />
           {/* Detailed Accounts Section start */}
           <div className="p-[24px]">
             <h2 className="text-[24px] font-semibold text-[#fff]">
@@ -375,7 +343,6 @@ const CredentialExposure = () => {
               </TableBody>
             </Table>
           </div>
-          {/* Detailed Accounts Section end */}
           {/* Breach Sources Analysis Section start */}
           <div className="p-[24px]">
             <h2 className="text-[24px] font-semibold text-[#fff]">
@@ -420,27 +387,66 @@ const CredentialExposure = () => {
               </TableBody>
             </Table>
           </div>
-          {/* Breach Sources Analysis Section end */}
-
-          {/* Overview Section end */}
-          {/* Detailed Accounts Section start */}
-          {/* Detailed Accounts Section end */}
-          {/* Breach Sources Section start */}
-          {/* Breach Sources Section end */}
-          {/* Geographic Distribution Section start */}
+          {/* Critical Findings Section */}
+          <div className="p-[24px]">
+            <h2 className="text-[24px] font-semibold text-[#fff]">
+              Critical Findings
+            </h2>
+            <p className="text-[16px] font-normal text-[#A8A8A8] mt-2">
+              Attention required to address these critical issues
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-5">
+              {dashboard?.overview?.criticalFindings?.attentionRequired?.map(
+                (item: any, index: number) => (
+                  <div className="flex flex-col  items-center justify-center p-[24px] bg-[#14171bc0] border border-[#2145bba6] rounded-[24px]">
+                    <p className="text-[#fff] text-[46px] font-bold mb-2">
+                      {item.value || 0}
+                    </p>
+                    <p className="text-[#fff] text-[16px] font-semibold mb-2 text-center">
+                      {item.title}
+                    </p>
+                    <p className="text-[#A8A8A8] text-[14px] font-normal text-center">
+                      {item.description}
+                    </p>
+                  </div>
+                )
+              )}
+            </div>
+          </div>
+          {/* Risk Indicators Section */}
+          <div className="p-[24px]">
+            <h2 className="text-[24px] font-semibold text-[#fff]">
+              Risk Indicators
+            </h2>
+            <p className="text-[16px] font-normal text-[#A8A8A8] mt-2">
+              Potential indicators of ongoing threats
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
+              {dashboard?.overview?.criticalFindings?.riskIndicators?.map(
+                (indicator: any, index: number) => (
+                  <div className="p-[24px] bg-[#191919] border border-[#bb732194] rounded-[24px]">
+                    <p className="text-[#fff] text-[16px] font-semibold mb-2">
+                      {indicator?.title || "Unknown"}
+                    </p>
+                    <p className="text-[#A8A8A8] text-[14px] font-normal">
+                      {indicator?.description || "Unknown"}
+                    </p>
+                  </div>
+                )
+              )}
+            </div>
+          </div>
+          {/* Geographic Distribution Section */}
           <div className="mt-10"></div>
           <GeographicDistribution
             geographicData={dashboard?.geographicDistribution?.data || []}
           />
-          {/* Mitre Att&ck Section start */}
+          {/* Mitre Att&ck Section */}
           <div className="mt-10"></div>
           <MittreAttack mitreAttackData={dashboard.mitreAttack} />
-          {/* Mitre Att&ck Section end */}
-          {/* Recommendations Section start */}
+          {/* Recommendations Section */}
           <div className="mt-10"></div>
           <CExRecommendations />
-          {/* Recommendations Section end */}
-
           {/* <Sheet open={sidebarOpen} onOpenChange={setSidebarOpen}>
             <SheetContent className="w-[400px] sm:w-[540px] overflow-y-auto custom-sheet">
               <SheetHeader>
@@ -606,7 +612,7 @@ const CredentialExposure = () => {
               )}
             </SheetContent>
           </Sheet> */}
-          <Drawer open={drawerOpen} onOpenChange={setDrawerOpen}>
+          {/* <Drawer open={drawerOpen} onOpenChange={setDrawerOpen}>
             <DrawerContent className="max-h-[80vh] animate-in slide-in-from-right duration-300">
               <DrawerHeader>
                 <DrawerTitle className="flex items-center justify-between">
@@ -725,12 +731,15 @@ const CredentialExposure = () => {
                 </div>
               )}
             </DrawerContent>
-          </Drawer>
+          </Drawer> */}
           <Drawer open={listDataOpen} onOpenChange={setListDataOpen}>
-            <DrawerContent className="max-h-[80vh] animate-in slide-in-from-right duration-300">
+            <DrawerContent className="max-h-[80vh] animate-in slide-in-from-right duration-300 custom-drawer">
               <DrawerHeader>
                 <DrawerTitle className="flex items-center justify-between">
-                  <span>Implementation Details</span>
+                  <span>
+                    {" "}
+                    Details of Breach Exposure for Year: {listData?.year}
+                  </span>
                   <Button
                     variant="ghost"
                     size="sm"
@@ -741,112 +750,37 @@ const CredentialExposure = () => {
                 </DrawerTitle>
               </DrawerHeader>
 
-              {selectedRecommendation && (
-                <div className="p-6 space-y-6 overflow-y-auto">
-                  <Card>
-                    <CardHeader>
-                      <CardTitle className="text-lg">
-                        {selectedRecommendation.title}
-                      </CardTitle>
-                      <p className="text-sm text-muted-foreground">
-                        {selectedRecommendation.description}
-                      </p>
-                    </CardHeader>
-                    <CardContent>
-                      <div className="flex gap-2 mb-4">
-                        {selectedRecommendation.priority && (
-                          <Badge variant="outline">
-                            {selectedRecommendation.priority}
-                          </Badge>
-                        )}
-                      </div>
-                    </CardContent>
-                  </Card>
-
-                  {selectedRecommendation.implementationSteps && (
-                    <Card>
-                      <CardHeader>
-                        <CardTitle className="text-lg flex items-center gap-2">
-                          <Target className="h-5 w-5 text-blue-600" />
-                          Implementation Steps
-                        </CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <div className="space-y-3">
-                          {selectedRecommendation.implementationSteps.map(
-                            (step: string, index: number) => (
-                              <div
-                                key={index}
-                                className="flex items-start gap-3 p-3 bg-blue-50 rounded-lg"
-                              >
-                                <div className="flex-shrink-0 w-6 h-6 bg-blue-600 text-white rounded-full flex items-center justify-center text-xs font-bold">
-                                  {index + 1}
-                                </div>
-                                <p className="text-sm">{step}</p>
-                              </div>
-                            )
-                          )}
-                        </div>
-                      </CardContent>
-                    </Card>
-                  )}
-
-                  {selectedRecommendation.successMetrics && (
-                    <Card>
-                      <CardHeader>
-                        <CardTitle className="text-lg flex items-center gap-2">
-                          <TrendingUp className="h-5 w-5 text-green-600" />
-                          Success Metrics
-                        </CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <div className="space-y-2">
-                          {selectedRecommendation.successMetrics.map(
-                            (metric: string, index: number) => (
-                              <div
-                                key={index}
-                                className="flex items-center gap-2 p-2 bg-green-50 rounded"
-                              >
-                                <CheckCircle className="h-4 w-4 text-green-600" />
-                                <span className="text-sm">{metric}</span>
-                              </div>
-                            )
-                          )}
-                        </div>
-                      </CardContent>
-                    </Card>
-                  )}
-
-                  {selectedRecommendation.riskMitigation && (
-                    <Card>
-                      <CardHeader>
-                        <CardTitle className="text-lg flex items-center gap-2">
-                          <AlertTriangle className="h-5 w-5 text-red-600" />
-                          Risk Mitigation
-                        </CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <div className="space-y-2">
-                          {selectedRecommendation.riskMitigation.map(
-                            (risk: string, index: number) => (
-                              <div
-                                key={index}
-                                className="flex items-center gap-2 p-2 bg-red-50 rounded"
-                              >
-                                <AlertCircle className="h-4 w-4 text-red-600" />
-                                <span className="text-sm">{risk}</span>
-                              </div>
-                            )
-                          )}
-                        </div>
-                      </CardContent>
-                    </Card>
-                  )}
+              {listData && (
+                <div className="p-[24px] min-h-[40svh]">
+                  <Table
+                    className="w-full custom-table"
+                    containerClassName="max-h-[300px] overflow-y-auto"
+                  >
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead>Email</TableHead>
+                        <TableHead>Password</TableHead>
+                        <TableHead>Breach Date</TableHead>
+                        <TableHead>Breach Name</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {listData?.accounts?.map(
+                        (account: any, index: number) => (
+                          <TableRow key={index}>
+                            <TableCell>{account["email"]}</TableCell>
+                            <TableCell>{account["password"] || "--"}</TableCell>
+                            <TableCell>{account["breachDate"]}</TableCell>
+                            <TableCell>{account["breachName"]}</TableCell>
+                          </TableRow>
+                        )
+                      )}
+                    </TableBody>
+                  </Table>
                 </div>
               )}
             </DrawerContent>
           </Drawer>
-
           <Dialog open={sidebarOpen} onOpenChange={setSidebarOpen}>
             {kpiSidePanel && (
               <form>
@@ -861,7 +795,8 @@ const CredentialExposure = () => {
                         {kpiSidePanel.total}
                       </p>
                       <DialogDescription>
-                        Total unique credential exposures detected
+                        {kpiSidePanel.description}
+                        {/* Total unique credential exposures detected */}
                       </DialogDescription>
                     </DialogHeader>
                     <div className="grid grid-cols-2 gap-2">
@@ -876,59 +811,12 @@ const CredentialExposure = () => {
                           <p className="text-2xl text-gray-100">{item.value}</p>
                         </p>
                       ))}
-                      {/* <p className="text-center  border border-gray-400/10 rounded-lg p-2">
-                        With Passwords : 80
-                      </p>
-                      <p className="text-center  border border-gray-400/10 rounded-lg p-2">
-                        Email Only : 10
-                      </p> */}
                     </div>
                   </div>
-
-                  <Table
-                    className="w-full custom-table"
-                    containerClassName="max-h-[300px] overflow-y-auto mt-3"
-                  >
-                    {/* <TableCaption>A list of your recent scans.</TableCaption> */}
-                    <TableHeader>
-                      <TableRow>
-                        <TableHead className="w-[130px]">Email</TableHead>
-                        <TableHead className="w-[150px]">Password</TableHead>
-                        {/* <TableHead className="w-[200px]">Source</TableHead> */}
-                        <TableHead className="w-[150px] ">Date</TableHead>
-                        {/* <TableHead className="">Address</TableHead> */}
-                        {/* <TableHead className="w-[100px] text-right">
-                        Criticality
-                      </TableHead> */}
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody className="">
-                      {dashboard?.detailedAccounts?.exposedAccounts?.data?.map(
-                        (account: any, index: number) => (
-                          <TableRow>
-                            <TableCell>
-                              {account["Email"] || "Unknown"}
-                            </TableCell>
-                            <TableCell>
-                              {account["Password"] || "Unknown"}
-                            </TableCell>
-                            {/* <TableCell>
-                            {account["Breach Name"] || "Unknown"}
-                          </TableCell> */}
-                            <TableCell>
-                              {account["Breachdate"] || "Unknown"}
-                            </TableCell>
-                            {/* <TableCell>
-                            {account["Address"] || "Unknown"}
-                          </TableCell> */}
-                            {/* <TableCell className="text-right">
-                            {account["Criticality"] || "Unknown"}
-                          </TableCell> */}
-                          </TableRow>
-                        )
-                      )}
-                    </TableBody>
-                  </Table>
+                  <ExposedAccountsTable
+                    data={dashboard?.detailedAccounts?.exposedAccounts?.data}
+                    filter={kpiSidePanel.title}
+                  />
 
                   <div className="p-2">
                     <h3 className="text-lg font-semibold mt-3">

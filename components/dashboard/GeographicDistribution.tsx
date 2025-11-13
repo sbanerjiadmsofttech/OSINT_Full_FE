@@ -39,7 +39,6 @@ const GeographicDistribution = ({
       accounts: country.accounts,
     },
   }));
-  console.log(dots);
   return (
     <Card className="col-span-2">
       <CardHeader>

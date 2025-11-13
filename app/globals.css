@@ -882,3 +882,37 @@ body {
     background-color: #131313;
   }
 }
+
+.custom-tooltip {
+  background-color: #000000a6;
+  backdrop-filter: blur(10px);
+  border-radius: 6px;
+  border: 1px solid rgba(202, 225, 255, 0.356);
+  padding: 10px;
+  color: white;
+  box-shadow: 0px 0px 10px 0px rgba(18, 44, 75, 0.5);
+}
+.custom-tooltip .label {
+  color: black;
+}
+.custom-tooltip .label {
+  color: black;
+}
+.custom-tooltip .intro {
+  color: rgba(0, 0, 0, 0.735);
+}
+.custom-tooltip .desc {
+  color: rgba(0, 0, 0, 0.461);
+}
+
+/* custom drawer {start} */
+.custom-drawer {
+  background-color: #1313139c;
+  backdrop-filter: blur(10px);
+  border: none;
+  border-top: 1px solid rgba(202, 225, 255, 0.356);
+  border-radius: 0px;
+  padding: 20px;
+  color: white;
+}
+/* custom drawer {end} */
