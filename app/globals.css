@@ -22,7 +22,7 @@
 }
 
 ::-webkit-scrollbar {
-  width: 5px;
+  width: 7px;
 }
 
 /* Track */
@@ -33,17 +33,17 @@
 /* Handle */
 ::-webkit-scrollbar-thumb {
   /* background: #888; */
-  background: rgba(168, 191, 255, 0.26);
+  background: rgba(168, 191, 255, 0.774);
   transition: 1s all ease;
 }
 
 /* Handle on hover */
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(116, 126, 168, 0.653);
+  background: rgba(158, 169, 212, 0.884);
 }
 
 .scrollbar-thin::-webkit-scrollbar {
-  width: 5px !important;
+  width: 7px !important;
 }
 
 .scrollbar-thin::-webkit-scrollbar-track {
@@ -53,7 +53,7 @@
 /* Handle */
 .scrollbar-thin::-webkit-scrollbar-thumb {
   /* background: #888; */
-  background: rgba(23, 106, 231, 0.26) !important;
+  background: rgba(23, 106, 231, 0.555) !important;
   transition: 1s all ease !important;
 }
 

@@ -14,11 +14,11 @@ const ApoloData = ({ apolloData = [] }: { apolloData: any[] }) => {
       <p className="text-[16px] font-normal text-[#A8A8A8] mt-2">
         Core identification and role information extracted from OSINT sources.
       </p>
-      <ul className="mt-4 flex flex-col gap-4 max-h-[500px] overflow-y-auto">
+      <ul className="mt-4 flex flex-col gap-4 max-h-[400px] overflow-y-auto">
         {apolloData?.map((item: any, index: number) => (
           <li
             key={index}
-            className="flex flex-col gap-1 border-b border-[#2B2B2B] pb-4"
+            className="flex flex-col gap-1 border-b border-[#2B2B2B] pb-2"
           >
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
               <div className="flex flex-col ">
