@@ -217,7 +217,7 @@ const CExRecommendations = ({
                   {allConsiderations.map((rec: any, index: any) => (
                     <div
                       key={index}
-                      className={`p-6 flex flex-col justify-between border rounded-lg relative ${
+                      className={`p-6 flex-1 flex flex-col justify-between border rounded-lg relative ${
                         rec?.priority.toLowerCase() === "critical"
                           ? "border-[--Error600] bg-[#BB2C210D]"
                           : rec?.priority.toLowerCase() === "high"
@@ -227,9 +227,9 @@ const CExRecommendations = ({
                           : "border-gray-500/40 bg-gray-700/10"
                       }`}
                     >
-                      {rec?.status?.toLowerCase() !== "completed" && (
+                      {/* {rec?.status?.toLowerCase() !== "completed" && (
                         <span className="absolute top-[7px] right-[7px] w-[8px] h-[8px] bg-[--Error600] rounded-full"></span>
-                      )}
+                      )} */}
                       <div className="flex items-start justify-between mb-2">
                         <h5 className="font-medium text-sm leading-1">
                           {rec?.name}
@@ -263,17 +263,37 @@ const CExRecommendations = ({
                           )
                         }
                       >
-                        <SelectTrigger className="w-[180px] mt-3 border border-[--Neutral600] rounded-full text-[--Neutral400]">
-                          <SelectValue
-                            placeholder="Select Status"
-                            className=""
-                          />
+                        <SelectTrigger
+                          className={`w-[180px] mt-3 border border-[--Neutral600] rounded-full text-white/90 ${
+                            rec?.status?.toLowerCase() === "started"
+                              ? "text-amber-500"
+                              : rec?.status?.toLowerCase() === "completed"
+                              ? "text-green-500"
+                              : ""
+                          }`}
+                        >
+                          <SelectValue placeholder="Select Status" />
                         </SelectTrigger>
                         <SelectContent className="bg-[--Neutral900] text-[--Neutral400] rounded-2xl border-Gray600">
                           <SelectGroup>
-                            <SelectItem value="planned">Planned</SelectItem>
-                            <SelectItem value="started">Started</SelectItem>
-                            <SelectItem value="completed">Completed</SelectItem>
+                            <SelectItem
+                              value="planned"
+                              className="text-white/90"
+                            >
+                              Planned
+                            </SelectItem>
+                            <SelectItem
+                              value="started"
+                              className="text-amber-500"
+                            >
+                              Started
+                            </SelectItem>
+                            <SelectItem
+                              value="completed"
+                              className="text-green-500"
+                            >
+                              Completed
+                            </SelectItem>
                           </SelectGroup>
                         </SelectContent>
                       </Select>
@@ -306,7 +326,7 @@ const CExRecommendations = ({
                 {allShortTermInitiatives.map((rec: any, index: any) => (
                   <div
                     key={index}
-                    className={`p-6 flex flex-col justify-between border rounded-lg relative ${
+                    className={`p-6 flex-1 flex flex-col justify-between border rounded-lg relative ${
                       rec?.priority.toLowerCase() === "critical"
                         ? "border-[--Error600] bg-[#BB2C210D]"
                         : rec?.priority.toLowerCase() === "high"
@@ -316,9 +336,9 @@ const CExRecommendations = ({
                         : "border-gray-500/40 bg-gray-700/10"
                     }`}
                   >
-                    {rec?.status?.toLowerCase() !== "completed" && (
+                    {/* {rec?.status?.toLowerCase() !== "completed" && (
                       <span className="absolute top-[7px] right-[7px] w-[8px] h-[8px] bg-[--Error600] rounded-full"></span>
-                    )}
+                    )} */}
                     <div className="flex items-start justify-between mb-2">
                       <h5 className="font-medium text-sm leading-1">
                         {rec.name}
@@ -352,14 +372,34 @@ const CExRecommendations = ({
                         )
                       }
                     >
-                      <SelectTrigger className="w-[180px] mt-3 border border-[--Neutral600] rounded-full text-[--Neutral400]">
-                        <SelectValue placeholder="Select Status" className="" />
+                      <SelectTrigger
+                        className={`w-[180px] mt-3 border border-[--Neutral600] rounded-full text-white/90 ${
+                          rec?.status?.toLowerCase() === "started"
+                            ? "text-amber-500"
+                            : rec?.status?.toLowerCase() === "completed"
+                            ? "text-green-500"
+                            : ""
+                        }`}
+                      >
+                        <SelectValue placeholder="Select Status" />
                       </SelectTrigger>
                       <SelectContent className="bg-[--Neutral900] text-[--Neutral400] rounded-2xl border-Gray600">
                         <SelectGroup>
-                          <SelectItem value="planned">Planned</SelectItem>
-                          <SelectItem value="started">Started</SelectItem>
-                          <SelectItem value="completed">Completed</SelectItem>
+                          <SelectItem value="planned" className="text-white/90">
+                            Planned
+                          </SelectItem>
+                          <SelectItem
+                            value="started"
+                            className="text-amber-500"
+                          >
+                            Started
+                          </SelectItem>
+                          <SelectItem
+                            value="completed"
+                            className="text-green-500"
+                          >
+                            Completed
+                          </SelectItem>
                         </SelectGroup>
                       </SelectContent>
                     </Select>
@@ -391,7 +431,7 @@ const CExRecommendations = ({
                 {allStrategicInitiatives.map((rec: any, index: any) => (
                   <div
                     key={index}
-                    className={`p-6 flex flex-col justify-between border rounded-lg relative ${
+                    className={`p-6 flex-1 flex flex-col justify-between border rounded-lg relative ${
                       rec?.priority.toLowerCase() === "critical"
                         ? "border-[--Error600] bg-[#BB2C210D]"
                         : rec?.priority.toLowerCase() === "high"
@@ -401,9 +441,9 @@ const CExRecommendations = ({
                         : "border-gray-500/40 bg-gray-700/10"
                     }`}
                   >
-                    {rec?.status?.toLowerCase() !== "completed" && (
+                    {/* {rec?.status?.toLowerCase() !== "completed" && (
                       <span className="absolute top-[7px] right-[7px] w-[8px] h-[8px] bg-[--Error600] rounded-full"></span>
-                    )}
+                    )} */}
                     <div className="flex items-start justify-between mb-2">
                       <h5 className="font-medium text-sm leading-1">
                         {rec.name}
@@ -437,14 +477,34 @@ const CExRecommendations = ({
                         )
                       }
                     >
-                      <SelectTrigger className="w-[180px] mt-3 border border-[--Neutral600] rounded-full text-[--Neutral400]">
-                        <SelectValue placeholder="Select Status" className="" />
+                      <SelectTrigger
+                        className={`w-[180px] mt-3 border border-[--Neutral600] rounded-full text-white/90 ${
+                          rec?.status?.toLowerCase() === "started"
+                            ? "text-amber-500"
+                            : rec?.status?.toLowerCase() === "completed"
+                            ? "text-green-500"
+                            : ""
+                        }`}
+                      >
+                        <SelectValue placeholder="Select Status" />
                       </SelectTrigger>
                       <SelectContent className="bg-[--Neutral900] text-[--Neutral400] rounded-2xl border-Gray600">
                         <SelectGroup>
-                          <SelectItem value="planned">Planned</SelectItem>
-                          <SelectItem value="started">Started</SelectItem>
-                          <SelectItem value="completed">Completed</SelectItem>
+                          <SelectItem value="planned" className="text-white/90">
+                            Planned
+                          </SelectItem>
+                          <SelectItem
+                            value="started"
+                            className="text-amber-500"
+                          >
+                            Started
+                          </SelectItem>
+                          <SelectItem
+                            value="completed"
+                            className="text-green-500"
+                          >
+                            Completed
+                          </SelectItem>
                         </SelectGroup>
                       </SelectContent>
                     </Select>
@@ -493,7 +553,7 @@ const CExRecommendations = ({
                     {allConsiderations.map((rec: any, index: any) => (
                       <div
                         key={index}
-                        className={`p-6 flex-1  border rounded-lg ${
+                        className={`p-6 flex-1 flex flex-col justify-between  border rounded-lg ${
                           rec?.priority.toLowerCase() === "critical"
                             ? "border-[--Error600] bg-[#BB2C210D]"
                             : rec?.priority.toLowerCase() === "high"
@@ -536,17 +596,35 @@ const CExRecommendations = ({
                             )
                           }
                         >
-                          <SelectTrigger className="w-[180px] mt-3 border border-[--Neutral600] rounded-full text-[--Neutral400]">
-                            <SelectValue
-                              placeholder="Select Status"
-                              className=""
-                            />
+                          <SelectTrigger
+                            className={`w-[180px] mt-3 border border-[--Neutral600] rounded-full text-white/90 ${
+                              rec?.status?.toLowerCase() === "started"
+                                ? "text-amber-500"
+                                : rec?.status?.toLowerCase() === "completed"
+                                ? "text-green-500"
+                                : ""
+                            }`}
+                          >
+                            <SelectValue placeholder="Select Status" />
                           </SelectTrigger>
                           <SelectContent className="bg-[--Neutral900] text-[--Neutral400] rounded-2xl border-Gray600">
                             <SelectGroup>
-                              <SelectItem value="planned">Planned</SelectItem>
-                              <SelectItem value="started">Started</SelectItem>
-                              <SelectItem value="completed">
+                              <SelectItem
+                                value="planned"
+                                className="text-white/90"
+                              >
+                                Planned
+                              </SelectItem>
+                              <SelectItem
+                                value="started"
+                                className="text-amber-500"
+                              >
+                                Started
+                              </SelectItem>
+                              <SelectItem
+                                value="completed"
+                                className="text-green-500"
+                              >
                                 Completed
                               </SelectItem>
                             </SelectGroup>
@@ -596,7 +674,7 @@ const CExRecommendations = ({
                   {allShortTermInitiatives.map((rec: any, index: any) => (
                     <div
                       key={index}
-                      className={`p-6 flex-1  border rounded-lg ${
+                      className={`p-6 flex-1 flex flex-col justify-between  border rounded-lg ${
                         rec?.priority.toLowerCase() === "critical"
                           ? "border-[--Error600] bg-[#BB2C210D]"
                           : rec?.priority.toLowerCase() === "high"
@@ -639,17 +717,37 @@ const CExRecommendations = ({
                           )
                         }
                       >
-                        <SelectTrigger className="w-[180px] mt-3 border border-[--Neutral600] rounded-full text-[--Neutral400]">
-                          <SelectValue
-                            placeholder="Select Status"
-                            className=""
-                          />
+                        <SelectTrigger
+                          className={`w-[180px] mt-3 border border-[--Neutral600] rounded-full text-white/90 ${
+                            rec?.status?.toLowerCase() === "started"
+                              ? "text-amber-500"
+                              : rec?.status?.toLowerCase() === "completed"
+                              ? "text-green-500"
+                              : ""
+                          }`}
+                        >
+                          <SelectValue placeholder="Select Status" />
                         </SelectTrigger>
                         <SelectContent className="bg-[--Neutral900] text-[--Neutral400] rounded-2xl border-Gray600">
                           <SelectGroup>
-                            <SelectItem value="planned">Planned</SelectItem>
-                            <SelectItem value="started">Started</SelectItem>
-                            <SelectItem value="completed">Completed</SelectItem>
+                            <SelectItem
+                              value="planned"
+                              className="text-white/90"
+                            >
+                              Planned
+                            </SelectItem>
+                            <SelectItem
+                              value="started"
+                              className="text-amber-500"
+                            >
+                              Started
+                            </SelectItem>
+                            <SelectItem
+                              value="completed"
+                              className="text-green-500"
+                            >
+                              Completed
+                            </SelectItem>
                           </SelectGroup>
                         </SelectContent>
                       </Select>
@@ -681,7 +779,7 @@ const CExRecommendations = ({
                   {allStrategicInitiatives.map((rec: any, index: any) => (
                     <div
                       key={index}
-                      className={`p-6 flex-1  border rounded-lg ${
+                      className={`p-6 flex-1 flex flex-col justify-between  border rounded-lg ${
                         rec?.priority.toLowerCase() === "critical"
                           ? "border-[--Error600] bg-[#BB2C210D]"
                           : rec?.priority.toLowerCase() === "high"
@@ -724,17 +822,37 @@ const CExRecommendations = ({
                           )
                         }
                       >
-                        <SelectTrigger className="w-[180px] mt-3 border border-[--Neutral600] rounded-full text-[--Neutral400]">
-                          <SelectValue
-                            placeholder="Select Status"
-                            className=""
-                          />
+                        <SelectTrigger
+                          className={`w-[180px] mt-3 border border-[--Neutral600] rounded-full text-white/90 ${
+                            rec?.status?.toLowerCase() === "started"
+                              ? "text-amber-500"
+                              : rec?.status?.toLowerCase() === "completed"
+                              ? "text-green-500"
+                              : ""
+                          }`}
+                        >
+                          <SelectValue placeholder="Select Status" />
                         </SelectTrigger>
                         <SelectContent className="bg-[--Neutral900] text-[--Neutral400] rounded-2xl border-Gray600">
                           <SelectGroup>
-                            <SelectItem value="planned">Planned</SelectItem>
-                            <SelectItem value="started">Started</SelectItem>
-                            <SelectItem value="completed">Completed</SelectItem>
+                            <SelectItem
+                              value="planned"
+                              className="text-white/90"
+                            >
+                              Planned
+                            </SelectItem>
+                            <SelectItem
+                              value="started"
+                              className="text-amber-500"
+                            >
+                              Started
+                            </SelectItem>
+                            <SelectItem
+                              value="completed"
+                              className="text-green-500"
+                            >
+                              Completed
+                            </SelectItem>
                           </SelectGroup>
                         </SelectContent>
                       </Select>
