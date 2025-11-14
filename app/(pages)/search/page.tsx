@@ -825,7 +825,7 @@ const SearchPage = () => {
                 <TableBody>
                   {scanHistory.map((history) => (
                     <TableRow key={history.sessionId} className="py-2">
-                      <TableCell className="font-medium">
+                      <TableCell className="font-medium text-white">
                         {history.searchQuery}
                       </TableCell>
                       <TableCell className="w-[120px]">
