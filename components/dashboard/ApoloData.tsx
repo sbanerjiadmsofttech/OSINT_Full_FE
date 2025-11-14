@@ -21,41 +21,48 @@ const ApoloData = ({ apolloData = [] }: { apolloData: any[] }) => {
             className="flex flex-col gap-1 border-b border-[#2B2B2B] pb-4"
           >
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-              <div>
-                <div className="flex items-center gap-2">
-                  {item?.photo_url ? (
-                    <img
-                      width={16}
-                      height={16}
-                      src={item?.photo_url}
-                      srcSet={item._imgFailed ? "" : undefined}
-                      alt=""
-                      className="rounded-full"
-                      onError={(e) => {
-                        (e.target as HTMLImageElement).onerror = null; // Prevents infinite callback loop
-                        (e.target as HTMLImageElement).src =
-                          "/icon/person-circle.svg";
-                        // Mark on the item to prevent blinking & ensure srcSet remains ""
-                        item._imgFailed = true;
-                        (e.target as HTMLImageElement).srcset = "";
-                      }}
-                      style={{ objectFit: "cover" }}
-                    />
-                  ) : (
-                    <IoPersonCircleOutline className="w-[16px] h-[16px] text-[#A8A8A8]" />
-                  )}
-                  <p className="flex items-center gap-2 mt-1">
-                    <span className="text-[14px] font-semibold text-[#fff]">
-                      {item?.name}{" "}
-                    </span>
-                    <span className="text-[12px] font-normal text-[#5991e4]">
-                      ({item?.email})
-                    </span>
-                  </p>
+              <div className="flex flex-col ">
+                <div className="flex">
+                  <div className="p-2 h-full ">
+                    {item?.photo_url ? (
+                      <img
+                        width={32}
+                        height={32}
+                        src={item?.photo_url}
+                        srcSet={item._imgFailed ? "" : undefined}
+                        alt=""
+                        className="rounded-lg"
+                        onError={(e) => {
+                          (e.target as HTMLImageElement).onerror = null; // Prevents infinite callback loop
+                          (e.target as HTMLImageElement).src =
+                            "/icon/person-circle.svg";
+                          // Mark on the item to prevent blinking & ensure srcSet remains ""
+                          item._imgFailed = true;
+                          (e.target as HTMLImageElement).srcset = "";
+                        }}
+                        style={{ objectFit: "cover" }}
+                      />
+                    ) : (
+                      <IoPersonCircleOutline className="w-[32px] h-[32px] text-[#A8A8A8]" />
+                    )}
+                  </div>
+
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <p className="flex items-center gap-2 mt-1">
+                        <span className="text-[14px] font-semibold text-[#fff]">
+                          {item?.name}{" "}
+                        </span>
+                        <span className="text-[12px] font-normal text-[#5991e4]">
+                          ({item?.email})
+                        </span>
+                      </p>
+                    </div>
+                    <p className="text-[12px] font-normal italic text-[#ffffffa9]">
+                      {item?.title}
+                    </p>
+                  </div>
                 </div>
-                <p className="text-[12px] font-normal italic text-[#ffffffa9]">
-                  {item?.title}
-                </p>
                 <p className="text-[12px] font-normal text-[#dfdfdf] mt-1 break-words text-wrap">
                   {item?.headline}
                 </p>
@@ -64,6 +71,7 @@ const ApoloData = ({ apolloData = [] }: { apolloData: any[] }) => {
                   {item?.formatted_address || `${item?.city}, ${item?.country}`}
                 </p>
               </div>
+
               <div className="flex flex-col ">
                 <div>
                   <label

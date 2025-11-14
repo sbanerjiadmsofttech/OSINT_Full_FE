@@ -108,8 +108,14 @@ const ScanningPage = () => {
   useEffect(() => {
     let intervalId: NodeJS.Timeout;
     console.log(scanProgress.status);
+
+    if (scanProgress?.status === "COMPLETED") {
+      navigateToDashboard();
+      return;
+    }
+
     if (
-      scanProgress?.status !== "COMPLETED" ||
+      scanProgress?.status !== "COMPLETED" &&
       scanProgress?.status !== "FAILED"
     ) {
       intervalId = setInterval(() => getScanStatus(sessionId), 10000);
@@ -130,7 +136,7 @@ const ScanningPage = () => {
     <div className="scanning-page">
       <main className="main relative">
         <header className="header flex justify-between items-center">
-          <Link href="/search">
+          <Link href="/search" target="_self">
             <Image
               src="/icon/logo-dark.svg"
               alt="logo"
@@ -167,12 +173,26 @@ const ScanningPage = () => {
           <div className="w-full py-5 flex flex-col items-center">
             {/* <CircleAnimationsGrid className="w-[300px] h-[300px] mx-auto" /> */}
             <IconCloud images={images} width={300} height={300} />
-            <h1 className="text-2xl font-semibold text-white">
-              Scanning in Progress...
-            </h1>
-            <p className="text-sm text-gray-300 my-2 mb-4">
-              Please wait while we collectdata. This may take a few minutes.
-            </p>
+            {scanProgress?.status !== statusIndicators.COMPLETED ? (
+              <>
+                <h1 className="text-2xl font-semibold text-white">
+                  Scanning in Progress...
+                </h1>
+                <p className="text-sm text-gray-300 my-2 mb-4">
+                  Please wait while we collect data. This may take a few
+                  minutes.
+                </p>
+              </>
+            ) : (
+              <>
+                <h1 className="text-2xl font-semibold text-white">
+                  Scanning Completed
+                </h1>
+                <p className="text-sm text-gray-300 my-2 mb-4">
+                  Your scan is complete. You can now view the results.
+                </p>
+              </>
+            )}
             <div className="scanning-steps">
               {scanProgress?.steps?.map((step: any, stepIndex: number) => (
                 <div className="step" key={stepIndex}>
@@ -272,7 +292,7 @@ const ScanningPage = () => {
             <div className="flex justify-center items-center w-full">
               {scanProgress?.status === statusIndicators.COMPLETED && (
                 <button className="results-btn" onClick={navigateToDashboard}>
-                  View Results
+                  Opening Dashboard...
                 </button>
               )}
             </div>

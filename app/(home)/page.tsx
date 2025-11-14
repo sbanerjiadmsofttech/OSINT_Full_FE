@@ -56,7 +56,7 @@ export default function LandingPage() {
                   height={24}
                   className="m-2"
                 />
-                <span className="text-white text-sm ">Data Intelligence</span>
+                <span className="text-white text-sm">Data Intelligence</span>
               </span>
             </div>
 
@@ -64,7 +64,10 @@ export default function LandingPage() {
               <h1 className="text-7xl font-bold  text-transparent bg-clip-text bg-gradient-to-r from-white to-[#77A9FF]  sm:text-5xl md:text-6xl">
                 Empower Your
               </h1>
-              <h1 className="text-7xl mt-2 font-bold text-transparent bg-clip-text bg-gradient-to-r from-white to-[#77A9FF]  sm:text-5xl md:text-6xl">
+              <h1
+                className="text-7xl  mt-2 font-bold text-transparent bg-clip-text bg-gradient-to-r from-white to-[#77A9FF]  sm:text-5xl md:text-6xl"
+                style={{ lineHeight: "1.25" }}
+              >
                 Digital Intelligence
               </h1>
             </div>
@@ -86,16 +89,16 @@ export default function LandingPage() {
                 onClick={() => router.push("/signup")}
                 className="font-bold z-10"
               >
-                Try It Free
+                Try It Now
               </Button>
 
-              <Button
+              {/* <Button
                 appearance="secondary"
                 onClick={() => router.push("/login")}
                 className="ml-4 px-10 bg-transparent border border-white"
               >
                 Log In
-              </Button>
+              </Button> */}
             </div>
 
             {/* <div className="mt-5 max-w-md mx-auto sm:flex sm:justify-center md:mt-8">

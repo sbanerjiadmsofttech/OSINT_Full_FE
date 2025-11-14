@@ -759,6 +759,12 @@ const SearchPage = () => {
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     disabled={isLoading}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") {
+                        e.preventDefault();
+                        startSearch();
+                      }
+                    }}
                   />
                   <button
                     className="search-btn"
@@ -804,8 +810,13 @@ const SearchPage = () => {
                   <TableRow>
                     <TableHead className="w-[120px]">Search Query</TableHead>
                     <TableHead className="w-[120px]">Status</TableHead>
-                    <TableHead className="">Completed At</TableHead>
-                    <TableHead className="w-[350px] ">UseCases</TableHead>
+                    <TableHead className="">Completed</TableHead>
+                    <TableHead className="w-[350px] ">
+                      <p className="flex w-full justify-between items-center gap-2">
+                        <span>Use Cases</span>
+                        <span>Risk Score</span>
+                      </p>
+                    </TableHead>
                     <TableHead className="w-[120px] text-right">
                       View Results
                     </TableHead>
@@ -840,21 +851,28 @@ const SearchPage = () => {
                       <TableCell className="max-w-[350px]">
                         {history.usecases.map((usecase: any) => (
                           <>
-                            <div className="flex items-center gap-2">
-                              {usecase.status === "COMPLETED" ? (
-                                <IoCheckmarkCircleOutline
-                                  size={16}
-                                  className="text-green-500"
-                                />
-                              ) : (
-                                <TbLoader
-                                  size={16}
-                                  className="text-slate-300"
-                                />
+                            <div className="flex justify-between items-center">
+                              <p className="flex items-center gap-2">
+                                {usecase.status === "COMPLETED" ? (
+                                  <IoCheckmarkCircleOutline
+                                    size={16}
+                                    className="text-green-500"
+                                  />
+                                ) : (
+                                  <TbLoader
+                                    size={16}
+                                    className="text-slate-300"
+                                  />
+                                )}
+                                <span className="text-white/80 text-[10px]">
+                                  {usecase.name}
+                                </span>
+                              </p>
+                              {usecase?.riskScore?.overallScore && (
+                                <p className="text-white/80 text-[10px]">
+                                  {usecase?.riskScore?.overallScore}
+                                </p>
                               )}
-                              <span className="text-white/80 text-[10px]">
-                                {usecase.name}
-                              </span>
                             </div>
                           </>
                         ))}

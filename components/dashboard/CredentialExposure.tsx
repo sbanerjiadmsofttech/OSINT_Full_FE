@@ -80,7 +80,12 @@ const CredentialExposure = () => {
     setSidebarOpen(true);
   };
 
-  const handleBreachExposureTimelineClick = (data: any[] = []) => {
+  const handleBreachExposureTimelineClick = (data: any = {}) => {
+    setListData(data);
+    setListDataOpen(true);
+  };
+
+  const handleBreachSourcesAnalysisClick = (data: any = {}) => {
     setListData(data);
     setListDataOpen(true);
   };
@@ -370,15 +375,23 @@ const CredentialExposure = () => {
                   (source: any, index: number) => (
                     <TableRow>
                       <TableCell>
-                        <span className="text-[#97BBF8] cursor-pointer">
-                          {source.Source}
+                        <span
+                          className="text-[#97BBF8] cursor-pointer"
+                          onClick={() =>
+                            handleBreachSourcesAnalysisClick({
+                              source: source.source,
+                              accounts: source.accounts,
+                            })
+                          }
+                        >
+                          {source.source}
                         </span>
                       </TableCell>
-                      <TableCell>{source["Account Count"] || 0}</TableCell>
-                      <TableCell>{source["Year"] || "Unknown"}</TableCell>
+                      <TableCell>{source?.accountCount || 0}</TableCell>
+                      <TableCell>{source?.year || "Unknown"}</TableCell>
                       <TableCell className="text-right">
                         <span className="bg-[#FF2B55]/10 text-[#FF2B55] rounded-full px-4 py-2 text-[12px] font-medium border border-[#e04a68]">
-                          {source["Risk Level"] || "Unknown"}
+                          {source?.riskLevel || "Unknown"}
                         </span>
                       </TableCell>
                     </TableRow>
@@ -736,10 +749,15 @@ const CredentialExposure = () => {
             <DrawerContent className="max-h-[80vh] animate-in slide-in-from-right duration-300 custom-drawer">
               <DrawerHeader>
                 <DrawerTitle className="flex items-center justify-between">
-                  <span>
-                    {" "}
-                    Details of Breach Exposure for Year: {listData?.year}
-                  </span>
+                  {listData?.source ? (
+                    <span>
+                      Details of Breach Exposures for Source: {listData?.source}
+                    </span>
+                  ) : listData?.year ? (
+                    <span>
+                      Details of Breach Exposures in Year: {listData?.year}
+                    </span>
+                  ) : null}
                   <Button
                     variant="ghost"
                     size="sm"
@@ -750,33 +768,63 @@ const CredentialExposure = () => {
                 </DrawerTitle>
               </DrawerHeader>
 
-              {listData && (
+              {listData?.accounts && (
                 <div className="p-[24px] min-h-[40svh]">
-                  <Table
-                    className="w-full custom-table"
-                    containerClassName="max-h-[300px] overflow-y-auto"
-                  >
-                    <TableHeader>
-                      <TableRow>
-                        <TableHead>Email</TableHead>
-                        <TableHead>Password</TableHead>
-                        <TableHead>Breach Date</TableHead>
-                        <TableHead>Breach Name</TableHead>
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      {listData?.accounts?.map(
-                        (account: any, index: number) => (
-                          <TableRow key={index}>
-                            <TableCell>{account["email"]}</TableCell>
-                            <TableCell>{account["password"] || "--"}</TableCell>
-                            <TableCell>{account["breachDate"]}</TableCell>
-                            <TableCell>{account["breachName"]}</TableCell>
-                          </TableRow>
-                        )
-                      )}
-                    </TableBody>
-                  </Table>
+                  {listData?.source ? (
+                    <Table
+                      className="w-full custom-table"
+                      containerClassName="max-h-[300px] overflow-y-auto"
+                    >
+                      <TableHeader>
+                        <TableRow>
+                          <TableHead>Email</TableHead>
+                          <TableHead>Password</TableHead>
+                          <TableHead>Breach Date</TableHead>
+                        </TableRow>
+                      </TableHeader>
+                      <TableBody>
+                        {listData?.accounts?.map(
+                          (account: any, index: number) => (
+                            <TableRow key={index}>
+                              <TableCell>{account["email"]}</TableCell>
+                              <TableCell>
+                                {account["password"] || "--"}
+                              </TableCell>
+                              <TableCell>{account["breachDate"]}</TableCell>
+                            </TableRow>
+                          )
+                        )}
+                      </TableBody>
+                    </Table>
+                  ) : (
+                    <Table
+                      className="w-full custom-table"
+                      containerClassName="max-h-[300px] overflow-y-auto"
+                    >
+                      <TableHeader>
+                        <TableRow>
+                          <TableHead>Email</TableHead>
+                          <TableHead>Password</TableHead>
+                          <TableHead>Breach Date</TableHead>
+                          <TableHead>Breach Name</TableHead>
+                        </TableRow>
+                      </TableHeader>
+                      <TableBody>
+                        {listData?.accounts?.map(
+                          (account: any, index: number) => (
+                            <TableRow key={index}>
+                              <TableCell>{account["email"]}</TableCell>
+                              <TableCell>
+                                {account["password"] || "--"}
+                              </TableCell>
+                              <TableCell>{account["breachDate"]}</TableCell>
+                              <TableCell>{account["breachName"]}</TableCell>
+                            </TableRow>
+                          )
+                        )}
+                      </TableBody>
+                    </Table>
+                  )}
                 </div>
               )}
             </DrawerContent>

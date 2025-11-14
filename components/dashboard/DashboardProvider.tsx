@@ -8,6 +8,7 @@ import React, {
   Suspense,
   useEffect,
 } from "react";
+import ClassicLoader from "../loader";
 
 type UsecaseKey = "credential_exposure" | "spoofed_domains" | "infrastructure";
 
@@ -126,7 +127,13 @@ const DashboardProvider: React.FC<DashboardProviderProps> = ({ children }) => {
 
 const Page = ({ children }: { children: React.ReactNode }) => {
   return (
-    <Suspense fallback={<div>Dashboard Loading...</div>}>
+    <Suspense
+      fallback={
+        <div className="flex justify-center items-center  py-10 min-h-[calc(100vh-200px)]">
+          <ClassicLoader />
+        </div>
+      }
+    >
       <DashboardProvider children={children} />
     </Suspense>
   );

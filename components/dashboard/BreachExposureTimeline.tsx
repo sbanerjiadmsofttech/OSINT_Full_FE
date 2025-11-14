@@ -9,7 +9,7 @@ import {
   ChartTooltipContent,
 } from "@/components/ui/chart";
 import { TrendingUp } from "lucide-react";
-import { Area, AreaChart, CartesianGrid, XAxis } from "recharts";
+import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts";
 
 const chartData = [
   { label: "January", value: 80 },
@@ -46,7 +46,7 @@ const CustomTooltip = ({
             <p className="text-sm font-medium">{label} : </p>
             <p className="text-sm">{payload[0].value} Leaks</p>
           </div>
-          <p className="text-[12px] font-light">Click to see data</p>
+          {/* <p className="text-[12px] font-light">Click to see data</p> */}
         </div>
       </>
     );
@@ -83,7 +83,10 @@ const BreachExposureTimeline = ({
   }
 
   const handleClick = (val: any, index: any) => {
-    onValueClick(val?.activePayload?.[0]?.payload);
+    onValueClick({
+      year: val?.activePayload?.[0]?.payload.year,
+      accounts: val?.activePayload?.[0]?.payload.accounts,
+    });
     // openSheet(
     //   val?.activePayload?.[0]?.payload?.data,
     //   "table",
@@ -126,22 +129,49 @@ const BreachExposureTimeline = ({
           accessibilityLayer
           data={data}
           margin={{
-            left: 30,
-            right: 30,
+            left: 10,
+            right: 10,
             top: 30,
-            bottom: 0,
+            bottom: 30,
           }}
           className="text-white cursor-pointer"
           onClick={handleClick}
         >
           <CartesianGrid vertical={true} horizontal={true} stroke="#a8a8a827" />
           <XAxis
+            label={{
+              value: "Click on a year to view detailed data.",
+              fill: "#ffffff88",
+              fontSize: 12,
+              fontWeight: "semibold",
+              angle: 0,
+              position: "bottom",
+              offset: 20,
+            }}
+            name="Year"
             dataKey="year"
             tickLine={false}
             axisLine={false}
             tickMargin={15}
-            tickFormatter={(value) => value.slice(0, 4)}
+            tickFormatter={(value) => value}
             tick={{ fill: "#ffffff", fontSize: 12, fontWeight: "bold" }}
+          />
+          <YAxis
+            label={{
+              value: "Breach Count",
+              fill: "#ffffff",
+              fontSize: 12,
+              fontWeight: "semibold",
+              angle: -90,
+              position: "left",
+              offset: 0, // Increase offset for more spacing from numbers
+            }}
+            dataKey="count"
+            tickLine={false}
+            axisLine={true}
+            tickMargin={15}
+            tickFormatter={(value) => value}
+            tick={{ fill: "#ffffff", fontSize: 10, fontWeight: "bold" }}
           />
           <ChartTooltip
             cursor={true}
@@ -174,9 +204,14 @@ const BreachExposureTimeline = ({
             stackId="a"
           />
 
-          <ChartLegend
-            content={<ChartLegendContent nameKey="Breach Count By Year" />}
-          />
+          {/* <ChartLegend
+            content={
+              <ChartLegendContent
+                nameKey="Breach Count By Year"
+                about="Click on a year to view detailed data."
+              />
+            }
+          /> */}
         </AreaChart>
       </ChartContainer>
     </div>
