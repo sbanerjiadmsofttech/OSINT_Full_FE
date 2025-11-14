@@ -399,7 +399,7 @@ body {
   /* background-color: #4242422f; */
   color: #ededed;
   height: 80px;
-  border-bottom: 1px solid #ffffff1a;
+  border-bottom: 1px solid #9797971a;
 }
 
 .search-page .main .content {
@@ -633,6 +633,15 @@ body {
   color: #ededed;
 }
 .custom-table {
+  border: 1px solid #6b6b6b27;
+  border-radius: 10px;
+  position: relative;
+  border-collapse: separate;
+  width: 100%;
+  padding: 5px;
+  /* box-shadow: 0 0 5px 0 rgba(255, 255, 255, 0.459); */
+}
+.custom-table.history {
   /* border: 1px solid #6b6b6b88; */
   border-radius: 10px;
   position: relative;
@@ -641,29 +650,34 @@ body {
   /* box-shadow: 0 0 5px 0 rgba(255, 255, 255, 0.459); */
 }
 .custom-table thead {
-  background-color: rgba(33, 33, 37, 0.712);
-  backdrop-filter: blur(10px);
   color: #ffffff;
   position: sticky;
-  /* display: block; */
   top: 0px;
   z-index: 1;
   width: 100%;
 }
+
 .custom-table thead tr {
-  background-color: #0000001f;
+  background-color: #131313;
   color: #ffffff;
   border: none;
   width: 100%;
-
-  /* border-bottom: 1px solid #424242; */
+  backdrop-filter: blur(10px);
+  transition: all 0.2s ease;
+}
+.custom-table.history thead tr {
+  background-color: #00000023;
+  color: #ffffff;
+  border: none;
+  width: 100%;
+  backdrop-filter: blur(10px);
 }
 .custom-table thead tr th {
   padding: 5px 15px;
   border: none !important;
 }
 .custom-table thead tr:hover {
-  background-color: #0000001f;
+  background-color: #131313;
   color: #ffffff;
   border: none;
   /* border-bottom: 1px solid #424242; */
@@ -868,3 +882,37 @@ body {
     background-color: #131313;
   }
 }
+
+.custom-tooltip {
+  background-color: #000000a6;
+  backdrop-filter: blur(10px);
+  border-radius: 6px;
+  border: 1px solid rgba(202, 225, 255, 0.356);
+  padding: 10px;
+  color: white;
+  box-shadow: 0px 0px 10px 0px rgba(18, 44, 75, 0.5);
+}
+.custom-tooltip .label {
+  color: black;
+}
+.custom-tooltip .label {
+  color: black;
+}
+.custom-tooltip .intro {
+  color: rgba(0, 0, 0, 0.735);
+}
+.custom-tooltip .desc {
+  color: rgba(0, 0, 0, 0.461);
+}
+
+/* custom drawer {start} */
+.custom-drawer {
+  background-color: #1313139c;
+  backdrop-filter: blur(10px);
+  border: none;
+  border-top: 1px solid rgba(202, 225, 255, 0.356);
+  border-radius: 0px;
+  padding: 20px;
+  color: white;
+}
+/* custom drawer {end} */

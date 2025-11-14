@@ -43,8 +43,8 @@ const Sidebar = () => {
               <Image
                 src={"/icon/logo-dark.svg"}
                 alt="logo"
-                width={130}
-                height={60}
+                width={100}
+                height={40}
               />
             </Link>
           ) : (
@@ -52,8 +52,8 @@ const Sidebar = () => {
               <Image
                 src={"/icon/logo-dark-small.svg"}
                 alt="logo"
-                width={46}
-                height={46}
+                width={36}
+                height={36}
               />
             </Link>
           )}

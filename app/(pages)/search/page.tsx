@@ -41,6 +41,9 @@ import {
   IoGlobeOutline,
 } from "react-icons/io5";
 import Link from "next/link";
+import { TbLoader } from "react-icons/tb";
+import { Span } from "next/dist/trace";
+import { MdOutlineDelete } from "react-icons/md";
 
 // const uniqueCategories = [
 //   {
@@ -254,6 +257,7 @@ const SearchPage = () => {
   const [useCasesList, setUseCasesList] = useState<any[]>([]);
   const [scanHistory, setScanHistory] = useState<any[]>([]);
   const { data: session } = useSession({ required: true });
+  const [isLoading, setIsLoading] = useState<boolean>(false);
   const router = useRouter();
   const handleLogout = async () => {
     await signOut({ callbackUrl: "/login" });
@@ -301,6 +305,7 @@ const SearchPage = () => {
 
   const startSearch = async () => {
     try {
+      setIsLoading(true);
       if (!validateSearchQuery()) {
         showToast("Invalid search query", {
           type: "error",
@@ -345,6 +350,39 @@ const SearchPage = () => {
           icon: <IoCloseCircleOutline className="text-2xl text-red-500" />,
         }
       );
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const deleteSearchHistory = async (sessionId: string) => {
+    try {
+      const response = await fetch("/api/deleteSearchHistory", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sessionId }),
+      });
+      const data = await response.json();
+      if (response.ok) {
+        console.log("data", data);
+        getScanHistory();
+        showToast("Scan deleted successfully", {
+          type: "success",
+          icon: (
+            <IoCheckmarkCircleOutline className="text-2xl text-green-500" />
+          ),
+        });
+      } else {
+        showToast("Failed to delete scan", {
+          type: "error",
+          icon: <IoCloseCircleOutline className="text-2xl text-red-500" />,
+        });
+      }
+    } catch (error) {
+      showToast("Error deleting scan", {
+        type: "error",
+        icon: <IoCloseCircleOutline className="text-2xl text-red-500" />,
+      });
     }
   };
 
@@ -355,6 +393,14 @@ const SearchPage = () => {
       getUseCases();
     }
   }, [session?.user?.name]);
+
+  useEffect(() => {
+    const POLL_INTERVAL = 10000; // 10 seconds
+    const intervalId = setInterval(() => {
+      getScanHistory();
+    }, POLL_INTERVAL);
+    return () => clearInterval(intervalId);
+  }, []);
 
   return (
     <div className="search-page">
@@ -658,8 +704,17 @@ const SearchPage = () => {
                   <h4>
                     <span className="text-[#ffffff94]">
                       Selected Use Cases:
-                    </span>{" "}
-                    {selectedUsecases.join(", ")}
+                    </span>
+                    {useCasesList.map((useCase) =>
+                      selectedUsecases.includes(useCase.id) ? (
+                        <span
+                          key={useCase.id}
+                          className="bg-[#ffffff1a] rounded-full px-2 py-1 text-[12px] text-[#ffffff] mx-1"
+                        >
+                          {useCase.name}
+                        </span>
+                      ) : null
+                    )}
                   </h4>
                 </div>
                 {/* <p>
@@ -703,8 +758,19 @@ const SearchPage = () => {
                     className="search-input"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
+                    disabled={isLoading}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") {
+                        e.preventDefault();
+                        startSearch();
+                      }
+                    }}
                   />
-                  <button className="search-btn" onClick={startSearch}>
+                  <button
+                    className="search-btn"
+                    onClick={startSearch}
+                    disabled={isLoading}
+                  >
                     Search
                   </button>
                 </div>
@@ -743,9 +809,14 @@ const SearchPage = () => {
                 <TableHeader>
                   <TableRow>
                     <TableHead className="w-[120px]">Search Query</TableHead>
-                    <TableHead className="w-[250px]">Status</TableHead>
-                    <TableHead className="">Completed At</TableHead>
-                    <TableHead className="w-[350px] ">UseCases</TableHead>
+                    <TableHead className="w-[120px]">Status</TableHead>
+                    <TableHead className="">Completed</TableHead>
+                    <TableHead className="w-[350px] ">
+                      <p className="flex w-full justify-between items-center gap-2">
+                        <span>Use Cases</span>
+                        <span>Risk Score</span>
+                      </p>
+                    </TableHead>
                     <TableHead className="w-[120px] text-right">
                       View Results
                     </TableHead>
@@ -753,38 +824,89 @@ const SearchPage = () => {
                 </TableHeader>
                 <TableBody>
                   {scanHistory.map((history) => (
-                    <TableRow key={history.sessionId}>
+                    <TableRow key={history.sessionId} className="py-2">
                       <TableCell className="font-medium">
                         {history.searchQuery}
                       </TableCell>
-                      <TableCell>{history.status}</TableCell>
-                      <TableCell>{history.completed_at || "-"}</TableCell>
+                      <TableCell className="w-[120px]">
+                        {history.status === "COMPLETED"
+                          ? "Completed"
+                          : "Running"}
+                      </TableCell>
+                      <TableCell className="w-[200px]">
+                        {history?.completed_at
+                          ? new Date(history.completed_at).toLocaleString(
+                              undefined,
+                              {
+                                year: "numeric",
+                                month: "short",
+                                day: "numeric",
+                                hour: "2-digit",
+                                minute: "2-digit",
+                                second: "2-digit",
+                              }
+                            )
+                          : "-"}
+                      </TableCell>
                       <TableCell className="max-w-[350px]">
                         {history.usecases.map((usecase: any) => (
                           <>
-                            <span>{usecase.name}</span>
-                            <br />
+                            <div className="flex justify-between items-center">
+                              <p className="flex items-center gap-2">
+                                {usecase.status === "COMPLETED" ? (
+                                  <IoCheckmarkCircleOutline
+                                    size={16}
+                                    className="text-green-500"
+                                  />
+                                ) : (
+                                  <TbLoader
+                                    size={16}
+                                    className="text-slate-300"
+                                  />
+                                )}
+                                <span className="text-white/80 text-[10px]">
+                                  {usecase.name}
+                                </span>
+                              </p>
+                              {usecase?.riskScore?.overallScore && (
+                                <p className="text-white/80 text-[10px]">
+                                  {usecase?.riskScore?.overallScore}
+                                </p>
+                              )}
+                            </div>
                           </>
                         ))}
                         {/* // .join(", ")} */}
                       </TableCell>
-                      <TableCell className="text-right">
-                        <button
-                          className="text-blue-400 hover:underline"
+                      <TableCell className="text-right flex justify-between items-center gap-2">
+                        {history.status === "COMPLETED" ? (
+                          <button
+                            className="text-blue-400 hover:underline"
+                            onClick={() => {
+                              router.push(
+                                `/dashboard?sessionId=${
+                                  history.sessionId
+                                }&inputType=domain&searchQuery=${
+                                  history.searchQuery
+                                }&useCases=${history.usecases
+                                  .map((usecase: any) => usecase.usecaseId)
+                                  .join(",")}`
+                              );
+                            }}
+                          >
+                            View Results
+                          </button>
+                        ) : (
+                          <span className="text-slate-400 mx-1">Running</span>
+                        )}
+                        <span
                           onClick={() => {
-                            router.push(
-                              `/dashboard?sessionId=${
-                                history.sessionId
-                              }&inputType=domain&searchQuery=${
-                                history.searchQuery
-                              }&useCases=${history.usecases
-                                .map((usecase: any) => usecase.usecaseId)
-                                .join(",")}`
-                            );
+                            deleteSearchHistory(history.sessionId);
                           }}
+                          className="cursor-pointer"
                         >
-                          View Results
-                        </button>
+                          <MdOutlineDelete size={20} className="text-red-500" />
+                        </span>
                       </TableCell>
                     </TableRow>
                   ))}

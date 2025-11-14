@@ -171,15 +171,20 @@ export default function SignIn() {
             Reset
           </Link>
         </p>
-        <button type="submit" className="submit-btn" disabled={isLoading}>
+        <button
+          type="submit"
+          className="submit-btn disabled:opacity-50 disabled:cursor-progress"
+          disabled={isLoading}
+        >
           {isLoading ? "Logging in..." : "Login"}
         </button>
         <div className="divider-line">
           <span>or continue with</span>
         </div>
         <button
-          className="google-btn"
+          className="google-btn disabled:opacity-50 disabled:cursor-not-allowed"
           type="button"
+          disabled={isLoading}
           onClick={handleGoogleSignIn}
         >
           <Image
