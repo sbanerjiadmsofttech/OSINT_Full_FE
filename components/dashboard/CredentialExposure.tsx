@@ -320,7 +320,7 @@ const CredentialExposure = () => {
                   <TableHead className="w-[150px]">Password</TableHead>
                   <TableHead className="w-[200px]">Source</TableHead>
                   <TableHead className="w-[150px] ">Date</TableHead>
-                  <TableHead className="">Address</TableHead>
+                  {/* <TableHead className="">Address</TableHead> */}
                   <TableHead className="w-[100px] text-right">
                     Criticality
                   </TableHead>
@@ -338,7 +338,7 @@ const CredentialExposure = () => {
                       <TableCell>
                         {account["Breachdate"] || "Unknown"}
                       </TableCell>
-                      <TableCell>{account["Address"] || "Unknown"}</TableCell>
+                      {/* <TableCell>{account["Address"] || "Unknown"}</TableCell> */}
                       <TableCell className="text-right">
                         {account["Criticality"] || "Unknown"}
                       </TableCell>

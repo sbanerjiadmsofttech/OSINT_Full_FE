@@ -124,7 +124,7 @@ const BreachExposureTimeline = ({
       <p className="text-[16px] font-normal text-[#A8A8A8] mt-2">
         Visualize the timeline of breach exposures over the years.
       </p>
-      <ChartContainer config={chartConfig} className="w-[100%] h-[400px]">
+      <ChartContainer config={chartConfig} className="w-[100%] h-[300px]">
         <AreaChart
           accessibilityLayer
           data={data}
