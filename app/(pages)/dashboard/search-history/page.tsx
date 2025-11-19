@@ -95,17 +95,22 @@ const SearchHistoryPage = () => {
                 <span>Risk Score</span>
               </p>
             </TableHead>
-            <TableHead className="w-[120px] text-right">View Results</TableHead>
+            <TableHead className="w-[120px] text-right">Results</TableHead>
+            <TableHead className="w-[120px] text-right">Actions</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {scanHistory.map((history) => (
             <TableRow key={history.sessionId} className="py-2">
-              <TableCell className="font-medium text-white">
+              <TableCell className="font-medium text-white font-geist-mono">
                 {history.searchQuery}
               </TableCell>
               <TableCell className="w-[120px]">
-                {history.status === "COMPLETED" ? "Completed" : "Running"}
+                {history.status === "COMPLETED" ? (
+                  <span className="text-green-500">Completed</span>
+                ) : (
+                  <span className="text-yellow-500">Running</span>
+                )}
               </TableCell>
               <TableCell className="w-[200px]">
                 {history?.completed_at
@@ -122,7 +127,7 @@ const SearchHistoryPage = () => {
               <TableCell className="max-w-[350px]">
                 {history.usecases.map((usecase: any) => (
                   <>
-                    <div className="flex justify-between items-center ">
+                    <div className="flex justify-between mb-1 items-center border border-[#cccccc3b] rounded-lg p-2">
                       <p className="flex items-center gap-2">
                         {usecase.status === "COMPLETED" ? (
                           <IoCheckmarkCircleOutline
@@ -167,11 +172,13 @@ const SearchHistoryPage = () => {
                 ) : (
                   <span className="text-slate-400 mx-1">Running</span>
                 )}
+              </TableCell>
+              <TableCell className="w-[70px] ">
                 <span
                   onClick={() => {
                     deleteSearchHistory(history.sessionId);
                   }}
-                  className="cursor-pointer"
+                  className="cursor-pointer flex justify-center items-center w-full h-full"
                 >
                   <MdOutlineDelete size={20} className="text-red-500" />
                 </span>

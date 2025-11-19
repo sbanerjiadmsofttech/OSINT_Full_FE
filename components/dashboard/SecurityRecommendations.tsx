@@ -31,7 +31,7 @@ interface Recommendation {
   kpiCardIdTags?: string[];
 }
 
-const CExRecommendations = ({
+const SecurityRecommendations = ({
   view,
   kpiId,
 }: {
@@ -521,8 +521,13 @@ const CExRecommendations = ({
               Security Recommendations
             </CardTitle>
             <p className=" text-[--Gray400] font-normal">
-              Based on credential exposure analysis, consider implementing these
-              security measures.
+              {activePage === "credential_exposure"
+                ? "Based on credential exposure analysis, consider implementing these security measures."
+                : activePage === "spoofed_domains"
+                ? "Based on spoofed domains analysis, consider implementing these security measures."
+                : activePage === "infrastructure"
+                ? "Based on infrastructure analysis, consider implementing these security measures."
+                : ""}
             </p>
           </CardHeader>
           <CardContent>
@@ -868,4 +873,4 @@ const CExRecommendations = ({
   );
 };
 
-export default CExRecommendations;
+export default SecurityRecommendations;

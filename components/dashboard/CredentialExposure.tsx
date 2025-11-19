@@ -46,14 +46,15 @@ import {
 // import credentialExposureData from "./data.json";
 
 import GeographicDistribution from "./GeographicDistribution";
-import dashboardData from "./data.json";
+// import dashboardData from "./data.json";
 import MittreAttack from "./MittreAttack";
-import CExRecommendations from "./CExRecommendations";
 import ClassicLoader from "../loader";
 import { FaDownload } from "react-icons/fa";
 import ExposedAccountsTable from "./ExposedAccountsTable";
 import ApoloData from "./ApoloData";
 import BreachExposureTimeline from "./BreachExposureTimeline";
+import SecurityRecommendations from "./SecurityRecommendations";
+import { AnimatedCircularProgressBar } from "@/components/ui/animated-circular-progress-bar";
 
 const CredentialExposure = () => {
   const { sessionId, data, updateData } = useDashboard();
@@ -98,7 +99,7 @@ const CredentialExposure = () => {
   useEffect(() => {
     if (data?.credential_exposure && sessionId) {
       // console.log(credentialExposureData);
-      setDashboard(data?.credential_exposure || dashboardData);
+      setDashboard(data?.credential_exposure);
       // setDashboard(credentialExposureData?.data);
     }
   }, [data?.credential_exposure]);
@@ -117,17 +118,31 @@ const CredentialExposure = () => {
         </div>
       ) : (
         <>
-          <h1 className="usecase-heading flex justify-between items-center gap-2">
-            Credential Exposure & Identity Leaks
-            <button className="text-[#77a9ff] text-[14px] font-medium cursor-pointer mt-2 mr-5 hover:underline text-left flex items-center gap-2">
-              <FaDownload />
-              Download Report (coming soon)
-            </button>
-          </h1>
-          <p className="usecase-description">
-            Identify and mitigate risks related to leaked credentials and
-            exposed user accounts.
-          </p>
+          <div className="flex items-center gap-4">
+            <AnimatedCircularProgressBar
+              max={100}
+              min={0}
+              value={dashboard?.score}
+              gaugePrimaryColor="#77a9ff33"
+              gaugeSecondaryColor="#77a9ff"
+              className="w-[80px] h-[80px]"
+            />
+            <div className="flex-1">
+              <h1 className="usecase-heading flex justify-between items-center gap-2 ">
+                <span>Credential Exposure & Identity Leaks</span>
+
+                <button className="text-[#77a9ff] text-[14px] font-medium cursor-pointer mt-2 mr-5 hover:underline text-left flex items-center gap-2">
+                  <FaDownload />
+                  Download Report (coming soon)
+                </button>
+              </h1>
+              <p className="usecase-description">
+                Identify and mitigate risks related to leaked credentials and
+                exposed user accounts.
+              </p>
+            </div>
+          </div>
+
           {/* kpi cards  */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mt-10">
             {dashboard?.kpiCards.map((kpi: any, kpiIndex: number) => (
@@ -400,6 +415,12 @@ const CredentialExposure = () => {
               </TableBody>
             </Table>
           </div>
+
+          {/* Geographic Distribution Section */}
+          <div className="mt-10"></div>
+          <GeographicDistribution
+            geographicData={dashboard?.geographicDistribution?.data || []}
+          />
           {/* Critical Findings Section */}
           <div className="p-[24px]">
             <h2 className="text-[24px] font-semibold text-[#fff]">
@@ -449,17 +470,13 @@ const CredentialExposure = () => {
               )}
             </div>
           </div>
-          {/* Geographic Distribution Section */}
-          <div className="mt-10"></div>
-          <GeographicDistribution
-            geographicData={dashboard?.geographicDistribution?.data || []}
-          />
+
           {/* Mitre Att&ck Section */}
           <div className="mt-10"></div>
           <MittreAttack mitreAttackData={dashboard.mitreAttack} />
           {/* Recommendations Section */}
           <div className="mt-10"></div>
-          <CExRecommendations />
+          <SecurityRecommendations />
           {/* <Sheet open={sidebarOpen} onOpenChange={setSidebarOpen}>
             <SheetContent className="w-[400px] sm:w-[540px] overflow-y-auto custom-sheet">
               <SheetHeader>
@@ -875,7 +892,10 @@ const CredentialExposure = () => {
                       for Total Exposures
                     </p>
                   </div>
-                  <CExRecommendations view="kpi" kpiId={kpiSidePanel.kpiId} />
+                  <SecurityRecommendations
+                    view="kpi"
+                    kpiId={kpiSidePanel.kpiId}
+                  />
 
                   {/* <DialogFooter>
                   <DialogClose asChild>

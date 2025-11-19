@@ -98,13 +98,13 @@ const DashboardProvider: React.FC<DashboardProviderProps> = ({ children }) => {
   const getSpoofedDomainsData = async () => {
     const data = await getDashboardData("spoofed_domains");
     if (data) {
-      //   updateData("spoofed_domains", data);
+      updateData("spoofed_domains", data?.data);
     }
   };
   const getInfrastructureData = async () => {
     const data = await getDashboardData("infrastructure");
     if (data) {
-      //   updateData("infrastructure", data);
+      updateData("infrastructure", data?.data);
     }
   };
   useEffect(() => {
