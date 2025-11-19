@@ -68,6 +68,10 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+.font-geist-mono {
+  font-family: var(--font-geist-mono);
+}
+
 @layer utilities {
   .text-balance {
     text-wrap: balance;
@@ -658,7 +662,7 @@ body {
 }
 
 .custom-table thead tr {
-  background-color: #131313;
+  background-color: #131313e0;
   color: #ffffff;
   border: none;
   width: 100%;
@@ -666,7 +670,7 @@ body {
   transition: all 0.2s ease;
 }
 .custom-table.history thead tr {
-  background-color: #00000023;
+  background-color: #1414143a;
   color: #ffffff;
   border: none;
   width: 100%;

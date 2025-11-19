@@ -7,7 +7,12 @@ import React, { Suspense, useEffect, useState } from "react";
 import { FaBars, FaChartPie, FaCog, FaHistory } from "react-icons/fa";
 import { TbLayoutSidebarFilled, TbLayoutSidebar } from "react-icons/tb";
 import { RiArrowDropDownLine } from "react-icons/ri";
-import { MdHistory } from "react-icons/md";
+import {
+  MdHistory,
+  MdOutlineArrowLeft,
+  MdOutlineArrowRight,
+} from "react-icons/md";
+import { TiArrowSortedUp, TiArrowSortedDown } from "react-icons/ti";
 
 const Sidebar = () => {
   const { data: session } = useSession({ required: true });
@@ -60,9 +65,9 @@ const Sidebar = () => {
 
           <button className="toggle-sidebar" onClick={toggleSidebar}>
             {sidebarExpanded ? (
-              <TbLayoutSidebarFilled className="text-2xl " />
+              <MdOutlineArrowLeft className="text-2xl " />
             ) : (
-              <TbLayoutSidebar className="text-2xl" />
+              <MdOutlineArrowRight className="text-2xl" />
             )}
           </button>
         </div>

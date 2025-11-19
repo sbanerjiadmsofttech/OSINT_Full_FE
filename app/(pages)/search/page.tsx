@@ -804,7 +804,7 @@ const SearchPage = () => {
     "status": "COMPLETED",
     "completed_at": "2025-10-31T04:43:08.996542"
 } */}
-              <Table className="w-full custom-table mt-5">
+              <Table className="w-full custom-table mt-5 history">
                 <TableCaption>A list of your recent scans.</TableCaption>
                 <TableHeader>
                   <TableRow>
@@ -817,9 +817,8 @@ const SearchPage = () => {
                         <span>Risk Score</span>
                       </p>
                     </TableHead>
-                    <TableHead className="w-[120px] text-right">
-                      View Results
-                    </TableHead>
+                    <TableHead className="w-[100px]">Results</TableHead>
+                    <TableHead className="w-[70px]">Actions</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -829,9 +828,11 @@ const SearchPage = () => {
                         {history.searchQuery}
                       </TableCell>
                       <TableCell className="w-[120px]">
-                        {history.status === "COMPLETED"
-                          ? "Completed"
-                          : "Running"}
+                        {history.status === "COMPLETED" ? (
+                          <span className="text-green-500">Completed</span>
+                        ) : (
+                          <span className="text-yellow-500">Running</span>
+                        )}
                       </TableCell>
                       <TableCell className="w-[200px]">
                         {history?.completed_at
@@ -851,7 +852,7 @@ const SearchPage = () => {
                       <TableCell className="max-w-[350px]">
                         {history.usecases.map((usecase: any) => (
                           <>
-                            <div className="flex justify-between items-center">
+                            <div className="flex justify-between mb-1 items-center border border-[#cccccc3b] rounded-lg p-2">
                               <p className="flex items-center gap-2">
                                 {usecase.status === "COMPLETED" ? (
                                   <IoCheckmarkCircleOutline
@@ -899,11 +900,13 @@ const SearchPage = () => {
                         ) : (
                           <span className="text-slate-400 mx-1">Running</span>
                         )}
+                      </TableCell>
+                      <TableCell className="w-[70px] ">
                         <span
                           onClick={() => {
                             deleteSearchHistory(history.sessionId);
                           }}
-                          className="cursor-pointer"
+                          className="cursor-pointer flex justify-center items-center w-full h-full"
                         >
                           <MdOutlineDelete size={20} className="text-red-500" />
                         </span>
