@@ -122,7 +122,7 @@ const CredentialExposure = () => {
             <AnimatedCircularProgressBar
               max={100}
               min={0}
-              value={dashboard?.score}
+              value={dashboard?.riskScore?.overallScore}
               gaugePrimaryColor="#77a9ff33"
               gaugeSecondaryColor="#77a9ff"
               className="w-[80px] h-[80px]"
