@@ -44,6 +44,7 @@ import Link from "next/link";
 import { TbLoader } from "react-icons/tb";
 import { Span } from "next/dist/trace";
 import { MdOutlineDelete } from "react-icons/md";
+import ClassicLoader from "@/components/loader";
 
 // const uniqueCategories = [
 //   {
@@ -258,6 +259,7 @@ const SearchPage = () => {
   const [scanHistory, setScanHistory] = useState<any[]>([]);
   const { data: session } = useSession({ required: true });
   const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [historyLoading, setHistoryLoading] = useState<boolean>(true);
   const router = useRouter();
   const handleLogout = async () => {
     await signOut({ callbackUrl: "/login" });
@@ -274,6 +276,8 @@ const SearchPage = () => {
       }
     } catch (error) {
       console.error(error);
+    } finally {
+      setHistoryLoading(false);
     }
   };
 
@@ -413,38 +417,6 @@ const SearchPage = () => {
           className="logo-k2k"
         />
       </Link>
-      {/* <div className="sidebar relative">
-        <div className="sidebar-content">
-          <Image
-            src="/icon/logo-dark.svg"
-            alt="logo"
-            width={130}
-            height={60}
-            className="m-2"
-          />
-          <hr className="border-t border-[#b6b6b61a] my-6" />
-          <ul className="sidebar-list">
-            <li className="item">
-              <FaChartSimple className="text-xl" /> Dashboard
-            </li>
-            <li className="item active">
-              <FaCircleUser className="text-xl" /> Identity
-            </li>
-            <li className="item">
-              <FaTags className="text-xl" /> Brand
-            </li>
-            <li className="item">
-              <IoIosWarning className="text-xl" /> Insider Risk
-            </li>
-            <li className="item">
-              <FaHistory className="text-xl" /> History
-            </li>
-            <li className="item">
-              <IoIosHelpCircle className="text-xl" /> Help
-            </li>
-          </ul>
-        </div>
-      </div> */}
       <div className="main relative">
         <header className="header flex justify-between items-center">
           <h1></h1>
@@ -470,9 +442,6 @@ const SearchPage = () => {
                 </button>
               </>
             )}
-            {/* <button className="text-xl bg-[#97BBF84D] rounded-full p-2 border border-[#97bbf8ad]">
-              <FaUser color="#97BBF8" />
-            </button> */}
           </div>
         </header>
         <div className="content flex-grow p-8">
@@ -480,152 +449,7 @@ const SearchPage = () => {
             <h1 className="main-heading">
               See What the Internet Knows About You
             </h1>
-            {/* <p className="main-description">
-              Choose the use case that aligns with your investigation goals
-            </p> */}
-            {/* {category.length === 0 && (
-              <div className="grid grid-cols-3 gap-4 p-[40px] category-cards">
-                <div className="col-span-3">
-                  <h2 className="text-[20px] font-semibold">Select Category</h2>
-                </div>
-                {uniqueCategories.map((catag) => (
-                  <div
-                    className="card"
-                    key={catag.id}
-                    onClick={() => setCategory(catag.name)}
-                  >
-                    <div className="flex justify-between items-center gap-3">
-                      <div className="flex justify-center items-center w-[40px] h-[40px] bg-[#FFFFFF1A] rounded-full">
-                        <Image
-                          src={catag.icon}
-                          alt="identity"
-                          width={20}
-                          height={20}
-                          className="mb-1"
-                        />
-                      </div>
-                      <h4>
-                        <span>{catag.name}</span>
-                      </h4>
-                    </div>
-                    <p>{catag.description}</p>
-                  </div>
-                ))}
-              </div>
-            )} */}
 
-            {/* {category && category.length > 0 && (
-              <div className="grid grid-cols-3 gap-4 p-[40px] pt-0 usecase-cards">
-                <div className="col-span-3">
-                  <span
-                    className="text-sm text-[#5D93ED] flex items-center gap-2 cursor-pointer"
-                    onClick={() => {
-                      setCategory("");
-                      setUsecase("");
-                    }}
-                  >
-                    <FaArrowLeft /> Change Category
-                  </span>
-                  <h2 className="text-[20px] font-semibold">Select Usecase</h2>{" "}
-                </div>
-                {useCasesList
-                  .filter((useCase) => useCase.category === category)
-                  .map((useCase) => (
-                    <div
-                      className="card"
-                      key={useCase.name}
-                      onClick={() => setUsecase(useCase.name)}
-                    >
-                      <h4>
-                        <span>{useCase.name}</span>
-                      </h4>
-                      <p>
-                        Investigates:
-                        <span className="text-white max-w-[220px] text-right">
-                          {useCase.Investigates}
-                        </span>
-                      </p>
-                      <p>
-                        Data:
-                        <span className="text-white">{useCase.Data}</span>
-                      </p>
-                      <p>
-                        Scan Time:
-                        <span className="text-green-500 border bg-green-500/20 border-green-500/50 rounded-full px-3 py-1">
-                          {useCase["Scan Time"]}
-                        </span>
-                      </p>
-                      <p>
-                        Risks:
-                        <span className="text-white">{useCase.Risks}</span>
-                      </p>
-                    </div>
-                  ))}
-              </div>
-            )} */}
-
-            {/* {usecase && usecase.length > 0 && (
-              <div className="search-input-bg m-8">
-                <div className="flex justify-between items-center gap-3">
-                  <div className="flex justify-center items-center w-[48px] h-[48px] bg-[#FFFFFF1A] rounded-full">
-                    <Image
-                      src={
-                        uniqueCategories.find((cat) => cat.name === category)
-                          ?.icon || ""
-                      }
-                      alt="identity"
-                      width={23}
-                      height={23}
-                      className="mb-1"
-                    />
-                  </div>
-                  <h4>
-                    <span>
-                      {
-                        useCasesList.find((useCase) => useCase.name === usecase)
-                          ?.name
-                      }
-                    </span>
-                  </h4>
-                </div>
-                <p>
-                  {
-                    useCasesList.find((useCase) => useCase.name === usecase)
-                      ?.Investigates
-                  }
-                </p>
-                <div className="flex justify-between items-center gap-3 mt-5">
-                  <Select
-                    defaultValue=""
-                    onValueChange={(value) => setInputType(value)}
-                  >
-                    <SelectTrigger className="[&>span]:flex [&>span]:items-center [&>span]:gap-3 [&>span_svg]:shrink-0  w-[200px] outline-none border border-[#424242] h-full py-3 px-5 bg-black/20 rounded-full">
-                      <SelectValue placeholder="Select Input" />
-                    </SelectTrigger>
-                    <SelectContent className="[&_*[role=option]>span>svg]:shrink-0  [&_*[role=option]>span]:end-2 [&_*[role=option]>span]:start-auto [&_*[role=option]>span]:flex [&_*[role=option]>span]:items-center [&_*[role=option]>span]:gap-3 [&_*[role=option]]:pe-8 [&_*[role=option]]:ps-2 bg-[#181818] text-white border border-[#424242] rounded-lg">
-                      <SelectItem value="domain" className="px-5">
-                        <FiGlobe size={13} aria-hidden="true" />
-                        <span className="truncate">Domain</span>
-                      </SelectItem>
-                      <SelectItem value="username" disabled className="px-5">
-                        <FaUser size={13} aria-hidden="true" />
-                        <span className="truncate">Username</span>
-                      </SelectItem>
-                      <SelectItem value="email" disabled className="px-5">
-                        <FaRegEnvelope size={13} aria-hidden="true" />
-                        <span className="truncate">Email</span>
-                      </SelectItem>
-                    </SelectContent>
-                  </Select>
-                  <input
-                    type="text"
-                    placeholder="Enter Domain"
-                    className="search-input"
-                  />
-                  <button className="search-btn">Search</button>
-                </div>
-              </div>
-            )} */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 p-[40px] category-cards">
               <div className="col-span-1 md:col-span-2 lg:col-span-3">
                 <h2 className="text-[20px] font-semibold text-center text-[#ffffff8c]">
@@ -717,12 +541,7 @@ const SearchPage = () => {
                     )}
                   </h4>
                 </div>
-                {/* <p>
-                {
-                  useCasesList.find((useCase) => useCase.name === usecase)
-                    ?.Investigates
-                }
-              </p> */}
+
                 <div className="flex justify-between items-center gap-3 mt-5">
                   <Select
                     defaultValue="domain"
@@ -776,146 +595,133 @@ const SearchPage = () => {
                 </div>
               </div>
             )}
-            <div className="search-history">
-              <h2>Search History</h2>
-              {/* {
-    "searchQuery": "sclowy.com",
-    "sessionId": "2adeb6a910a04f35862404296b7e1130",
-    "usecases": [
-        {
-            "name": "Scanning sclowy.com for credential_exposure",
-            "status": "COMPLETED",
-            "completed_at": "2025-10-31T04:39:49.160002",
-            "description": null
-        },
-        {
-            "name": "Scanning sclowy.com for infrastructure",
-            "status": "COMPLETED",
-            "completed_at": "2025-10-31T04:43:08.996542",
-            "description": null
-        },
-        {
-            "name": "Scanning sclowy.com for spoofed_domains",
-            "status": "COMPLETED",
-            "completed_at": "2025-10-31T04:42:34.589122",
-            "description": null
-        }
-    ],
-    "status": "COMPLETED",
-    "completed_at": "2025-10-31T04:43:08.996542"
-} */}
-              <Table className="w-full custom-table mt-5 history">
-                <TableCaption>A list of your recent scans.</TableCaption>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead className="w-[120px]">Search Query</TableHead>
-                    <TableHead className="w-[120px]">Status</TableHead>
-                    <TableHead className="">Completed</TableHead>
-                    <TableHead className="w-[350px] ">
-                      <p className="flex w-full justify-between items-center gap-2">
-                        <span>Use Cases</span>
-                        <span>Risk Score</span>
-                      </p>
-                    </TableHead>
-                    <TableHead className="w-[100px]">Results</TableHead>
-                    <TableHead className="w-[70px]">Actions</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {scanHistory.map((history) => (
-                    <TableRow key={history.sessionId} className="py-2">
-                      <TableCell className="font-medium text-white">
-                        {history.searchQuery}
-                      </TableCell>
-                      <TableCell className="w-[120px]">
-                        {history.status === "COMPLETED" ? (
-                          <span className="text-green-500">Completed</span>
-                        ) : (
-                          <span className="text-yellow-500">Running</span>
-                        )}
-                      </TableCell>
-                      <TableCell className="w-[200px]">
-                        {history?.completed_at
-                          ? new Date(history.completed_at).toLocaleString(
-                              undefined,
-                              {
-                                year: "numeric",
-                                month: "short",
-                                day: "numeric",
-                                hour: "2-digit",
-                                minute: "2-digit",
-                                second: "2-digit",
-                              }
-                            )
-                          : "-"}
-                      </TableCell>
-                      <TableCell className="max-w-[350px]">
-                        {history.usecases.map((usecase: any) => (
-                          <>
-                            <div className="flex justify-between mb-1 items-center border border-[#cccccc3b] rounded-lg p-2">
-                              <p className="flex items-center gap-2">
-                                {usecase.status === "COMPLETED" ? (
-                                  <IoCheckmarkCircleOutline
-                                    size={16}
-                                    className="text-green-500"
-                                  />
-                                ) : (
-                                  <TbLoader
-                                    size={16}
-                                    className="text-slate-300"
-                                  />
-                                )}
-                                <span className="text-white/80 text-[10px]">
-                                  {usecase.name}
-                                </span>
-                              </p>
-                              {usecase?.riskScore?.overallScore && (
-                                <p className="text-white/80 text-[10px]">
-                                  {usecase?.riskScore?.overallScore}
-                                </p>
-                              )}
-                            </div>
-                          </>
-                        ))}
-                        {/* // .join(", ")} */}
-                      </TableCell>
-                      <TableCell className="text-right flex justify-between items-center gap-2">
-                        {history.status === "COMPLETED" ? (
-                          <button
-                            className="text-blue-400 hover:underline"
-                            onClick={() => {
-                              router.push(
-                                `/dashboard?sessionId=${
-                                  history.sessionId
-                                }&inputType=domain&searchQuery=${
-                                  history.searchQuery
-                                }&useCases=${history.usecases
-                                  .map((usecase: any) => usecase.usecaseId)
-                                  .join(",")}`
-                              );
-                            }}
-                          >
-                            View Results
-                          </button>
-                        ) : (
-                          <span className="text-slate-400 mx-1">Running</span>
-                        )}
-                      </TableCell>
-                      <TableCell className="w-[70px] ">
-                        <span
-                          onClick={() => {
-                            deleteSearchHistory(history.sessionId);
-                          }}
-                          className="cursor-pointer flex justify-center items-center w-full h-full"
-                        >
-                          <MdOutlineDelete size={20} className="text-red-500" />
-                        </span>
-                      </TableCell>
+            {historyLoading ? (
+              <div className="flex justify-center items-center  py-10 min-h-[calc(60vh-200px)]">
+                <ClassicLoader />
+              </div>
+            ) : (
+              <div className="search-history">
+                <h2>Search History</h2>
+                <Table className="w-full custom-table mt-5 history">
+                  <TableCaption>A list of your recent scans.</TableCaption>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead className="w-[120px]">Search Query</TableHead>
+                      <TableHead className="w-[120px]">Status</TableHead>
+                      <TableHead className="">Completed</TableHead>
+                      <TableHead className="w-[350px] ">
+                        <p className="flex w-full justify-between items-center gap-2">
+                          <span>Use Cases</span>
+                          <span>Risk Score</span>
+                        </p>
+                      </TableHead>
+                      <TableHead className="w-[100px] text-center">
+                        Results
+                      </TableHead>
+                      <TableHead className="w-[70px] text-center">
+                        Actions
+                      </TableHead>
                     </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </div>
+                  </TableHeader>
+                  <TableBody>
+                    {scanHistory.map((history) => (
+                      <TableRow key={history.sessionId} className="py-2">
+                        <TableCell className="font-medium text-white">
+                          {history.searchQuery}
+                        </TableCell>
+                        <TableCell className="w-[120px]">
+                          {history.status === "COMPLETED" ? (
+                            <span className="text-green-500">Completed</span>
+                          ) : (
+                            <span className="text-yellow-500">Running</span>
+                          )}
+                        </TableCell>
+                        <TableCell className="w-[200px]">
+                          {history?.completed_at
+                            ? new Date(history.completed_at).toLocaleString(
+                                undefined,
+                                {
+                                  year: "numeric",
+                                  month: "short",
+                                  day: "numeric",
+                                  hour: "2-digit",
+                                  minute: "2-digit",
+                                  second: "2-digit",
+                                }
+                              )
+                            : "-"}
+                        </TableCell>
+                        <TableCell className="max-w-[350px]">
+                          {history.usecases.map((usecase: any) => (
+                            <>
+                              <div className="flex justify-between mb-1 items-center border border-[#cccccc3b] rounded-lg p-2">
+                                <p className="flex items-center gap-2">
+                                  {usecase.status === "COMPLETED" ? (
+                                    <IoCheckmarkCircleOutline
+                                      size={16}
+                                      className="text-green-500"
+                                    />
+                                  ) : (
+                                    <TbLoader
+                                      size={16}
+                                      className="text-slate-300"
+                                    />
+                                  )}
+                                  <span className="text-white/80 text-[10px]">
+                                    {usecase.name}
+                                  </span>
+                                </p>
+                                {usecase?.riskScore?.overallScore && (
+                                  <p className="text-white/80 text-[10px]">
+                                    {usecase?.riskScore?.overallScore}
+                                  </p>
+                                )}
+                              </div>
+                            </>
+                          ))}
+                          {/* // .join(", ")} */}
+                        </TableCell>
+                        <TableCell className="text-right  gap-2 align-middle">
+                          {history.status === "COMPLETED" ? (
+                            <button
+                              className="text-blue-400 hover:underline"
+                              onClick={() => {
+                                router.push(
+                                  `/dashboard?sessionId=${
+                                    history.sessionId
+                                  }&inputType=domain&searchQuery=${
+                                    history.searchQuery
+                                  }&useCases=${history.usecases
+                                    .map((usecase: any) => usecase.usecaseId)
+                                    .join(",")}`
+                                );
+                              }}
+                            >
+                              View Results
+                            </button>
+                          ) : (
+                            <span className="text-slate-400 mx-1">Running</span>
+                          )}
+                        </TableCell>
+                        <TableCell className="w-[70px] align-middle">
+                          <span
+                            onClick={() => {
+                              deleteSearchHistory(history.sessionId);
+                            }}
+                            className="cursor-pointer flex justify-center w-full "
+                          >
+                            <MdOutlineDelete
+                              size={20}
+                              className="text-red-500"
+                            />
+                          </span>
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
+            )}
           </div>
         </div>
       </div>
