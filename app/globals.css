@@ -707,7 +707,7 @@ body {
 }
 
 .custom-table tbody tr:hover {
-  background-color: rgba(0, 0, 0, 0.199);
+  background-color: rgba(20, 20, 20, 0.199);
   color: #ededede3;
 }
 .custom-table tbody tr:nth-child(even) {

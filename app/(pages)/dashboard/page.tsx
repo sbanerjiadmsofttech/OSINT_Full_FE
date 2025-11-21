@@ -12,6 +12,7 @@ const Dashboard = () => {
   const { data: session } = useSession({ required: true });
   const router = useRouter();
   const searchParams = useSearchParams();
+  const useCases = searchParams.get("useCases") || "";
   const activePage = searchParams.get("activePage") || "";
 
   const setActivePage = (page: string) => {
@@ -22,7 +23,11 @@ const Dashboard = () => {
 
   useEffect(() => {
     if (!activePage) {
-      setActivePage("credential_exposure");
+      if (useCases && useCases.length > 0) {
+        setActivePage(useCases.split(",")[0]);
+      } else {
+        setActivePage("credential_exposure");
+      }
     }
   }, [activePage]);
 

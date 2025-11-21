@@ -43,8 +43,6 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 
-// import credentialExposureData from "./data.json";
-
 import GeographicDistribution from "./GeographicDistribution";
 // import dashboardData from "./data.json";
 import MittreAttack from "./MittreAttack";
@@ -55,6 +53,8 @@ import ApoloData from "./ApoloData";
 import BreachExposureTimeline from "./BreachExposureTimeline";
 import SecurityRecommendations from "./SecurityRecommendations";
 import { AnimatedCircularProgressBar } from "@/components/ui/animated-circular-progress-bar";
+import { useSearchParams } from "next/navigation";
+import Link from "next/link";
 
 const CredentialExposure = () => {
   const { sessionId, data, updateData } = useDashboard();
@@ -62,9 +62,11 @@ const CredentialExposure = () => {
   const [loading, setLoading] = useState<boolean>(true);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [kpiSidePanel, setKpiSidePanel] = useState<any>(null);
-  const [drawerOpen, setDrawerOpen] = useState(false);
-  const [selectedRecommendation, setSelectedRecommendation] =
-    useState<any>(null);
+  const searchParams = useSearchParams();
+  const searchQuery = searchParams.get("searchQuery");
+  // const [drawerOpen, setDrawerOpen] = useState(false);
+  // const [selectedRecommendation, setSelectedRecommendation] =
+  //   useState<any>(null);
   const [listDataOpen, setListDataOpen] = useState(false);
   const [listData, setListData] = useState<any>(null);
   const handleKPIClick = (
@@ -126,6 +128,7 @@ const CredentialExposure = () => {
               gaugePrimaryColor="#77a9ff33"
               gaugeSecondaryColor="#77a9ff"
               className="w-[80px] h-[80px]"
+              severity={dashboard?.riskScore?.severity}
             />
             <div className="flex-1">
               <h1 className="usecase-heading flex justify-between items-center gap-2 ">
@@ -136,6 +139,18 @@ const CredentialExposure = () => {
                   Download Report (coming soon)
                 </button>
               </h1>
+              <p className="text-[16px] font-normal text-[#c9c9c9b6] my-1">
+                scan results for:
+                {searchQuery && searchQuery.length > 0 && (
+                  <Link
+                    href={`https://${searchQuery}`}
+                    target="_blank"
+                    className="text-[#87adff] font-medium hover:underline ml-2"
+                  >
+                    {searchQuery}
+                  </Link>
+                )}
+              </p>
               <p className="usecase-description">
                 Identify and mitigate risks related to leaked credentials and
                 exposed user accounts.
@@ -778,7 +793,7 @@ const CredentialExposure = () => {
                   <Button
                     variant="ghost"
                     size="sm"
-                    onClick={() => setDrawerOpen(false)}
+                    onClick={() => setListDataOpen(false)}
                   >
                     <X className="h-4 w-4" />
                   </Button>

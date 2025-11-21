@@ -9,7 +9,8 @@ import {
   TableRow,
 } from "../ui/table";
 import { Button } from "../ui/button";
-import { MdOutlineEmail } from "react-icons/md";
+import { MdOutlineEmail, MdOutlineInfo } from "react-icons/md";
+import { Info } from "lucide-react";
 
 const SpoofedDomainsList = ({
   data,
@@ -37,20 +38,25 @@ const SpoofedDomainsList = ({
           <TableHead className="w-[120px]">Risk Level</TableHead>
           <TableHead className="w-[100px]">Status</TableHead>
           <TableHead className="">Registrar</TableHead>
-          <TableHead className="w-[100px]">Actions</TableHead>
+          <TableHead className="w-[100px]">MX Records</TableHead>
+          {/* <TableHead className="w-[100px]">More info</TableHead> */}
         </TableRow>
       </TableHeader>
       <TableBody>
         {data.map((item: any, index: number) => (
-          <TableRow>
+          <TableRow className="cursor-pointer">
             <TableCell className="w-[150px]">
-              <span className="flex items-center gap-2">
+              <span
+                className="flex items-center gap-2  "
+                onClick={() => handleSelectDomainClick(item)}
+              >
                 {item.domain}
-                {item.dns_mx && (
+                {/* {item.dns_mx && (
                   <span className="flex items-center gap-1 border border-[#eca368] rounded-md px-2 py-1 text-[#eca368] text-[10px]">
                     <MdOutlineEmail className="text-sm" /> MX
                   </span>
-                )}
+                )} */}
+                <MdOutlineInfo className="text-[20px]  hover:text-[#77a9ff] cursor-pointer" />
               </span>
             </TableCell>
             <TableCell className="w-[150px]">{item.ip}</TableCell>
@@ -58,11 +64,14 @@ const SpoofedDomainsList = ({
             <TableCell className="w-[120px]">{item.risk_level}</TableCell>
             <TableCell className="w-[100px]">{item.status}</TableCell>
             <TableCell className="">{item.registrar}</TableCell>
-            <TableCell className="w-[100px] flex justify-end">
+            <TableCell className="w-[100px]">
+              {item.dns_mx?.join(", ")}
+            </TableCell>
+            {/* <TableCell className="w-[100px] flex justify-end">
               <Button onClick={() => handleSelectDomainClick(item)}>
                 info
               </Button>
-            </TableCell>
+            </TableCell> */}
           </TableRow>
         ))}
         {/* <TableRow>

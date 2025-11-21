@@ -21,7 +21,16 @@ const ExposedAccountsTable = ({
     if (filter === "Total Exposures") {
       return data;
     } else if (filter === "Password Exposures") {
-      return data.filter((account: any) => account["Password"] !== null);
+      const seenEmails = new Set();
+      return data.filter((account: any) => {
+        const email = account["Email"];
+        const password = account["Password"];
+        if (email && password !== null && !seenEmails.has(email)) {
+          seenEmails.add(email);
+          return true;
+        }
+        return false;
+      });
     } else if (filter === "Breached Accounts") {
       // Find accounts with unique Email and select the first match
       const seenEmails = new Set();

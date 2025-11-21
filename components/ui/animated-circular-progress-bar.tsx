@@ -7,6 +7,7 @@ interface AnimatedCircularProgressBarProps {
   gaugePrimaryColor: string;
   gaugeSecondaryColor: string;
   className?: string;
+  severity?: string;
 }
 
 export function AnimatedCircularProgressBar({
@@ -16,10 +17,28 @@ export function AnimatedCircularProgressBar({
   gaugePrimaryColor,
   gaugeSecondaryColor,
   className,
+  severity,
 }: AnimatedCircularProgressBarProps) {
   const circumference = 2 * Math.PI * 45;
   const percentPx = circumference / 100;
   const currentPercent = Math.round(((value - min) / (max - min)) * 100);
+
+  const primaryColor =
+    severity === "critical"
+      ? "#d10e00"
+      : severity === "high"
+      ? "#e07f09"
+      : severity === "medium"
+      ? "#deb00b"
+      : "#3074cf";
+  const secondaryColor =
+    severity === "critical"
+      ? "rgba(209, 14, 0, 0.2)"
+      : severity === "high"
+      ? "rgba(224, 127, 9, 0.2)"
+      : severity === "medium"
+      ? "rgba(221, 176, 11, 0.2)"
+      : "rgba(209, 14, 0, 0.2)";
 
   return (
     <div
@@ -57,7 +76,7 @@ export function AnimatedCircularProgressBar({
             className="opacity-100"
             style={
               {
-                stroke: gaugeSecondaryColor,
+                stroke: secondaryColor,
                 "--stroke-percent": 90 - currentPercent,
                 "--offset-factor-secondary": "calc(1 - var(--offset-factor))",
                 strokeDasharray:
@@ -82,7 +101,7 @@ export function AnimatedCircularProgressBar({
           className="opacity-100"
           style={
             {
-              stroke: gaugePrimaryColor,
+              stroke: primaryColor,
               "--stroke-percent": currentPercent,
               strokeDasharray:
                 "calc(var(--stroke-percent) * var(--percent-to-px)) var(--circumference)",
@@ -101,8 +120,10 @@ export function AnimatedCircularProgressBar({
         data-current-value={currentPercent}
         className="animate-in fade-in absolute inset-0 m-auto size-fit delay-[var(--delay)] duration-[var(--transition-length)] ease-linear text-center text-xs text-white"
       >
-        <span className="text-[#77a9ff] font-bold">{currentPercent}</span> /{" "}
-        <span>{max}</span>
+        <span className={` font-bold`} style={{ color: primaryColor }}>
+          {currentPercent}
+        </span>{" "}
+        / <span style={{ color: "#ffffff66" }}>{max}</span>
       </span>
     </div>
   );

@@ -40,6 +40,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { AnimatedCircularProgressBar } from "../ui/animated-circular-progress-bar";
+import { useSearchParams } from "next/navigation";
 
 const SpoofedDomains = () => {
   const [loading, setLoading] = useState(false);
@@ -49,6 +50,8 @@ const SpoofedDomains = () => {
   const [dialogOpen, setDialogOpen] = useState<boolean>(false);
   const [showKpiModal, setShowKpiModal] = useState(false);
   const [kpiData, setKpiData] = useState<any>(null);
+  const searchParams = useSearchParams();
+  const searchQuery = searchParams.get("searchQuery");
   const handleSelectDomain = (domain: any) => {
     setSelectedDomain(domain);
     if (domain && !dialogOpen) {
@@ -100,9 +103,10 @@ const SpoofedDomains = () => {
               max={100}
               min={0}
               value={dashboard?.riskScore?.overallScore}
-              gaugePrimaryColor="#77a9ff33"
-              gaugeSecondaryColor="#77a9ff"
+              gaugePrimaryColor="#3074cf"
+              gaugeSecondaryColor="rgba(209, 14, 0, 0.2)"
               className="w-[80px] h-[80px]"
+              severity={dashboard?.riskScore?.severity}
             />
             <div className="flex-1">
               <h1 className="usecase-heading flex justify-between items-center gap-2 ">
@@ -113,6 +117,18 @@ const SpoofedDomains = () => {
                   Download Report (coming soon)
                 </button>
               </h1>
+              <p className="text-[16px] font-normal text-[#c9c9c9b6] my-1">
+                scan results for:
+                {searchQuery && searchQuery.length > 0 && (
+                  <Link
+                    href={`https://${searchQuery}`}
+                    target="_blank"
+                    className="text-[#87adff] font-medium hover:underline ml-2"
+                  >
+                    {searchQuery}
+                  </Link>
+                )}
+              </p>
               <p className="usecase-description">
                 Identify and mitigate risks related to spoofed domains and their
                 impact on your brand.
@@ -189,7 +205,76 @@ const SpoofedDomains = () => {
                 Domains grouped by threat level
               </p>
               <ul className="mt-4 flex flex-col ">
-                <li className="mb-4">
+                {dashboard?.riskDistribution?.map((item: any) => (
+                  <li
+                    key={item.title}
+                    className={`mb-4 rounded-lg flex justify-between items-center ${
+                      item.criticality === "critical"
+                        ? "bg-[#230c0c] border border-[#ad3030d5]"
+                        : item.criticality === "high"
+                        ? "bg-[#23150c] border border-[#eb7200a9]"
+                        : item.criticality === "medium"
+                        ? "bg-[#231f0c] border border-[#ffe67780]"
+                        : "bg-[#171b25] border border-[#383e5aa6]"
+                    }`}
+                  >
+                    <div className={`flex items-center gap-2 px-4 py-3 `}>
+                      <span
+                        className={`text-lg ${
+                          item.criticality === "critical"
+                            ? "text-[#ff6363]"
+                            : item.criticality === "high"
+                            ? "text-[#eb7200]"
+                            : item.criticality === "medium"
+                            ? "text-[#ffe677]"
+                            : "text-[#7a88c5]"
+                        }`}
+                      >
+                        {item.criticality === "critical" ? (
+                          <IoWarningOutline className=" mr-2" />
+                        ) : item.criticality === "high" ? (
+                          <GoShield className=" mr-2" />
+                        ) : item.criticality === "medium" ? (
+                          <BsExclamationCircle className=" mr-2" />
+                        ) : (
+                          <BsExclamationCircle className=" mr-2" />
+                        )}
+                      </span>
+                      <div>
+                        <span
+                          className={`font-semibold text-[14px] ${
+                            item.criticality === "critical"
+                              ? "text-[#ff6363]"
+                              : item.criticality === "high"
+                              ? "text-[#eb7200]"
+                              : item.criticality === "medium"
+                              ? "text-[#ffe677c5]"
+                              : "text-[#8fa0e9]"
+                          }`}
+                        >
+                          {item.title}
+                        </span>
+                        <p className="text-[#d6d6d6a1] text-[12px] mt-1">
+                          {item.description}
+                        </p>
+                      </div>
+                    </div>
+                    <span
+                      className={`text-[18px] font-semibold mr-5 ${
+                        item.criticality === "critical"
+                          ? "text-[#ff6363]"
+                          : item.criticality === "high"
+                          ? "text-[#eb7200]"
+                          : item.criticality === "medium"
+                          ? "text-[#ffe677]"
+                          : "text-[#7a88c5]"
+                      }`}
+                    >
+                      {item.count}
+                    </span>
+                  </li>
+                ))}
+                {/* <li className="mb-4">
                   <div className="flex items-center gap-2 bg-[#230c0c] border border-[#ad3030] rounded-lg px-4 py-3">
                     <span>
                       <IoWarningOutline className="text-[#ff6363] text-lg mr-2" />
@@ -229,7 +314,7 @@ const SpoofedDomains = () => {
                       </p>
                     </div>
                   </div>
-                </li>
+                </li> */}
               </ul>
             </div>
           </div>
@@ -248,7 +333,10 @@ const SpoofedDomains = () => {
           {/* Critical Findings Section */}
           <div className="p-[24px]">
             <h2 className="text-[24px] font-semibold text-[#fff]">
-              Critical Findings
+              Critical Findings{" "}
+              <span className="text-[#A8A8A8] text-[18px] font-normal ml-2">
+                (coming soon)
+              </span>
             </h2>
             <p className="text-[16px] font-normal text-[#A8A8A8] mt-2">
               Attention required to address these critical issues
@@ -363,9 +451,15 @@ const SpoofedDomains = () => {
                     <Image
                       src={
                         selectedDomain?.screenshot ||
-                        "/backgrounds/login-img-bg-dark.png"
+                        "/img/placeholder_screenshot.png"
                       }
                       alt={selectedDomain?.domain || ""}
+                      onError={(e) => {
+                        (e.target as HTMLImageElement).src =
+                          "/img/placeholder_screenshot.png";
+                        (e.target as HTMLImageElement).onerror = null;
+                        (e.target as HTMLImageElement).srcset = "";
+                      }}
                       width={250}
                       height={150}
                       className="rounded-lg border border-[#618ee2a6] object-cover"
