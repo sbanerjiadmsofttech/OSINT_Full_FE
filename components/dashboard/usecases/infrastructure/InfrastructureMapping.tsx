@@ -105,11 +105,11 @@ const InfrastructureMapping = () => {
             />
             <div className="flex-1">
               <h1 className="usecase-heading flex justify-between items-center gap-2 ">
-                <span>Infrastructure Mapping</span>
+                <span>Infrastructure Overview</span>
 
                 <button className="text-[#77a9ff] text-[14px] font-medium cursor-pointer mt-2 mr-5 hover:underline text-left flex items-center gap-2">
                   <FaDownload />
-                  Download Report (coming soon)
+                  Download Report (Coming Soon)
                 </button>
               </h1>
               <p className="text-[16px] font-normal text-[#c9c9c9b6] my-1">
@@ -178,6 +178,10 @@ const InfrastructureMapping = () => {
               </div>
             ))}
           </div>
+          <WebsiteSecurityVerdict
+            data={dashboard?.websiteSecurity || {}}
+            domain={searchQuery || ""}
+          />
           {/* grid 2 columns */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-10">
             <div className="p-[24px] bg-[#19191954] rounded-[24px] border border-[#474747a6]">
@@ -285,10 +289,7 @@ const InfrastructureMapping = () => {
             </div>
           </div>
           {/* Website reputation (virustotal) data  */}
-          <WebsiteSecurityVerdict
-            data={dashboard?.websiteSecurity || {}}
-            domain={searchQuery || ""}
-          />
+
           {/* Host Infrastructure */}
           <HostGoegraphicDistribution
             data={dashboard?.geographicalDistribution?.data || []}
@@ -360,7 +361,7 @@ const InfrastructureMapping = () => {
                                       >
                                         {item.domain}
 
-                                        <MdOutlineInfo className="text-[20px]  hover:text-[#77a9ff] cursor-pointer" />
+                                        {/* <MdOutlineInfo className="text-[20px]  hover:text-[#77a9ff] cursor-pointer" /> */}
                                       </span>
                                     </TableCell>
                                     <TableCell className="w-[100px]">
@@ -381,7 +382,6 @@ const InfrastructureMapping = () => {
                         </>
                       ) : kpiData.title === "Total Hosts Detected" ? (
                         <>
-                          {" "}
                           <h2 className="text-lg font-semibold mt-3">Hosts</h2>
                           <Table
                             className="w-full custom-table"
@@ -437,13 +437,15 @@ const InfrastructureMapping = () => {
                                 <TableHead className="w-[150px]">
                                   IP Address
                                 </TableHead>
-                                <TableHead className="w-[150px]">
+                                <TableHead className="w-[100px]">
                                   Port
                                 </TableHead>
                                 <TableHead className="w-[120px]">
                                   Protocol
                                 </TableHead>
-                                <TableHead className="w-[100px]">ISP</TableHead>
+                                <TableHead className="w-[150px]">
+                                  Network Operator
+                                </TableHead>
                                 <TableHead className="w-[100px]">ASN</TableHead>
                               </TableRow>
                             </TableHeader>
@@ -603,7 +605,7 @@ const InfrastructureMapping = () => {
                       ))}
                     </ul>
                   </div>
-                  <Image
+                  {/* <Image
                     src={
                       selectedDomain?.screenshot ||
                       "/img/placeholder_screenshot.png"
@@ -623,7 +625,7 @@ const InfrastructureMapping = () => {
                       width: "250px",
                       height: "150px",
                     }}
-                  />
+                  /> */}
                 </div>
                 <hr className="my-3 border-0  border-t border-[#474747a6]" />
 
