@@ -84,7 +84,7 @@ const WebsiteSecurityVerdict = ({
               <RadialBar dataKey="visitors" cornerRadius={10} />
               <PolarRadiusAxis tick={false} tickLine={false} axisLine={false}>
                 <Label
-                  content={({ viewBox }) => {
+                  content={(viewBox: any) => {
                     if (viewBox && "cx" in viewBox && "cy" in viewBox) {
                       return (
                         <text
@@ -94,8 +94,8 @@ const WebsiteSecurityVerdict = ({
                           dominantBaseline="middle"
                         >
                           <tspan
-                            x={viewBox.cx - 0}
-                            y={viewBox.cy - 0}
+                            x={viewBox?.cx - 0}
+                            y={viewBox?.cy - 0}
                             className={`font-bold bg-red-500 ${
                               endAngle > 0 ? "fill-[#e05555]" : "fill-[#00cc66]"
                             }`}
