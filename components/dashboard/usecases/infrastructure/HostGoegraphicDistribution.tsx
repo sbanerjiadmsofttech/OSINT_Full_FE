@@ -30,7 +30,7 @@ const HostGoegraphicDistribution = ({ data }: { data: any }) => {
     return acc;
   }, {});
 
-  console.log("ipsByCountry", ipsByCountry);
+  // console.log("ipsByCountry", ipsByCountry);
   return (
     <div className="p-[24px] bg-[#19191954] rounded-[24px] border border-[#474747a6] mt-10">
       <h2 className="text-[24px] font-semibold text-[#fff]">

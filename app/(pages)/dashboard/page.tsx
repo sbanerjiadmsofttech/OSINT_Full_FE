@@ -13,7 +13,7 @@ const Dashboard = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const useCases = searchParams.get("useCases") || "";
-  const activePage = searchParams.get("activePage") || "";
+  const activePage = searchParams.get("activePage");
 
   const setActivePage = (page: string) => {
     const params = new URLSearchParams(Array.from(searchParams.entries()));
@@ -26,10 +26,9 @@ const Dashboard = () => {
       if (useCases && useCases.length > 0) {
         setActivePage(useCases.split(",")[0]);
       } else {
-        setActivePage("credential_exposure");
       }
     }
-  }, [activePage]);
+  }, [useCases, activePage]);
 
   return (
     <>

@@ -35,9 +35,9 @@ const Sidebar = () => {
   };
 
   useEffect(() => {
-    if (!activePage) {
-      setActivePage("credential_exposure");
-    }
+    // if (!activePage) {
+    //   setActivePage("credential_exposure");
+    // }
   }, [activePage]);
   return (
     <aside className={`sidebar ${sidebarExpanded ? "expanded" : ""}`}>
