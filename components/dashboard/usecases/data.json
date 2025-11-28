@@ -1,0 +1,578 @@
+{
+  "total_ips": 11,
+  "kpiCards": [
+    {
+      "title": "Breached Accounts",
+      "id": "breachedAccounts",
+      "value": 27,
+      "description": "Total breached accounts",
+      "tags": ["high"],
+      "sidepanel": {
+        "total": 27,
+        "list": [],
+        "riskText": {
+          "title": "Active Threat Window",
+          "description": "Recent exposures indicate ongoing targeting and require response",
+          "severity": "high"
+        },
+        "recommendations": {
+          "considerations": [
+            {
+              "title": "Incident response activation",
+              "description": "Activate incident response procedures for recent exposures",
+              "priority": "critical",
+              "implementationSteps": [
+                "Activate exposure scope",
+                "Contain potential damage",
+                "Notify stakeholders"
+              ],
+              "successMetrics": ["Response time", "Containment effectiveness"],
+              "riskMitigation": ["Active exploitation", "Reputation damage"]
+            }
+          ],
+          "strategicInitiatives": [
+            {
+              "title": "Passwordless authentication",
+              "description": "Transition to passwordless authentication methods"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Total Exposures",
+      "id": "totalExposures",
+      "value": 164,
+      "description": "Total number of exposures found for the domain",
+      "tags": ["info"],
+      "sidepanel": {
+        "total": 164,
+        "list": [
+          {
+            "title": "With Passwords",
+            "value": 53
+          },
+          {
+            "title": "Email Only",
+            "value": 111
+          }
+        ],
+        "recommendations": {
+          "considerations": [
+            {
+              "title": "Password Policy Enforcement",
+              "description": "Implement a strong password policy that requires complex passwords and regular rotation.",
+              "priority": "critical",
+              "implementationSteps": [
+                "Define password requirements",
+                "Enforce password complexity",
+                "Implement password rotation policy"
+              ],
+              "successMetrics": [
+                "Number of accounts audited",
+                "Time to complete audit"
+              ],
+              "riskMitigation": [
+                "Continued unauthorized access",
+                "Data exfiltration"
+              ]
+            },
+            {
+              "title": "Enable MFA on all exposed accounts",
+              "description": "Deploy multi-factor authentication to prevent unauthorized access",
+              "priority": "high"
+            }
+          ],
+          "strategicInitiatives": [
+            {
+              "title": "Implement zero trust architecture",
+              "description": "Deploy zero trust security model for credential protection"
+            },
+            {
+              "title": "Deploy passwordless authentication",
+              "description": "Transition to passwordless authentication methods"
+            },
+            {
+              "title": "Establish threat intelligence program",
+              "description": "Create ongoing threat intelligence and monitoring capabilities"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Critical Risk",
+      "id": "criticalRisk",
+      "value": 12,
+      "description": "Accounts with password exposures within the last year",
+      "tags": ["critical"],
+      "sidepanel": {
+        "total": 12,
+        "list": [],
+        "riskText": {
+          "title": "Risk",
+          "description": "These accounts require attention due to recent exposure with full credentials",
+          "severity": "critical"
+        },
+        "recommendations": {
+          "considerations": [
+            {
+              "title": "Emergency password rotation",
+              "description": "Rotate all critical risk passwords and enable MFA",
+              "priority": "critical",
+              "implementationSteps": [
+                "Identify critical accounts",
+                "Force logout",
+                "Require MFA setup"
+              ],
+              "successMetrics": [
+                "Critical accounts secured",
+                "MFA adoption rate"
+              ],
+              "riskMitigation": [
+                "Account compromise",
+                "Administrative access loss"
+              ]
+            }
+          ],
+          "strategicInitiatives": [
+            {
+              "title": "Zero trust implementation",
+              "description": "Implement zero trust architecture for critical systems"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Password Exposures",
+      "id": "passwordExposures",
+      "value": 15,
+      "description": "55% of breached accounts with exposed passwords",
+      "tags": ["high"],
+      "sidepanel": {
+        "total": 15,
+        "list": [
+          {
+            "title": "Weak Passwords",
+            "value": 12,
+            "severity": "High Risk",
+            "status": "High Risk"
+          },
+          {
+            "title": "Medium Strength",
+            "value": 3,
+            "severity": "Medium Risk",
+            "status": "Medium Risk"
+          },
+          {
+            "title": "Strong Passwords",
+            "value": 0,
+            "severity": "Low Risk",
+            "status": "Low Risk"
+          }
+        ],
+        "riskText": {
+          "title": "",
+          "description": "",
+          "severity": ""
+        },
+        "recommendations": {
+          "considerations": [
+            {
+              "title": "Password policy enforcement",
+              "description": "Enforce strong password policies and complexity requirements",
+              "priority": "high",
+              "implementationSteps": [
+                "Update password policies",
+                "Scan for weak passwords",
+                "Force compliance"
+              ],
+              "successMetrics": [
+                "Policy compliance rate",
+                "Weak password elimination"
+              ],
+              "riskMitigation": ["Brute force attacks", "Credential stuffing"]
+            }
+          ],
+          "strategicInitiatives": [
+            {
+              "title": "Passwordless authentication",
+              "description": "Transition to passwordless authentication methods"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "ips_enriched": [
+    {
+      "ip": "159.65.201.6",
+      "organization": "DigitalOcean, LLC",
+      "country": "Netherlands",
+      "city": "Amsterdam",
+      "latitude": 52.37403,
+      "longitude": 4.88969
+    },
+    {
+      "ip": "217.111.152.34",
+      "organization": "",
+      "country": "",
+      "city": "",
+      "latitude": "",
+      "longitude": "",
+      "error": "No information available for that IP."
+    },
+    {
+      "ip": "175.45.3.131",
+      "organization": "",
+      "country": "",
+      "city": "",
+      "latitude": "",
+      "longitude": "",
+      "error": "No information available for that IP."
+    },
+    {
+      "ip": "202.149.205.234",
+      "organization": "Tata Teleservices Maharashtra Ltd",
+      "country": "India",
+      "city": "Mumbai",
+      "latitude": 19.07283,
+      "longitude": 72.88261
+    },
+    {
+      "ip": "118.140.88.115",
+      "organization": "HGC Global Communications Limited",
+      "country": "Hong Kong",
+      "city": "Hong Kong",
+      "latitude": 22.27832,
+      "longitude": 114.17469
+    },
+    {
+      "ip": "85.236.133.218",
+      "organization": "",
+      "country": "",
+      "city": "",
+      "latitude": "",
+      "longitude": "",
+      "error": "No information available for that IP."
+    },
+    {
+      "ip": "168.63.219.152",
+      "organization": "Microsoft Corp",
+      "country": "Hong Kong",
+      "city": "Hong Kong",
+      "latitude": 22.27832,
+      "longitude": 114.17469
+    },
+    {
+      "ip": "20.50.98.71",
+      "organization": "Microsoft Corporation",
+      "country": "United Kingdom",
+      "city": "London",
+      "latitude": 51.50853,
+      "longitude": -0.12574
+    },
+    {
+      "ip": "104.208.67.236",
+      "organization": "Microsoft Corporation",
+      "country": "Hong Kong",
+      "city": "Hong Kong",
+      "latitude": 22.27832,
+      "longitude": 114.17469
+    },
+    {
+      "ip": "185.38.112.80",
+      "organization": "WEBCORE CLOUD",
+      "country": "United Kingdom",
+      "city": "London",
+      "latitude": 51.50853,
+      "longitude": -0.12574
+    },
+    {
+      "ip": "175.45.3.134",
+      "organization": "",
+      "country": "",
+      "city": "",
+      "latitude": "",
+      "longitude": "",
+      "error": "No information available for that IP."
+    }
+  ],
+  "total_subdomains": 18,
+  "subdomains": [
+    {
+      "domain": "hko.sclowy.com",
+      "ip": "118.140.88.115",
+      "risk_score": 6,
+      "risk_level": "Low",
+      "screenshot": "",
+      "status": "Unreachable: HTTPConnectionPool(host='hko.sclowy.com', port=80): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x7f3a6dc09110>, 'Connection to hko.sclowy.com timed out. (connect timeout=6)'))",
+      "registrar": "GoDaddy.com, LLC",
+      "risk_factors": ["Has A record (active host)"],
+      "dns_a": ["118.140.88.115"],
+      "dns_mx": [],
+      "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
+      "created_at": "2009-07-17T01:43:11",
+      "expires_at": "2026-07-17T01:43:11"
+    },
+    {
+      "domain": "scl-mivb-01.sclowy.com",
+      "ip": "85.236.133.218",
+      "risk_score": 6,
+      "risk_level": "Low",
+      "screenshot": "",
+      "status": "Unreachable: HTTPConnectionPool(host='scl-mivb-01.sclowy.com', port=80): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x7f3a6dc05ed0>, 'Connection to scl-mivb-01.sclowy.com timed out. (connect timeout=6)'))",
+      "registrar": "GoDaddy.com, LLC",
+      "risk_factors": ["Has A record (active host)"],
+      "dns_a": ["85.236.133.218"],
+      "dns_mx": [],
+      "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
+      "created_at": "2009-07-17T01:43:11",
+      "expires_at": "2026-07-17T01:43:11"
+    },
+    {
+      "domain": "hk.vpn.sclowy.com",
+      "ip": "168.63.219.152",
+      "risk_score": 10,
+      "risk_level": "Low",
+      "screenshot": "",
+      "status": "Unreachable: HTTPConnectionPool(host='hk.vpn.sclowy.com', port=80): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x7f3a6ddee850>, 'Connection to hk.vpn.sclowy.com timed out. (connect timeout=6)'))",
+      "registrar": "GoDaddy.com, LLC",
+      "risk_factors": ["Deeply nested subdomain", "Has A record (active host)"],
+      "dns_a": ["168.63.219.152"],
+      "dns_mx": [],
+      "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
+      "created_at": "2009-07-17T01:43:11",
+      "expires_at": "2026-07-17T01:43:11"
+    },
+    {
+      "domain": "ldo.sclowy.com",
+      "ip": "185.38.112.80",
+      "risk_score": 6,
+      "risk_level": "Low",
+      "screenshot": "",
+      "status": "Unreachable: HTTPSConnectionPool(host='ldo.sclowy.com', port=8443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x7f3a6dc0a8d0>, 'Connection to ldo.sclowy.com timed out. (connect timeout=6)'))",
+      "registrar": "GoDaddy.com, LLC",
+      "risk_factors": ["Has A record (active host)"],
+      "dns_a": ["185.38.112.80"],
+      "dns_mx": [],
+      "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
+      "created_at": "2009-07-17T01:43:11",
+      "expires_at": "2026-07-17T01:43:11"
+    },
+    {
+      "domain": "mail.sclowy.com",
+      "ip": "175.45.3.134",
+      "risk_score": 18,
+      "risk_level": "Low",
+      "screenshot": "",
+      "status": "Unreachable: HTTPConnectionPool(host='mail.sclowy.com', port=80): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x7f3a6dc34590>, 'Connection to mail.sclowy.com timed out. (connect timeout=6)'))",
+      "registrar": "GoDaddy.com, LLC",
+      "risk_factors": [
+        "Suspicious keyword in subdomain: mail",
+        "Has A record (active host)"
+      ],
+      "dns_a": ["175.45.3.134"],
+      "dns_mx": [],
+      "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
+      "created_at": "2009-07-17T01:43:11",
+      "expires_at": "2026-07-17T01:43:11"
+    },
+    {
+      "domain": "mbo.sclowy.com",
+      "ip": "202.149.205.234",
+      "risk_score": 6,
+      "risk_level": "Low",
+      "screenshot": "",
+      "status": "Unreachable: HTTPConnectionPool(host='mbo.sclowy.com', port=80): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x7f3a6dc35cd0>, 'Connection to mbo.sclowy.com timed out. (connect timeout=6)'))",
+      "registrar": "GoDaddy.com, LLC",
+      "risk_factors": ["Has A record (active host)"],
+      "dns_a": ["202.149.205.234"],
+      "dns_mx": [],
+      "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
+      "created_at": "2009-07-17T01:43:11",
+      "expires_at": "2026-07-17T01:43:11"
+    },
+    {
+      "domain": "qlik.sclowy.com",
+      "ip": "104.208.67.236",
+      "risk_score": 6,
+      "risk_level": "Low",
+      "screenshot": "",
+      "status": "Unreachable: HTTPConnectionPool(host='qlik.sclowy.com', port=80): Max retries exceeded with url: / (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7f3a6dc34e10>: Failed to establish a new connection: [Errno 111] Connection refused'))",
+      "registrar": "GoDaddy.com, LLC",
+      "risk_factors": ["Has A record (active host)"],
+      "dns_a": ["104.208.67.236"],
+      "dns_mx": [],
+      "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
+      "created_at": "2009-07-17T01:43:11",
+      "expires_at": "2026-07-17T01:43:11"
+    },
+    {
+      "domain": "scl-mbg-01.sclowy.com",
+      "ip": "85.236.133.218",
+      "risk_score": 6,
+      "risk_level": "Low",
+      "screenshot": "",
+      "status": "Unreachable: HTTPConnectionPool(host='scl-mbg-01.sclowy.com', port=80): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x7f3a6dde2a90>, 'Connection to scl-mbg-01.sclowy.com timed out. (connect timeout=6)'))",
+      "registrar": "GoDaddy.com, LLC",
+      "risk_factors": ["Has A record (active host)"],
+      "dns_a": ["85.236.133.218"],
+      "dns_mx": [],
+      "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
+      "created_at": "2009-07-17T01:43:11",
+      "expires_at": "2026-07-17T01:43:11"
+    },
+    {
+      "domain": "www.sclowy.com",
+      "ip": "159.65.201.6",
+      "risk_score": 8,
+      "risk_level": "Low",
+      "screenshot": "",
+      "status": "200 (OK)",
+      "registrar": "GoDaddy.com, LLC",
+      "risk_factors": ["Has A record (active host)", "HTTP reachable"],
+      "dns_a": ["159.65.201.6"],
+      "dns_mx": [],
+      "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
+      "created_at": "2009-07-17T01:43:11",
+      "expires_at": "2026-07-17T01:43:11"
+    },
+    {
+      "domain": "owa.hkg.sclowy.com",
+      "ip": "175.45.3.131",
+      "risk_score": 10,
+      "risk_level": "Low",
+      "screenshot": "",
+      "status": "Unreachable: HTTPConnectionPool(host='owa.hkg.sclowy.com', port=80): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x7f3a6dc5eb10>, 'Connection to owa.hkg.sclowy.com timed out. (connect timeout=6)'))",
+      "registrar": "GoDaddy.com, LLC",
+      "risk_factors": ["Deeply nested subdomain", "Has A record (active host)"],
+      "dns_a": ["175.45.3.131"],
+      "dns_mx": [],
+      "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
+      "created_at": "2009-07-17T01:43:11",
+      "expires_at": "2026-07-17T01:43:11"
+    },
+    {
+      "domain": "mb.vpn.sclowy.com",
+      "ip": "202.149.205.234",
+      "risk_score": 10,
+      "risk_level": "Low",
+      "screenshot": "",
+      "status": "Unreachable: HTTPConnectionPool(host='mb.vpn.sclowy.com', port=80): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x7f3a6dcadf10>, 'Connection to mb.vpn.sclowy.com timed out. (connect timeout=6)'))",
+      "registrar": "GoDaddy.com, LLC",
+      "risk_factors": ["Deeply nested subdomain", "Has A record (active host)"],
+      "dns_a": ["202.149.205.234"],
+      "dns_mx": [],
+      "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
+      "created_at": "2009-07-17T01:43:11",
+      "expires_at": "2026-07-17T01:43:11"
+    },
+    {
+      "domain": "uk.vpn.sclowy.com",
+      "ip": "20.50.98.71",
+      "risk_score": 10,
+      "risk_level": "Low",
+      "screenshot": "",
+      "status": "Unreachable: HTTPConnectionPool(host='uk.vpn.sclowy.com', port=80): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x7f3a6dcc88d0>, 'Connection to uk.vpn.sclowy.com timed out. (connect timeout=6)'))",
+      "registrar": "GoDaddy.com, LLC",
+      "risk_factors": ["Deeply nested subdomain", "Has A record (active host)"],
+      "dns_a": ["20.50.98.71"],
+      "dns_mx": [],
+      "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
+      "created_at": "2009-07-17T01:43:11",
+      "expires_at": "2026-07-17T01:43:11"
+    },
+    {
+      "domain": "hk-mbg-01.sclowy.com",
+      "ip": "175.45.3.134",
+      "risk_score": 6,
+      "risk_level": "Low",
+      "screenshot": "",
+      "status": "Unreachable: HTTPConnectionPool(host='hk-mbg-01.sclowy.com', port=80): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x7f3a6dcc9b90>, 'Connection to hk-mbg-01.sclowy.com timed out. (connect timeout=6)'))",
+      "registrar": "GoDaddy.com, LLC",
+      "risk_factors": ["Has A record (active host)"],
+      "dns_a": ["175.45.3.134"],
+      "dns_mx": [],
+      "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
+      "created_at": "2009-07-17T01:43:11",
+      "expires_at": "2026-07-17T01:43:11"
+    },
+    {
+      "domain": "autodiscover.sclowy.com",
+      "ip": "40.99.10.120",
+      "risk_score": 8,
+      "risk_level": "Low",
+      "screenshot": "",
+      "status": "200 (OK)",
+      "registrar": "GoDaddy.com, LLC",
+      "risk_factors": ["Has A record (active host)", "HTTP reachable"],
+      "dns_a": ["40.99.10.120", "40.99.10.24", "40.99.10.88", "40.99.10.56"],
+      "dns_mx": [],
+      "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
+      "created_at": "2009-07-17T01:43:11",
+      "expires_at": "2026-07-17T01:43:11"
+    },
+    {
+      "domain": "smtp.hkg.sclowy.com",
+      "ip": "175.45.3.131",
+      "risk_score": 10,
+      "risk_level": "Low",
+      "screenshot": "",
+      "status": "Unreachable: HTTPConnectionPool(host='smtp.hkg.sclowy.com', port=80): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x7f3a6dcca290>, 'Connection to smtp.hkg.sclowy.com timed out. (connect timeout=6)'))",
+      "registrar": "GoDaddy.com, LLC",
+      "risk_factors": ["Deeply nested subdomain", "Has A record (active host)"],
+      "dns_a": ["175.45.3.131"],
+      "dns_mx": [],
+      "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
+      "created_at": "2009-07-17T01:43:11",
+      "expires_at": "2026-07-17T01:43:11"
+    },
+    {
+      "domain": "mlo.sclowy.com",
+      "ip": "217.111.152.34",
+      "risk_score": 6,
+      "risk_level": "Low",
+      "screenshot": "",
+      "status": "Unreachable: HTTPConnectionPool(host='mlo.sclowy.com', port=80): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x7f3a6dc38690>, 'Connection to mlo.sclowy.com timed out. (connect timeout=6)'))",
+      "registrar": "GoDaddy.com, LLC",
+      "risk_factors": ["Has A record (active host)"],
+      "dns_a": ["217.111.152.34"],
+      "dns_mx": [],
+      "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
+      "created_at": "2009-07-17T01:43:11",
+      "expires_at": "2026-07-17T01:43:11"
+    },
+    {
+      "domain": "scl-micollab-01.sclowy.com",
+      "ip": "85.236.133.218",
+      "risk_score": 6,
+      "risk_level": "Low",
+      "screenshot": "",
+      "status": "Unreachable: HTTPConnectionPool(host='scl-micollab-01.sclowy.com', port=80): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x7f3a6dc0efd0>, 'Connection to scl-micollab-01.sclowy.com timed out. (connect timeout=6)'))",
+      "registrar": "GoDaddy.com, LLC",
+      "risk_factors": ["Has A record (active host)"],
+      "dns_a": ["85.236.133.218"],
+      "dns_mx": [],
+      "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
+      "created_at": "2009-07-17T01:43:11",
+      "expires_at": "2026-07-17T01:43:11"
+    },
+    {
+      "domain": "www.owa.hkg.sclowy.com",
+      "ip": "",
+      "risk_score": 4,
+      "risk_level": "Low",
+      "screenshot": "",
+      "status": "Unreachable: HTTPConnectionPool(host='www.owa.hkg.sclowy.com', port=80): Max retries exceeded with url: / (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x7f3a6dc59dd0>: Failed to resolve 'www.owa.hkg.sclowy.com' ([Errno -2] Name or service not known)\"))",
+      "registrar": "GoDaddy.com, LLC",
+      "risk_factors": ["Deeply nested subdomain"],
+      "dns_a": [],
+      "dns_mx": [],
+      "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
+      "created_at": "2009-07-17T01:43:11",
+      "expires_at": "2026-07-17T01:43:11"
+    }
+  ]
+}

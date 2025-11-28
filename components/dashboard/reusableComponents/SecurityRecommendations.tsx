@@ -4,7 +4,7 @@ import {
   CardHeader,
   CardTitle,
   CardContent,
-} from "../customComponents/card";
+} from "../../customComponents/card";
 import { useEffect, useState } from "react";
 import {
   Select,
@@ -15,11 +15,11 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { capitalizeFirstLetter } from "@/lib/utils";
-import { RiskBadge } from "../customComponents/riskbadges";
+import { RiskBadge } from "../../customComponents/riskbadges";
 import { useSearchParams } from "next/navigation";
-import { Toaster } from "../ui/sonner";
+import { Toaster } from "../../ui/sonner";
 import { toast } from "sonner";
-import { Progress } from "../ui/progress";
+import { Progress } from "../../ui/progress";
 
 // TypeScript interfaces for recommendation data
 interface Recommendation {

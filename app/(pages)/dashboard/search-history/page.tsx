@@ -96,7 +96,7 @@ const SearchHistoryPage = () => {
               <TableRow>
                 <TableHead className="w-[120px]">Search Query</TableHead>
                 <TableHead className="w-[120px]">Status</TableHead>
-                <TableHead className="">Completed</TableHead>
+                <TableHead className="">Completed At</TableHead>
                 <TableHead className="w-[350px] ">
                   <p className="flex w-full justify-between items-center gap-2">
                     <span>Use Cases</span>

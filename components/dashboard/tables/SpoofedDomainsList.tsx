@@ -1,5 +1,4 @@
-"use client";
-import React, { useState } from "react";
+import React from "react";
 import {
   Table,
   TableBody,
@@ -7,10 +6,8 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "../ui/table";
-import { Button } from "../ui/button";
-import { MdOutlineEmail, MdOutlineInfo } from "react-icons/md";
-import { Info } from "lucide-react";
+} from "../../ui/table";
+import { MdOutlineInfo } from "react-icons/md";
 
 const SpoofedDomainsList = ({
   data,

@@ -4,11 +4,11 @@ import {
   CardContent,
   CardHeader,
   CardTitle,
-} from "../customComponents/card";
+} from "@/components/customComponents/card";
 import { Shield } from "lucide-react";
-import { Badge } from "../ui/badge";
+import { Badge } from "@/components/ui/badge";
 import { capitalizeFirstLetter } from "@/lib/utils";
-import { RiskBadge } from "../customComponents/riskbadges";
+import { RiskBadge } from "@/components/customComponents/riskbadges";
 
 const MittreAttack = ({
   mitreAttackData,

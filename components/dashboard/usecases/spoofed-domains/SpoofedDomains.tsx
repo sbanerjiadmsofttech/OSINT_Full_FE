@@ -1,20 +1,19 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import ClassicLoader from "../loader";
+import ClassicLoader from "@/components/loader";
 import { FaDownload, FaExternalLinkAlt } from "react-icons/fa";
-import { useDashboard } from "./DashboardProvider";
+import { useDashboard } from "@/components/dashboard/DashboardProvider";
 import { IoIosBulb } from "react-icons/io";
 import { RiErrorWarningFill } from "react-icons/ri";
 import { MdOutlineKey } from "react-icons/md";
 import { BsExclamationCircle, BsPersonFillExclamation } from "react-icons/bs";
 import { AiTwotoneExclamationCircle } from "react-icons/ai";
 
-import spoofedDomainsData from "./data.json";
 import { IoWarningOutline } from "react-icons/io5";
 import { FiMail } from "react-icons/fi";
 import { GoShield } from "react-icons/go";
-import { SpoofingTechniquesBarChart } from "./charts/SpoofingTechniquesBarChart";
-import SpoofedDomainsList from "./SpoofedDomainsList";
+import { SpoofingTechniquesBarChart } from "@/components/dashboard/charts/SpoofingTechniquesBarChart";
+import SpoofedDomainsList from "@/components/dashboard/tables/SpoofedDomainsList";
 import {
   Dialog,
   DialogContent,
@@ -27,7 +26,7 @@ import {
 import { CiGlobe } from "react-icons/ci";
 import Image from "next/image";
 import Link from "next/link";
-import SecurityRecommendations from "./SecurityRecommendations";
+import SecurityRecommendations from "@/components/dashboard/reusableComponents/SecurityRecommendations";
 import { LuMailWarning } from "react-icons/lu";
 import { TbWorldExclamation } from "react-icons/tb";
 import { CgDanger } from "react-icons/cg";
@@ -39,7 +38,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { AnimatedCircularProgressBar } from "../ui/animated-circular-progress-bar";
+import { AnimatedCircularProgressBar } from "@/components/ui/animated-circular-progress-bar";
 import { useSearchParams } from "next/navigation";
 
 const SpoofedDomains = () => {
@@ -52,6 +51,7 @@ const SpoofedDomains = () => {
   const [kpiData, setKpiData] = useState<any>(null);
   const searchParams = useSearchParams();
   const searchQuery = searchParams.get("searchQuery");
+
   const handleSelectDomain = (domain: any) => {
     setSelectedDomain(domain);
     if (domain && !dialogOpen) {
@@ -383,187 +383,180 @@ const SpoofedDomains = () => {
           <SecurityRecommendations />
           <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
             {selectedDomain && (
-              <form>
-                {/* <DialogTrigger asChild>
-                <Button variant="outline">Open Dialog</Button>
-              </DialogTrigger> */}
-                <DialogContent className="sm:max-w-[425px] custom-dialog">
-                  <DialogHeader>
-                    <DialogTitle>
-                      <span className="flex items-center gap-2 text-xl">
-                        <CiGlobe className="text-[#77a9ff] " />
-                        <Link
-                          href={`${
-                            selectedDomain.domain
-                              ? "https://" + selectedDomain.domain
-                              : "https://www.google.com/search?q=" +
-                                selectedDomain.domain.toLowerCase()
-                          }`}
-                          target="_blank"
-                          className="hover:underline flex items-center gap-3"
-                        >
-                          {selectedDomain.domain}
-                          <FaExternalLinkAlt className="text-[#77a9ff] text-sm" />
-                        </Link>
-                      </span>
-                    </DialogTitle>
-
-                    <DialogDescription className="flex items-center gap-2 pt-3 text-white w-full">
-                      <span
-                        className={`${
-                          selectedDomain.risk_level === "High"
-                            ? "text-[#ff0000] bg-[#ff00001a] rounded-md px-2 py-1 text-[12px]"
-                            : selectedDomain.risk_level === "Medium"
-                            ? "text-[#ffa500] bg-[#ffa5001a] rounded-md px-2 py-1 text-[12px]"
-                            : "text-[#77a9ff] bg-[#77a9ff1a] rounded-md px-2 py-1 text-[12px]"
+              <DialogContent className="sm:max-w-[425px] custom-dialog">
+                <DialogHeader>
+                  <DialogTitle>
+                    <span className="flex items-center gap-2 text-xl">
+                      <CiGlobe className="text-[#77a9ff] " />
+                      <Link
+                        href={`${
+                          selectedDomain.domain
+                            ? "https://" + selectedDomain.domain
+                            : "https://www.google.com/search?q=" +
+                              selectedDomain.domain.toLowerCase()
                         }`}
+                        target="_blank"
+                        className="hover:underline flex items-center gap-3"
                       >
-                        {selectedDomain.risk_level} Risk
-                      </span>
-                      <span className="text-base">&middot;</span>
+                        {selectedDomain.domain}
+                        <FaExternalLinkAlt className="text-[#77a9ff] text-sm" />
+                      </Link>
+                    </span>
+                  </DialogTitle>
 
-                      <span className="text-[14px] text-[#A8A8A8]">
-                        Risk Score:{" "}
-                        <span className="text-[#e4a154] font-bold">
-                          {selectedDomain.risk_score}
-                        </span>{" "}
-                        / 100
-                      </span>
-                      <span className="text-base">&middot;</span>
+                  <DialogDescription className="flex items-center gap-2 pt-3 text-white w-full">
+                    <span
+                      className={`${
+                        selectedDomain.risk_level === "High"
+                          ? "text-[#ff0000] bg-[#ff00001a] rounded-md px-2 py-1 text-[12px]"
+                          : selectedDomain.risk_level === "Medium"
+                          ? "text-[#ffa500] bg-[#ffa5001a] rounded-md px-2 py-1 text-[12px]"
+                          : "text-[#77a9ff] bg-[#77a9ff1a] rounded-md px-2 py-1 text-[12px]"
+                      }`}
+                    >
+                      {selectedDomain.risk_level} Risk
+                    </span>
+                    <span className="text-base">&middot;</span>
 
-                      <span className="text-[14px] text-[#A8A8A8]">
-                        Status:{" "}
-                        <span className="text-[#77a9ff] font-bold">
-                          {selectedDomain?.status}
-                        </span>
+                    <span className="text-[14px] text-[#A8A8A8]">
+                      Risk Score:{" "}
+                      <span className="text-[#e4a154] font-bold">
+                        {selectedDomain.risk_score}
+                      </span>{" "}
+                      / 100
+                    </span>
+                    <span className="text-base">&middot;</span>
+
+                    <span className="text-[14px] text-[#A8A8A8]">
+                      Status:{" "}
+                      <span className="text-[#77a9ff] font-bold">
+                        {selectedDomain?.status}
                       </span>
-                    </DialogDescription>
-                  </DialogHeader>
-                  <div className="grid grid-cols-1  lg:grid-cols-2  gap-3">
-                    <div className="flex flex-col gap-2">
-                      <h3 className="text-lg font-semibold">Risk Factors</h3>
-                      <ul className="list-disc list-inside text-[14px] text-[#A8A8A8]">
-                        {selectedDomain?.risk_factors?.map((factor: any) => (
-                          <li key={factor}>{factor}</li>
-                        ))}
-                      </ul>
-                    </div>
-                    <Image
-                      src={
-                        selectedDomain?.screenshot ||
-                        "/img/placeholder_screenshot.png"
-                      }
-                      alt={selectedDomain?.domain || ""}
-                      onError={(e) => {
-                        (e.target as HTMLImageElement).src =
-                          "/img/placeholder_screenshot.png";
-                        (e.target as HTMLImageElement).onerror = null;
-                        (e.target as HTMLImageElement).srcset = "";
-                      }}
-                      width={250}
-                      height={150}
-                      className="rounded-lg border border-[#618ee2a6] object-cover"
-                      style={{
-                        objectFit: "cover",
-                        width: "250px",
-                        height: "150px",
-                      }}
-                    />
+                    </span>
+                  </DialogDescription>
+                </DialogHeader>
+                <div className="grid grid-cols-1  lg:grid-cols-2  gap-3">
+                  <div className="flex flex-col gap-2">
+                    <h3 className="text-lg font-semibold">Risk Factors</h3>
+                    <ul className="list-disc list-inside text-[14px] text-[#A8A8A8]">
+                      {selectedDomain?.risk_factors?.map((factor: any) => (
+                        <li key={factor}>{factor}</li>
+                      ))}
+                    </ul>
                   </div>
-                  <hr className="my-3 border-0  border-t border-[#474747a6]" />
+                  <Image
+                    src={
+                      selectedDomain?.screenshot ||
+                      "/img/placeholder_screenshot.png"
+                    }
+                    alt={selectedDomain?.domain || ""}
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).src =
+                        "/img/placeholder_screenshot.png";
+                      (e.target as HTMLImageElement).onerror = null;
+                      (e.target as HTMLImageElement).srcset = "";
+                    }}
+                    width={250}
+                    height={150}
+                    className="rounded-lg border border-[#618ee2a6] object-cover"
+                    style={{
+                      objectFit: "cover",
+                      width: "250px",
+                      height: "150px",
+                    }}
+                  />
+                </div>
+                <hr className="my-3 border-0  border-t border-[#474747a6]" />
 
-                  <div className="grid grid-cols-1 md:grid-cols-2  lg:grid-cols-3  gap-3">
-                    <div className="border-l border-[#474747a6] pl-3">
-                      <h3 className="text-lg font-semibold">
-                        Registration Info
-                      </h3>
-                      <div className="flex flex-col gap-1 my-2">
-                        <label
-                          htmlFor="domain"
-                          className="text-[14px] text-[#A8A8A8]"
-                        >
-                          Created At:
-                        </label>
-                        <p className="text-[14px] text-[#e0e0e0]">
-                          {selectedDomain?.created_at}
-                        </p>
-                      </div>
-                      <div className="flex flex-col gap-1 my-2">
-                        <label
-                          htmlFor="domain"
-                          className="text-[14px] text-[#A8A8A8]"
-                        >
-                          Expires At:
-                        </label>
-                        <p className="text-[14px] text-[#e0e0e0]">
-                          {selectedDomain?.expires_at}
-                        </p>
-                      </div>
-                      <div className="flex flex-col gap-1 my-2">
-                        <label
-                          htmlFor="domain"
-                          className="text-[14px] text-[#A8A8A8]"
-                        >
-                          Registrar:
-                        </label>
-                        <p className="text-[14px] text-[#e0e0e0]">
-                          {selectedDomain?.registrar || "---"}
-                        </p>
-                      </div>
+                <div className="grid grid-cols-1 md:grid-cols-2  lg:grid-cols-3  gap-3">
+                  <div className="border-l border-[#474747a6] pl-3">
+                    <h3 className="text-lg font-semibold">Registration Info</h3>
+                    <div className="flex flex-col gap-1 my-2">
+                      <label
+                        htmlFor="domain"
+                        className="text-[14px] text-[#A8A8A8]"
+                      >
+                        Created At:
+                      </label>
+                      <p className="text-[14px] text-[#e0e0e0]">
+                        {selectedDomain?.created_at}
+                      </p>
                     </div>
-                    <div className="border-l border-[#474747a6] pl-3">
-                      <h3 className="text-lg font-semibold">DNS Info</h3>
-                      <div className="flex flex-col gap-1 my-2">
-                        <label
-                          htmlFor="domain"
-                          className="text-[14px] text-[#A8A8A8]"
-                        >
-                          A Records:
-                        </label>
-                        {selectedDomain?.dns_a?.map((dns: any) => (
-                          <p className="text-[14px] text-[#e0e0e0]">{dns}</p>
-                        ))}
-                      </div>
-                      <div className="flex flex-col gap-1 my-2">
-                        <label
-                          htmlFor="domain"
-                          className="text-[14px] text-[#A8A8A8]"
-                        >
-                          MX Records:
-                        </label>
-                        {selectedDomain?.dns_mx?.map((dns: any) => (
-                          <p className="text-[14px] text-[#e0e0e0]">{dns}</p>
-                        ))}
-                      </div>
-                      <div className="flex flex-col gap-1 my-2">
-                        <label
-                          htmlFor="domain"
-                          className="text-[14px] text-[#A8A8A8]"
-                        >
-                          Registrar:
-                        </label>
-                        <p className="text-[14px] text-[#e0e0e0]">
-                          {selectedDomain?.registrar || "---"}
-                        </p>
-                      </div>
+                    <div className="flex flex-col gap-1 my-2">
+                      <label
+                        htmlFor="domain"
+                        className="text-[14px] text-[#A8A8A8]"
+                      >
+                        Expires At:
+                      </label>
+                      <p className="text-[14px] text-[#e0e0e0]">
+                        {selectedDomain?.expires_at}
+                      </p>
                     </div>
-                    <div className="border-l border-[#474747a6] pl-3">
-                      <h3 className="text-lg font-semibold">Named Servers</h3>
-                      <div className="flex flex-col gap-1 my-2">
-                        <label
-                          htmlFor="domain"
-                          className="text-[14px] text-[#A8A8A8]"
-                        >
-                          Named Servers:
-                        </label>
-                        {selectedDomain?.named_servers?.map((dns: any) => (
-                          <p className="text-[14px] text-[#e0e0e0]">{dns}</p>
-                        ))}
-                      </div>
+                    <div className="flex flex-col gap-1 my-2">
+                      <label
+                        htmlFor="domain"
+                        className="text-[14px] text-[#A8A8A8]"
+                      >
+                        Registrar:
+                      </label>
+                      <p className="text-[14px] text-[#e0e0e0]">
+                        {selectedDomain?.registrar || "---"}
+                      </p>
                     </div>
                   </div>
-                </DialogContent>
-              </form>
+                  <div className="border-l border-[#474747a6] pl-3">
+                    <h3 className="text-lg font-semibold">DNS Info</h3>
+                    <div className="flex flex-col gap-1 my-2">
+                      <label
+                        htmlFor="domain"
+                        className="text-[14px] text-[#A8A8A8]"
+                      >
+                        A Records:
+                      </label>
+                      {selectedDomain?.dns_a?.map((dns: any) => (
+                        <p className="text-[14px] text-[#e0e0e0]">{dns}</p>
+                      ))}
+                    </div>
+                    <div className="flex flex-col gap-1 my-2">
+                      <label
+                        htmlFor="domain"
+                        className="text-[14px] text-[#A8A8A8]"
+                      >
+                        MX Records:
+                      </label>
+                      {selectedDomain?.dns_mx?.map((dns: any) => (
+                        <p className="text-[14px] text-[#e0e0e0]">{dns}</p>
+                      ))}
+                    </div>
+                    <div className="flex flex-col gap-1 my-2">
+                      <label
+                        htmlFor="domain"
+                        className="text-[14px] text-[#A8A8A8]"
+                      >
+                        Registrar:
+                      </label>
+                      <p className="text-[14px] text-[#e0e0e0]">
+                        {selectedDomain?.registrar || "---"}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="border-l border-[#474747a6] pl-3">
+                    <h3 className="text-lg font-semibold">Named Servers</h3>
+                    <div className="flex flex-col gap-1 my-2">
+                      <label
+                        htmlFor="domain"
+                        className="text-[14px] text-[#A8A8A8]"
+                      >
+                        Named Servers:
+                      </label>
+                      {selectedDomain?.named_servers?.map((dns: any) => (
+                        <p className="text-[14px] text-[#e0e0e0]">{dns}</p>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </DialogContent>
             )}
           </Dialog>
 
