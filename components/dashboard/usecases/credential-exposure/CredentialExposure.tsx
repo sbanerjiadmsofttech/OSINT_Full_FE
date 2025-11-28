@@ -1,6 +1,6 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import { useDashboard } from "./DashboardProvider";
+import { useDashboard } from "@/components/dashboard/DashboardProvider";
 import { IoIosBulb } from "react-icons/io";
 import { BsPersonFillExclamation } from "react-icons/bs";
 
@@ -43,15 +43,15 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 
-import GeographicDistribution from "./GeographicDistribution";
+import GeographicDistribution from "@/components/dashboard/listComponents/GeographicDistribution";
 // import dashboardData from "./data.json";
-import MittreAttack from "./MittreAttack";
-import ClassicLoader from "../loader";
+import MittreAttack from "@/components/dashboard/usecases/credential-exposure/MittreAttack";
+import ClassicLoader from "@/components/loader";
 import { FaDownload } from "react-icons/fa";
-import ExposedAccountsTable from "./ExposedAccountsTable";
-import ApoloData from "./ApoloData";
-import BreachExposureTimeline from "./BreachExposureTimeline";
-import SecurityRecommendations from "./SecurityRecommendations";
+import ExposedAccountsTable from "@/components/dashboard/tables/ExposedAccountsTable";
+import ApoloData from "@/components/dashboard/listComponents/ApoloData";
+import BreachExposureTimeline from "@/components/dashboard/charts/BreachExposureTimeline";
+import SecurityRecommendations from "@/components/dashboard/reusableComponents/SecurityRecommendations";
 import { AnimatedCircularProgressBar } from "@/components/ui/animated-circular-progress-bar";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
@@ -359,7 +359,7 @@ const CredentialExposure = () => {
               <TableBody className="max-h-[400px] overflow-y-auto">
                 {dashboard?.detailedAccounts?.exposedAccounts?.data?.map(
                   (account: any, index: number) => (
-                    <TableRow>
+                    <TableRow key={index}>
                       <TableCell>{account["Email"] || "Unknown"}</TableCell>
                       <TableCell>{account["Password"] || "Unknown"}</TableCell>
                       <TableCell>
@@ -403,7 +403,7 @@ const CredentialExposure = () => {
               <TableBody className="">
                 {dashboard?.breachSourcesAnalysis?.breachSourcesAnalysis?.data?.map(
                   (source: any, index: number) => (
-                    <TableRow>
+                    <TableRow key={index}>
                       <TableCell>
                         <span
                           className="text-[#97BBF8] cursor-pointer"
@@ -447,7 +447,10 @@ const CredentialExposure = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-5">
               {dashboard?.overview?.criticalFindings?.attentionRequired?.map(
                 (item: any, index: number) => (
-                  <div className="flex flex-col  items-center justify-center p-[24px] bg-[#14171bc0] border border-[#2145bba6] rounded-[24px]">
+                  <div
+                    key={index}
+                    className="flex flex-col  items-center justify-center p-[24px] bg-[#14171bc0] border border-[#2145bba6] rounded-[24px]"
+                  >
                     <p className="text-[#fff] text-[46px] font-bold mb-2">
                       {item.value || 0}
                     </p>
@@ -473,7 +476,10 @@ const CredentialExposure = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
               {dashboard?.overview?.criticalFindings?.riskIndicators?.map(
                 (indicator: any, index: number) => (
-                  <div className="p-[24px] bg-[#191919] border border-[#bb732194] rounded-[24px]">
+                  <div
+                    key={index}
+                    className="p-[24px] bg-[#191919] border border-[#bb732194] rounded-[24px]"
+                  >
                     <p className="text-[#fff] text-[16px] font-semibold mb-2">
                       {indicator?.title || "Unknown"}
                     </p>

@@ -5,7 +5,7 @@ import {
   CardHeader,
   CardTitle,
   CardContent,
-} from "../customComponents/card";
+} from "../../customComponents/card";
 import { MapPin } from "lucide-react";
 import {
   Accordion,
@@ -21,7 +21,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Progress } from "../ui/progress";
+import { Progress } from "../../ui/progress";
 
 const GeographicDistribution = ({
   geographicData = [],
@@ -88,6 +88,7 @@ const GeographicDistribution = ({
                 collapsible
                 className="w-full bg-[#FFFFFF08] py-[10px] px-[20px] rounded-xl border border-[#FFFFFF1A]"
                 defaultValue=""
+                key={index}
               >
                 <AccordionItem
                   value="item-1"
@@ -227,8 +228,8 @@ export default GeographicDistribution;
 import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import { capitalizeFirstLetter } from "@/lib/utils";
-import { RiskBadge } from "../customComponents/riskbadges";
-import { WorldMapAcceternity } from "../customComponents/WorldMapAcceternity";
+import { RiskBadge } from "../../customComponents/riskbadges";
+import { WorldMapAcceternity } from "../../customComponents/WorldMapAcceternity";
 
 const ShowPassword = ({ password }: { password: string }) => {
   const [show, setShow] = useState(false);

@@ -3,9 +3,9 @@ import React, { Suspense, useEffect } from "react";
 
 import { useSession } from "next-auth/react";
 import { useRouter, useSearchParams } from "next/navigation";
-import CredentialExposure from "@/components/dashboard/CredentialExposure";
-import SpoofedDomains from "@/components/dashboard/SpoofedDomains";
-import InfrastructureMapping from "@/components/dashboard/InfrastructureMapping";
+import CredentialExposure from "@/components/dashboard/usecases/credential-exposure/CredentialExposure";
+import SpoofedDomains from "@/components/dashboard/usecases/spoofed-domains/SpoofedDomains";
+import InfrastructureMapping from "@/components/dashboard/usecases/infrastructure/InfrastructureMapping";
 // import History from "@/components/dashboard/History";
 
 const Dashboard = () => {

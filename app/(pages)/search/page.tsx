@@ -631,7 +631,7 @@ const SearchPage = () => {
                         </TableCell>
                         <TableCell className="w-[120px]">
                           {history.status === "COMPLETED" ? (
-                            <span className="text-green-500">Completed</span>
+                            <span className="text-green-500">Completed At</span>
                           ) : (
                             <span className="text-yellow-500">Running</span>
                           )}

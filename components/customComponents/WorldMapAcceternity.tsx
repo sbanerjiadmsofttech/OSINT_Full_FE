@@ -216,7 +216,7 @@ export const WorldMapAcceternity = ({
 
   // Get color based on frequency
   const getColorByFrequency = (frequency: string) => {
-    console.log(frequency);
+    // console.log(frequency);
     if (!frequency) return frequencyColors.low;
     return frequencyColors[frequency as keyof typeof frequencyColors];
   };
@@ -312,7 +312,7 @@ export const WorldMapAcceternity = ({
           const pointX = projectPoint(point.lat, point.lng).x;
           const pointY = projectPoint(point.lat, point.lng).y;
 
-          console.log(point.frequency);
+          // console.log(point.frequency);
 
           return (
             <g key={`point-${i}`}>

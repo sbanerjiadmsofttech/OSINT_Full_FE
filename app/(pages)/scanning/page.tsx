@@ -150,9 +150,9 @@ const ScanningPage = () => {
             <Image
               src="/icon/logo-dark.svg"
               alt="logo"
-              width={100}
+              width={130}
               height={100}
-              className="w-[130px] ml-20"
+              className=" ml-20"
             />
           </Link>
           <div className="flex items-center gap-4 px-5">
