@@ -40,7 +40,7 @@ const HostGoegraphicDistribution = ({ data }: { data: any }) => {
         Geographical breakdown and technical details for hosting infrastructure,
         including IPs, ports, ISPs, and more.
       </p>
-      <div className="w-full h-full">
+      <div className="w-full h-full mt-4">
         <div className="grid grid-cols-4 gap-4">
           <WorldMapAcceternity
             dots={dots}
@@ -99,18 +99,23 @@ const HostGoegraphicDistribution = ({ data }: { data: any }) => {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {data.map((item: any, itemIndex: number) => (
-              <TableRow key={itemIndex}>
-                <TableCell>{item.ip_str || "---"}</TableCell>
-                <TableCell>{item.ports || "---"}</TableCell>
-                <TableCell>{item.country_name || "---"}</TableCell>
-                <TableCell>{item.city || "---"}</TableCell>
-                <TableCell>{item.org || "---"}</TableCell>
-                <TableCell>{item.isp || "---"}</TableCell>
-                <TableCell>{item.asn || "---"}</TableCell>
-                <TableCell>{item.tags || "---"}</TableCell>
-              </TableRow>
-            ))}
+            {data.map((item: any, itemIndex: number) => {
+              if (item.ip_str) {
+                return (
+                  <TableRow key={itemIndex}>
+                    <TableCell>{item.ip_str || "---"}</TableCell>
+                    <TableCell>{item.ports || "---"}</TableCell>
+                    <TableCell>{item.country_name || "---"}</TableCell>
+                    <TableCell>{item.city || "---"}</TableCell>
+                    <TableCell>{item.org || "---"}</TableCell>
+                    <TableCell>{item.isp || "---"}</TableCell>
+                    <TableCell>{item.asn || "---"}</TableCell>
+                    <TableCell>{item.tags || "---"}</TableCell>
+                  </TableRow>
+                );
+              }
+              return null;
+            })}
           </TableBody>
         </Table>
       </div>

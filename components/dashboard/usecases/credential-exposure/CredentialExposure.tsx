@@ -136,7 +136,7 @@ const CredentialExposure = () => {
 
                 <button className="text-[#77a9ff] text-[14px] font-medium cursor-pointer mt-2 mr-5 hover:underline text-left flex items-center gap-2">
                   <FaDownload />
-                  Download Report (coming soon)
+                  Download Report (Coming Soon)
                 </button>
               </h1>
               <p className="text-[16px] font-normal text-[#c9c9c9b6] my-1">
