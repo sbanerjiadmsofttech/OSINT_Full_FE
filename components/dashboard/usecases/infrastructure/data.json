@@ -1,5 +1,5 @@
 {
-  "sessionId": "fb714e4db55f4720bcaef453be870608",
+  "sessionId": "f4151f34434f486fb0c37139f260155b",
   "data": {
     "total_ips": 7,
     "kpiCards": [
@@ -11,294 +11,6 @@
         "sidepanel": {
           "total": 18,
           "list": [
-            {
-              "domain": "owa.hkg.sclowy.com",
-              "ip": "175.45.3.131",
-              "risk_score": 10,
-              "risk_level": "Low",
-              "screenshot": "",
-              "status": "Unreachable: HTTPConnectionPool(host='owa.hkg.sclowy.com', port=80): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x7fe2c8a29990>, 'Connection to owa.hkg.sclowy.com timed out. (connect timeout=6)'))",
-              "registrar": "GoDaddy.com, LLC",
-              "risk_factors": [
-                "Deeply nested subdomain",
-                "Has A record (active host)"
-              ],
-              "dns_a": ["175.45.3.131"],
-              "dns_mx": [],
-              "named_servers": [
-                "ns55.domaincontrol.com",
-                "ns56.domaincontrol.com"
-              ],
-              "created_at": "2009-07-17T01:43:11",
-              "expires_at": "2026-07-17T01:43:11"
-            },
-            {
-              "domain": "www.owa.hkg.sclowy.com",
-              "ip": "",
-              "risk_score": 4,
-              "risk_level": "Low",
-              "screenshot": "",
-              "status": "Unreachable: HTTPConnectionPool(host='www.owa.hkg.sclowy.com', port=80): Max retries exceeded with url: / (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x7fe2c8c57cd0>: Failed to resolve 'www.owa.hkg.sclowy.com' ([Errno -2] Name or service not known)\"))",
-              "registrar": "GoDaddy.com, LLC",
-              "risk_factors": ["Deeply nested subdomain"],
-              "dns_a": [],
-              "dns_mx": [],
-              "named_servers": [
-                "ns55.domaincontrol.com",
-                "ns56.domaincontrol.com"
-              ],
-              "created_at": "2009-07-17T01:43:11",
-              "expires_at": "2026-07-17T01:43:11"
-            },
-            {
-              "domain": "hk.vpn.sclowy.com",
-              "ip": "168.63.219.152",
-              "risk_score": 10,
-              "risk_level": "Low",
-              "screenshot": "",
-              "status": "Unreachable: HTTPConnectionPool(host='hk.vpn.sclowy.com', port=80): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x7fe2c8c5ddd0>, 'Connection to hk.vpn.sclowy.com timed out. (connect timeout=6)'))",
-              "registrar": "GoDaddy.com, LLC",
-              "risk_factors": [
-                "Deeply nested subdomain",
-                "Has A record (active host)"
-              ],
-              "dns_a": ["168.63.219.152"],
-              "dns_mx": [],
-              "named_servers": [
-                "ns55.domaincontrol.com",
-                "ns56.domaincontrol.com"
-              ],
-              "created_at": "2009-07-17T01:43:11",
-              "expires_at": "2026-07-17T01:43:11"
-            },
-            {
-              "domain": "uk.vpn.sclowy.com",
-              "ip": "20.50.98.71",
-              "risk_score": 10,
-              "risk_level": "Low",
-              "screenshot": "",
-              "status": "Unreachable: HTTPConnectionPool(host='uk.vpn.sclowy.com', port=80): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x7fe2c8c5d390>, 'Connection to uk.vpn.sclowy.com timed out. (connect timeout=6)'))",
-              "registrar": "GoDaddy.com, LLC",
-              "risk_factors": [
-                "Deeply nested subdomain",
-                "Has A record (active host)"
-              ],
-              "dns_a": ["20.50.98.71"],
-              "dns_mx": [],
-              "named_servers": [
-                "ns55.domaincontrol.com",
-                "ns56.domaincontrol.com"
-              ],
-              "created_at": "2009-07-17T01:43:11",
-              "expires_at": "2026-07-17T01:43:11"
-            },
-            {
-              "domain": "mlo.sclowy.com",
-              "ip": "217.111.152.34",
-              "risk_score": 6,
-              "risk_level": "Low",
-              "screenshot": "",
-              "status": "Unreachable: HTTPConnectionPool(host='mlo.sclowy.com', port=80): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x7fe2c8c1d0d0>, 'Connection to mlo.sclowy.com timed out. (connect timeout=6)'))",
-              "registrar": "GoDaddy.com, LLC",
-              "risk_factors": ["Has A record (active host)"],
-              "dns_a": ["217.111.152.34"],
-              "dns_mx": [],
-              "named_servers": [
-                "ns55.domaincontrol.com",
-                "ns56.domaincontrol.com"
-              ],
-              "created_at": "2009-07-17T01:43:11",
-              "expires_at": "2026-07-17T01:43:11"
-            },
-            {
-              "domain": "scl-mivb-01.sclowy.com",
-              "ip": "85.236.133.218",
-              "risk_score": 6,
-              "risk_level": "Low",
-              "screenshot": "",
-              "status": "Unreachable: HTTPConnectionPool(host='scl-mivb-01.sclowy.com', port=80): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x7fe2c8a1f090>, 'Connection to scl-mivb-01.sclowy.com timed out. (connect timeout=6)'))",
-              "registrar": "GoDaddy.com, LLC",
-              "risk_factors": ["Has A record (active host)"],
-              "dns_a": ["85.236.133.218"],
-              "dns_mx": [],
-              "named_servers": [
-                "ns55.domaincontrol.com",
-                "ns56.domaincontrol.com"
-              ],
-              "created_at": "2009-07-17T01:43:11",
-              "expires_at": "2026-07-17T01:43:11"
-            },
-            {
-              "domain": "mb.vpn.sclowy.com",
-              "ip": "202.149.205.234",
-              "risk_score": 10,
-              "risk_level": "Low",
-              "screenshot": "",
-              "status": "Unreachable: HTTPConnectionPool(host='mb.vpn.sclowy.com', port=80): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x7fe2c8a42f10>, 'Connection to mb.vpn.sclowy.com timed out. (connect timeout=6)'))",
-              "registrar": "GoDaddy.com, LLC",
-              "risk_factors": [
-                "Deeply nested subdomain",
-                "Has A record (active host)"
-              ],
-              "dns_a": ["202.149.205.234"],
-              "dns_mx": [],
-              "named_servers": [
-                "ns55.domaincontrol.com",
-                "ns56.domaincontrol.com"
-              ],
-              "created_at": "2009-07-17T01:43:11",
-              "expires_at": "2026-07-17T01:43:11"
-            },
-            {
-              "domain": "scl-micollab-01.sclowy.com",
-              "ip": "85.236.133.218",
-              "risk_score": 6,
-              "risk_level": "Low",
-              "screenshot": "",
-              "status": "Unreachable: HTTPConnectionPool(host='scl-micollab-01.sclowy.com', port=80): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x7fe2c8a32850>, 'Connection to scl-micollab-01.sclowy.com timed out. (connect timeout=6)'))",
-              "registrar": "GoDaddy.com, LLC",
-              "risk_factors": ["Has A record (active host)"],
-              "dns_a": ["85.236.133.218"],
-              "dns_mx": [],
-              "named_servers": [
-                "ns55.domaincontrol.com",
-                "ns56.domaincontrol.com"
-              ],
-              "created_at": "2009-07-17T01:43:11",
-              "expires_at": "2026-07-17T01:43:11"
-            },
-            {
-              "domain": "smtp.hkg.sclowy.com",
-              "ip": "175.45.3.131",
-              "risk_score": 10,
-              "risk_level": "Low",
-              "screenshot": "",
-              "status": "Unreachable: HTTPConnectionPool(host='smtp.hkg.sclowy.com', port=80): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x7fe2c8a1fbd0>, 'Connection to smtp.hkg.sclowy.com timed out. (connect timeout=6)'))",
-              "registrar": "GoDaddy.com, LLC",
-              "risk_factors": [
-                "Deeply nested subdomain",
-                "Has A record (active host)"
-              ],
-              "dns_a": ["175.45.3.131"],
-              "dns_mx": [],
-              "named_servers": [
-                "ns55.domaincontrol.com",
-                "ns56.domaincontrol.com"
-              ],
-              "created_at": "2009-07-17T01:43:11",
-              "expires_at": "2026-07-17T01:43:11"
-            },
-            {
-              "domain": "qlik.sclowy.com",
-              "ip": "104.208.67.236",
-              "risk_score": 6,
-              "risk_level": "Low",
-              "screenshot": "",
-              "status": "Unreachable: HTTPConnectionPool(host='qlik.sclowy.com', port=80): Max retries exceeded with url: / (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7fe2c8a2ab50>: Failed to establish a new connection: [Errno 111] Connection refused'))",
-              "registrar": "GoDaddy.com, LLC",
-              "risk_factors": ["Has A record (active host)"],
-              "dns_a": ["104.208.67.236"],
-              "dns_mx": [],
-              "named_servers": [
-                "ns55.domaincontrol.com",
-                "ns56.domaincontrol.com"
-              ],
-              "created_at": "2009-07-17T01:43:11",
-              "expires_at": "2026-07-17T01:43:11"
-            },
-            {
-              "domain": "ldo.sclowy.com",
-              "ip": "185.38.112.80",
-              "risk_score": 6,
-              "risk_level": "Low",
-              "screenshot": "",
-              "status": "Unreachable: HTTPConnectionPool(host='ldo.sclowy.com', port=80): Max retries exceeded with url: / (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7fe2c8a1ff50>: Failed to establish a new connection: [Errno 113] No route to host'))",
-              "registrar": "GoDaddy.com, LLC",
-              "risk_factors": ["Has A record (active host)"],
-              "dns_a": ["185.38.112.80"],
-              "dns_mx": [],
-              "named_servers": [
-                "ns55.domaincontrol.com",
-                "ns56.domaincontrol.com"
-              ],
-              "created_at": "2009-07-17T01:43:11",
-              "expires_at": "2026-07-17T01:43:11"
-            },
-            {
-              "domain": "hko.sclowy.com",
-              "ip": "118.140.88.115",
-              "risk_score": 6,
-              "risk_level": "Low",
-              "screenshot": "",
-              "status": "Unreachable: HTTPConnectionPool(host='hko.sclowy.com', port=80): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x7fe2c8a5d7d0>, 'Connection to hko.sclowy.com timed out. (connect timeout=6)'))",
-              "registrar": "GoDaddy.com, LLC",
-              "risk_factors": ["Has A record (active host)"],
-              "dns_a": ["118.140.88.115"],
-              "dns_mx": [],
-              "named_servers": [
-                "ns55.domaincontrol.com",
-                "ns56.domaincontrol.com"
-              ],
-              "created_at": "2009-07-17T01:43:11",
-              "expires_at": "2026-07-17T01:43:11"
-            },
-            {
-              "domain": "scl-mbg-01.sclowy.com",
-              "ip": "85.236.133.218",
-              "risk_score": 6,
-              "risk_level": "Low",
-              "screenshot": "",
-              "status": "Unreachable: HTTPConnectionPool(host='scl-mbg-01.sclowy.com', port=80): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x7fe2c8a413d0>, 'Connection to scl-mbg-01.sclowy.com timed out. (connect timeout=6)'))",
-              "registrar": "GoDaddy.com, LLC",
-              "risk_factors": ["Has A record (active host)"],
-              "dns_a": ["85.236.133.218"],
-              "dns_mx": [],
-              "named_servers": [
-                "ns55.domaincontrol.com",
-                "ns56.domaincontrol.com"
-              ],
-              "created_at": "2009-07-17T01:43:11",
-              "expires_at": "2026-07-17T01:43:11"
-            },
-            {
-              "domain": "hk-mbg-01.sclowy.com",
-              "ip": "175.45.3.134",
-              "risk_score": 6,
-              "risk_level": "Low",
-              "screenshot": "",
-              "status": "Unreachable: HTTPConnectionPool(host='hk-mbg-01.sclowy.com', port=80): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x7fe2c8ac8bd0>, 'Connection to hk-mbg-01.sclowy.com timed out. (connect timeout=6)'))",
-              "registrar": "GoDaddy.com, LLC",
-              "risk_factors": ["Has A record (active host)"],
-              "dns_a": ["175.45.3.134"],
-              "dns_mx": [],
-              "named_servers": [
-                "ns55.domaincontrol.com",
-                "ns56.domaincontrol.com"
-              ],
-              "created_at": "2009-07-17T01:43:11",
-              "expires_at": "2026-07-17T01:43:11"
-            },
-            {
-              "domain": "mail.sclowy.com",
-              "ip": "175.45.3.134",
-              "risk_score": 18,
-              "risk_level": "Low",
-              "screenshot": "",
-              "status": "Unreachable: HTTPConnectionPool(host='mail.sclowy.com', port=80): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x7fe2c8aafd90>, 'Connection to mail.sclowy.com timed out. (connect timeout=6)'))",
-              "registrar": "GoDaddy.com, LLC",
-              "risk_factors": [
-                "Suspicious keyword in subdomain: mail",
-                "Has A record (active host)"
-              ],
-              "dns_a": ["175.45.3.134"],
-              "dns_mx": [],
-              "named_servers": [
-                "ns55.domaincontrol.com",
-                "ns56.domaincontrol.com"
-              ],
-              "created_at": "2009-07-17T01:43:11",
-              "expires_at": "2026-07-17T01:43:11"
-            },
             {
               "domain": "www.sclowy.com",
               "ip": "159.65.201.6",
@@ -318,14 +30,54 @@
               "expires_at": "2026-07-17T01:43:11"
             },
             {
-              "domain": "mbo.sclowy.com",
-              "ip": "202.149.205.234",
-              "risk_score": 6,
+              "domain": "mlo.sclowy.com",
+              "ip": "217.111.152.34",
+              "risk_score": 8,
               "risk_level": "Low",
               "screenshot": "",
-              "status": "Unreachable: HTTPConnectionPool(host='mbo.sclowy.com', port=80): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x7fe2c8c74050>, 'Connection to mbo.sclowy.com timed out. (connect timeout=6)'))",
+              "status": "500 (Unreachable)",
               "registrar": "GoDaddy.com, LLC",
-              "risk_factors": ["Has A record (active host)"],
+              "risk_factors": ["Has A record (active host)", "HTTP reachable"],
+              "dns_a": ["217.111.152.34"],
+              "dns_mx": [],
+              "named_servers": [
+                "ns55.domaincontrol.com",
+                "ns56.domaincontrol.com"
+              ],
+              "created_at": "2009-07-17T01:43:11",
+              "expires_at": "2026-07-17T01:43:11"
+            },
+            {
+              "domain": "scl-mivb-01.sclowy.com",
+              "ip": "85.236.133.218",
+              "risk_score": 8,
+              "risk_level": "Low",
+              "screenshot": "",
+              "status": "500 (Unreachable)",
+              "registrar": "GoDaddy.com, LLC",
+              "risk_factors": ["Has A record (active host)", "HTTP reachable"],
+              "dns_a": ["85.236.133.218"],
+              "dns_mx": [],
+              "named_servers": [
+                "ns55.domaincontrol.com",
+                "ns56.domaincontrol.com"
+              ],
+              "created_at": "2009-07-17T01:43:11",
+              "expires_at": "2026-07-17T01:43:11"
+            },
+            {
+              "domain": "mb.vpn.sclowy.com",
+              "ip": "202.149.205.234",
+              "risk_score": 12,
+              "risk_level": "Low",
+              "screenshot": "",
+              "status": "500 (Unreachable)",
+              "registrar": "GoDaddy.com, LLC",
+              "risk_factors": [
+                "Deeply nested subdomain",
+                "Has A record (active host)",
+                "HTTP reachable"
+              ],
               "dns_a": ["202.149.205.234"],
               "dns_mx": [],
               "named_servers": [
@@ -336,8 +88,178 @@
               "expires_at": "2026-07-17T01:43:11"
             },
             {
+              "domain": "owa.hkg.sclowy.com",
+              "ip": "175.45.3.131",
+              "risk_score": 12,
+              "risk_level": "Low",
+              "screenshot": "",
+              "status": "500 (Unreachable)",
+              "registrar": "GoDaddy.com, LLC",
+              "risk_factors": [
+                "Deeply nested subdomain",
+                "Has A record (active host)",
+                "HTTP reachable"
+              ],
+              "dns_a": ["175.45.3.131"],
+              "dns_mx": [],
+              "named_servers": [
+                "ns55.domaincontrol.com",
+                "ns56.domaincontrol.com"
+              ],
+              "created_at": "2009-07-17T01:43:11",
+              "expires_at": "2026-07-17T01:43:11"
+            },
+            {
+              "domain": "ldo.sclowy.com",
+              "ip": "185.38.112.80",
+              "risk_score": 8,
+              "risk_level": "Low",
+              "screenshot": "",
+              "status": "500 (Unreachable)",
+              "registrar": "GoDaddy.com, LLC",
+              "risk_factors": ["Has A record (active host)", "HTTP reachable"],
+              "dns_a": ["185.38.112.80"],
+              "dns_mx": [],
+              "named_servers": [
+                "ns55.domaincontrol.com",
+                "ns56.domaincontrol.com"
+              ],
+              "created_at": "2009-07-17T01:43:11",
+              "expires_at": "2026-07-17T01:43:11"
+            },
+            {
+              "domain": "mbo.sclowy.com",
+              "ip": "202.149.205.234",
+              "risk_score": 8,
+              "risk_level": "Low",
+              "screenshot": "",
+              "status": "500 (Unreachable)",
+              "registrar": "GoDaddy.com, LLC",
+              "risk_factors": ["Has A record (active host)", "HTTP reachable"],
+              "dns_a": ["202.149.205.234"],
+              "dns_mx": [],
+              "named_servers": [
+                "ns55.domaincontrol.com",
+                "ns56.domaincontrol.com"
+              ],
+              "created_at": "2009-07-17T01:43:11",
+              "expires_at": "2026-07-17T01:43:11"
+            },
+            {
+              "domain": "hk-mbg-01.sclowy.com",
+              "ip": "175.45.3.134",
+              "risk_score": 8,
+              "risk_level": "Low",
+              "screenshot": "",
+              "status": "500 (Unreachable)",
+              "registrar": "GoDaddy.com, LLC",
+              "risk_factors": ["Has A record (active host)", "HTTP reachable"],
+              "dns_a": ["175.45.3.134"],
+              "dns_mx": [],
+              "named_servers": [
+                "ns55.domaincontrol.com",
+                "ns56.domaincontrol.com"
+              ],
+              "created_at": "2009-07-17T01:43:11",
+              "expires_at": "2026-07-17T01:43:11"
+            },
+            {
+              "domain": "www.owa.hkg.sclowy.com",
+              "ip": "",
+              "risk_score": 6,
+              "risk_level": "Low",
+              "screenshot": "",
+              "status": "500 (Unreachable)",
+              "registrar": "GoDaddy.com, LLC",
+              "risk_factors": ["Deeply nested subdomain", "HTTP reachable"],
+              "dns_a": [],
+              "dns_mx": [],
+              "named_servers": [
+                "ns55.domaincontrol.com",
+                "ns56.domaincontrol.com"
+              ],
+              "created_at": "2009-07-17T01:43:11",
+              "expires_at": "2026-07-17T01:43:11"
+            },
+            {
+              "domain": "hko.sclowy.com",
+              "ip": "118.140.88.115",
+              "risk_score": 8,
+              "risk_level": "Low",
+              "screenshot": "",
+              "status": "500 (Unreachable)",
+              "registrar": "GoDaddy.com, LLC",
+              "risk_factors": ["Has A record (active host)", "HTTP reachable"],
+              "dns_a": ["118.140.88.115"],
+              "dns_mx": [],
+              "named_servers": [
+                "ns55.domaincontrol.com",
+                "ns56.domaincontrol.com"
+              ],
+              "created_at": "2009-07-17T01:43:11",
+              "expires_at": "2026-07-17T01:43:11"
+            },
+            {
+              "domain": "mail.sclowy.com",
+              "ip": "175.45.3.134",
+              "risk_score": 20,
+              "risk_level": "Low",
+              "screenshot": "",
+              "status": "500 (Unreachable)",
+              "registrar": "GoDaddy.com, LLC",
+              "risk_factors": [
+                "Suspicious keyword in subdomain: mail",
+                "Has A record (active host)",
+                "HTTP reachable"
+              ],
+              "dns_a": ["175.45.3.134"],
+              "dns_mx": [],
+              "named_servers": [
+                "ns55.domaincontrol.com",
+                "ns56.domaincontrol.com"
+              ],
+              "created_at": "2009-07-17T01:43:11",
+              "expires_at": "2026-07-17T01:43:11"
+            },
+            {
+              "domain": "qlik.sclowy.com",
+              "ip": "104.208.67.236",
+              "risk_score": 8,
+              "risk_level": "Low",
+              "screenshot": "",
+              "status": "500 (Unreachable)",
+              "registrar": "GoDaddy.com, LLC",
+              "risk_factors": ["Has A record (active host)", "HTTP reachable"],
+              "dns_a": ["104.208.67.236"],
+              "dns_mx": [],
+              "named_servers": [
+                "ns55.domaincontrol.com",
+                "ns56.domaincontrol.com"
+              ],
+              "created_at": "2009-07-17T01:43:11",
+              "expires_at": "2026-07-17T01:43:11"
+            },
+            {
+              "domain": "scl-micollab-01.sclowy.com",
+              "ip": "85.236.133.218",
+              "risk_score": 8,
+              "risk_level": "Low",
+              "screenshot": "",
+              "status": "500 (Unreachable)",
+              "registrar": "GoDaddy.com, LLC",
+              "risk_factors": ["Has A record (active host)", "HTTP reachable"],
+              "dns_a": ["85.236.133.218"],
+              "dns_mx": [],
+              "named_servers": [
+                "ns55.domaincontrol.com",
+                "ns56.domaincontrol.com"
+              ],
+              "created_at": "2009-07-17T01:43:11",
+              "expires_at": "2026-07-17T01:43:11"
+            },
+            {
               "domain": "autodiscover.sclowy.com",
-              "ip": "52.98.88.72",
+              "ip": "52.98.34.200",
               "risk_score": 8,
               "risk_level": "Low",
               "screenshot": "",
@@ -345,11 +267,95 @@
               "registrar": "GoDaddy.com, LLC",
               "risk_factors": ["Has A record (active host)", "HTTP reachable"],
               "dns_a": [
-                "52.98.88.72",
-                "40.100.141.168",
                 "52.98.34.200",
-                "52.98.88.248"
+                "52.98.88.248",
+                "40.100.141.168",
+                "52.98.88.72"
               ],
+              "dns_mx": [],
+              "named_servers": [
+                "ns55.domaincontrol.com",
+                "ns56.domaincontrol.com"
+              ],
+              "created_at": "2009-07-17T01:43:11",
+              "expires_at": "2026-07-17T01:43:11"
+            },
+            {
+              "domain": "smtp.hkg.sclowy.com",
+              "ip": "175.45.3.131",
+              "risk_score": 12,
+              "risk_level": "Low",
+              "screenshot": "",
+              "status": "500 (Unreachable)",
+              "registrar": "GoDaddy.com, LLC",
+              "risk_factors": [
+                "Deeply nested subdomain",
+                "Has A record (active host)",
+                "HTTP reachable"
+              ],
+              "dns_a": ["175.45.3.131"],
+              "dns_mx": [],
+              "named_servers": [
+                "ns55.domaincontrol.com",
+                "ns56.domaincontrol.com"
+              ],
+              "created_at": "2009-07-17T01:43:11",
+              "expires_at": "2026-07-17T01:43:11"
+            },
+            {
+              "domain": "scl-mbg-01.sclowy.com",
+              "ip": "85.236.133.218",
+              "risk_score": 8,
+              "risk_level": "Low",
+              "screenshot": "",
+              "status": "500 (Unreachable)",
+              "registrar": "GoDaddy.com, LLC",
+              "risk_factors": ["Has A record (active host)", "HTTP reachable"],
+              "dns_a": ["85.236.133.218"],
+              "dns_mx": [],
+              "named_servers": [
+                "ns55.domaincontrol.com",
+                "ns56.domaincontrol.com"
+              ],
+              "created_at": "2009-07-17T01:43:11",
+              "expires_at": "2026-07-17T01:43:11"
+            },
+            {
+              "domain": "hk.vpn.sclowy.com",
+              "ip": "168.63.219.152",
+              "risk_score": 12,
+              "risk_level": "Low",
+              "screenshot": "",
+              "status": "500 (Unreachable)",
+              "registrar": "GoDaddy.com, LLC",
+              "risk_factors": [
+                "Deeply nested subdomain",
+                "Has A record (active host)",
+                "HTTP reachable"
+              ],
+              "dns_a": ["168.63.219.152"],
+              "dns_mx": [],
+              "named_servers": [
+                "ns55.domaincontrol.com",
+                "ns56.domaincontrol.com"
+              ],
+              "created_at": "2009-07-17T01:43:11",
+              "expires_at": "2026-07-17T01:43:11"
+            },
+            {
+              "domain": "uk.vpn.sclowy.com",
+              "ip": "20.50.98.71",
+              "risk_score": 12,
+              "risk_level": "Low",
+              "screenshot": "",
+              "status": "500 (Unreachable)",
+              "registrar": "GoDaddy.com, LLC",
+              "risk_factors": [
+                "Deeply nested subdomain",
+                "Has A record (active host)",
+                "HTTP reachable"
+              ],
+              "dns_a": ["20.50.98.71"],
               "dns_mx": [],
               "named_servers": [
                 "ns55.domaincontrol.com",
@@ -370,23 +376,23 @@
           "total": 11,
           "list": [
             {
-              "ip_str": "104.208.67.236",
-              "ip": 1758479340,
-              "ports": "443",
-              "country_code": "HK",
-              "country_name": "Hong Kong",
-              "city": "Hong Kong",
-              "latitude": 22.27832,
-              "longitude": 114.17469,
-              "org": "Microsoft Corporation",
-              "isp": "Microsoft Corporation",
-              "asn": "AS8075",
-              "tags": "cloud",
-              "last_update": "2025-11-23T10:58:50.828355"
+              "ip_str": "202.149.205.234",
+              "ip": 3398815210,
+              "ports": "4433,7547",
+              "country_code": "IN",
+              "country_name": "India",
+              "city": "Mumbai",
+              "latitude": 19.07283,
+              "longitude": 72.88261,
+              "org": "Tata Teleservices Maharashtra Ltd",
+              "isp": "Tata Teleservices Maharashtra Ltd",
+              "asn": "AS17762",
+              "tags": "",
+              "last_update": "2025-11-27T01:28:59.447709"
             },
             {
               "ip_str": null,
-              "ip": "85.236.133.218",
+              "ip": "175.45.3.134",
               "ports": "",
               "country_code": null,
               "country_name": null,
@@ -398,36 +404,6 @@
               "asn": null,
               "tags": "",
               "last_update": null
-            },
-            {
-              "ip_str": "185.38.112.80",
-              "ip": 3106304080,
-              "ports": "80,4433,179,22,8443",
-              "country_code": "GB",
-              "country_name": "United Kingdom",
-              "city": "London",
-              "latitude": 51.50853,
-              "longitude": -0.12574,
-              "org": "WEBCORE CLOUD",
-              "isp": "Backbone Connect Limited",
-              "asn": "AS41107",
-              "tags": "",
-              "last_update": "2025-11-25T15:33:10.163002"
-            },
-            {
-              "ip_str": "159.65.201.6",
-              "ip": 2671888646,
-              "ports": "80,443,22",
-              "country_code": "NL",
-              "country_name": "Netherlands",
-              "city": "Amsterdam",
-              "latitude": 52.37403,
-              "longitude": 4.88969,
-              "org": "DigitalOcean, LLC",
-              "isp": "DigitalOcean, LLC",
-              "asn": "AS14061",
-              "tags": "cloud",
-              "last_update": "2025-11-23T14:54:43.358768"
             },
             {
               "ip_str": null,
@@ -446,7 +422,7 @@
             },
             {
               "ip_str": null,
-              "ip": "175.45.3.134",
+              "ip": "175.45.3.131",
               "ports": "",
               "country_code": null,
               "country_name": null,
@@ -460,23 +436,8 @@
               "last_update": null
             },
             {
-              "ip_str": "20.50.98.71",
-              "ip": 338846279,
-              "ports": "4433,443",
-              "country_code": "GB",
-              "country_name": "United Kingdom",
-              "city": "London",
-              "latitude": 51.50853,
-              "longitude": -0.12574,
-              "org": "Microsoft Corporation",
-              "isp": "Microsoft Corporation",
-              "asn": "AS8075",
-              "tags": "cloud",
-              "last_update": "2025-11-27T02:16:53.138279"
-            },
-            {
               "ip_str": null,
-              "ip": "175.45.3.131",
+              "ip": "85.236.133.218",
               "ports": "",
               "country_code": null,
               "country_name": null,
@@ -505,19 +466,34 @@
               "last_update": "2025-11-23T03:41:45.852780"
             },
             {
-              "ip_str": "202.149.205.234",
-              "ip": 3398815210,
-              "ports": "4433,7547",
-              "country_code": "IN",
-              "country_name": "India",
-              "city": "Mumbai",
-              "latitude": 19.07283,
-              "longitude": 72.88261,
-              "org": "Tata Teleservices Maharashtra Ltd",
-              "isp": "Tata Teleservices Maharashtra Ltd",
-              "asn": "AS17762",
+              "ip_str": "20.50.98.71",
+              "ip": 338846279,
+              "ports": "4433,443",
+              "country_code": "GB",
+              "country_name": "United Kingdom",
+              "city": "London",
+              "latitude": 51.50853,
+              "longitude": -0.12574,
+              "org": "Microsoft Corporation",
+              "isp": "Microsoft Corporation",
+              "asn": "AS8075",
+              "tags": "cloud",
+              "last_update": "2025-11-27T16:29:54.649941"
+            },
+            {
+              "ip_str": "185.38.112.80",
+              "ip": 3106304080,
+              "ports": "80,4433,179,22,8443",
+              "country_code": "GB",
+              "country_name": "United Kingdom",
+              "city": "London",
+              "latitude": 51.50853,
+              "longitude": -0.12574,
+              "org": "WEBCORE CLOUD",
+              "isp": "Backbone Connect Limited",
+              "asn": "AS41107",
               "tags": "",
-              "last_update": "2025-11-27T01:28:59.447709"
+              "last_update": "2025-11-25T15:33:10.163002"
             },
             {
               "ip_str": "118.140.88.115",
@@ -533,6 +509,36 @@
               "asn": "AS9304",
               "tags": "",
               "last_update": "2025-11-26T02:34:49.043296"
+            },
+            {
+              "ip_str": "104.208.67.236",
+              "ip": 1758479340,
+              "ports": "443",
+              "country_code": "HK",
+              "country_name": "Hong Kong",
+              "city": "Hong Kong",
+              "latitude": 22.27832,
+              "longitude": 114.17469,
+              "org": "Microsoft Corporation",
+              "isp": "Microsoft Corporation",
+              "asn": "AS8075",
+              "tags": "cloud",
+              "last_update": "2025-11-23T10:58:50.828355"
+            },
+            {
+              "ip_str": "159.65.201.6",
+              "ip": 2671888646,
+              "ports": "80,443,22",
+              "country_code": "NL",
+              "country_name": "Netherlands",
+              "city": "Amsterdam",
+              "latitude": 52.37403,
+              "longitude": 4.88969,
+              "org": "DigitalOcean, LLC",
+              "isp": "DigitalOcean, LLC",
+              "asn": "AS14061",
+              "tags": "cloud",
+              "last_update": "2025-11-23T14:54:43.358768"
             }
           ]
         }
@@ -546,16 +552,68 @@
           "total": 15,
           "list": [
             {
-              "host_ip_str": "104.208.67.236",
-              "svc_port": 443,
+              "host_ip_str": "202.149.205.234",
+              "svc_port": 4433,
               "svc_transport": "tcp",
-              "svc_timestamp": "2025-11-23T10:58:50.828355",
+              "svc_timestamp": "2025-11-27T01:28:59.447709",
+              "host_asn": "AS17762",
+              "svc_hash": 1973172759,
+              "svc_isp": "Tata Teleservices Maharashtra Ltd",
+              "svc_tags": "",
+              "svc_http_status": 200,
+              "svc_http_title": null,
+              "svc_http_location": "/"
+            },
+            {
+              "host_ip_str": "202.149.205.234",
+              "svc_port": 7547,
+              "svc_transport": "tcp",
+              "svc_timestamp": "2025-11-24T04:46:36.494797",
+              "host_asn": "AS17762",
+              "svc_hash": -679880629,
+              "svc_isp": "Tata Teleservices Maharashtra Ltd",
+              "svc_tags": "",
+              "svc_http_status": 404,
+              "svc_http_title": null,
+              "svc_http_location": "/"
+            },
+            {
+              "host_ip_str": "168.63.219.152",
+              "svc_port": 4433,
+              "svc_transport": "tcp",
+              "svc_timestamp": "2025-11-23T03:41:45.852780",
               "host_asn": "AS8075",
-              "svc_hash": -976976792,
+              "svc_hash": 1867895839,
               "svc_isp": "Microsoft Corporation",
               "svc_tags": "cloud",
-              "svc_http_status": 400,
-              "svc_http_title": "400 - Bad Request - Qlik Sense",
+              "svc_http_status": 200,
+              "svc_http_title": null,
+              "svc_http_location": "/"
+            },
+            {
+              "host_ip_str": "20.50.98.71",
+              "svc_port": 443,
+              "svc_transport": "tcp",
+              "svc_timestamp": "2025-11-27T16:29:54.649941",
+              "host_asn": "AS8075",
+              "svc_hash": -2101040173,
+              "svc_isp": "Microsoft Corporation",
+              "svc_tags": "cloud",
+              "svc_http_status": 200,
+              "svc_http_title": "FortiGate",
+              "svc_http_location": "/"
+            },
+            {
+              "host_ip_str": "20.50.98.71",
+              "svc_port": 4433,
+              "svc_transport": "tcp",
+              "svc_timestamp": "2025-11-27T02:16:53.138279",
+              "host_asn": "AS8075",
+              "svc_hash": 265567819,
+              "svc_isp": "Microsoft Corporation",
+              "svc_tags": "cloud",
+              "svc_http_status": 200,
+              "svc_http_title": null,
               "svc_http_location": "/"
             },
             {
@@ -624,6 +682,32 @@
               "svc_http_location": "/"
             },
             {
+              "host_ip_str": "118.140.88.115",
+              "svc_port": 4433,
+              "svc_transport": "tcp",
+              "svc_timestamp": "2025-11-26T02:34:49.043296",
+              "host_asn": "AS9304",
+              "svc_hash": -1733393843,
+              "svc_isp": "HGC Global Communications Limited",
+              "svc_tags": "",
+              "svc_http_status": 200,
+              "svc_http_title": null,
+              "svc_http_location": "/"
+            },
+            {
+              "host_ip_str": "104.208.67.236",
+              "svc_port": 443,
+              "svc_transport": "tcp",
+              "svc_timestamp": "2025-11-23T10:58:50.828355",
+              "host_asn": "AS8075",
+              "svc_hash": -976976792,
+              "svc_isp": "Microsoft Corporation",
+              "svc_tags": "cloud",
+              "svc_http_status": 400,
+              "svc_http_title": "400 - Bad Request - Qlik Sense",
+              "svc_http_location": "/"
+            },
+            {
               "host_ip_str": "159.65.201.6",
               "svc_port": 22,
               "svc_transport": "tcp",
@@ -661,84 +745,6 @@
               "svc_http_status": null,
               "svc_http_title": null,
               "svc_http_location": null
-            },
-            {
-              "host_ip_str": "20.50.98.71",
-              "svc_port": 443,
-              "svc_transport": "tcp",
-              "svc_timestamp": "2025-11-11T13:51:00.513853",
-              "host_asn": "AS8075",
-              "svc_hash": -558138310,
-              "svc_isp": "Microsoft Corporation",
-              "svc_tags": "cloud",
-              "svc_http_status": 200,
-              "svc_http_title": "FortiGate",
-              "svc_http_location": "/"
-            },
-            {
-              "host_ip_str": "20.50.98.71",
-              "svc_port": 4433,
-              "svc_transport": "tcp",
-              "svc_timestamp": "2025-11-27T02:16:53.138279",
-              "host_asn": "AS8075",
-              "svc_hash": 265567819,
-              "svc_isp": "Microsoft Corporation",
-              "svc_tags": "cloud",
-              "svc_http_status": 200,
-              "svc_http_title": null,
-              "svc_http_location": "/"
-            },
-            {
-              "host_ip_str": "168.63.219.152",
-              "svc_port": 4433,
-              "svc_transport": "tcp",
-              "svc_timestamp": "2025-11-23T03:41:45.852780",
-              "host_asn": "AS8075",
-              "svc_hash": 1867895839,
-              "svc_isp": "Microsoft Corporation",
-              "svc_tags": "cloud",
-              "svc_http_status": 200,
-              "svc_http_title": null,
-              "svc_http_location": "/"
-            },
-            {
-              "host_ip_str": "202.149.205.234",
-              "svc_port": 4433,
-              "svc_transport": "tcp",
-              "svc_timestamp": "2025-11-27T01:28:59.447709",
-              "host_asn": "AS17762",
-              "svc_hash": 1973172759,
-              "svc_isp": "Tata Teleservices Maharashtra Ltd",
-              "svc_tags": "",
-              "svc_http_status": 200,
-              "svc_http_title": null,
-              "svc_http_location": "/"
-            },
-            {
-              "host_ip_str": "202.149.205.234",
-              "svc_port": 7547,
-              "svc_transport": "tcp",
-              "svc_timestamp": "2025-11-24T04:46:36.494797",
-              "host_asn": "AS17762",
-              "svc_hash": -679880629,
-              "svc_isp": "Tata Teleservices Maharashtra Ltd",
-              "svc_tags": "",
-              "svc_http_status": 404,
-              "svc_http_title": null,
-              "svc_http_location": "/"
-            },
-            {
-              "host_ip_str": "118.140.88.115",
-              "svc_port": 4433,
-              "svc_transport": "tcp",
-              "svc_timestamp": "2025-11-26T02:34:49.043296",
-              "host_asn": "AS9304",
-              "svc_hash": -1733393843,
-              "svc_isp": "HGC Global Communications Limited",
-              "svc_tags": "",
-              "svc_http_status": 200,
-              "svc_http_title": null,
-              "svc_http_location": "/"
             }
           ]
         }
@@ -752,12 +758,36 @@
           "total": 8,
           "list": [
             {
-              "host_ip_str": "104.208.67.236",
-              "svc_port": 443,
-              "ssl_sha256": "61d15bc401053c091699c76efc6a11633cadbce23981d820e964ff3d5274fa8c",
-              "ssl_issuer": "SCL-SFTP-QLIK.sclowy.local-CA",
-              "ssl_subject": "SCL-SFTP-QLIK.sclowy.local",
+              "host_ip_str": "202.149.205.234",
+              "svc_port": 4433,
+              "ssl_sha256": "6c244e06b6abe37f38ec7654ae1eb78fbf8c922f1cad78c487b45ea984b2a82a",
+              "ssl_issuer": "R13",
+              "ssl_subject": "mbo.sclowy.com",
               "ssl_expired": false
+            },
+            {
+              "host_ip_str": "168.63.219.152",
+              "svc_port": 4433,
+              "ssl_sha256": "db1c7beecc9a64d7e97c796f080e4f215ac72c49d6b6b746b6e8957738a5b77f",
+              "ssl_issuer": "R10",
+              "ssl_subject": "hk.vpn.sclowy.com",
+              "ssl_expired": true
+            },
+            {
+              "host_ip_str": "20.50.98.71",
+              "svc_port": 443,
+              "ssl_sha256": "f6531fd0b9e5ae7f79905f620dd4f0b58bde17474a54c74d483f7c636b5323b9",
+              "ssl_issuer": "R10",
+              "ssl_subject": "uk.vpn.sclowy.com",
+              "ssl_expired": true
+            },
+            {
+              "host_ip_str": "20.50.98.71",
+              "svc_port": 4433,
+              "ssl_sha256": "f6531fd0b9e5ae7f79905f620dd4f0b58bde17474a54c74d483f7c636b5323b9",
+              "ssl_issuer": "R10",
+              "ssl_subject": "uk.vpn.sclowy.com",
+              "ssl_expired": true
             },
             {
               "host_ip_str": "185.38.112.80",
@@ -776,44 +806,20 @@
               "ssl_expired": true
             },
             {
-              "host_ip_str": "20.50.98.71",
-              "svc_port": 443,
-              "ssl_sha256": "f6531fd0b9e5ae7f79905f620dd4f0b58bde17474a54c74d483f7c636b5323b9",
-              "ssl_issuer": "R10",
-              "ssl_subject": "uk.vpn.sclowy.com",
-              "ssl_expired": true
-            },
-            {
-              "host_ip_str": "20.50.98.71",
-              "svc_port": 4433,
-              "ssl_sha256": "f6531fd0b9e5ae7f79905f620dd4f0b58bde17474a54c74d483f7c636b5323b9",
-              "ssl_issuer": "R10",
-              "ssl_subject": "uk.vpn.sclowy.com",
-              "ssl_expired": true
-            },
-            {
-              "host_ip_str": "168.63.219.152",
-              "svc_port": 4433,
-              "ssl_sha256": "db1c7beecc9a64d7e97c796f080e4f215ac72c49d6b6b746b6e8957738a5b77f",
-              "ssl_issuer": "R10",
-              "ssl_subject": "hk.vpn.sclowy.com",
-              "ssl_expired": true
-            },
-            {
-              "host_ip_str": "202.149.205.234",
-              "svc_port": 4433,
-              "ssl_sha256": "6c244e06b6abe37f38ec7654ae1eb78fbf8c922f1cad78c487b45ea984b2a82a",
-              "ssl_issuer": "R13",
-              "ssl_subject": "mbo.sclowy.com",
-              "ssl_expired": false
-            },
-            {
               "host_ip_str": "118.140.88.115",
               "svc_port": 4433,
               "ssl_sha256": "48394b52a3b409f9dfdcd3af9ed1b47e0e5eb335894e05670b831e720d590f9a",
               "ssl_issuer": "R11",
               "ssl_subject": "hko.sclowy.com",
               "ssl_expired": true
+            },
+            {
+              "host_ip_str": "104.208.67.236",
+              "svc_port": 443,
+              "ssl_sha256": "61d15bc401053c091699c76efc6a11633cadbce23981d820e964ff3d5274fa8c",
+              "ssl_issuer": "SCL-SFTP-QLIK.sclowy.local-CA",
+              "ssl_subject": "SCL-SFTP-QLIK.sclowy.local",
+              "ssl_expired": false
             }
           ]
         }
@@ -868,23 +874,23 @@
     "geographicalDistribution": {
       "data": [
         {
-          "ip_str": "104.208.67.236",
-          "ip": 1758479340,
-          "ports": "443",
-          "country_code": "HK",
-          "country_name": "Hong Kong",
-          "city": "Hong Kong",
-          "latitude": 22.27832,
-          "longitude": 114.17469,
-          "org": "Microsoft Corporation",
-          "isp": "Microsoft Corporation",
-          "asn": "AS8075",
-          "tags": "cloud",
-          "last_update": "2025-11-23T10:58:50.828355"
+          "ip_str": "202.149.205.234",
+          "ip": 3398815210,
+          "ports": "4433,7547",
+          "country_code": "IN",
+          "country_name": "India",
+          "city": "Mumbai",
+          "latitude": 19.07283,
+          "longitude": 72.88261,
+          "org": "Tata Teleservices Maharashtra Ltd",
+          "isp": "Tata Teleservices Maharashtra Ltd",
+          "asn": "AS17762",
+          "tags": "",
+          "last_update": "2025-11-27T01:28:59.447709"
         },
         {
           "ip_str": null,
-          "ip": "85.236.133.218",
+          "ip": "175.45.3.134",
           "ports": "",
           "country_code": null,
           "country_name": null,
@@ -896,36 +902,6 @@
           "asn": null,
           "tags": "",
           "last_update": null
-        },
-        {
-          "ip_str": "185.38.112.80",
-          "ip": 3106304080,
-          "ports": "80,4433,179,22,8443",
-          "country_code": "GB",
-          "country_name": "United Kingdom",
-          "city": "London",
-          "latitude": 51.50853,
-          "longitude": -0.12574,
-          "org": "WEBCORE CLOUD",
-          "isp": "Backbone Connect Limited",
-          "asn": "AS41107",
-          "tags": "",
-          "last_update": "2025-11-25T15:33:10.163002"
-        },
-        {
-          "ip_str": "159.65.201.6",
-          "ip": 2671888646,
-          "ports": "80,443,22",
-          "country_code": "NL",
-          "country_name": "Netherlands",
-          "city": "Amsterdam",
-          "latitude": 52.37403,
-          "longitude": 4.88969,
-          "org": "DigitalOcean, LLC",
-          "isp": "DigitalOcean, LLC",
-          "asn": "AS14061",
-          "tags": "cloud",
-          "last_update": "2025-11-23T14:54:43.358768"
         },
         {
           "ip_str": null,
@@ -944,7 +920,7 @@
         },
         {
           "ip_str": null,
-          "ip": "175.45.3.134",
+          "ip": "175.45.3.131",
           "ports": "",
           "country_code": null,
           "country_name": null,
@@ -958,23 +934,8 @@
           "last_update": null
         },
         {
-          "ip_str": "20.50.98.71",
-          "ip": 338846279,
-          "ports": "4433,443",
-          "country_code": "GB",
-          "country_name": "United Kingdom",
-          "city": "London",
-          "latitude": 51.50853,
-          "longitude": -0.12574,
-          "org": "Microsoft Corporation",
-          "isp": "Microsoft Corporation",
-          "asn": "AS8075",
-          "tags": "cloud",
-          "last_update": "2025-11-27T02:16:53.138279"
-        },
-        {
           "ip_str": null,
-          "ip": "175.45.3.131",
+          "ip": "85.236.133.218",
           "ports": "",
           "country_code": null,
           "country_name": null,
@@ -1003,19 +964,34 @@
           "last_update": "2025-11-23T03:41:45.852780"
         },
         {
-          "ip_str": "202.149.205.234",
-          "ip": 3398815210,
-          "ports": "4433,7547",
-          "country_code": "IN",
-          "country_name": "India",
-          "city": "Mumbai",
-          "latitude": 19.07283,
-          "longitude": 72.88261,
-          "org": "Tata Teleservices Maharashtra Ltd",
-          "isp": "Tata Teleservices Maharashtra Ltd",
-          "asn": "AS17762",
+          "ip_str": "20.50.98.71",
+          "ip": 338846279,
+          "ports": "4433,443",
+          "country_code": "GB",
+          "country_name": "United Kingdom",
+          "city": "London",
+          "latitude": 51.50853,
+          "longitude": -0.12574,
+          "org": "Microsoft Corporation",
+          "isp": "Microsoft Corporation",
+          "asn": "AS8075",
+          "tags": "cloud",
+          "last_update": "2025-11-27T16:29:54.649941"
+        },
+        {
+          "ip_str": "185.38.112.80",
+          "ip": 3106304080,
+          "ports": "80,4433,179,22,8443",
+          "country_code": "GB",
+          "country_name": "United Kingdom",
+          "city": "London",
+          "latitude": 51.50853,
+          "longitude": -0.12574,
+          "org": "WEBCORE CLOUD",
+          "isp": "Backbone Connect Limited",
+          "asn": "AS41107",
           "tags": "",
-          "last_update": "2025-11-27T01:28:59.447709"
+          "last_update": "2025-11-25T15:33:10.163002"
         },
         {
           "ip_str": "118.140.88.115",
@@ -1031,6 +1007,36 @@
           "asn": "AS9304",
           "tags": "",
           "last_update": "2025-11-26T02:34:49.043296"
+        },
+        {
+          "ip_str": "104.208.67.236",
+          "ip": 1758479340,
+          "ports": "443",
+          "country_code": "HK",
+          "country_name": "Hong Kong",
+          "city": "Hong Kong",
+          "latitude": 22.27832,
+          "longitude": 114.17469,
+          "org": "Microsoft Corporation",
+          "isp": "Microsoft Corporation",
+          "asn": "AS8075",
+          "tags": "cloud",
+          "last_update": "2025-11-23T10:58:50.828355"
+        },
+        {
+          "ip_str": "159.65.201.6",
+          "ip": 2671888646,
+          "ports": "80,443,22",
+          "country_code": "NL",
+          "country_name": "Netherlands",
+          "city": "Amsterdam",
+          "latitude": 52.37403,
+          "longitude": 4.88969,
+          "org": "DigitalOcean, LLC",
+          "isp": "DigitalOcean, LLC",
+          "asn": "AS14061",
+          "tags": "cloud",
+          "last_update": "2025-11-23T14:54:43.358768"
         }
       ]
     },
@@ -1043,7 +1049,6 @@
             "self": "https://www.virustotal.com/api/v3/domains/sclowy.com"
           },
           "attributes": {
-            "tld": "com",
             "popularity_ranks": {
               "Statvoo": {
                 "timestamp": 1667667487,
@@ -1058,8 +1063,116 @@
                 "timestamp": 1761489499
               }
             },
+            "last_analysis_stats": {
+              "malicious": 0,
+              "suspicious": 0,
+              "undetected": 33,
+              "harmless": 62,
+              "timeout": 0
+            },
+            "total_votes": {
+              "harmless": 0,
+              "malicious": 0
+            },
+            "whois": "Creation Date: 2009-07-17T01:43:11Z\nDNSSEC: unsigned\nDomain Name: SCLOWY.COM\nDomain Status: clientDeleteProhibited https://icann.org/epp#clientDeleteProhibited\nDomain Status: clientRenewProhibited https://icann.org/epp#clientRenewProhibited\nDomain Status: clientTransferProhibited https://icann.org/epp#clientTransferProhibited\nDomain Status: clientUpdateProhibited https://icann.org/epp#clientUpdateProhibited\nName Server: NS55.DOMAINCONTROL.COM\nName Server: NS56.DOMAINCONTROL.COM\nRegistrar Abuse Contact Email: abuse@godaddy.com\nRegistrar Abuse Contact Phone: 480-624-2505\nRegistrar IANA ID: 146\nRegistrar URL: http://www.godaddy.com\nRegistrar WHOIS Server: whois.godaddy.com\nRegistrar: GoDaddy.com, LLC\nRegistry Domain ID: 1562634848_DOMAIN_COM-VRSN\nRegistry Expiry Date: 2026-07-17T01:43:11Z\nUpdated Date: 2023-06-23T07:09:23Z",
+            "last_modification_date": 1762442117,
+            "tags": [],
+            "whois_date": 1760022728,
+            "expiration_date": 1784252591,
             "reputation": 0,
             "categories": {},
+            "last_dns_records": [
+              {
+                "type": "SOA",
+                "ttl": 600,
+                "value": "ns55.domaincontrol.com",
+                "rname": "dns.jomax.net",
+                "serial": 2025040203,
+                "refresh": 28800,
+                "retry": 7200,
+                "expire": 604800,
+                "minimum": 600
+              },
+              {
+                "type": "TXT",
+                "ttl": 3600,
+                "value": "v=spf1 include:spf.protection.outlook.com -all"
+              },
+              {
+                "type": "NS",
+                "ttl": 3600,
+                "value": "ns56.domaincontrol.com"
+              },
+              {
+                "type": "MX",
+                "ttl": 3600,
+                "priority": 0,
+                "value": "sclowy-com.mail.protection.outlook.com"
+              },
+              {
+                "type": "A",
+                "ttl": 3600,
+                "value": "159.65.201.6"
+              },
+              {
+                "type": "NS",
+                "ttl": 3600,
+                "value": "ns55.domaincontrol.com"
+              },
+              {
+                "type": "TXT",
+                "ttl": 3600,
+                "value": "brevo-code:4687919215120305181465aefa79ad79"
+              }
+            ],
+            "last_https_certificate": {
+              "cert_signature": {
+                "signature_algorithm": "1.2.840.10045.4.3.3",
+                "signature": "306502303b674d3c011af8407eb9e1b37fa73fc9f8a1f151d09dcdd0312f920e0a0b9227925c3758112e20c817809c57aaafc95d023100df4f508ec74160936c15c13c849ba0d4ddbf18a171a687c8b50ed0d1fe083b6859cedefbd96bb900842fae4f2367e02a"
+              },
+              "extensions": {
+                "key_usage": ["digitalSignature"],
+                "extended_key_usage": ["serverAuth", "clientAuth"],
+                "CA": false,
+                "subject_key_identifier": "6acd2a591259d25e1c4ad5b2dbabfec060bfb5bb",
+                "authority_key_identifier": {
+                  "keyid": "ae489edc871d44a06fdaa2e560740478c29c0080"
+                },
+                "ca_information_access": {
+                  "CA Issuers": "http://e7.i.lencr.org/"
+                },
+                "subject_alternative_name": ["sclowy.com", "www.sclowy.com"],
+                "certificate_policies": ["2.23.140.1.2.1"],
+                "crl_distribution_points": ["http://e7.c.lencr.org/11.crl"],
+                "1.3.6.1.4.1.11129.2.4.2": "0481f200f0007600ccfb0f6a85710965fe959b53cee9b27c22e9855c0d978db6"
+              },
+              "validity": {
+                "not_after": "2025-12-15 12:14:51",
+                "not_before": "2025-09-16 12:14:52"
+              },
+              "size": 946,
+              "version": "V3",
+              "public_key": {
+                "algorithm": "EC",
+                "ec": {
+                  "oid": "secp384r1",
+                  "pub": "3076301006072a8648ce3d020106052b810400220362000425e1351fe3d62ae73e7cd4c164a75a28f1eb3a8d08df72ee1492bc8eeacd81d8f539031159c6973d48ebb600228c3e78f52c3669e8e82bb8aa3211e5ff68afffb7d0c201c9d541f9e59b88f14e8122bd2403b9685f40f5599c2186d8f93eaab2"
+                }
+              },
+              "thumbprint_sha256": "23fbacb39400f24f0d9579a9bab26a68898774fa975ce06f55037fb9e7d25a66",
+              "thumbprint": "cabdca7ebf28249f9e4a847df0b91c88363b4818",
+              "serial_number": "61dcfbb7f7e02fa701bb19e22345cd29c8a",
+              "issuer": {
+                "C": "US",
+                "O": "Let's Encrypt",
+                "CN": "E7"
+              },
+              "subject": {
+                "CN": "sclowy.com"
+              }
+            },
+            "tld": "com",
+            "jarm": "27d40d40d00040d00042d43d000000e1ea2a807a629b496b664cf07ad7c08d",
             "rdap": {
               "handle": "1562634848_DOMAIN_COM-VRSN",
               "ldh_name": "SCLOWY.COM",
@@ -1319,65 +1432,6 @@
               "nask0_state": "",
               "variants": []
             },
-            "whois_date": 1760022728,
-            "registrar": "GoDaddy.com, LLC",
-            "jarm": "27d40d40d00040d00042d43d000000e1ea2a807a629b496b664cf07ad7c08d",
-            "tags": [],
-            "creation_date": 1247794991,
-            "last_https_certificate": {
-              "cert_signature": {
-                "signature_algorithm": "1.2.840.10045.4.3.3",
-                "signature": "306502303b674d3c011af8407eb9e1b37fa73fc9f8a1f151d09dcdd0312f920e0a0b9227925c3758112e20c817809c57aaafc95d023100df4f508ec74160936c15c13c849ba0d4ddbf18a171a687c8b50ed0d1fe083b6859cedefbd96bb900842fae4f2367e02a"
-              },
-              "extensions": {
-                "key_usage": ["digitalSignature"],
-                "extended_key_usage": ["serverAuth", "clientAuth"],
-                "CA": false,
-                "subject_key_identifier": "6acd2a591259d25e1c4ad5b2dbabfec060bfb5bb",
-                "authority_key_identifier": {
-                  "keyid": "ae489edc871d44a06fdaa2e560740478c29c0080"
-                },
-                "ca_information_access": {
-                  "CA Issuers": "http://e7.i.lencr.org/"
-                },
-                "subject_alternative_name": ["sclowy.com", "www.sclowy.com"],
-                "certificate_policies": ["2.23.140.1.2.1"],
-                "crl_distribution_points": ["http://e7.c.lencr.org/11.crl"],
-                "1.3.6.1.4.1.11129.2.4.2": "0481f200f0007600ccfb0f6a85710965fe959b53cee9b27c22e9855c0d978db6"
-              },
-              "validity": {
-                "not_after": "2025-12-15 12:14:51",
-                "not_before": "2025-09-16 12:14:52"
-              },
-              "size": 946,
-              "version": "V3",
-              "public_key": {
-                "algorithm": "EC",
-                "ec": {
-                  "oid": "secp384r1",
-                  "pub": "3076301006072a8648ce3d020106052b810400220362000425e1351fe3d62ae73e7cd4c164a75a28f1eb3a8d08df72ee1492bc8eeacd81d8f539031159c6973d48ebb600228c3e78f52c3669e8e82bb8aa3211e5ff68afffb7d0c201c9d541f9e59b88f14e8122bd2403b9685f40f5599c2186d8f93eaab2"
-                }
-              },
-              "thumbprint_sha256": "23fbacb39400f24f0d9579a9bab26a68898774fa975ce06f55037fb9e7d25a66",
-              "thumbprint": "cabdca7ebf28249f9e4a847df0b91c88363b4818",
-              "serial_number": "61dcfbb7f7e02fa701bb19e22345cd29c8a",
-              "issuer": {
-                "C": "US",
-                "O": "Let's Encrypt",
-                "CN": "E7"
-              },
-              "subject": {
-                "CN": "sclowy.com"
-              }
-            },
-            "last_analysis_stats": {
-              "malicious": 0,
-              "suspicious": 0,
-              "undetected": 33,
-              "harmless": 62,
-              "timeout": 0
-            },
-            "expiration_date": 1784252591,
             "last_analysis_results": {
               "Acronis": {
                 "method": "blacklist",
@@ -1950,60 +2004,12 @@
                 "result": "unrated"
               }
             },
-            "last_dns_records_date": 1760022728,
-            "total_votes": {
-              "harmless": 0,
-              "malicious": 0
-            },
-            "last_update_date": 1687504163,
-            "last_analysis_date": 1760022710,
-            "whois": "Creation Date: 2009-07-17T01:43:11Z\nDNSSEC: unsigned\nDomain Name: SCLOWY.COM\nDomain Status: clientDeleteProhibited https://icann.org/epp#clientDeleteProhibited\nDomain Status: clientRenewProhibited https://icann.org/epp#clientRenewProhibited\nDomain Status: clientTransferProhibited https://icann.org/epp#clientTransferProhibited\nDomain Status: clientUpdateProhibited https://icann.org/epp#clientUpdateProhibited\nName Server: NS55.DOMAINCONTROL.COM\nName Server: NS56.DOMAINCONTROL.COM\nRegistrar Abuse Contact Email: abuse@godaddy.com\nRegistrar Abuse Contact Phone: 480-624-2505\nRegistrar IANA ID: 146\nRegistrar URL: http://www.godaddy.com\nRegistrar WHOIS Server: whois.godaddy.com\nRegistrar: GoDaddy.com, LLC\nRegistry Domain ID: 1562634848_DOMAIN_COM-VRSN\nRegistry Expiry Date: 2026-07-17T01:43:11Z\nUpdated Date: 2023-06-23T07:09:23Z",
-            "last_modification_date": 1762442117,
+            "registrar": "GoDaddy.com, LLC",
             "last_https_certificate_date": 1760022728,
-            "last_dns_records": [
-              {
-                "type": "SOA",
-                "ttl": 600,
-                "value": "ns55.domaincontrol.com",
-                "rname": "dns.jomax.net",
-                "serial": 2025040203,
-                "refresh": 28800,
-                "retry": 7200,
-                "expire": 604800,
-                "minimum": 600
-              },
-              {
-                "type": "TXT",
-                "ttl": 3600,
-                "value": "v=spf1 include:spf.protection.outlook.com -all"
-              },
-              {
-                "type": "NS",
-                "ttl": 3600,
-                "value": "ns56.domaincontrol.com"
-              },
-              {
-                "type": "MX",
-                "ttl": 3600,
-                "priority": 0,
-                "value": "sclowy-com.mail.protection.outlook.com"
-              },
-              {
-                "type": "A",
-                "ttl": 3600,
-                "value": "159.65.201.6"
-              },
-              {
-                "type": "NS",
-                "ttl": 3600,
-                "value": "ns55.domaincontrol.com"
-              },
-              {
-                "type": "TXT",
-                "ttl": 3600,
-                "value": "brevo-code:4687919215120305181465aefa79ad79"
-              }
-            ]
+            "last_dns_records_date": 1760022728,
+            "last_update_date": 1687504163,
+            "creation_date": 1247794991,
+            "last_analysis_date": 1760022710
           }
         }
       },
@@ -2693,249 +2699,6 @@
     "securityRecommendations": "",
     "subdomains": [
       {
-        "domain": "owa.hkg.sclowy.com",
-        "ip": "175.45.3.131",
-        "risk_score": 10,
-        "risk_level": "Low",
-        "screenshot": "",
-        "status": "Unreachable: HTTPConnectionPool(host='owa.hkg.sclowy.com', port=80): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x7fe2c8a29990>, 'Connection to owa.hkg.sclowy.com timed out. (connect timeout=6)'))",
-        "registrar": "GoDaddy.com, LLC",
-        "risk_factors": [
-          "Deeply nested subdomain",
-          "Has A record (active host)"
-        ],
-        "dns_a": ["175.45.3.131"],
-        "dns_mx": [],
-        "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
-        "created_at": "2009-07-17T01:43:11",
-        "expires_at": "2026-07-17T01:43:11"
-      },
-      {
-        "domain": "www.owa.hkg.sclowy.com",
-        "ip": "",
-        "risk_score": 4,
-        "risk_level": "Low",
-        "screenshot": "",
-        "status": "Unreachable: HTTPConnectionPool(host='www.owa.hkg.sclowy.com', port=80): Max retries exceeded with url: / (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x7fe2c8c57cd0>: Failed to resolve 'www.owa.hkg.sclowy.com' ([Errno -2] Name or service not known)\"))",
-        "registrar": "GoDaddy.com, LLC",
-        "risk_factors": ["Deeply nested subdomain"],
-        "dns_a": [],
-        "dns_mx": [],
-        "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
-        "created_at": "2009-07-17T01:43:11",
-        "expires_at": "2026-07-17T01:43:11"
-      },
-      {
-        "domain": "hk.vpn.sclowy.com",
-        "ip": "168.63.219.152",
-        "risk_score": 10,
-        "risk_level": "Low",
-        "screenshot": "",
-        "status": "Unreachable: HTTPConnectionPool(host='hk.vpn.sclowy.com', port=80): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x7fe2c8c5ddd0>, 'Connection to hk.vpn.sclowy.com timed out. (connect timeout=6)'))",
-        "registrar": "GoDaddy.com, LLC",
-        "risk_factors": [
-          "Deeply nested subdomain",
-          "Has A record (active host)"
-        ],
-        "dns_a": ["168.63.219.152"],
-        "dns_mx": [],
-        "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
-        "created_at": "2009-07-17T01:43:11",
-        "expires_at": "2026-07-17T01:43:11"
-      },
-      {
-        "domain": "uk.vpn.sclowy.com",
-        "ip": "20.50.98.71",
-        "risk_score": 10,
-        "risk_level": "Low",
-        "screenshot": "",
-        "status": "Unreachable: HTTPConnectionPool(host='uk.vpn.sclowy.com', port=80): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x7fe2c8c5d390>, 'Connection to uk.vpn.sclowy.com timed out. (connect timeout=6)'))",
-        "registrar": "GoDaddy.com, LLC",
-        "risk_factors": [
-          "Deeply nested subdomain",
-          "Has A record (active host)"
-        ],
-        "dns_a": ["20.50.98.71"],
-        "dns_mx": [],
-        "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
-        "created_at": "2009-07-17T01:43:11",
-        "expires_at": "2026-07-17T01:43:11"
-      },
-      {
-        "domain": "mlo.sclowy.com",
-        "ip": "217.111.152.34",
-        "risk_score": 6,
-        "risk_level": "Low",
-        "screenshot": "",
-        "status": "Unreachable: HTTPConnectionPool(host='mlo.sclowy.com', port=80): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x7fe2c8c1d0d0>, 'Connection to mlo.sclowy.com timed out. (connect timeout=6)'))",
-        "registrar": "GoDaddy.com, LLC",
-        "risk_factors": ["Has A record (active host)"],
-        "dns_a": ["217.111.152.34"],
-        "dns_mx": [],
-        "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
-        "created_at": "2009-07-17T01:43:11",
-        "expires_at": "2026-07-17T01:43:11"
-      },
-      {
-        "domain": "scl-mivb-01.sclowy.com",
-        "ip": "85.236.133.218",
-        "risk_score": 6,
-        "risk_level": "Low",
-        "screenshot": "",
-        "status": "Unreachable: HTTPConnectionPool(host='scl-mivb-01.sclowy.com', port=80): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x7fe2c8a1f090>, 'Connection to scl-mivb-01.sclowy.com timed out. (connect timeout=6)'))",
-        "registrar": "GoDaddy.com, LLC",
-        "risk_factors": ["Has A record (active host)"],
-        "dns_a": ["85.236.133.218"],
-        "dns_mx": [],
-        "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
-        "created_at": "2009-07-17T01:43:11",
-        "expires_at": "2026-07-17T01:43:11"
-      },
-      {
-        "domain": "mb.vpn.sclowy.com",
-        "ip": "202.149.205.234",
-        "risk_score": 10,
-        "risk_level": "Low",
-        "screenshot": "",
-        "status": "Unreachable: HTTPConnectionPool(host='mb.vpn.sclowy.com', port=80): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x7fe2c8a42f10>, 'Connection to mb.vpn.sclowy.com timed out. (connect timeout=6)'))",
-        "registrar": "GoDaddy.com, LLC",
-        "risk_factors": [
-          "Deeply nested subdomain",
-          "Has A record (active host)"
-        ],
-        "dns_a": ["202.149.205.234"],
-        "dns_mx": [],
-        "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
-        "created_at": "2009-07-17T01:43:11",
-        "expires_at": "2026-07-17T01:43:11"
-      },
-      {
-        "domain": "scl-micollab-01.sclowy.com",
-        "ip": "85.236.133.218",
-        "risk_score": 6,
-        "risk_level": "Low",
-        "screenshot": "",
-        "status": "Unreachable: HTTPConnectionPool(host='scl-micollab-01.sclowy.com', port=80): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x7fe2c8a32850>, 'Connection to scl-micollab-01.sclowy.com timed out. (connect timeout=6)'))",
-        "registrar": "GoDaddy.com, LLC",
-        "risk_factors": ["Has A record (active host)"],
-        "dns_a": ["85.236.133.218"],
-        "dns_mx": [],
-        "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
-        "created_at": "2009-07-17T01:43:11",
-        "expires_at": "2026-07-17T01:43:11"
-      },
-      {
-        "domain": "smtp.hkg.sclowy.com",
-        "ip": "175.45.3.131",
-        "risk_score": 10,
-        "risk_level": "Low",
-        "screenshot": "",
-        "status": "Unreachable: HTTPConnectionPool(host='smtp.hkg.sclowy.com', port=80): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x7fe2c8a1fbd0>, 'Connection to smtp.hkg.sclowy.com timed out. (connect timeout=6)'))",
-        "registrar": "GoDaddy.com, LLC",
-        "risk_factors": [
-          "Deeply nested subdomain",
-          "Has A record (active host)"
-        ],
-        "dns_a": ["175.45.3.131"],
-        "dns_mx": [],
-        "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
-        "created_at": "2009-07-17T01:43:11",
-        "expires_at": "2026-07-17T01:43:11"
-      },
-      {
-        "domain": "qlik.sclowy.com",
-        "ip": "104.208.67.236",
-        "risk_score": 6,
-        "risk_level": "Low",
-        "screenshot": "",
-        "status": "Unreachable: HTTPConnectionPool(host='qlik.sclowy.com', port=80): Max retries exceeded with url: / (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7fe2c8a2ab50>: Failed to establish a new connection: [Errno 111] Connection refused'))",
-        "registrar": "GoDaddy.com, LLC",
-        "risk_factors": ["Has A record (active host)"],
-        "dns_a": ["104.208.67.236"],
-        "dns_mx": [],
-        "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
-        "created_at": "2009-07-17T01:43:11",
-        "expires_at": "2026-07-17T01:43:11"
-      },
-      {
-        "domain": "ldo.sclowy.com",
-        "ip": "185.38.112.80",
-        "risk_score": 6,
-        "risk_level": "Low",
-        "screenshot": "",
-        "status": "Unreachable: HTTPConnectionPool(host='ldo.sclowy.com', port=80): Max retries exceeded with url: / (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7fe2c8a1ff50>: Failed to establish a new connection: [Errno 113] No route to host'))",
-        "registrar": "GoDaddy.com, LLC",
-        "risk_factors": ["Has A record (active host)"],
-        "dns_a": ["185.38.112.80"],
-        "dns_mx": [],
-        "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
-        "created_at": "2009-07-17T01:43:11",
-        "expires_at": "2026-07-17T01:43:11"
-      },
-      {
-        "domain": "hko.sclowy.com",
-        "ip": "118.140.88.115",
-        "risk_score": 6,
-        "risk_level": "Low",
-        "screenshot": "",
-        "status": "Unreachable: HTTPConnectionPool(host='hko.sclowy.com', port=80): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x7fe2c8a5d7d0>, 'Connection to hko.sclowy.com timed out. (connect timeout=6)'))",
-        "registrar": "GoDaddy.com, LLC",
-        "risk_factors": ["Has A record (active host)"],
-        "dns_a": ["118.140.88.115"],
-        "dns_mx": [],
-        "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
-        "created_at": "2009-07-17T01:43:11",
-        "expires_at": "2026-07-17T01:43:11"
-      },
-      {
-        "domain": "scl-mbg-01.sclowy.com",
-        "ip": "85.236.133.218",
-        "risk_score": 6,
-        "risk_level": "Low",
-        "screenshot": "",
-        "status": "Unreachable: HTTPConnectionPool(host='scl-mbg-01.sclowy.com', port=80): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x7fe2c8a413d0>, 'Connection to scl-mbg-01.sclowy.com timed out. (connect timeout=6)'))",
-        "registrar": "GoDaddy.com, LLC",
-        "risk_factors": ["Has A record (active host)"],
-        "dns_a": ["85.236.133.218"],
-        "dns_mx": [],
-        "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
-        "created_at": "2009-07-17T01:43:11",
-        "expires_at": "2026-07-17T01:43:11"
-      },
-      {
-        "domain": "hk-mbg-01.sclowy.com",
-        "ip": "175.45.3.134",
-        "risk_score": 6,
-        "risk_level": "Low",
-        "screenshot": "",
-        "status": "Unreachable: HTTPConnectionPool(host='hk-mbg-01.sclowy.com', port=80): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x7fe2c8ac8bd0>, 'Connection to hk-mbg-01.sclowy.com timed out. (connect timeout=6)'))",
-        "registrar": "GoDaddy.com, LLC",
-        "risk_factors": ["Has A record (active host)"],
-        "dns_a": ["175.45.3.134"],
-        "dns_mx": [],
-        "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
-        "created_at": "2009-07-17T01:43:11",
-        "expires_at": "2026-07-17T01:43:11"
-      },
-      {
-        "domain": "mail.sclowy.com",
-        "ip": "175.45.3.134",
-        "risk_score": 18,
-        "risk_level": "Low",
-        "screenshot": "",
-        "status": "Unreachable: HTTPConnectionPool(host='mail.sclowy.com', port=80): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x7fe2c8aafd90>, 'Connection to mail.sclowy.com timed out. (connect timeout=6)'))",
-        "registrar": "GoDaddy.com, LLC",
-        "risk_factors": [
-          "Suspicious keyword in subdomain: mail",
-          "Has A record (active host)"
-        ],
-        "dns_a": ["175.45.3.134"],
-        "dns_mx": [],
-        "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
-        "created_at": "2009-07-17T01:43:11",
-        "expires_at": "2026-07-17T01:43:11"
-      },
-      {
         "domain": "www.sclowy.com",
         "ip": "159.65.201.6",
         "risk_score": 8,
@@ -2951,14 +2714,48 @@
         "expires_at": "2026-07-17T01:43:11"
       },
       {
-        "domain": "mbo.sclowy.com",
-        "ip": "202.149.205.234",
-        "risk_score": 6,
+        "domain": "mlo.sclowy.com",
+        "ip": "217.111.152.34",
+        "risk_score": 8,
         "risk_level": "Low",
         "screenshot": "",
-        "status": "Unreachable: HTTPConnectionPool(host='mbo.sclowy.com', port=80): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x7fe2c8c74050>, 'Connection to mbo.sclowy.com timed out. (connect timeout=6)'))",
+        "status": "500 (Unreachable)",
         "registrar": "GoDaddy.com, LLC",
-        "risk_factors": ["Has A record (active host)"],
+        "risk_factors": ["Has A record (active host)", "HTTP reachable"],
+        "dns_a": ["217.111.152.34"],
+        "dns_mx": [],
+        "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
+        "created_at": "2009-07-17T01:43:11",
+        "expires_at": "2026-07-17T01:43:11"
+      },
+      {
+        "domain": "scl-mivb-01.sclowy.com",
+        "ip": "85.236.133.218",
+        "risk_score": 8,
+        "risk_level": "Low",
+        "screenshot": "",
+        "status": "500 (Unreachable)",
+        "registrar": "GoDaddy.com, LLC",
+        "risk_factors": ["Has A record (active host)", "HTTP reachable"],
+        "dns_a": ["85.236.133.218"],
+        "dns_mx": [],
+        "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
+        "created_at": "2009-07-17T01:43:11",
+        "expires_at": "2026-07-17T01:43:11"
+      },
+      {
+        "domain": "mb.vpn.sclowy.com",
+        "ip": "202.149.205.234",
+        "risk_score": 12,
+        "risk_level": "Low",
+        "screenshot": "",
+        "status": "500 (Unreachable)",
+        "registrar": "GoDaddy.com, LLC",
+        "risk_factors": [
+          "Deeply nested subdomain",
+          "Has A record (active host)",
+          "HTTP reachable"
+        ],
         "dns_a": ["202.149.205.234"],
         "dns_mx": [],
         "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
@@ -2966,8 +2763,151 @@
         "expires_at": "2026-07-17T01:43:11"
       },
       {
+        "domain": "owa.hkg.sclowy.com",
+        "ip": "175.45.3.131",
+        "risk_score": 12,
+        "risk_level": "Low",
+        "screenshot": "",
+        "status": "500 (Unreachable)",
+        "registrar": "GoDaddy.com, LLC",
+        "risk_factors": [
+          "Deeply nested subdomain",
+          "Has A record (active host)",
+          "HTTP reachable"
+        ],
+        "dns_a": ["175.45.3.131"],
+        "dns_mx": [],
+        "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
+        "created_at": "2009-07-17T01:43:11",
+        "expires_at": "2026-07-17T01:43:11"
+      },
+      {
+        "domain": "ldo.sclowy.com",
+        "ip": "185.38.112.80",
+        "risk_score": 8,
+        "risk_level": "Low",
+        "screenshot": "",
+        "status": "500 (Unreachable)",
+        "registrar": "GoDaddy.com, LLC",
+        "risk_factors": ["Has A record (active host)", "HTTP reachable"],
+        "dns_a": ["185.38.112.80"],
+        "dns_mx": [],
+        "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
+        "created_at": "2009-07-17T01:43:11",
+        "expires_at": "2026-07-17T01:43:11"
+      },
+      {
+        "domain": "mbo.sclowy.com",
+        "ip": "202.149.205.234",
+        "risk_score": 8,
+        "risk_level": "Low",
+        "screenshot": "",
+        "status": "500 (Unreachable)",
+        "registrar": "GoDaddy.com, LLC",
+        "risk_factors": ["Has A record (active host)", "HTTP reachable"],
+        "dns_a": ["202.149.205.234"],
+        "dns_mx": [],
+        "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
+        "created_at": "2009-07-17T01:43:11",
+        "expires_at": "2026-07-17T01:43:11"
+      },
+      {
+        "domain": "hk-mbg-01.sclowy.com",
+        "ip": "175.45.3.134",
+        "risk_score": 8,
+        "risk_level": "Low",
+        "screenshot": "",
+        "status": "500 (Unreachable)",
+        "registrar": "GoDaddy.com, LLC",
+        "risk_factors": ["Has A record (active host)", "HTTP reachable"],
+        "dns_a": ["175.45.3.134"],
+        "dns_mx": [],
+        "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
+        "created_at": "2009-07-17T01:43:11",
+        "expires_at": "2026-07-17T01:43:11"
+      },
+      {
+        "domain": "www.owa.hkg.sclowy.com",
+        "ip": "",
+        "risk_score": 6,
+        "risk_level": "Low",
+        "screenshot": "",
+        "status": "500 (Unreachable)",
+        "registrar": "GoDaddy.com, LLC",
+        "risk_factors": ["Deeply nested subdomain", "HTTP reachable"],
+        "dns_a": [],
+        "dns_mx": [],
+        "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
+        "created_at": "2009-07-17T01:43:11",
+        "expires_at": "2026-07-17T01:43:11"
+      },
+      {
+        "domain": "hko.sclowy.com",
+        "ip": "118.140.88.115",
+        "risk_score": 8,
+        "risk_level": "Low",
+        "screenshot": "",
+        "status": "500 (Unreachable)",
+        "registrar": "GoDaddy.com, LLC",
+        "risk_factors": ["Has A record (active host)", "HTTP reachable"],
+        "dns_a": ["118.140.88.115"],
+        "dns_mx": [],
+        "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
+        "created_at": "2009-07-17T01:43:11",
+        "expires_at": "2026-07-17T01:43:11"
+      },
+      {
+        "domain": "mail.sclowy.com",
+        "ip": "175.45.3.134",
+        "risk_score": 20,
+        "risk_level": "Low",
+        "screenshot": "",
+        "status": "500 (Unreachable)",
+        "registrar": "GoDaddy.com, LLC",
+        "risk_factors": [
+          "Suspicious keyword in subdomain: mail",
+          "Has A record (active host)",
+          "HTTP reachable"
+        ],
+        "dns_a": ["175.45.3.134"],
+        "dns_mx": [],
+        "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
+        "created_at": "2009-07-17T01:43:11",
+        "expires_at": "2026-07-17T01:43:11"
+      },
+      {
+        "domain": "qlik.sclowy.com",
+        "ip": "104.208.67.236",
+        "risk_score": 8,
+        "risk_level": "Low",
+        "screenshot": "",
+        "status": "500 (Unreachable)",
+        "registrar": "GoDaddy.com, LLC",
+        "risk_factors": ["Has A record (active host)", "HTTP reachable"],
+        "dns_a": ["104.208.67.236"],
+        "dns_mx": [],
+        "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
+        "created_at": "2009-07-17T01:43:11",
+        "expires_at": "2026-07-17T01:43:11"
+      },
+      {
+        "domain": "scl-micollab-01.sclowy.com",
+        "ip": "85.236.133.218",
+        "risk_score": 8,
+        "risk_level": "Low",
+        "screenshot": "",
+        "status": "500 (Unreachable)",
+        "registrar": "GoDaddy.com, LLC",
+        "risk_factors": ["Has A record (active host)", "HTTP reachable"],
+        "dns_a": ["85.236.133.218"],
+        "dns_mx": [],
+        "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
+        "created_at": "2009-07-17T01:43:11",
+        "expires_at": "2026-07-17T01:43:11"
+      },
+      {
         "domain": "autodiscover.sclowy.com",
-        "ip": "52.98.88.72",
+        "ip": "52.98.34.200",
         "risk_score": 8,
         "risk_level": "Low",
         "screenshot": "",
@@ -2975,16 +2915,125 @@
         "registrar": "GoDaddy.com, LLC",
         "risk_factors": ["Has A record (active host)", "HTTP reachable"],
         "dns_a": [
-          "52.98.88.72",
-          "40.100.141.168",
           "52.98.34.200",
-          "52.98.88.248"
+          "52.98.88.248",
+          "40.100.141.168",
+          "52.98.88.72"
         ],
         "dns_mx": [],
         "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
         "created_at": "2009-07-17T01:43:11",
         "expires_at": "2026-07-17T01:43:11"
+      },
+      {
+        "domain": "smtp.hkg.sclowy.com",
+        "ip": "175.45.3.131",
+        "risk_score": 12,
+        "risk_level": "Low",
+        "screenshot": "",
+        "status": "500 (Unreachable)",
+        "registrar": "GoDaddy.com, LLC",
+        "risk_factors": [
+          "Deeply nested subdomain",
+          "Has A record (active host)",
+          "HTTP reachable"
+        ],
+        "dns_a": ["175.45.3.131"],
+        "dns_mx": [],
+        "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
+        "created_at": "2009-07-17T01:43:11",
+        "expires_at": "2026-07-17T01:43:11"
+      },
+      {
+        "domain": "scl-mbg-01.sclowy.com",
+        "ip": "85.236.133.218",
+        "risk_score": 8,
+        "risk_level": "Low",
+        "screenshot": "",
+        "status": "500 (Unreachable)",
+        "registrar": "GoDaddy.com, LLC",
+        "risk_factors": ["Has A record (active host)", "HTTP reachable"],
+        "dns_a": ["85.236.133.218"],
+        "dns_mx": [],
+        "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
+        "created_at": "2009-07-17T01:43:11",
+        "expires_at": "2026-07-17T01:43:11"
+      },
+      {
+        "domain": "hk.vpn.sclowy.com",
+        "ip": "168.63.219.152",
+        "risk_score": 12,
+        "risk_level": "Low",
+        "screenshot": "",
+        "status": "500 (Unreachable)",
+        "registrar": "GoDaddy.com, LLC",
+        "risk_factors": [
+          "Deeply nested subdomain",
+          "Has A record (active host)",
+          "HTTP reachable"
+        ],
+        "dns_a": ["168.63.219.152"],
+        "dns_mx": [],
+        "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
+        "created_at": "2009-07-17T01:43:11",
+        "expires_at": "2026-07-17T01:43:11"
+      },
+      {
+        "domain": "uk.vpn.sclowy.com",
+        "ip": "20.50.98.71",
+        "risk_score": 12,
+        "risk_level": "Low",
+        "screenshot": "",
+        "status": "500 (Unreachable)",
+        "registrar": "GoDaddy.com, LLC",
+        "risk_factors": [
+          "Deeply nested subdomain",
+          "Has A record (active host)",
+          "HTTP reachable"
+        ],
+        "dns_a": ["20.50.98.71"],
+        "dns_mx": [],
+        "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
+        "created_at": "2009-07-17T01:43:11",
+        "expires_at": "2026-07-17T01:43:11"
       }
-    ]
+    ],
+    "riskScore": {
+      "overallScore": 25.78,
+      "severity": "medium",
+      "breakdown": {
+        "attackSurface": {
+          "score": 28.23,
+          "weight": 0.25,
+          "contribution": 7.06
+        },
+        "serviceExposure": {
+          "score": 64.08,
+          "weight": 0.2,
+          "contribution": 12.82
+        },
+        "websiteReputation": {
+          "score": 5,
+          "weight": 0.2,
+          "contribution": 1
+        },
+        "infrastructureDiversity": {
+          "score": 17.12,
+          "weight": 0.1,
+          "contribution": 1.71
+        },
+        "geographicSpread": {
+          "score": 17.47,
+          "weight": 0.1,
+          "contribution": 1.75
+        },
+        "subdomainRisk": {
+          "score": 9.67,
+          "weight": 0.15,
+          "contribution": 1.45
+        }
+      },
+      "interpretation": "Moderate infrastructure exposure with expanding attack surface and services. Overall infrastructure risk score: 25.78. Observed 7 public IP address(es). 15 exposed service endpoint(s) detected. Detected 6 expired SSL certificate(s) in the exposed infrastructure. Average risk score across enriched subdomains is 9.7."
+    }
   }
 }

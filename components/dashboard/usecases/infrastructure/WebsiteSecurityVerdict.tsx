@@ -18,11 +18,12 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { AnimatedCircularProgressBar } from "@/components/ui/animated-circular-progress-bar";
 
 const chartData = [
   {
     browser: "safari",
-    visitors: 0,
+    blacklisted: 50,
     fill: "var(--color-safari)",
     percent: 0,
     total: 97,
@@ -31,6 +32,10 @@ const chartData = [
 const chartConfig = {
   visitors: {
     label: "Visitors",
+  },
+  blacklisted: {
+    label: "Blacklisted",
+    color: "#e05555",
   },
   safari: {
     label: "Safari",
@@ -51,8 +56,28 @@ const WebsiteSecurityVerdict = ({
   domain: string;
 }) => {
   //   if (!data) return null;
+  const total =
+    websiteSecurity?.analysisStats?.malicious +
+    websiteSecurity?.analysisStats?.suspicious +
+    websiteSecurity?.analysisStats?.undetected +
+    websiteSecurity?.analysisStats?.harmless +
+    websiteSecurity?.analysisStats?.timeout;
+  const chartData = [
+    {
+      blacklisted:
+        websiteSecurity?.analysisStats?.malicious +
+        websiteSecurity?.analysisStats?.suspicious,
+      fill: "#e05555",
+      percent: 0,
+      total: total,
+    },
+  ];
 
-  const endAngle = (chartData[0].visitors / chartData[0].total) * 360;
+  const endAngle =
+    ((websiteSecurity?.analysisStats?.malicious +
+      websiteSecurity?.analysisStats?.suspicious) /
+      total) *
+    360;
   return (
     <div className="p-[24px] bg-[#19191954] rounded-[24px] border border-[#474747a6] mt-10">
       <h2 className="text-[24px] font-semibold text-[#fff]">
@@ -81,39 +106,44 @@ const WebsiteSecurityVerdict = ({
                 className="first:fill-[#242424] last:fill-[#161616]"
                 polarRadius={[125, 113]}
               />
-              <RadialBar dataKey="visitors" cornerRadius={10} />
+              <RadialBar dataKey="undetected" cornerRadius={10} />
               <PolarRadiusAxis tick={false} tickLine={false} axisLine={false}>
                 <Label
-                  content={(viewBox: any) => {
+                  content={({ viewBox }) => {
                     if (viewBox && "cx" in viewBox && "cy" in viewBox) {
+                      if (
+                        !viewBox ||
+                        typeof viewBox.cx !== "number" ||
+                        typeof viewBox.cy !== "number"
+                      ) {
+                        return null;
+                      }
+
+                      const { cx, cy } = viewBox;
                       return (
                         <text
-                          x={viewBox.cx}
-                          y={viewBox.cy}
+                          x={cx}
+                          y={cy}
                           textAnchor="middle"
                           dominantBaseline="middle"
                         >
                           <tspan
-                            x={viewBox?.cx - 0}
-                            y={viewBox?.cy - 0}
+                            x={cx}
+                            y={cy}
                             className={`font-bold bg-red-500 ${
                               endAngle > 0 ? "fill-[#e05555]" : "fill-[#00cc66]"
                             }`}
                             style={{ display: "inline-block", width: "50px" }}
                           >
                             <tspan className="text-5xl">
-                              {chartData[0].visitors}
+                              {chartData[0].blacklisted}
                             </tspan>
                             <tspan className="text-4xl fill-[#f0f0f0] mt-2">
                               /{chartData[0].total}
                             </tspan>
                           </tspan>
 
-                          <tspan
-                            x={viewBox.cx}
-                            y={(viewBox.cy || 0) + 28}
-                            className="fill-[#cfcfcf]"
-                          >
+                          <tspan x={cx} y={cy + 28} className="fill-[#cfcfcf]">
                             Vendors
                           </tspan>
                         </text>
@@ -127,7 +157,7 @@ const WebsiteSecurityVerdict = ({
           <div className="w-full pt-3 pb-2">
             <p className="text-[14px] text-[#fffefe]">
               <span className=" text-[#2ee06a]">
-                {websiteSecurity?.analysisStats?.summary || "N/A"}
+                {websiteSecurity?.summary || "N/A"}
               </span>{" "}
             </p>
 
@@ -144,6 +174,18 @@ const WebsiteSecurityVerdict = ({
               </p>
             </div>
           </div>
+
+          {/* <div className="mx-auto aspect-square max-h-[280px]">
+            <AnimatedCircularProgressBar
+              max={100}
+              min={0}
+              value={50}
+              gaugePrimaryColor="#3074cf"
+              gaugeSecondaryColor="#3074cf33"
+              className="mx-auto aspect-square max-h-[280px]"
+              severity="medium"
+            />
+          </div> */}
         </div>
         <div className="col-span-1 md:col-span-2 lg:col-span-3">
           <Table

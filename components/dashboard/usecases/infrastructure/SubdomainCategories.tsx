@@ -48,7 +48,6 @@ const CustomTooltip = ({
   label: any | undefined;
 }) => {
   if (active && payload && payload.length) {
-    console.log(payload);
     return (
       <>
         <div className="custom-tooltip flex  gap-2">
