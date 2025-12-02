@@ -74,47 +74,33 @@ const chartConfig: ChartConfig = {
 const BreachExposureTimeline = ({
   data,
   onValueClick,
+  userType,
 }: {
   data: any[];
   onValueClick: (value: any) => void;
+  userType: number;
 }) => {
   if (!data || data.length === 0) {
     return null;
   }
 
+  let filteredData = data;
+
+  if (userType === 0) {
+    filteredData = filteredData.filter(
+      (item: any) => item.year !== "MASKED_DATA"
+    );
+  }
+
   const handleClick = (val: any, index: any) => {
+    if (userType === 0) {
+      return;
+    }
     onValueClick({
       year: val?.activePayload?.[0]?.payload.year,
       accounts: val?.activePayload?.[0]?.payload.accounts,
     });
-    // openSheet(
-    //   val?.activePayload?.[0]?.payload?.data,
-    //   "table",
-    //   `Leaks in Year: ${val?.activePayload?.[0]?.payload?.label}`
-    // );
   };
-
-  // const groupedByYear = data.reduce((acc, item) => {
-  //   if (!item.data || item.data.length === 0) {
-  //     item.data = [];
-  //   }
-  //   const year = new Date(item.label).getFullYear();
-  //   if (!acc[year]) {
-  //     acc[year] = {
-  //       value: 0,
-  //       data: [],
-  //     };
-  //   }
-  //   acc[year].value += item.value;
-  //   acc[year].data = [...acc[year].data, ...item.data];
-  //   return acc;
-  // }, {});
-
-  // const resultByYear = Object.entries(groupedByYear).map(([year, payload]) => ({
-  //   label: year,
-  //   value: payload.value,
-  //   data: payload.data,
-  // }));
 
   return (
     <div className="p-[24px]">
@@ -127,7 +113,7 @@ const BreachExposureTimeline = ({
       <ChartContainer config={chartConfig} className="w-[100%] h-[300px]">
         <AreaChart
           accessibilityLayer
-          data={data}
+          data={filteredData}
           margin={{
             left: 10,
             right: 10,
@@ -140,7 +126,9 @@ const BreachExposureTimeline = ({
           <CartesianGrid vertical={true} horizontal={true} stroke="#a8a8a827" />
           <XAxis
             label={{
-              value: "Click on a year to view detailed data.",
+              value:
+                "Click on a year to view detailed data." +
+                (userType === 0 ? " (available for premium users only)" : ""),
               fill: "#ffffff88",
               fontSize: 12,
               fontWeight: "semibold",

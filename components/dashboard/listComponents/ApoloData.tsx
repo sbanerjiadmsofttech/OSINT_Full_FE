@@ -5,7 +5,16 @@ import { FaGlobe, FaLinkedin } from "react-icons/fa";
 import { IoPersonCircleOutline } from "react-icons/io5";
 import { FaBuildingUser } from "react-icons/fa6";
 
-const ApoloData = ({ apolloData = [] }: { apolloData: any[] }) => {
+const ApoloData = ({
+  apolloData = [],
+  userType,
+}: {
+  apolloData: any[];
+  userType: number;
+}) => {
+  // if (userType === 0) {
+  //   apolloData = apolloData.filter((item: any) => item.name !== "MASKED_DATA");
+  // }
   return (
     <div className="p-[24px]">
       <h2 className="text-[24px] font-semibold text-[#fff]">
@@ -18,7 +27,9 @@ const ApoloData = ({ apolloData = [] }: { apolloData: any[] }) => {
         {apolloData?.map((item: any, index: number) => (
           <li
             key={index}
-            className="flex flex-col gap-1 border-b border-[#2B2B2B] pb-2"
+            className={`flex flex-col gap-1 border-b border-[#2B2B2B] pb-2 ${
+              item?.name === "MASKED_DATA" ? "masked" : ""
+            }`}
           >
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
               <div className="flex flex-col ">
