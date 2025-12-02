@@ -69,6 +69,7 @@ const CredentialExposure = () => {
   //   useState<any>(null);
   const [listDataOpen, setListDataOpen] = useState(false);
   const [listData, setListData] = useState<any>(null);
+  const [userType, setUserType] = useState<number>(0);
   const handleKPIClick = (
     kpiTitle: string,
     sidepanel: any,
@@ -103,6 +104,7 @@ const CredentialExposure = () => {
       // console.log(credentialExposureData);
       setDashboard(data?.credential_exposure);
       // setDashboard(credentialExposureData?.data);
+      setUserType(data?.userType);
     }
   }, [data?.credential_exposure]);
 
@@ -111,6 +113,8 @@ const CredentialExposure = () => {
       setLoading(false);
     }
   }, [dashboard]);
+
+  // console.log("userType", userType);
 
   return (
     <div className="content">
@@ -134,7 +138,15 @@ const CredentialExposure = () => {
               <h1 className="usecase-heading flex justify-between items-center gap-2 ">
                 <span>Credential Exposure & Identity Leaks</span>
 
-                <button className="text-[#77a9ff] text-[14px] font-medium cursor-pointer mt-2 mr-5 hover:underline text-left flex items-center gap-2">
+                <button
+                  disabled={userType === 0}
+                  className="text-[#77a9ff] text-[14px] font-medium cursor-pointer mt-2 mr-5 hover:underline text-left flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:text-[#878f9c]"
+                  title={
+                    userType === 0
+                      ? "Download report is available for premium users only"
+                      : ""
+                  }
+                >
                   <FaDownload />
                   Download Report (Coming Soon)
                 </button>
@@ -190,7 +202,8 @@ const CredentialExposure = () => {
                 <p className="title">{kpi.title}</p>
                 <p className="description h-full">{kpi.description}</p>
                 <button
-                  className="text-[#77a9ff] text-[14px] font-medium cursor-pointer mt-2 hover:underline text-left"
+                  disabled={userType === 0}
+                  className="text-[#77a9ff] text-[14px] font-medium cursor-pointer mt-2 hover:underline text-left disabled:opacity-50 disabled:cursor-not-allowed disabled:text-[#878f9c]"
                   onClick={() =>
                     handleKPIClick(
                       kpi.title,
@@ -198,6 +211,11 @@ const CredentialExposure = () => {
                       kpi.id,
                       kpi.description
                     )
+                  }
+                  title={
+                    userType === 0
+                      ? "Show more details is available for premium users only"
+                      : ""
                   }
                 >
                   Show more details
@@ -219,6 +237,7 @@ const CredentialExposure = () => {
           <BreachExposureTimeline
             data={dashboard?.breachTimeline?.data}
             onValueClick={handleBreachExposureTimelineClick}
+            userType={userType}
           />
           {/* Overview Section start */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-10">
@@ -237,16 +256,29 @@ const CredentialExposure = () => {
                       key={index}
                     >
                       <p className="flex items-center gap-3 mb-1">
-                        <span className="text-[#fff] text-[16px] font-normal">
+                        <span
+                          className={`text-[#fff] text-[16px] font-normal ${
+                            source["Breach Name"] === "MASKED_DATA"
+                              ? "blur-sm"
+                              : ""
+                          }`}
+                        >
                           {source["Breach Name"] || "Unknown"}
                         </span>
-                        {source.Recent && (
-                          <span className="text-[#FFFFFF] text-[14px] font-medium bg-gradient-to-r from-[#ffffff33] to-[#ffffff05] rounded-full px-3 py-1 border border-[#FFFFFF80]">
-                            Recent
-                          </span>
-                        )}
+                        {source.Recent &&
+                          source["Breach Name"] !== "MASKED_DATA" && (
+                            <span className="text-[#FFFFFF] text-[14px] font-medium bg-gradient-to-r from-[#ffffff33] to-[#ffffff05] rounded-full px-3 py-1 border border-[#FFFFFF80]">
+                              Recent
+                            </span>
+                          )}
 
-                        <span className="text-[#FFFFFF] text-[14px] font-medium ml-auto">
+                        <span
+                          className={`text-[#FFFFFF] text-[14px] font-medium ml-auto ${
+                            source["Breach Name"] === "MASKED_DATA"
+                              ? "blur-sm"
+                              : ""
+                          }`}
+                        >
                           {source["Count"] || 0}
                         </span>
                       </p>
@@ -330,7 +362,10 @@ const CredentialExposure = () => {
               </div>
             </div>
           </div>
-          <ApoloData apolloData={dashboard?.apolloResponse} />
+          <ApoloData
+            apolloData={dashboard?.apolloResponse}
+            userType={userType}
+          />
           {/* Detailed Accounts Section start */}
           <div className="p-[24px]">
             <h2 className="text-[24px] font-semibold text-[#fff]">
@@ -359,7 +394,12 @@ const CredentialExposure = () => {
               <TableBody className="max-h-[400px] overflow-y-auto">
                 {dashboard?.detailedAccounts?.exposedAccounts?.data?.map(
                   (account: any, index: number) => (
-                    <TableRow key={index}>
+                    <TableRow
+                      key={index}
+                      className={
+                        account["Breach Name"] === "MASKED_DATA" ? "masked" : ""
+                      }
+                    >
                       <TableCell>{account["Email"] || "Unknown"}</TableCell>
                       <TableCell>{account["Password"] || "Unknown"}</TableCell>
                       <TableCell>
@@ -403,7 +443,12 @@ const CredentialExposure = () => {
               <TableBody className="">
                 {dashboard?.breachSourcesAnalysis?.breachSourcesAnalysis?.data?.map(
                   (source: any, index: number) => (
-                    <TableRow key={index}>
+                    <TableRow
+                      key={index}
+                      className={
+                        source.source === "MASKED_DATA" ? "masked" : ""
+                      }
+                    >
                       <TableCell>
                         <span
                           className="text-[#97BBF8] cursor-pointer"
@@ -497,7 +542,7 @@ const CredentialExposure = () => {
           <MittreAttack mitreAttackData={dashboard.mitreAttack} />
           {/* Recommendations Section */}
           <div className="mt-10"></div>
-          <SecurityRecommendations />
+          {userType !== 0 && <SecurityRecommendations />}
           {/* <Sheet open={sidebarOpen} onOpenChange={setSidebarOpen}>
             <SheetContent className="w-[400px] sm:w-[540px] overflow-y-auto custom-sheet">
               <SheetHeader>

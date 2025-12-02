@@ -10,7 +10,11 @@ import React, {
 } from "react";
 import ClassicLoader from "../loader";
 
-type UsecaseKey = "credential_exposure" | "spoofed_domains" | "infrastructure";
+type UsecaseKey =
+  | "credential_exposure"
+  | "spoofed_domains"
+  | "infrastructure"
+  | "userType";
 
 type DataObject = {
   [key in UsecaseKey]: any; // You can replace 'any' with a more specific type if known
@@ -19,13 +23,18 @@ type DataObject = {
 type DashboardContextType = {
   sessionId: string | null;
   data: DataObject;
-  updateData: (usecase: UsecaseKey, newData: any) => void;
+  updateData: (
+    usecase: UsecaseKey,
+    newData: any,
+    userType: string | null
+  ) => void;
 };
 
 const defaultData: DataObject = {
   credential_exposure: null,
   spoofed_domains: null,
   infrastructure: null,
+  userType: null,
 };
 
 const DashboardContext = createContext<DashboardContextType>({
@@ -48,13 +57,18 @@ const DashboardProvider: React.FC<DashboardProviderProps> = ({ children }) => {
   const searchQuery = searchParams.get("searchQuery") || "";
   const useCases = searchParams.get("useCases") || "";
 
-  const updateData = (usecase: UsecaseKey, newData: any) => {
+  const updateData = (
+    usecase: UsecaseKey,
+    newData: any,
+    userType: string | null
+  ) => {
     setData((prevData) => ({
       ...prevData,
       [usecase]: {
         ...prevData[usecase],
         ...newData,
       },
+      userType: userType,
     }));
   };
 
@@ -92,21 +106,22 @@ const DashboardProvider: React.FC<DashboardProviderProps> = ({ children }) => {
   const getCredentialExposureData = async () => {
     const data = await getDashboardData("credential_exposure");
     if (data) {
-      updateData("credential_exposure", data?.data);
+      updateData("credential_exposure", data?.data, data?.userType);
     }
   };
   const getSpoofedDomainsData = async () => {
     const data = await getDashboardData("spoofed_domains");
     if (data) {
-      updateData("spoofed_domains", data?.data);
+      updateData("spoofed_domains", data?.data, data?.userType);
     }
   };
   const getInfrastructureData = async () => {
     const data = await getDashboardData("infrastructure");
     if (data) {
-      updateData("infrastructure", data?.data);
+      updateData("infrastructure", data?.data, data?.userType);
     }
   };
+
   useEffect(() => {
     if (useCases.includes("credential_exposure")) {
       getCredentialExposureData();
@@ -118,6 +133,7 @@ const DashboardProvider: React.FC<DashboardProviderProps> = ({ children }) => {
       getInfrastructureData();
     }
   }, [useCases, sessionId]);
+
   return (
     <DashboardContext.Provider value={{ sessionId, data, updateData }}>
       {children}
