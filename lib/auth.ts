@@ -67,6 +67,7 @@ export const authOptions: NextAuthOptions = {
       credentials: {
         name: { label: "Name", type: "text" },
         isVerified: { label: "Is Verified", type: "boolean" },
+        userType: { label: "User Type", type: "number" },
       },
       async authorize(credentials, _req) {
         if (!credentials?.name) {
@@ -158,6 +159,7 @@ export const authOptions: NextAuthOptions = {
           }
 
           user.isVerified = data?.isVerified;
+          // user.userType = data?.userType;
 
           // console.log("Google sign-in successful:", {
           //   email: user.email,

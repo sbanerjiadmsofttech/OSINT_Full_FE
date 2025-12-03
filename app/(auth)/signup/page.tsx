@@ -111,6 +111,7 @@ const SignUp = () => {
         const result = await signIn("credentials", {
           name: userData.name,
           isVerified: userData.isVerified,
+          userType: userData.userType,
           redirect: false,
         });
         if (result?.error) {

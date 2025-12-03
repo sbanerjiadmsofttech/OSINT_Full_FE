@@ -71,6 +71,7 @@ const CredentialExposure = () => {
   const [listDataOpen, setListDataOpen] = useState(false);
   const [listData, setListData] = useState<any>(null);
   const [userType, setUserType] = useState<number>(0);
+
   const handleKPIClick = (
     kpiTitle: string,
     sidepanel: any,
