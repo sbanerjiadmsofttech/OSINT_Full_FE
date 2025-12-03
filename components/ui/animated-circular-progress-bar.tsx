@@ -30,7 +30,7 @@ export function AnimatedCircularProgressBar({
       ? "#e07f09"
       : severity === "medium"
       ? "#deb00b"
-      : "#3074cf";
+      : "#2ebf5a";
   const secondaryColor =
     severity === "critical"
       ? "rgba(209, 14, 0, 0.2)"
@@ -38,7 +38,7 @@ export function AnimatedCircularProgressBar({
       ? "rgba(224, 127, 9, 0.2)"
       : severity === "medium"
       ? "rgba(221, 176, 11, 0.2)"
-      : "rgba(209, 14, 0, 0.2)";
+      : "rgba(46, 191, 90, 0.2)";
 
   return (
     <div
