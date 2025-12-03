@@ -87,10 +87,10 @@ const chartConfig = {
 
 export function SubdomainCategories({ data }: { data: any }) {
   if (!data) return null;
-  const chartData = data.map((item: any) => ({
+  const chartData = data.map((item: any, index: number) => ({
     category: item.category,
     count: item.count,
-    fill: getRandomChartColor(),
+    fill: getRandomChartColor(index),
   }));
   return (
     <ChartContainer config={chartConfig}>

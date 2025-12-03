@@ -9,6 +9,7 @@ import React, {
   useEffect,
 } from "react";
 import ClassicLoader from "../loader";
+import { TooltipProvider } from "../ui/tooltip";
 
 type UsecaseKey =
   | "credential_exposure"
@@ -136,7 +137,7 @@ const DashboardProvider: React.FC<DashboardProviderProps> = ({ children }) => {
 
   return (
     <DashboardContext.Provider value={{ sessionId, data, updateData }}>
-      {children}
+      <TooltipProvider delayDuration={0}>{children}</TooltipProvider>
     </DashboardContext.Provider>
   );
 };

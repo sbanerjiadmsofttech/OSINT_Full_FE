@@ -6,6 +6,7 @@ import { signOut, useSession } from "next-auth/react";
 import { LuLogOut } from "react-icons/lu";
 import { useRouter } from "next/navigation";
 import { TbHomeSearch } from "react-icons/tb";
+import UpgradeToPremiumBtn from "@/components/customComponents/UpgradeToPremiumBtn";
 
 const Header = () => {
   const { data: session } = useSession({ required: true });
@@ -24,13 +25,14 @@ const Header = () => {
       </button> */}
       <h1></h1>
       <div className="flex items-center gap-4 px-5">
-        <button>Dark Mode</button>
+        {/* <button>Dark Mode</button> */}
+        <UpgradeToPremiumBtn className="text-[14px]" />
         <button className="text-xl text-[#A3A3A3] rounded-full p-2 border border-[#424242] bg-[#1D1F20]">
           <IoMdMoon />
         </button>
-        <button className="text-xl text-[#A3A3A3] rounded-full p-2 border border-[#424242] bg-[#1D1F20]">
+        {/* <button className="text-xl text-[#A3A3A3] rounded-full p-2 border border-[#424242] bg-[#1D1F20]">
           <FaBell />
-        </button>
+        </button> */}
         {session && session.user?.name && (
           <>
             <span className="text-lg pointer-events-none">

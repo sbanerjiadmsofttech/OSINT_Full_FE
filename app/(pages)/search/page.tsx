@@ -45,6 +45,7 @@ import { TbLoader } from "react-icons/tb";
 import { Span } from "next/dist/trace";
 import { MdOutlineDelete } from "react-icons/md";
 import ClassicLoader from "@/components/loader";
+import UpgradeToPremiumBtn from "@/components/customComponents/UpgradeToPremiumBtn";
 
 // const uniqueCategories = [
 //   {
@@ -421,13 +422,14 @@ const SearchPage = () => {
         <header className="header flex justify-between items-center">
           <h1></h1>
           <div className="flex items-center gap-4 px-5">
-            <button>Dark Mode</button>
+            {/* <button>Dark Mode</button> */}
+            <UpgradeToPremiumBtn className="text-[14px]" />
             <button className="text-xl text-[#A3A3A3] rounded-full p-2 border border-[#424242] bg-[#1D1F20]">
               <IoMdMoon />
             </button>
-            <button className="text-xl text-[#A3A3A3] rounded-full p-2 border border-[#424242] bg-[#1D1F20]">
+            {/* <button className="text-xl text-[#A3A3A3] rounded-full p-2 border border-[#424242] bg-[#1D1F20]">
               <FaBell />
-            </button>
+            </button> */}
             {session && session.user?.name && (
               <>
                 <span className="text-lg pointer-events-none">
@@ -608,7 +610,7 @@ const SearchPage = () => {
                     <TableRow>
                       <TableHead className="w-[120px]">Search Query</TableHead>
                       <TableHead className="w-[120px]">Status</TableHead>
-                      <TableHead className="">Completed</TableHead>
+                      <TableHead className="">Completed At</TableHead>
                       <TableHead className="w-[350px] ">
                         <p className="flex w-full justify-between items-center gap-2">
                           <span>Use Cases</span>
@@ -631,7 +633,7 @@ const SearchPage = () => {
                         </TableCell>
                         <TableCell className="w-[120px]">
                           {history.status === "COMPLETED" ? (
-                            <span className="text-green-500">Completed At</span>
+                            <span className="text-green-500">Completed</span>
                           ) : (
                             <span className="text-yellow-500">Running</span>
                           )}

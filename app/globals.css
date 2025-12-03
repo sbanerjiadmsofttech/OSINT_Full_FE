@@ -938,3 +938,17 @@ body {
   -ms-user-select: none;
   -webkit-user-drag: none;
 }
+
+.upgrade-to-premium-button {
+  background-color: #1f2836d0;
+  color: #89b6eb;
+  border: 1px solid #afc7e44f;
+  border-radius: 40px;
+  padding: 0.6em 1.2em;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}

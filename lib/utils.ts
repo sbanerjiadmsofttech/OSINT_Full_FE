@@ -9,60 +9,31 @@ export function capitalizeFirstLetter(string: string) {
   return string.charAt(0).toUpperCase() + string.slice(1);
 }
 
-const chartColorsDark: string[] = [
-  "#0088FE",
-  "#00C49F",
-  "#FFBB28",
-  "#FF8042",
-  "#A28CFD",
-  "#FF5C8D",
-  "#FFD464",
-  "#00CFDE",
-  "#8BEDA6",
-  "#FA8072",
-  "#6457A6",
-  "#3F72AF",
-  "#F67280",
-  "#374785",
-  "#43AA8B",
-  "#4361EE",
-  "#FFC300",
-  "#7B2FF2",
-  "#F6416C",
-  "#03DAC6",
-  "#B197FC",
-  "#E07A5F",
-  "#2B2D42",
-  "#29A19C",
-  "#F5B7B1",
-  "#7AC74F",
-  "#B5EAEA",
-  "#F9C74F",
-  "#B983FF",
-  "#8A56E2",
-  "#FF7E67",
-  "#3F51B5",
-  "#CCF381",
-  "#8860D0",
-  "#F38181",
-  "#283149",
-  "#54A0FF",
-  "#10A881",
-  "#E5D68A",
-  "#30475E",
-  "#A8D8EA",
-  "#5D5C61",
-  "#3FEEE6",
-  "#A28089",
-  "#3490DE",
-  "#00B8A9",
-  "#E84545",
-  "#E17055",
-  "#00587A",
-  "#43C6AC",
+const chartColorsDark = [
+  "#E15759", // gentle red
+  "#F28E2B", // soft orange
+  "#4E79A7", // muted blue
+  "#59A14F", // calm green
+  "#76B7B2", // teal
+  "#EDC949", // warm yellow
+  "#AF7AA1", // dusty purple
+  "#FF9DA7", // soft pink
+  "#9C755F", // muted brown
+  "#BAB0AC", // cool gray
+
+  "#2F6F9F", // deeper muted blue
+  "#E17C05", // burnt orange
+  "#3E8E41", // forest green
+  "#D45050", // brick red
+  "#55A9A3", // deeper teal
+  "#D4B23C", // mustard
+  "#8F6C8F", // mauve purple
+  "#E58C98", // rose
+  "#7A5C4B", // cocoa brown
+  "#8E8E93", // neutral gray
 ];
 
-export function getRandomChartColor(): string {
+export function getRandomChartColor(index: number): string {
   const idx = Math.floor(Math.random() * chartColorsDark.length);
-  return chartColorsDark[idx];
+  return chartColorsDark[index];
 }

@@ -9,9 +9,15 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
-const HostGoegraphicDistribution = ({ data }: { data: any }) => {
+const HostGoegraphicDistribution = ({
+  data,
+  userType,
+}: {
+  data: any;
+  userType: number;
+}) => {
   if (!data) return null;
-  const dots = data.map((item: any) => ({
+  let dots = data.map((item: any) => ({
     start: {
       lat: item.latitude,
       lng: item.longitude,
@@ -20,6 +26,7 @@ const HostGoegraphicDistribution = ({ data }: { data: any }) => {
       ip: item.ip_str,
     },
   }));
+  dots = dots.filter((item: any) => item.start.ip !== "MASKED_DATA");
 
   let ipsByCountry = data.reduce((acc: Record<string, number>, item: any) => {
     const country =
@@ -71,7 +78,12 @@ const HostGoegraphicDistribution = ({ data }: { data: any }) => {
                 {Object.entries(ipsByCountry).map(
                   ([country, count]: [string | null, any], index: number) =>
                     country && count ? (
-                      <TableRow key={index}>
+                      <TableRow
+                        key={index}
+                        className={`${
+                          country === "MASKED_DATA" ? "masked" : ""
+                        }`}
+                      >
                         <TableCell>{country || "---"}</TableCell>
                         <TableCell>{count || 0}</TableCell>
                       </TableRow>
@@ -102,7 +114,12 @@ const HostGoegraphicDistribution = ({ data }: { data: any }) => {
             {data.map((item: any, itemIndex: number) => {
               if (item.ip_str) {
                 return (
-                  <TableRow key={itemIndex}>
+                  <TableRow
+                    key={itemIndex}
+                    className={`${
+                      item.ip_str === "MASKED_DATA" ? "masked" : ""
+                    }`}
+                  >
                     <TableCell>{item.ip_str || "---"}</TableCell>
                     <TableCell>{item.ports || "---"}</TableCell>
                     <TableCell>{item.country_name || "---"}</TableCell>
