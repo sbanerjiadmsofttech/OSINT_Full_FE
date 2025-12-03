@@ -675,7 +675,10 @@ const SearchPage = () => {
                                 </p>
                                 {usecase?.riskScore?.overallScore && (
                                   <p className="text-white/80 text-[10px]">
-                                    {usecase?.riskScore?.overallScore}
+                                    {usecase?.riskScore?.overallScore.toFixed(
+                                      0
+                                    )}{" "}
+                                    <span className="text-white/60">/ 100</span>
                                   </p>
                                 )}
                               </div>
