@@ -77,6 +77,7 @@ export default function SignIn() {
           const result = await signIn("credentials", {
             name: userData.name,
             isVerified: userData.isVerified,
+            userType: userData.userType,
             redirect: false,
           });
           console.log("result from next-auth", result);

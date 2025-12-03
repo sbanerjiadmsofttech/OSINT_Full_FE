@@ -138,7 +138,7 @@ const SecurityRecommendations = ({
       return;
     }
     fetchRecommendations();
-  }, []);
+  }, [userType]);
 
   const fetchRecommendations = async () => {
     try {

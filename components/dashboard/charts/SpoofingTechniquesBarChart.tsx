@@ -62,7 +62,7 @@ const CustomTooltip = ({
   payload: any | undefined;
   label: any | undefined;
 }) => {
-  console.log(payload);
+  // console.log(payload);
   if (active && payload && payload.length) {
     return (
       <>

@@ -14,8 +14,10 @@ export default function DashboardLayout({
     <div className="dashboard">
       <Sidebar />
       <main className="main">
-        <Header />
-        <DashboardProvider>{children}</DashboardProvider>
+        <DashboardProvider>
+          <Header />
+          {children}
+        </DashboardProvider>
       </main>
     </div>
   );
