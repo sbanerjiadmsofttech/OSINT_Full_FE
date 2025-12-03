@@ -31,7 +31,7 @@ const CustomTooltip = ({
   label: any | undefined;
 }) => {
   if (active && payload && payload.length) {
-    console.log(payload);
+    // console.log(payload);
     return (
       <>
         <div className="custom-tooltip flex  gap-2">
@@ -91,11 +91,11 @@ const chartConfig = {
 
 export function HostingProvidersDistribution({ data }: { data: any }) {
   if (!data) return null;
-  const chartData = data.map((item: any) => ({
+  const chartData = data.map((item: any, index: number) => ({
     provider: item.provider,
     count: item.count,
     percentage: item.percentage,
-    fill: getRandomChartColor(),
+    fill: getRandomChartColor(index),
   }));
 
   return (

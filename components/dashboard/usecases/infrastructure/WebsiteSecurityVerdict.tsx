@@ -51,9 +51,11 @@ const WebsiteSecurityVerdict = ({
     registrar: "",
   },
   domain = "",
+  userType,
 }: {
   data: any;
   domain: string;
+  userType: number;
 }) => {
   //   if (!data) return null;
   const total =
@@ -213,7 +215,12 @@ const WebsiteSecurityVerdict = ({
             </TableHeader>
             <TableBody>
               {websiteSecurity?.data?.map((item: any, itemIndex: number) => (
-                <TableRow key={itemIndex}>
+                <TableRow
+                  key={itemIndex}
+                  className={`${
+                    item["Vendor"] === "MASKED_DATA" ? "masked" : ""
+                  }`}
+                >
                   <TableCell>{item["Vendor"]}</TableCell>
                   <TableCell>{item["Detection Method"]}</TableCell>
                   <TableCell>{item["Engine Name"]}</TableCell>

@@ -43,7 +43,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 
-import GeographicDistribution from "@/components/dashboard/listComponents/GeographicDistribution";
+import GeographicDistribution from "@/components/dashboard/usecases/credential-exposure/GeographicDistribution";
 // import dashboardData from "./data.json";
 import MittreAttack from "@/components/dashboard/usecases/credential-exposure/MittreAttack";
 import ClassicLoader from "@/components/loader";
@@ -55,6 +55,7 @@ import SecurityRecommendations from "@/components/dashboard/reusableComponents/S
 import { AnimatedCircularProgressBar } from "@/components/ui/animated-circular-progress-bar";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
+import { PasswordStrengthAnalysisPieChart } from "../../charts/PasswordStrengthAnalysisPieChart";
 
 const CredentialExposure = () => {
   const { sessionId, data, updateData } = useDashboard();
@@ -316,7 +317,7 @@ const CredentialExposure = () => {
               <p className="text-[16px] font-normal text-[#A8A8A8] mt-2">
                 Analyzing credentials for potential vulnerabilities
               </p>
-              <div className="grid grid-cols-3 gap-4 mt-20">
+              {/* <div className="grid grid-cols-3 gap-4 mt-20">
                 <div className="flex flex-col gap-1 items-center justify-center">
                   <div className="rounded-full bg-[#FF00001A] border border-[#ff6363] w-[60px] h-[60px] flex items-center justify-center">
                     {dashboard?.overview?.passwordSecurityAnalysis
@@ -359,7 +360,10 @@ const CredentialExposure = () => {
                       ?.categories[2]?.title || "Unknown"}
                   </p>
                 </div>
-              </div>
+              </div> */}
+              <PasswordStrengthAnalysisPieChart
+                data={dashboard?.overview?.passwordSecurityAnalysis?.categories}
+              />
             </div>
           </div>
           <ApoloData
@@ -539,10 +543,14 @@ const CredentialExposure = () => {
 
           {/* Mitre Att&ck Section */}
           <div className="mt-10"></div>
-          <MittreAttack mitreAttackData={dashboard.mitreAttack} />
+          <MittreAttack
+            mitreAttackData={dashboard.mitreAttack}
+            userType={userType}
+          />
           {/* Recommendations Section */}
-          <div className="mt-10"></div>
-          {userType !== 0 && <SecurityRecommendations />}
+          {/* <div className="mt-10"></div> */}
+          <SecurityRecommendations userType={userType} />
+
           {/* <Sheet open={sidebarOpen} onOpenChange={setSidebarOpen}>
             <SheetContent className="w-[400px] sm:w-[540px] overflow-y-auto custom-sheet">
               <SheetHeader>

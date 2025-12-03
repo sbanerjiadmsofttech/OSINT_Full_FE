@@ -45,7 +45,12 @@ const SubdomainsList = ({
         </TableHeader>
         <TableBody>
           {data.map((item: any, index: number) => (
-            <TableRow className="cursor-pointer" key={index}>
+            <TableRow
+              className={`cursor-pointer ${
+                item.domain === "MASKED_DATA" ? "masked" : ""
+              }`}
+              key={index}
+            >
               <TableCell className="w-[250px]">
                 <span
                   className="flex items-center gap-2  "

@@ -51,6 +51,7 @@ const SpoofedDomains = () => {
   const [kpiData, setKpiData] = useState<any>(null);
   const searchParams = useSearchParams();
   const searchQuery = searchParams.get("searchQuery");
+  const [userType, setUserType] = useState<number>(0);
 
   const handleSelectDomain = (domain: any) => {
     setSelectedDomain(domain);
@@ -81,6 +82,7 @@ const SpoofedDomains = () => {
   useEffect(() => {
     if (data?.spoofed_domains && sessionId) {
       setDashboard(data?.spoofed_domains);
+      setUserType(data?.userType);
     }
   }, [data?.spoofed_domains]);
 
@@ -112,9 +114,17 @@ const SpoofedDomains = () => {
               <h1 className="usecase-heading flex justify-between items-center gap-2 ">
                 <span>Brand Reputation</span>
 
-                <button className="text-[#77a9ff] text-[14px] font-medium cursor-pointer mt-2 mr-5 hover:underline text-left flex items-center gap-2">
+                <button
+                  disabled={userType === 0}
+                  className="text-[#77a9ff] text-[14px] font-medium cursor-pointer mt-2 mr-5 hover:underline text-left flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:text-[#878f9c]"
+                  title={
+                    userType === 0
+                      ? "Download report is available for premium users only"
+                      : ""
+                  }
+                >
                   <FaDownload />
-                  Download Report (coming soon)
+                  Download Report (Coming Soon)
                 </button>
               </h1>
               <p className="text-[16px] font-normal text-[#c9c9c9b6] my-1">
@@ -167,7 +177,8 @@ const SpoofedDomains = () => {
                 <p className="title">{kpi.title}</p>
                 <p className="description h-full">{kpi.description}</p>
                 <button
-                  className="text-[#77a9ff] text-[14px] font-medium cursor-pointer mt-2 hover:underline text-left"
+                  disabled={userType === 0}
+                  className="text-[#77a9ff] text-[14px] font-medium cursor-pointer mt-2 hover:underline text-left disabled:opacity-50 disabled:cursor-not-allowed disabled:text-[#878f9c]"
                   onClick={() => {
                     // console.log(kpi);
                     handleKPIClick(
@@ -177,6 +188,11 @@ const SpoofedDomains = () => {
                       kpi.description
                     );
                   }}
+                  title={
+                    userType === 0
+                      ? "Show more details is available for premium users only"
+                      : ""
+                  }
                 >
                   Show more details
                 </button>
@@ -328,6 +344,7 @@ const SpoofedDomains = () => {
             <SpoofedDomainsList
               data={dashboard?.spoofedDomains?.data || []}
               handleSelectDomain={handleSelectDomain}
+              userType={userType}
             />
           </div>
           {/* Critical Findings Section */}
@@ -380,7 +397,7 @@ const SpoofedDomains = () => {
               )}
             </div>
           </div>
-          <SecurityRecommendations />
+          <SecurityRecommendations userType={userType} />
           <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
             {selectedDomain && (
               <DialogContent className="sm:max-w-[425px] custom-dialog">

@@ -49,6 +49,7 @@ const InfrastructureMapping = () => {
   const searchQuery = searchParams.get("searchQuery");
   const [selectedDomain, setSelectedDomain] = useState<any>(null);
   const [dialogOpen, setDialogOpen] = useState<boolean>(false);
+  const [userType, setUserType] = useState<number>(0);
   const handleKPIClick = (
     kpiTitle: string,
     data: any,
@@ -76,6 +77,7 @@ const InfrastructureMapping = () => {
     // console.log("data", data);
     if (data?.infrastructure && sessionId) {
       setDashboard(data?.infrastructure);
+      setUserType(data?.userType);
     }
   }, [data?.infrastructure]);
 
@@ -107,7 +109,15 @@ const InfrastructureMapping = () => {
               <h1 className="usecase-heading flex justify-between items-center gap-2 ">
                 <span>Infrastructure Overview</span>
 
-                <button className="text-[#77a9ff] text-[14px] font-medium cursor-pointer mt-2 mr-5 hover:underline text-left flex items-center gap-2">
+                <button
+                  disabled={userType === 0}
+                  className="text-[#77a9ff] text-[14px] font-medium cursor-pointer mt-2 mr-5 hover:underline text-left flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:text-[#878f9c]"
+                  title={
+                    userType === 0
+                      ? "Download report is available for premium users only"
+                      : ""
+                  }
+                >
                   <FaDownload />
                   Download Report (Coming Soon)
                 </button>
@@ -162,7 +172,13 @@ const InfrastructureMapping = () => {
                 <p className="title">{kpi.title}</p>
                 <p className="description h-full">{kpi.description}</p>
                 <button
-                  className="text-[#77a9ff] text-[14px] font-medium cursor-pointer mt-2 hover:underline text-left"
+                  className="text-[#77a9ff] text-[14px] font-medium cursor-pointer mt-2 hover:underline text-left disabled:opacity-50 disabled:cursor-not-allowed disabled:text-[#878f9c]"
+                  disabled={userType === 0}
+                  title={
+                    userType === 0
+                      ? "Show more details is available for premium users only"
+                      : ""
+                  }
                   onClick={() => {
                     // console.log(kpi);
                     handleKPIClick(
@@ -181,6 +197,7 @@ const InfrastructureMapping = () => {
           <WebsiteSecurityVerdict
             data={dashboard?.websiteSecurity || {}}
             domain={searchQuery || ""}
+            userType={userType}
           />
           {/* grid 2 columns */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-10">
@@ -293,6 +310,7 @@ const InfrastructureMapping = () => {
           {/* Host Infrastructure */}
           <HostGoegraphicDistribution
             data={dashboard?.geographicalDistribution?.data || []}
+            userType={userType}
           />
 
           {/* Subdomains List */}
@@ -300,7 +318,7 @@ const InfrastructureMapping = () => {
             data={dashboard?.subdomains || []}
             handleSelectDomain={handleSelectDomain}
           />
-          <SecurityRecommendations />
+          <SecurityRecommendations userType={userType} />
 
           <Dialog open={showKpiModal} onOpenChange={setShowKpiModal}>
             {kpiData && (

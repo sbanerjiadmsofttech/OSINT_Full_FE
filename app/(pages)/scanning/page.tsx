@@ -243,7 +243,10 @@ const ScanningPage = () => {
                           className="[--base-color:theme(colors.gray.600)] [--base-gradient-color:theme(colors.white)] dark:[--base-color:theme(colors.white)] dark:[--base-gradient-color:theme(colors.white)]"
                           textClassName="step-description"
                         >
-                          {step?.description || ""}
+                          {(step.progress ? step.progress : 0) +
+                            "% Completed" +
+                            " | " +
+                            step?.description || ""}
                         </TextShimmer>
                       </>
                     )}

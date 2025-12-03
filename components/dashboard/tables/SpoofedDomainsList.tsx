@@ -12,9 +12,11 @@ import { MdOutlineInfo } from "react-icons/md";
 const SpoofedDomainsList = ({
   data,
   handleSelectDomain,
+  userType,
 }: {
   data: any[];
   handleSelectDomain: (domain: any) => void;
+  userType: number;
 }) => {
   if (!data || data.length === 0) {
     return null;
@@ -41,7 +43,11 @@ const SpoofedDomainsList = ({
       </TableHeader>
       <TableBody>
         {data.map((item: any, index: number) => (
-          <TableRow className="cursor-pointer">
+          <TableRow
+            className={`cursor-pointer ${
+              item.domain === "MASKED_DATA" ? "masked" : ""
+            }`}
+          >
             <TableCell className="w-[150px]">
               <span
                 className="flex items-center gap-2  "
