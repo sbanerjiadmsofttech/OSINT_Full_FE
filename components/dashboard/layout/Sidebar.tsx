@@ -50,6 +50,7 @@ const Sidebar = () => {
                 alt="logo"
                 width={100}
                 height={40}
+                priority
               />
             </Link>
           ) : (
@@ -74,7 +75,7 @@ const Sidebar = () => {
         <div className="list">
           <div
             onClick={() => {
-              setActivePage("credential_exposure");
+              setActivePage("");
             }}
             className={`link ${pathname === "/dashboard" ? "active" : ""}`}
           >

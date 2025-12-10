@@ -17,6 +17,8 @@ const ExposedAccountsTable = ({
 }) => {
   if (!data || data.length === 0) return null;
 
+  console.log(data, "data");
+
   const getFilteredData = () => {
     if (filter === "Total Exposures") {
       return data;

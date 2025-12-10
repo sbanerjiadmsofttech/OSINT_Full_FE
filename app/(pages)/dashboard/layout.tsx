@@ -15,7 +15,7 @@ export default function DashboardLayout({
       <Sidebar />
       <main className="main">
         <DashboardProvider>
-          <Header />
+          <Header view={null} />
           {children}
         </DashboardProvider>
       </main>

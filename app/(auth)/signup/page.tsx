@@ -186,6 +186,7 @@ const SignUp = () => {
             width={100}
             height={40}
             className="logo-k2k"
+            priority
           />
         </Link>
         <h1 className="heading col-span-2">Sign Up</h1>

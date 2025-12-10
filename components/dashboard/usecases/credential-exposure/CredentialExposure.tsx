@@ -56,6 +56,8 @@ import { AnimatedCircularProgressBar } from "@/components/ui/animated-circular-p
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { PasswordStrengthAnalysisPieChart } from "../../charts/PasswordStrengthAnalysisPieChart";
+import BreachesByEmail from "./BreachesByEmail";
+import BreachDetailsModalContent from "./BreachDetailsModalContent";
 
 const CredentialExposure = () => {
   const { sessionId, data, updateData } = useDashboard();
@@ -70,6 +72,8 @@ const CredentialExposure = () => {
   //   useState<any>(null);
   const [listDataOpen, setListDataOpen] = useState(false);
   const [listData, setListData] = useState<any>(null);
+  const [breachData, setBreachData] = useState<any>(null);
+  const [breachDataOpen, setBreachDataOpen] = useState(false);
   const [userType, setUserType] = useState<number>(0);
 
   const handleKPIClick = (
@@ -96,9 +100,28 @@ const CredentialExposure = () => {
     setListDataOpen(true);
   };
 
+  const handleBreachDataClick = (data: any = {}) => {
+    setBreachData(data);
+    setBreachDataOpen(true);
+  };
+
   const handleRecommendationClick = (recommendation: any) => {
     // setSelectedRecommendation(recommendation);
     // setDrawerOpen(true);
+  };
+
+  const toggleBreachResolved = async (breach: any) => {
+    // console.log("sessionId", sessionId);
+    // console.log("breach", breach);
+    const options = {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ sessionId, breach }),
+    };
+    const response = await fetch("/api/toggleBreachResolved", options);
+    const data = await response.json();
   };
 
   useEffect(() => {
@@ -481,8 +504,12 @@ const CredentialExposure = () => {
             </Table>
           </div>
 
+          <BreachesByEmail
+            onBreachDataClick={handleBreachDataClick}
+            sessionId={sessionId}
+          />
+
           {/* Geographic Distribution Section */}
-          <div className="mt-10"></div>
           <GeographicDistribution
             geographicData={dashboard?.geographicDistribution?.data || []}
           />
@@ -921,6 +948,7 @@ const CredentialExposure = () => {
               )}
             </DrawerContent>
           </Drawer>
+
           <Dialog open={sidebarOpen} onOpenChange={setSidebarOpen}>
             {kpiSidePanel && (
               <form>
