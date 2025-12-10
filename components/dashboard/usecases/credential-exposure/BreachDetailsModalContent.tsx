@@ -1,0 +1,149 @@
+"use client";
+import { ArrowLeft, X } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { AiFillDatabase } from "react-icons/ai";
+import { FaFolderClosed } from "react-icons/fa6";
+import { GoPasskeyFill } from "react-icons/go";
+
+const BreachDetailsModalContent = ({
+  breachData,
+  toggleBreachResolved,
+}: {
+  breachData: any;
+  toggleBreachResolved: (breach: any) => void;
+}) => {
+  const [breach, setBreach] = useState<any>(null);
+
+  const handleToggleBreachResolved = (breach: any) => {
+    toggleBreachResolved(breach);
+    setBreach({
+      ...breach,
+      resolved: !breach.resolved,
+    });
+  };
+
+  if (breach) {
+    return (
+      <div className="relative">
+        <button
+          className="absolute top-0 left-0 rounded-full bg-gray-800/30 p-2 border border-gray-400/30"
+          onClick={() => setBreach(null)}
+        >
+          <ArrowLeft className="h-4 w-4 text-gray-100" />
+        </button>
+        <div className="flex items-center gap-2 px-12">
+          <div>
+            {breach.source_category === "ACCOUNT_LOGIN_SITE" ? (
+              <GoPasskeyFill size={34} className="text-orange-500" />
+            ) : breach.source_category === "DATA_AGGREGATOR" ? (
+              <AiFillDatabase size={34} className="text-orange-500" />
+            ) : breach.source_category === "DATA_BREACH_SITE" ? (
+              <AiFillDatabase size={34} className="text-orange-500" />
+            ) : (
+              <FaFolderClosed size={34} className="text-orange-500" />
+            )}
+          </div>
+          <div>
+            <p className="text-[12px] font-thin text-gray-400">Breach</p>
+            <h4 className="text-lg font-bold text-gray-100">
+              {breach.breach_name}
+            </h4>
+          </div>
+        </div>
+        <div className="mt-4">
+          <label htmlFor="" className="text-[12px] font-thin text-gray-400">
+            Security Recommendation
+          </label>
+          <p className="text-[12px] font-thin text-gray-200">
+            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Unde,
+            sequi laboriosam quos fuga quibusdam minima excepturi pariatur alias
+            animi voluptate possimus deleniti dolores veniam labore et
+            voluptatem, quis impedit nulla.
+          </p>
+        </div>
+        <div className="actions-breach">
+          {/* <button>Change Password on Website</button> */}
+          {breach.password &&
+            breach.password.length > 0 &&
+            breach.source_category === "ACCOUNT_LOGIN_SITE" && (
+              <>
+                {breach.resolved ? (
+                  <button
+                    className="not-resolved"
+                    onClick={() => handleToggleBreachResolved(breach)}
+                  >
+                    Mark as Not Resolved
+                  </button>
+                ) : (
+                  <button
+                    className="resolved"
+                    onClick={() => handleToggleBreachResolved(breach)}
+                  >
+                    Mark as Resolved
+                  </button>
+                )}
+              </>
+            )}
+        </div>
+        <h4 className="text-sm font-normal text-gray-200 mt-4">
+          Breach Information
+        </h4>
+        <label htmlFor="" className="text-[12px] font-thin text-gray-300">
+          Leaked Data
+        </label>
+        <p className="text-[12px] font-thin  flex items-center mt-1">
+          <span className="w-[200px] text-gray-400">Email</span>
+          <span className="text-white">{breach.email}</span>
+        </p>
+        <p className="text-[12px] font-thin  flex items-center mt-1">
+          <span className="w-[200px] text-gray-400">Password</span>
+          <span className="text-white">{breach.password}</span>
+        </p>
+        <p className="text-[12px] font-thin  flex items-center mt-4">
+          <span className="w-[200px] text-gray-400">Breach Date</span>
+          <span>{breach.breach_date || "Unknown"}</span>
+        </p>
+        <h4 className="text-sm font-normal text-gray-200 mt-4">
+          Breach Description
+        </h4>
+        <p className="text-[12px] font-thin text-gray-400 mt-1">
+          {breach.description || "Unknown"}
+        </p>
+      </div>
+    );
+  }
+  return (
+    <div>
+      <h2 className="text-sm font-normal text-gray-200">Breach Sources</h2>
+      <p className="text-[12px] text-[#808080] my-1">
+        The following are the sources of the breaches
+      </p>
+      <div className=" grid grid-cols-2 gap-4 mt-4">
+        {breachData.breaches.map((breach: any, index: number) => (
+          <div
+            key={index}
+            className="border border-gray-400/30 rounded-lg p-3 hover:bg-gray-800/30 cursor-pointer"
+            onClick={() => setBreach(breach)}
+          >
+            <div className="flex items-center gap-2">
+              {breach.source_category === "ACCOUNT_LOGIN_SITE" ? (
+                <GoPasskeyFill size={18} className="text-orange-500" />
+              ) : breach.source_category === "DATA_AGGREGATOR" ? (
+                <AiFillDatabase size={18} className="text-orange-500" />
+              ) : breach.source_category === "DATA_BREACH_SITE" ? (
+                <AiFillDatabase size={18} className="text-orange-500" />
+              ) : (
+                <FaFolderClosed size={18} className="text-orange-500" />
+              )}
+              <p className="text-sm font-thin text-gray-100">
+                {breach.breach_name}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default BreachDetailsModalContent;

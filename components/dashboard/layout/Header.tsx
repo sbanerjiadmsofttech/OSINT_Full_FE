@@ -4,19 +4,24 @@ import { IoMdMoon } from "react-icons/io";
 import { FaBell } from "react-icons/fa";
 import { signOut, useSession } from "next-auth/react";
 import { LuLogOut } from "react-icons/lu";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { TbHomeSearch } from "react-icons/tb";
 import UpgradeToPremiumBtn from "@/components/customComponents/UpgradeToPremiumBtn";
 import { useDashboard } from "../DashboardProvider";
 
-const Header = () => {
+const Header = ({ view }: { view: string | null }) => {
   const { data: session } = useSession({ required: true });
   const { data } = useDashboard();
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const activePage = searchParams.get("activePage") || "";
   const handleLogout = async () => {
     await signOut({ callbackUrl: "/login" });
   };
 
+  if (view !== "common" && !activePage) {
+    return null;
+  }
   // console.log("userType", data.userType);
 
   return (

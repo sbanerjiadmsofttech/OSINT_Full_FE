@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import CredentialExposure from "@/components/dashboard/usecases/credential-exposure/CredentialExposure";
 import SpoofedDomains from "@/components/dashboard/usecases/spoofed-domains/SpoofedDomains";
 import InfrastructureMapping from "@/components/dashboard/usecases/infrastructure/InfrastructureMapping";
+import CommonDashboard from "@/components/dashboard/CommonDashboard";
 // import History from "@/components/dashboard/History";
 
 const Dashboard = () => {
@@ -21,21 +22,26 @@ const Dashboard = () => {
     router.push(`/dashboard?${params.toString()}`);
   };
 
-  useEffect(() => {
-    if (!activePage) {
-      if (useCases && useCases.length > 0) {
-        setActivePage(useCases.split(",")[0]);
-      } else {
-      }
-    }
-  }, [useCases, activePage]);
+  // useEffect(() => {
+  //   if (!activePage) {
+  //     if (useCases && useCases.length > 0) {
+  //       setActivePage(useCases.split(",")[0]);
+  //     } else {
+  //     }
+  //   }
+  // }, [useCases, activePage]);
 
   return (
     <>
-      {activePage === "credential_exposure" && <CredentialExposure />}
-      {activePage === "spoofed_domains" && <SpoofedDomains />}
-      {activePage === "infrastructure" && <InfrastructureMapping />}
-      {/* {activePage === "search-history" && <History />} */}
+      {activePage === "credential_exposure" ? (
+        <CredentialExposure />
+      ) : activePage === "spoofed_domains" ? (
+        <SpoofedDomains />
+      ) : activePage === "infrastructure" ? (
+        <InfrastructureMapping />
+      ) : (
+        <CommonDashboard />
+      )}
     </>
   );
 };
