@@ -49,7 +49,7 @@ import MittreAttack from "@/components/dashboard/usecases/credential-exposure/Mi
 import ClassicLoader from "@/components/loader";
 import { FaDownload } from "react-icons/fa";
 import ExposedAccountsTable from "@/components/dashboard/tables/ExposedAccountsTable";
-import ApoloData from "@/components/dashboard/listComponents/ApoloData";
+import IdentityOverview from "@/components/dashboard/listComponents/IdentityOverview";
 import BreachExposureTimeline from "@/components/dashboard/charts/BreachExposureTimeline";
 import SecurityRecommendations from "@/components/dashboard/reusableComponents/SecurityRecommendations";
 import { AnimatedCircularProgressBar } from "@/components/ui/animated-circular-progress-bar";
@@ -390,7 +390,7 @@ const CredentialExposure = () => {
               />
             </div>
           </div>
-          <ApoloData
+          <IdentityOverview
             apolloData={dashboard?.apolloResponse}
             userType={userType}
           />
