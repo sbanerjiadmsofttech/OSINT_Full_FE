@@ -323,6 +323,7 @@ const SearchPage = () => {
         searchType: inputType,
         useCases: selectedUsecases,
       };
+      // console.log("payload", payload);
       const response = await fetch("/api/startSearch", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -407,6 +408,19 @@ const SearchPage = () => {
     return () => clearInterval(intervalId);
   }, []);
 
+  const handleInputTypeChange = (value: string) => {
+    console.log("selectedUsecases", selectedUsecases);
+    setInputType(value);
+    setSearchQuery("");
+    if (value === "email") {
+      setSelectedUsecases(["credential_exposure"]);
+    }
+    // const usecases = selectedUsecases.filter((usecase) => {
+    //   usecase.id === "credential_exposure";
+    // });
+    // setSelectedUsecases(usecases.map((usecase) => usecase.id));
+  };
+
   return (
     <div className="search-page">
       <Link href="/">
@@ -468,7 +482,27 @@ const SearchPage = () => {
                     usecase.status === "ACTIVE" ? "" : "inactive"
                   } ${selectedUsecases.includes(usecase.id) ? "selected" : ""}`}
                   key={usecase.id}
+                  // disabled={usecase.id === "credential_exposure" && inputType !== "email"}
                   onClick={() => {
+                    if (
+                      usecase.id !== "credential_exposure" &&
+                      inputType === "email"
+                    ) {
+                      showToast(
+                        "For email input type, only credential exposure use case is allowed",
+                        {
+                          type: "custom",
+                          icon: null,
+                          jsx: (
+                            <div className="flex justify-center items-center w-[250px]">
+                              Only Credential Exposure use case is allowed for
+                              Email
+                            </div>
+                          ),
+                        }
+                      );
+                      return;
+                    }
                     if (selectedUsecases.includes(usecase.id)) {
                       setSelectedUsecases(
                         selectedUsecases.filter((id) => id !== usecase.id)
@@ -484,18 +518,18 @@ const SearchPage = () => {
                         id={usecase.id}
                         className="w-5 h-5 border-white data-[state=checked]:border-slate-100 data-[state=checked]:bg-slate-100 data-[state=checked]:text-black dark:data-[state=checked]:border-slate-100 dark:data-[state=checked]:bg-slate-100"
                         checked={selectedUsecases.includes(usecase.id)}
-                        onCheckedChange={(checked) => {
-                          if (checked) {
-                            setSelectedUsecases([
-                              ...selectedUsecases,
-                              usecase.id,
-                            ]);
-                          } else {
-                            setSelectedUsecases(
-                              selectedUsecases.filter((id) => id !== usecase.id)
-                            );
-                          }
-                        }}
+                        // onCheckedChange={(checked) => {
+                        //   if (checked) {
+                        //     setSelectedUsecases([
+                        //       ...selectedUsecases,
+                        //       usecase.id,
+                        //     ]);
+                        //   } else {
+                        //     setSelectedUsecases(
+                        //       selectedUsecases.filter((id) => id !== usecase.id)
+                        //     );
+                        //   }
+                        // }}
                       />
                     </div>
                     <div className="flex justify-center items-center w-[40px] h-[40px] bg-[#FFFFFF1A] rounded-full">
@@ -547,7 +581,7 @@ const SearchPage = () => {
                 <div className="flex justify-between items-center gap-3 mt-5">
                   <Select
                     defaultValue="domain"
-                    onValueChange={(value) => setInputType(value)}
+                    onValueChange={(value) => handleInputTypeChange(value)}
                   >
                     <SelectTrigger className="[&>span]:flex [&>span]:items-center [&>span]:gap-3 [&>span_svg]:shrink-0  w-[200px] outline-none border border-[#424242] h-full py-3 px-5 bg-black/20 rounded-full">
                       <SelectValue placeholder="Select Input" />
@@ -557,13 +591,13 @@ const SearchPage = () => {
                         <FiGlobe size={13} aria-hidden="true" />
                         <span className="truncate">Domain</span>
                       </SelectItem>
+                      <SelectItem value="email" className="px-5">
+                        <FaRegEnvelope size={13} aria-hidden="true" />
+                        <span className="truncate">Email</span>
+                      </SelectItem>
                       <SelectItem value="username" disabled className="px-5">
                         <FaUser size={13} aria-hidden="true" />
                         <span className="truncate">Username</span>
-                      </SelectItem>
-                      <SelectItem value="email" disabled className="px-5">
-                        <FaRegEnvelope size={13} aria-hidden="true" />
-                        <span className="truncate">Email</span>
                       </SelectItem>
                     </SelectContent>
                   </Select>
