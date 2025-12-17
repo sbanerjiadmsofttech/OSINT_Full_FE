@@ -49,14 +49,13 @@ import MittreAttack from "@/components/dashboard/usecases/credential-exposure/Mi
 import ClassicLoader from "@/components/loader";
 import { FaDownload } from "react-icons/fa";
 import ExposedAccountsTable from "@/components/dashboard/tables/ExposedAccountsTable";
-import IdentityOverview from "@/components/dashboard/listComponents/IdentityOverview";
 import BreachExposureTimeline from "@/components/dashboard/charts/BreachExposureTimeline";
 import SecurityRecommendations from "@/components/dashboard/reusableComponents/SecurityRecommendations";
 import { AnimatedCircularProgressBar } from "@/components/ui/animated-circular-progress-bar";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { PasswordStrengthAnalysisPieChart } from "../../charts/PasswordStrengthAnalysisPieChart";
-import BreachesByEmail from "./BreachesByEmail";
+import IdentityOverview from "./IdentityOverview";
 import BreachDetailsModalContent from "./BreachDetailsModalContent";
 
 const CredentialExposure = () => {
@@ -390,10 +389,17 @@ const CredentialExposure = () => {
               />
             </div>
           </div>
+          {/* <IdentityOverview
+            apolloData={dashboard?.apolloResponse}
+            userType={userType}
+          /> */}
           <IdentityOverview
+            onBreachDataClick={handleBreachDataClick}
+            sessionId={sessionId}
             apolloData={dashboard?.apolloResponse}
             userType={userType}
           />
+
           {/* Detailed Accounts Section start */}
           <div className="p-[24px]">
             <h2 className="text-[24px] font-semibold text-[#fff]">
@@ -503,11 +509,6 @@ const CredentialExposure = () => {
               </TableBody>
             </Table>
           </div>
-
-          <BreachesByEmail
-            onBreachDataClick={handleBreachDataClick}
-            sessionId={sessionId}
-          />
 
           {/* Geographic Distribution Section */}
           <GeographicDistribution

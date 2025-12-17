@@ -25,7 +25,7 @@ export default withAuth(
     const pathname = req.nextUrl.pathname;
     if (
       token &&
-      token.isVerified === false &&
+      (token.isVerified === false || token.isVerified === "false") &&
       !pathname.startsWith("/verify-email")
     ) {
       return NextResponse.redirect(new URL("/verify-email", req.url));

@@ -1,0 +1,448 @@
+"use client";
+import React, { useEffect, useState } from "react";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import BreachDetailsModalContent from "@/components/dashboard/usecases/credential-exposure/BreachDetailsModalContent";
+import { IoPersonCircleOutline } from "react-icons/io5";
+import { FaBuildingUser, FaFolderClosed, FaLinkedin } from "react-icons/fa6";
+import Link from "next/link";
+import { AiFillDatabase } from "react-icons/ai";
+import { GoPasskeyFill } from "react-icons/go";
+import { ArrowLeft } from "lucide-react";
+
+const sampleData = [
+  {
+    email: "sclowy.com@lookiero.com",
+    breaches: [
+      {
+        email: "sclowy.com@lookiero.com",
+        breach_name: "",
+        breach_date: null,
+        password: "",
+        description: "",
+        source: "",
+        source_category: "DATA_AGGREGATOR",
+      },
+      {
+        email: "sclowy.com@lookiero.com",
+        breach_name: "",
+        breach_date: null,
+        password: "",
+        description: "",
+        source: "",
+        source_category: "DATA_AGGREGATOR",
+      },
+      {
+        email: "sclowy.com@lookiero.com",
+        breach_name: "",
+        breach_date: null,
+        password: "",
+        description: "",
+        source: "",
+        source_category: "DATA_AGGREGATOR",
+      },
+    ],
+  },
+];
+
+const IdentityOverview = ({
+  onBreachDataClick,
+  sessionId,
+  apolloData,
+  userType,
+}: {
+  onBreachDataClick: (data: any) => void;
+  sessionId: string | null;
+  apolloData: any[];
+  userType: number;
+}) => {
+  // console.log(breachesByEmailData, "breachesByEmailData");
+
+  const [breachesByEmailData, setBreachesByEmailData] = useState<any>([]);
+  const [breachData, setBreachData] = useState<any>(null);
+  const [breachDataOpen, setBreachDataOpen] = useState(false);
+  const [selectedItemIndex, setSelectedItemIndex] = useState<number>(0);
+  const getBreachesByEmailData = async () => {
+    try {
+      const response = await fetch(
+        "/api/dashboard/breaches-by-email?sessionId=" + sessionId
+      );
+      const data = await response.json();
+      setBreachesByEmailData(data);
+    } catch (error) {
+      console.error(error, "Error fetching breaches by email data");
+    }
+  };
+
+  const handleBreachDataClick = (data: any = {}) => {
+    setBreachData(data);
+    setBreachDataOpen(true);
+  };
+
+  const toggleBreachResolved = async (breach: any) => {
+    // console.log("sessionId", sessionId);
+    console.log("breach", breach);
+    const options = {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        sessionId,
+        breachId: breach.breach_id,
+        resolved: !breach.resolved,
+      }),
+    };
+    const response = await fetch(
+      "/api/dashboard/toggle-breach-resolved",
+      options
+    );
+    const data = await response.json();
+    updateBreachesByEmailData(data?.data);
+  };
+
+  const updateBreachesByEmailData = (updatedBreach: any) => {
+    console.log("updatedBreach", updatedBreach);
+    const updatedData =
+      breachesByEmailData?.map((item: any) => {
+        if (item.email === updatedBreach.email) {
+          const updatedBreaches =
+            item.breaches?.map((br: any) => {
+              if (br.breach_id === updatedBreach.breach_id) {
+                return updatedBreach;
+              }
+              return br;
+            }) || [];
+          return {
+            ...item,
+            breaches: [...updatedBreaches],
+          };
+        }
+        return item;
+      }) || [];
+
+    setBreachesByEmailData(updatedData);
+    setBreachData(updatedBreach);
+    // setBreachDataOpen(true);
+  };
+
+  const handleToggleBreachResolved = (breach: any) => {
+    console.log("breach", breach);
+    toggleBreachResolved(breach);
+    // setBreachData({
+    //   ...breach,
+    //   resolved: !breach.resolved,
+    // });
+  };
+
+  useEffect(() => {
+    if (sessionId && sessionId !== "") {
+      getBreachesByEmailData();
+    }
+  }, [sessionId]);
+  return (
+    <>
+      <div className="p-[24px]">
+        <h2 className="text-[24px] font-semibold text-[#fff]">
+          Identity Overview
+        </h2>
+        <p className="text-[16px] font-normal text-[#A8A8A8] mt-2">
+          Core identification and role information extracted from OSINT sources.
+        </p>
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-2 p-2 bg-[#47474734] rounded-lg mt-4">
+          <div className="col-span-1 flex flex-col gap-2 bg-[#141414] p-2 rounded-md overflow-y-auto max-h-[400px]">
+            {breachesByEmailData?.map((account: any, index: number) => (
+              <div
+                className={`flex items-center gap-2 px-2 py-2 pb-3 rounded-sm  cursor-pointer ${
+                  selectedItemIndex === index
+                    ? "bg-[#365aa8]"
+                    : "hover:bg-[#2b2b2b]"
+                }`}
+                key={index}
+                onClick={() => setSelectedItemIndex(index)}
+              >
+                {account?.apolloResponse?.photo_url ||
+                account?.apolloResponse?.socials?.photo ? (
+                  <img
+                    width={32}
+                    height={32}
+                    src={account?.apolloResponse?.photo_url}
+                    srcSet={
+                      account?.apolloResponse?._imgFailed ? "" : undefined
+                    }
+                    alt=""
+                    className="rounded-lg"
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).onerror = null; // Prevents infinite callback loop
+                      (e.target as HTMLImageElement).src =
+                        "/icon/person-circle.svg";
+                      // Mark on the item to prevent blinking & ensure srcSet remains ""
+                      account.apolloResponse._imgFailed = true;
+                      (e.target as HTMLImageElement).srcset = "";
+                    }}
+                    style={{ objectFit: "cover" }}
+                  />
+                ) : (
+                  <IoPersonCircleOutline className="w-[32px] h-[32px] text-[#A8A8A8]" />
+                )}
+                <div>
+                  <p className="text-[13px] font-semibold text-[#fff]">
+                    {account?.apolloResponse?.name || "Unknown"}
+                  </p>
+                  <p className="text-[10px] font-normal text-[#dfdfdf]">
+                    {account?.apolloResponse?.email || account?.email}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="col-span-2 p-3 bg-[#141414] rounded-md">
+            <div className="px-2 border-b border-[#2b2b2b] pb-3">
+              <div className="flex items-end  gap-2">
+                <h2 className="text-[18px] font-normal text-[#fff]">
+                  {breachesByEmailData[selectedItemIndex]?.apolloResponse
+                    ?.name || "Unknown"}
+                </h2>
+                <span>·</span>
+                <span className="text-[12px] italic mb-[2px] font-normal text-[#dfdfdf]">
+                  (
+                  {breachesByEmailData[selectedItemIndex]?.apolloResponse
+                    ?.email || breachesByEmailData[selectedItemIndex]?.email}
+                  )
+                </span>
+              </div>
+              <p className="text-[12px] font-normal text-[#dfdfdfd5] mt-1 break-words text-wrap">
+                {breachesByEmailData[selectedItemIndex]?.apolloResponse
+                  ?.headline || "Details not found"}
+              </p>
+            </div>
+            {/* account details */}
+            <div className="p-2 grid grid-cols-2 lg:grid-cols-3 gap-2">
+              <div className="flex flex-col gap-1 p-2 py-3">
+                <label className="text-[12px] font-normal text-[#A8A8A8]">
+                  title
+                </label>
+                <p className="text-[14px] font-normal text-[#dfdfdf]">
+                  {breachesByEmailData[selectedItemIndex]?.apolloResponse
+                    ?.title || "Not Found"}
+                </p>
+              </div>
+              <div className="flex flex-col gap-1 p-2 py-3">
+                <label className="text-[12px] font-normal text-[#A8A8A8]">
+                  Location
+                </label>
+                <p className="text-[14px] font-normal text-[#dfdfdf]">
+                  {breachesByEmailData[selectedItemIndex]?.apolloResponse
+                    ?.formatted_address ||
+                    `${
+                      breachesByEmailData[selectedItemIndex]?.city || "Unknown"
+                    }, ${
+                      breachesByEmailData[selectedItemIndex]?.country ||
+                      "Unknown"
+                    }`}
+                </p>
+              </div>
+              <div className="flex flex-col gap-1 p-2 py-3">
+                <label
+                  htmlFor=""
+                  className="text-[10px] font-normal text-[#A8A8A8]"
+                >
+                  Profile
+                </label>
+                {breachesByEmailData[selectedItemIndex]?.apolloResponse
+                  ?.linkedin_url ? (
+                  <Link
+                    href={
+                      breachesByEmailData[selectedItemIndex]?.apolloResponse
+                        ?.linkedin_url
+                    }
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 "
+                  >
+                    <FaLinkedin className="w-[14px] h-[14px] text-[#5991e4]" />
+                    <span className="text-[12px] font-normal text-[#5991e4] hover:underline">
+                      LinkedIn
+                    </span>
+                  </Link>
+                ) : (
+                  <p className="text-[14px] font-normal text-[#dfdfdf]">
+                    Not Found
+                  </p>
+                )}
+              </div>
+              <div className="flex flex-col gap-1 p-2 py-3">
+                <label
+                  htmlFor=""
+                  className="text-[10px] font-normal text-[#A8A8A8]"
+                >
+                  Organization
+                </label>
+                {breachesByEmailData[selectedItemIndex]?.apolloResponse
+                  ?.organization?.name ? (
+                  <Link
+                    href={
+                      breachesByEmailData[selectedItemIndex]?.apolloResponse
+                        ?.organization?.website_url ||
+                      "https://www.google.com/search?q=" +
+                        breachesByEmailData[selectedItemIndex]?.apolloResponse
+                          ?.organization?.name
+                    }
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 "
+                  >
+                    <FaBuildingUser className="w-[14px] h-[14px] text-[#41af81]" />
+                    <span className="text-[12px] font-normal text-[#41af81] hover:underline">
+                      {
+                        breachesByEmailData[selectedItemIndex]?.apolloResponse
+                          ?.organization?.name
+                      }
+                    </span>
+                  </Link>
+                ) : (
+                  <p className="text-[14px] font-normal text-[#dfdfdf]">
+                    Not Found
+                  </p>
+                )}
+              </div>
+
+              <div className="flex flex-col gap-1 p-2 py-3">
+                <label className="text-[12px] font-normal text-[#A8A8A8]">
+                  Organization Phone
+                </label>
+                <p className="text-[14px] font-normal text-[#dfdfdf]">
+                  {breachesByEmailData[selectedItemIndex]?.apolloResponse
+                    ?.organization?.phone || "Not Found"}
+                </p>
+              </div>
+              <div className="flex flex-col gap-1 p-2 py-3">
+                <label className="text-[12px] font-normal text-[#A8A8A8]">
+                  Personal Emails
+                </label>
+                <p className="text-[14px] font-normal text-[#dfdfdf]">
+                  {breachesByEmailData[
+                    selectedItemIndex
+                  ]?.apolloResponse?.personal_emails?.join(", ") || "Not Found"}
+                </p>
+              </div>
+            </div>
+            {/* breaches List */}
+            {breachesByEmailData[selectedItemIndex]?.breaches?.length > 0 && (
+              <Accordion
+                type="single"
+                collapsible
+                className="w-full bg-[#ffffff00] py-[10px] px-[16px] rounded-xl border border-[#ffffff11]"
+                defaultValue=""
+              >
+                <AccordionItem
+                  value="item-1"
+                  className="border-b-0 items-baseline"
+                >
+                  <AccordionTrigger className="p-0 pb-2 m-0">
+                    <p className="text-[14px] font-normal text-[#e7e7e7]">
+                      <span className="text-[#ffffff] text-xl mr-2">
+                        {
+                          breachesByEmailData[selectedItemIndex]?.breaches
+                            ?.length
+                        }
+                      </span>
+                      Total Breach Sources
+                    </p>
+                  </AccordionTrigger>
+                  <AccordionContent className="flex flex-col gap-4 text-balance">
+                    <div className=" grid grid-cols-2 gap-4 mt-4">
+                      {breachesByEmailData[selectedItemIndex]?.breaches?.map(
+                        (breach: any, index: number) => (
+                          <div
+                            key={index}
+                            className="border border-gray-400/30 rounded-lg p-3 hover:bg-gray-800/30 cursor-pointer"
+                            onClick={() => handleBreachDataClick(breach)}
+                          >
+                            <div className="flex items-center gap-2">
+                              {breach.source_category ===
+                              "ACCOUNT_LOGIN_SITE" ? (
+                                <GoPasskeyFill
+                                  size={18}
+                                  className="text-orange-500"
+                                />
+                              ) : breach.source_category ===
+                                "DATA_AGGREGATOR" ? (
+                                <AiFillDatabase
+                                  size={18}
+                                  className="text-orange-500"
+                                />
+                              ) : breach.source_category ===
+                                "DATA_BREACH_SITE" ? (
+                                <AiFillDatabase
+                                  size={18}
+                                  className="text-orange-500"
+                                />
+                              ) : (
+                                <FaFolderClosed
+                                  size={18}
+                                  className="text-orange-500"
+                                />
+                              )}
+                              <p className="text-sm font-thin text-gray-100">
+                                {breach.breach_name}
+                              </p>
+                            </div>
+                          </div>
+                        )
+                      )}
+                    </div>
+                  </AccordionContent>
+                </AccordionItem>
+              </Accordion>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <Dialog open={breachDataOpen} onOpenChange={setBreachDataOpen}>
+        {breachData && (
+          <DialogContent className="sm:max-w-[425px] custom-dialog">
+            <DialogHeader>
+              <DialogTitle>
+                {breachesByEmailData[selectedItemIndex]?.email}
+              </DialogTitle>
+              <p className="text-2xl font-bold pt-1">
+                {breachesByEmailData[selectedItemIndex]?.breaches?.length}{" "}
+                <span className="text-[12px] font-normal text-[#bbbbbb]">
+                  Total Breaches Found
+                </span>
+              </p>
+            </DialogHeader>
+            <BreachDetailsModalContent
+              breachData={breachData}
+              toggleBreachResolved={handleToggleBreachResolved}
+            />
+          </DialogContent>
+        )}
+      </Dialog>
+    </>
+  );
+};
+
+export default IdentityOverview;
