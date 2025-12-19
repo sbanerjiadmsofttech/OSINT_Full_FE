@@ -13,7 +13,7 @@ import { IoWarningOutline } from "react-icons/io5";
 import { FiMail } from "react-icons/fi";
 import { GoShield } from "react-icons/go";
 import { SpoofingTechniquesBarChart } from "@/components/dashboard/charts/SpoofingTechniquesBarChart";
-import SpoofedDomainsList from "@/components/dashboard/tables/SpoofedDomainsList";
+import SpoofedDomainsList from "@/components/dashboard/usecases/spoofed-domains/SpoofedDomainsList";
 import {
   Dialog,
   DialogContent,
