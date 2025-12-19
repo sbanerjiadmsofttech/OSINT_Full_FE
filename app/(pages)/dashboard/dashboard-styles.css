@@ -373,3 +373,16 @@
   background-color: #f04438;
 }
 /* Scanning Page [end] */
+
+/* breach details modal content {start} */
+.breach-details-description {
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-width: 100%;
+}
+.breach-details-description a {
+  color: #5d93ed;
+  text-decoration: underline;
+  cursor: pointer;
+}
+/* breach details modal content {end} */

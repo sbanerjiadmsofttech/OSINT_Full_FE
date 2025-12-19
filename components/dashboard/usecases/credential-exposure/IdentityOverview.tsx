@@ -170,7 +170,7 @@ const IdentityOverview = ({
         </p>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-2 p-2 bg-[#47474734] rounded-lg mt-4">
-          <div className="col-span-1 flex flex-col gap-2 bg-[#141414] p-2 rounded-md overflow-y-auto max-h-[400px]">
+          <div className="col-span-1 flex flex-col gap-2 bg-[#141414] p-2 rounded-md overflow-y-auto max-h-[450px]">
             {breachesByEmailData?.map((account: any, index: number) => (
               <div
                 className={`flex items-center gap-2 px-2 py-2 pb-3 rounded-sm  cursor-pointer ${
@@ -207,7 +207,7 @@ const IdentityOverview = ({
                 )}
                 <div>
                   <p className="text-[13px] font-semibold text-[#fff]">
-                    {account?.apolloResponse?.name || "Unknown"}
+                    {account?.apolloResponse?.name || "Name not found"}
                   </p>
                   <p className="text-[10px] font-normal text-[#dfdfdf]">
                     {account?.apolloResponse?.email || account?.email}
@@ -221,7 +221,7 @@ const IdentityOverview = ({
               <div className="flex items-end  gap-2">
                 <h2 className="text-[18px] font-normal text-[#fff]">
                   {breachesByEmailData[selectedItemIndex]?.apolloResponse
-                    ?.name || "Unknown"}
+                    ?.name || "Name not found"}
                 </h2>
                 <span>·</span>
                 <span className="text-[12px] italic mb-[2px] font-normal text-[#dfdfdf]">
@@ -237,122 +237,126 @@ const IdentityOverview = ({
               </p>
             </div>
             {/* account details */}
-            <div className="p-2 grid grid-cols-2 lg:grid-cols-3 gap-2">
-              <div className="flex flex-col gap-1 p-2 py-3">
-                <label className="text-[12px] font-normal text-[#A8A8A8]">
-                  title
-                </label>
-                <p className="text-[14px] font-normal text-[#dfdfdf]">
-                  {breachesByEmailData[selectedItemIndex]?.apolloResponse
-                    ?.title || "Not Found"}
-                </p>
-              </div>
-              <div className="flex flex-col gap-1 p-2 py-3">
-                <label className="text-[12px] font-normal text-[#A8A8A8]">
-                  Location
-                </label>
-                <p className="text-[14px] font-normal text-[#dfdfdf]">
-                  {breachesByEmailData[selectedItemIndex]?.apolloResponse
-                    ?.formatted_address ||
-                    `${
-                      breachesByEmailData[selectedItemIndex]?.city || "Unknown"
-                    }, ${
-                      breachesByEmailData[selectedItemIndex]?.country ||
-                      "Unknown"
-                    }`}
-                </p>
-              </div>
-              <div className="flex flex-col gap-1 p-2 py-3">
-                <label
-                  htmlFor=""
-                  className="text-[10px] font-normal text-[#A8A8A8]"
-                >
-                  Profile
-                </label>
-                {breachesByEmailData[selectedItemIndex]?.apolloResponse
-                  ?.linkedin_url ? (
-                  <Link
-                    href={
-                      breachesByEmailData[selectedItemIndex]?.apolloResponse
-                        ?.linkedin_url
-                    }
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 "
-                  >
-                    <FaLinkedin className="w-[14px] h-[14px] text-[#5991e4]" />
-                    <span className="text-[12px] font-normal text-[#5991e4] hover:underline">
-                      LinkedIn
-                    </span>
-                  </Link>
-                ) : (
+            {breachesByEmailData[selectedItemIndex]?.apolloResponse.name && (
+              <div className="p-2 grid grid-cols-2 lg:grid-cols-3 gap-2">
+                <div className="flex flex-col gap-1 p-2 py-3">
+                  <label className="text-[12px] font-normal text-[#A8A8A8]">
+                    title
+                  </label>
                   <p className="text-[14px] font-normal text-[#dfdfdf]">
-                    Not Found
+                    {breachesByEmailData[selectedItemIndex]?.apolloResponse
+                      ?.title || "Not Found"}
                   </p>
-                )}
-              </div>
-              <div className="flex flex-col gap-1 p-2 py-3">
-                <label
-                  htmlFor=""
-                  className="text-[10px] font-normal text-[#A8A8A8]"
-                >
-                  Organization
-                </label>
-                {breachesByEmailData[selectedItemIndex]?.apolloResponse
-                  ?.organization?.name ? (
-                  <Link
-                    href={
-                      breachesByEmailData[selectedItemIndex]?.apolloResponse
-                        ?.organization?.website_url ||
-                      "https://www.google.com/search?q=" +
-                        breachesByEmailData[selectedItemIndex]?.apolloResponse
-                          ?.organization?.name
-                    }
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 "
+                </div>
+                <div className="flex flex-col gap-1 p-2 py-3">
+                  <label className="text-[12px] font-normal text-[#A8A8A8]">
+                    Location
+                  </label>
+                  <p className="text-[14px] font-normal text-[#dfdfdf]">
+                    {breachesByEmailData[selectedItemIndex]?.apolloResponse
+                      ?.formatted_address ||
+                      `${
+                        breachesByEmailData[selectedItemIndex]?.city ||
+                        "Not Found"
+                      }, ${
+                        breachesByEmailData[selectedItemIndex]?.country ||
+                        "Not Found"
+                      }`}
+                  </p>
+                </div>
+                <div className="flex flex-col gap-1 p-2 py-3">
+                  <label
+                    htmlFor=""
+                    className="text-[10px] font-normal text-[#A8A8A8]"
                   >
-                    <FaBuildingUser className="w-[14px] h-[14px] text-[#41af81]" />
-                    <span className="text-[12px] font-normal text-[#41af81] hover:underline">
-                      {
+                    Profile
+                  </label>
+                  {breachesByEmailData[selectedItemIndex]?.apolloResponse
+                    ?.linkedin_url ? (
+                    <Link
+                      href={
                         breachesByEmailData[selectedItemIndex]?.apolloResponse
-                          ?.organization?.name
+                          ?.linkedin_url
                       }
-                    </span>
-                  </Link>
-                ) : (
-                  <p className="text-[14px] font-normal text-[#dfdfdf]">
-                    Not Found
-                  </p>
-                )}
-              </div>
-
-              <div className="flex flex-col gap-1 p-2 py-3">
-                <label className="text-[12px] font-normal text-[#A8A8A8]">
-                  Organization Phone
-                </label>
-                <p className="text-[14px] font-normal text-[#dfdfdf]">
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 "
+                    >
+                      <FaLinkedin className="w-[14px] h-[14px] text-[#5991e4]" />
+                      <span className="text-[12px] font-normal text-[#5991e4] hover:underline">
+                        LinkedIn
+                      </span>
+                    </Link>
+                  ) : (
+                    <p className="text-[14px] font-normal text-[#dfdfdf]">
+                      Not Found
+                    </p>
+                  )}
+                </div>
+                <div className="flex flex-col gap-1 p-2 py-3">
+                  <label
+                    htmlFor=""
+                    className="text-[10px] font-normal text-[#A8A8A8]"
+                  >
+                    Organization
+                  </label>
                   {breachesByEmailData[selectedItemIndex]?.apolloResponse
-                    ?.organization?.phone || "Not Found"}
-                </p>
+                    ?.organization?.name ? (
+                    <Link
+                      href={
+                        breachesByEmailData[selectedItemIndex]?.apolloResponse
+                          ?.organization?.website_url ||
+                        "https://www.google.com/search?q=" +
+                          breachesByEmailData[selectedItemIndex]?.apolloResponse
+                            ?.organization?.name
+                      }
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 "
+                    >
+                      <FaBuildingUser className="w-[14px] h-[14px] text-[#41af81]" />
+                      <span className="text-[12px] font-normal text-[#41af81] hover:underline">
+                        {
+                          breachesByEmailData[selectedItemIndex]?.apolloResponse
+                            ?.organization?.name
+                        }
+                      </span>
+                    </Link>
+                  ) : (
+                    <p className="text-[14px] font-normal text-[#dfdfdf]">
+                      Not Found
+                    </p>
+                  )}
+                </div>
+
+                <div className="flex flex-col gap-1 p-2 py-3">
+                  <label className="text-[12px] font-normal text-[#A8A8A8]">
+                    Organization Phone
+                  </label>
+                  <p className="text-[14px] font-normal text-[#dfdfdf]">
+                    {breachesByEmailData[selectedItemIndex]?.apolloResponse
+                      ?.organization?.phone || "Not Found"}
+                  </p>
+                </div>
+                <div className="flex flex-col gap-1 p-2 py-3">
+                  <label className="text-[12px] font-normal text-[#A8A8A8]">
+                    Personal Emails
+                  </label>
+                  <p className="text-[14px] font-normal text-[#dfdfdf]">
+                    {breachesByEmailData[
+                      selectedItemIndex
+                    ]?.apolloResponse?.personal_emails?.join(", ") ||
+                      "Not Found"}
+                  </p>
+                </div>
               </div>
-              <div className="flex flex-col gap-1 p-2 py-3">
-                <label className="text-[12px] font-normal text-[#A8A8A8]">
-                  Personal Emails
-                </label>
-                <p className="text-[14px] font-normal text-[#dfdfdf]">
-                  {breachesByEmailData[
-                    selectedItemIndex
-                  ]?.apolloResponse?.personal_emails?.join(", ") || "Not Found"}
-                </p>
-              </div>
-            </div>
+            )}
             {/* breaches List */}
             {breachesByEmailData[selectedItemIndex]?.breaches?.length > 0 && (
               <Accordion
                 type="single"
                 collapsible
-                className="w-full bg-[#ffffff00] py-[10px] px-[16px] rounded-xl border border-[#ffffff11]"
+                className="w-full bg-[#ffffff00] py-[10px] px-[16px] rounded-xl border border-[#ffffff11] mt-2"
                 defaultValue=""
               >
                 <AccordionItem
@@ -371,7 +375,7 @@ const IdentityOverview = ({
                     </p>
                   </AccordionTrigger>
                   <AccordionContent className="flex flex-col gap-4 text-balance">
-                    <div className=" grid grid-cols-2 gap-4 mt-4">
+                    <div className=" grid grid-cols-2 gap-4 mt-4 max-h-[200px] overflow-y-auto">
                       {breachesByEmailData[selectedItemIndex]?.breaches?.map(
                         (breach: any, index: number) => (
                           <div

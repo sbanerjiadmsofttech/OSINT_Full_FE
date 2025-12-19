@@ -11,15 +11,15 @@ import { BsGlobe } from "react-icons/bs";
 
 import { IoIosBulb } from "react-icons/io";
 
-import infrastructureData from "@/components/dashboard/usecases/infrastructure/data.json";
+// import infrastructureData from "@/components/dashboard/usecases/infrastructure/data.json";
 import { MdOutlineInfo, MdOutlineMiscellaneousServices } from "react-icons/md";
 import { FaExpeditedssl } from "react-icons/fa6";
-import WebsiteSecurityVerdict from "./WebsiteSecurityVerdict";
-import SubdomainsList from "../../tables/SubdomainsList";
-import { HostingProvidersDistribution } from "./HostingProvidersDistribution";
-import { SubdomainCategories } from "./SubdomainCategories";
-import HostGoegraphicDistribution from "./HostGoegraphicDistribution";
-import SecurityRecommendations from "../../reusableComponents/SecurityRecommendations";
+import WebsiteSecurityVerdict from "@/components/dashboard/usecases/infrastructure/WebsiteSecurityVerdict";
+import SubdomainsList from "@/components/dashboard/usecases/infrastructure/SubdomainsList";
+import { HostingProvidersDistribution } from "@/components/dashboard/usecases/infrastructure/HostingProvidersDistribution";
+import { SubdomainCategories } from "@/components/dashboard/usecases/infrastructure/SubdomainCategories";
+import HostGoegraphicDistribution from "@/components/dashboard/usecases/infrastructure/HostGoegraphicDistribution";
+import SecurityRecommendations from "@/components/dashboard/reusableComponents/SecurityRecommendations";
 
 import {
   Dialog,

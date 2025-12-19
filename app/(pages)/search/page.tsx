@@ -728,7 +728,9 @@ const SearchPage = () => {
                                 router.push(
                                   `/dashboard?sessionId=${
                                     history.sessionId
-                                  }&inputType=domain&searchQuery=${
+                                  }&inputType=${
+                                    history.inputType
+                                  }&searchQuery=${
                                     history.searchQuery
                                   }&useCases=${history.usecases
                                     .map((usecase: any) => usecase.usecaseId)
