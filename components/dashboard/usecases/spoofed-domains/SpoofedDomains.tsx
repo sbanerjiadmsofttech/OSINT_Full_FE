@@ -351,7 +351,7 @@ const SpoofedDomains = () => {
           <div className="p-[24px]">
             <h2 className="text-[24px] font-semibold text-[#fff]">
               Critical Findings{" "}
-              <span className="text-[#A8A8A8] text-[18px] font-normal ml-2">
+              <span className="text-[#d4d4d4] text-[20px] font-normal ml-2">
                 (coming soon)
               </span>
             </h2>
