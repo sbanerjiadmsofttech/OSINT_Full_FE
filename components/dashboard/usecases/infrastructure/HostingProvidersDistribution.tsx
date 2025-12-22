@@ -89,14 +89,38 @@ const chartConfig = {
   },
 } satisfies ChartConfig;
 
-export function HostingProvidersDistribution({ data }: { data: any }) {
+export function HostingProvidersDistribution({
+  data,
+  handleListDataClick,
+}: {
+  data: any;
+  handleListDataClick: (data: any, title: string) => void;
+}) {
   if (!data) return null;
-  const chartData = data.map((item: any, index: number) => ({
-    provider: item.provider,
-    count: item.count,
-    percentage: item.percentage,
-    fill: getRandomChartColor(index),
-  }));
+
+  // Deduplicate data by host_ip_str + cloud_provider
+  const chartData = data.map((item: any, index: number) => {
+    const seen = new Set();
+    const itemData = item.data.filter((item: any) => {
+      const key = `${item.host_ip_str}_${item.cloud_provider}`;
+      if (seen.has(key)) {
+        return false;
+      }
+      seen.add(key);
+      return true;
+    });
+    return {
+      provider: item.provider,
+      count: item.count,
+      percentage: item.percentage,
+      fill: getRandomChartColor(index),
+      list: itemData,
+    };
+  });
+
+  const handleClick = (val: any, index: any) => {
+    handleListDataClick(val.list, "Hosting Providers");
+  };
 
   return (
     <ChartContainer
@@ -119,7 +143,13 @@ export function HostingProvidersDistribution({ data }: { data: any }) {
             />
           }
         />
-        <Pie data={chartData} dataKey="count" label nameKey="provider" />
+        <Pie
+          data={chartData}
+          dataKey="count"
+          label
+          nameKey="provider"
+          onClick={handleClick}
+        />
         <Legend verticalAlign="bottom" height={36} color="black" />
       </PieChart>
     </ChartContainer>

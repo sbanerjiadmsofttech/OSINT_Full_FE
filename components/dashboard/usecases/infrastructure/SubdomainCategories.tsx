@@ -85,13 +85,26 @@ const chartConfig = {
   },
 } satisfies ChartConfig;
 
-export function SubdomainCategories({ data }: { data: any }) {
+export function SubdomainCategories({
+  data,
+  handleListDataClick,
+}: {
+  data: any;
+  handleListDataClick: (data: any, title: string) => void;
+}) {
   if (!data) return null;
   const chartData = data.map((item: any, index: number) => ({
     category: item.category,
     count: item.count,
     fill: getRandomChartColor(index),
+    list: item.data,
   }));
+  const handleClick = (val: any, index: any) => {
+    handleListDataClick(
+      val.list.map((item: any) => ({ ...item, category: val.category })),
+      "Subdomain Categories"
+    );
+  };
   return (
     <ChartContainer config={chartConfig}>
       <BarChart
@@ -132,6 +145,7 @@ export function SubdomainCategories({ data }: { data: any }) {
           layout="vertical"
           // fill="var(--color-desktop)"
           radius={4}
+          onClick={handleClick}
         >
           {/* <LabelList
             dataKey="category"

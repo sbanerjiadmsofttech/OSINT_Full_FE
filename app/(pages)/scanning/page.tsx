@@ -189,8 +189,8 @@ const ScanningPage = () => {
                   Scanning in Progress...
                 </h1>
                 <p className="text-sm text-gray-300 my-2 mb-4">
-                  Please wait while we collect data. This may take a few
-                  minutes.
+                  Please wait while we collect data. this may take few minutes
+                  to hours.
                 </p>
               </>
             ) : (
