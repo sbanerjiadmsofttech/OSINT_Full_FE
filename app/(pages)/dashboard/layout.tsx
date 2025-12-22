@@ -1,8 +1,8 @@
 import React from "react";
 import "./dashboard-styles.css";
-import Sidebar from "@/components/dashboard/Sidebar";
+import Sidebar from "@/components/dashboard/layout/Sidebar";
 
-import Header from "@/components/dashboard/Header";
+import Header from "@/components/dashboard/layout/Header";
 import DashboardProvider from "@/components/dashboard/DashboardProvider";
 
 export default function DashboardLayout({
@@ -14,8 +14,10 @@ export default function DashboardLayout({
     <div className="dashboard">
       <Sidebar />
       <main className="main">
-        <Header />
-        <DashboardProvider>{children}</DashboardProvider>
+        <DashboardProvider>
+          <Header view={null} />
+          {children}
+        </DashboardProvider>
       </main>
     </div>
   );

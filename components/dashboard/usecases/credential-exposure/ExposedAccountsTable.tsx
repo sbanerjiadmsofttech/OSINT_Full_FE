@@ -17,26 +17,50 @@ const ExposedAccountsTable = ({
 }) => {
   if (!data || data.length === 0) return null;
 
+  console.log(data, "data");
+
   const getFilteredData = () => {
     if (filter === "Total Exposures") {
       return data;
     } else if (filter === "Password Exposures") {
-      return data.filter((account: any) => account["Password"] !== null);
-    } else if (filter === "Breached Accounts") {
-      // Find accounts with unique Email and select the first match
       const seenEmails = new Set();
       return data.filter((account: any) => {
         const email = account["Email"];
-        if (
-          account["Breach Name"] !== null &&
-          email &&
-          !seenEmails.has(email)
-        ) {
+        const password = account["Password"];
+        if (email && password !== null && !seenEmails.has(email)) {
           seenEmails.add(email);
           return true;
         }
         return false;
       });
+    } else if (filter === "Breached Accounts") {
+      // Find accounts with unique Email and select the first match, and add a count for how many times the email appears
+      const emailCount: Record<string, number> = {};
+      data.forEach((account: any) => {
+        const email = account["Email"];
+        if (email) {
+          emailCount[email] = (emailCount[email] || 0) + 1;
+        }
+      });
+
+      const seenEmails = new Set();
+      return data
+        .filter((account: any) => {
+          const email = account["Email"];
+          if (
+            account["Breach Name"] !== null &&
+            email &&
+            !seenEmails.has(email)
+          ) {
+            seenEmails.add(email);
+            return true;
+          }
+          return false;
+        })
+        .map((account: any) => ({
+          ...account,
+          count: emailCount[account["Email"]] || 1,
+        }));
     } else if (filter === "Critical Risk") {
       const now = new Date();
       const oneYearAgo = new Date();
@@ -70,15 +94,24 @@ const ExposedAccountsTable = ({
         <TableRow>
           <TableHead className="w-[130px]">Email</TableHead>
           <TableHead className="w-[150px]">Password</TableHead>
-          <TableHead className="w-[150px] ">Date</TableHead>
+
+          {filter === "Breached Accounts" ? (
+            <TableHead className="w-[100px]">Count</TableHead>
+          ) : (
+            <TableHead className="w-[150px] ">Date</TableHead>
+          )}
         </TableRow>
       </TableHeader>
       <TableBody className="">
         {getFilteredData()?.map((account: any, index: number) => (
-          <TableRow>
+          <TableRow key={index}>
             <TableCell>{account["Email"] || "Unknown"}</TableCell>
             <TableCell>{account["Password"] || "Unknown"}</TableCell>
-            <TableCell>{account["Breachdate"] || "Unknown"}</TableCell>
+            {filter === "Breached Accounts" ? (
+              <TableCell>{account["count"] || "Unknown"}</TableCell>
+            ) : (
+              <TableCell>{account["Breachdate"] || "Unknown"}</TableCell>
+            )}
           </TableRow>
         ))}
       </TableBody>

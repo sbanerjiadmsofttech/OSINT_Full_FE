@@ -19,6 +19,8 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { TextShimmer } from "@/components/ui/text-shimmer";
 import Image from "next/image";
 import Link from "next/link";
+import { showToast } from "@/components/customComponents/toast";
+import { IoAlertCircleOutline } from "react-icons/io5";
 
 const icons = [
   "ai",
@@ -111,7 +113,13 @@ const ScanningPage = () => {
 
     if (scanProgress?.status === "COMPLETED") {
       navigateToDashboard();
-      return;
+    }
+    if (scanProgress?.status === "FAILED") {
+      router.replace("/search");
+      showToast("Scan failed", {
+        type: "error",
+        icon: <IoAlertCircleOutline className="text-2xl text-red-500" />,
+      });
     }
 
     if (
@@ -122,7 +130,9 @@ const ScanningPage = () => {
     }
 
     return () => {
-      if (intervalId) clearInterval(intervalId);
+      if (intervalId) {
+        clearInterval(intervalId);
+      }
     };
   }, [scanProgress?.status]);
   useEffect(() => {
@@ -140,9 +150,9 @@ const ScanningPage = () => {
             <Image
               src="/icon/logo-dark.svg"
               alt="logo"
-              width={100}
+              width={130}
               height={100}
-              className="w-[130px] ml-20"
+              className=" ml-20"
             />
           </Link>
           <div className="flex items-center gap-4 px-5">
@@ -179,8 +189,8 @@ const ScanningPage = () => {
                   Scanning in Progress...
                 </h1>
                 <p className="text-sm text-gray-300 my-2 mb-4">
-                  Please wait while we collect data. This may take a few
-                  minutes.
+                  Please wait while we collect data. this may take few minutes
+                  to hours.
                 </p>
               </>
             ) : (
@@ -199,26 +209,47 @@ const ScanningPage = () => {
                   {step.status === statusIndicators.COMPLETED ? (
                     <IoMdCheckmarkCircle className="check-icon" />
                   ) : (
-                    <div className="step-number">
-                      <span>{stepIndex + 1}</span>
+                    <div className="step-number flex items-center justify-center">
+                      <Image
+                        src={`/img/loading-1.gif`}
+                        alt={step.name}
+                        width={20}
+                        height={20}
+                      />
                     </div>
                   )}
                   {/* <span>{stepIndex + 1}</span> */}
                   <div className="step-content">
-                    <TextShimmer
-                      duration={1.2}
-                      className="[--base-color:theme(colors.gray.600)] [--base-gradient-color:theme(colors.white)] dark:[--base-color:theme(colors.white)] dark:[--base-gradient-color:theme(colors.white)]"
-                      textClassName="step-title"
-                    >
-                      {step?.name || ""}
-                    </TextShimmer>
-                    <TextShimmer
-                      duration={1.3}
-                      className="[--base-color:theme(colors.gray.600)] [--base-gradient-color:theme(colors.white)] dark:[--base-color:theme(colors.white)] dark:[--base-gradient-color:theme(colors.white)]"
-                      textClassName="step-description"
-                    >
-                      {step?.description || ""}
-                    </TextShimmer>
+                    {step.status === statusIndicators.COMPLETED ? (
+                      <>
+                        <h2 className="text-base font-semibold text-white">
+                          {step?.name || ""}
+                        </h2>
+                        <p className="text-sm text-gray-400 my-2 mb-4">
+                          {step?.description || ""}
+                        </p>
+                      </>
+                    ) : (
+                      <>
+                        <TextShimmer
+                          duration={1.2}
+                          className="[--base-color:theme(colors.gray.600)] [--base-gradient-color:theme(colors.white)] dark:[--base-color:theme(colors.white)] dark:[--base-gradient-color:theme(colors.white)]"
+                          textClassName="step-title"
+                        >
+                          {step?.name || ""}
+                        </TextShimmer>
+                        <TextShimmer
+                          duration={1.3}
+                          className="[--base-color:theme(colors.gray.600)] [--base-gradient-color:theme(colors.white)] dark:[--base-color:theme(colors.white)] dark:[--base-gradient-color:theme(colors.white)]"
+                          textClassName="step-description"
+                        >
+                          {(step.progress ? step.progress : 0) +
+                            "% Completed" +
+                            " | " +
+                            step?.description || ""}
+                        </TextShimmer>
+                      </>
+                    )}
                   </div>
                 </div>
               ))}

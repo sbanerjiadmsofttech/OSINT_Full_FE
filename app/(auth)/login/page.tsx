@@ -77,6 +77,7 @@ export default function SignIn() {
           const result = await signIn("credentials", {
             name: userData.name,
             isVerified: userData.isVerified,
+            userType: userData.userType,
             redirect: false,
           });
           console.log("result from next-auth", result);
@@ -133,6 +134,7 @@ export default function SignIn() {
             width={100}
             height={40}
             className="logo-k2k"
+            priority
           />
         </Link>
         <h1 className="heading">Login</h1>

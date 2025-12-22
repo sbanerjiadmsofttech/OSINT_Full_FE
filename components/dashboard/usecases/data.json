@@ -1,0 +1,1283 @@
+{
+  "sessionId": "4d679b4c346a4fcab4e88b3a8f2b266a",
+  "data": {
+    "identityOverview": [
+      {
+        "id": "57df6f22a6da980af979f116",
+        "first_name": "Jody",
+        "last_name": "Mariani",
+        "name": "Jody Mariani",
+        "linkedin_url": "http://www.linkedin.com/in/jody-mariani-trading777",
+        "title": null,
+        "email_status": null,
+        "photo_url": "https://static.licdn.com/aero-v1/sc/h/9c8pery4andzj6ohjkjp54ma2",
+        "twitter_url": null,
+        "github_url": null,
+        "facebook_url": null,
+        "extrapolated_email_confidence": null,
+        "headline": "Senior Fixed Income Trader at Russell Investments",
+        "email": "jody.mariani@sclowy.com",
+        "organization_id": null,
+        "employment_history": [
+          {
+            "_id": "692a47ccdafe130001ac391c",
+            "created_at": null,
+            "current": false,
+            "degree": null,
+            "description": null,
+            "emails": null,
+            "end_date": "2022-01-01",
+            "grade_level": null,
+            "kind": null,
+            "major": null,
+            "org_matched_by_name": null,
+            "organization_id": "59e5570ca6da9809cddc68b7",
+            "organization_name": "Russell Investments",
+            "raw_address": null,
+            "start_date": "2018-01-01",
+            "title": "Senior Fixed Income Trader",
+            "updated_at": null,
+            "id": "692a47ccdafe130001ac391c",
+            "key": "692a47ccdafe130001ac391c"
+          },
+          {
+            "_id": "692a47ccdafe130001ac391d",
+            "created_at": null,
+            "current": false,
+            "degree": null,
+            "description": null,
+            "emails": null,
+            "end_date": "2017-01-01",
+            "grade_level": null,
+            "kind": null,
+            "major": null,
+            "org_matched_by_name": null,
+            "organization_id": null,
+            "organization_name": "SC Lowy",
+            "raw_address": null,
+            "start_date": "2011-01-01",
+            "title": "Director",
+            "updated_at": null,
+            "id": "692a47ccdafe130001ac391d",
+            "key": "692a47ccdafe130001ac391d"
+          },
+          {
+            "_id": "692a47ccdafe130001ac391e",
+            "created_at": null,
+            "current": false,
+            "degree": null,
+            "description": null,
+            "emails": null,
+            "end_date": "2008-01-01",
+            "grade_level": null,
+            "kind": null,
+            "major": null,
+            "org_matched_by_name": null,
+            "organization_id": "628b5d3f49e39500f55c15ce",
+            "organization_name": "Bear Stearns Companies",
+            "raw_address": null,
+            "start_date": "2001-01-01",
+            "title": "Senior Managing Director",
+            "updated_at": null,
+            "id": "692a47ccdafe130001ac391e",
+            "key": "692a47ccdafe130001ac391e"
+          }
+        ],
+        "street_address": "",
+        "city": "Seattle",
+        "state": "Washington",
+        "country": "United States",
+        "postal_code": null,
+        "formatted_address": "Seattle, WA, USA",
+        "time_zone": "America/Los_Angeles",
+        "departments": [],
+        "subdepartments": [],
+        "seniority": null,
+        "functions": [],
+        "intent_strength": null,
+        "show_intent": false,
+        "email_domain_catchall": true,
+        "revealed_for_current_team": true,
+        "personal_emails": []
+      },
+      {
+        "id": "54a3ce807468692cf0f05714",
+        "first_name": "Dorothy",
+        "last_name": "Sze",
+        "name": "Dorothy Sze",
+        "linkedin_url": "http://www.linkedin.com/in/dorothy-sze-30b06323",
+        "title": "Personal Assistant",
+        "email_status": null,
+        "photo_url": "https://static.licdn.com/aero-v1/sc/h/9c8pery4andzj6ohjkjp54ma2",
+        "twitter_url": null,
+        "github_url": null,
+        "facebook_url": null,
+        "extrapolated_email_confidence": null,
+        "headline": "Personal Assistant at SC Lowy Financial Services",
+        "email": "dorothy.sze@sclowy.com",
+        "organization_id": "54a129aa69702d979c6ac901",
+        "employment_history": [
+          {
+            "_id": "68a6af1a7837c400010a889b",
+            "created_at": null,
+            "current": true,
+            "degree": null,
+            "description": null,
+            "emails": null,
+            "end_date": null,
+            "grade_level": null,
+            "kind": null,
+            "major": null,
+            "org_matched_by_name": null,
+            "organization_id": "54a129aa69702d979c6ac901",
+            "organization_name": "SC Lowy Financial Services",
+            "raw_address": null,
+            "start_date": null,
+            "title": "Personal Assistant",
+            "updated_at": null,
+            "id": "68a6af1a7837c400010a889b",
+            "key": "68a6af1a7837c400010a889b"
+          }
+        ],
+        "street_address": "",
+        "city": "Hong Kong",
+        "state": null,
+        "country": "Hong Kong",
+        "postal_code": null,
+        "formatted_address": "Hong Kong",
+        "time_zone": null,
+        "organization": {
+          "id": "54a129aa69702d979c6ac901",
+          "name": "SC LOWY",
+          "website_url": "http://www.sclowy.com",
+          "blog_url": null,
+          "angellist_url": null,
+          "linkedin_url": "http://www.linkedin.com/company/sclowy",
+          "twitter_url": "https://twitter.com/sclowynews",
+          "facebook_url": null,
+          "primary_phone": {
+            "number": "+852 3405 1300",
+            "source": "Owler",
+            "sanitized_number": "+85234051300"
+          },
+          "languages": ["English"],
+          "alexa_ranking": null,
+          "phone": "+852 3405 1300",
+          "linkedin_uid": "499187",
+          "founded_year": 2009,
+          "publicly_traded_symbol": null,
+          "publicly_traded_exchange": null,
+          "logo_url": "https://zenprospect-production.s3.amazonaws.com/uploads/pictures/692d63e7409aaf0001a91a0d/picture",
+          "crunchbase_url": null,
+          "primary_domain": "sclowy.com",
+          "sic_codes": ["6732"],
+          "naics_codes": ["5239"],
+          "sanitized_phone": "+85234051300",
+          "industry": "investment management",
+          "estimated_num_employees": 49,
+          "keywords": [
+            "asset management",
+            "private credit",
+            "distressed",
+            "high yield",
+            "special situations"
+          ],
+          "organization_revenue_printed": null,
+          "organization_revenue": 0,
+          "industries": ["investment management"],
+          "secondary_industries": [],
+          "snippets_loaded": true,
+          "industry_tag_id": "5567e0bc7369641d11550200",
+          "industry_tag_hash": {
+            "investment management": "5567e0bc7369641d11550200"
+          },
+          "retail_location_count": 0,
+          "raw_address": "17th Floor, 8 Queen’s Road Central, Hong Kong, Other, HK",
+          "street_address": "8 Queen's Rd",
+          "city": "Hong Kong",
+          "state": null,
+          "postal_code": null,
+          "country": "Hong Kong",
+          "organization_headcount_six_month_growth": null,
+          "organization_headcount_twelve_month_growth": null,
+          "organization_headcount_twenty_four_month_growth": null
+        },
+        "account_id": "677bc3aeafdb0601b1fb5990",
+        "account": {
+          "id": "677bc3aeafdb0601b1fb5990",
+          "name": "SC LOWY",
+          "website_url": "http://www.sclowy.com",
+          "blog_url": null,
+          "angellist_url": null,
+          "linkedin_url": "http://www.linkedin.com/company/sclowy",
+          "twitter_url": "https://twitter.com/sclowynews",
+          "facebook_url": null,
+          "primary_phone": {
+            "number": "+852 3405 1300",
+            "source": "Owler",
+            "sanitized_number": "+85234051300"
+          },
+          "languages": ["English"],
+          "alexa_ranking": null,
+          "phone": "+852 3405 1300",
+          "linkedin_uid": "499187",
+          "founded_year": 2009,
+          "publicly_traded_symbol": null,
+          "publicly_traded_exchange": null,
+          "logo_url": "https://zenprospect-production.s3.amazonaws.com/uploads/pictures/692d63e7409aaf0001a91a0d/picture",
+          "crunchbase_url": null,
+          "primary_domain": "sclowy.com",
+          "sic_codes": ["6732"],
+          "naics_codes": ["5239"],
+          "sanitized_phone": "+85234051300",
+          "raw_address": "17th floor, 8 queen’s road central, hong kong, other, hk",
+          "street_address": "8 Queen's Rd",
+          "city": "Hong Kong",
+          "state": null,
+          "country": "Hong Kong",
+          "postal_code": null,
+          "domain": "sclowy.com",
+          "team_id": "67630c78266c3f02cfaa965e",
+          "organization_id": "54a129aa69702d979c6ac901",
+          "account_stage_id": "67630c78266c3f02cfaa9669",
+          "source": "deployment",
+          "original_source": "deployment",
+          "creator_id": "67630c7c266c3f02cfaa9834",
+          "owner_id": "67630c7c266c3f02cfaa9834",
+          "created_at": "2025-01-06T11:51:10.996Z",
+          "phone_status": "no_status",
+          "hubspot_id": null,
+          "salesforce_id": null,
+          "crm_owner_id": null,
+          "parent_account_id": null,
+          "suggested_from_rule_engine_config_id": null,
+          "account_playbook_statuses": [],
+          "existence_level": "full",
+          "label_ids": [],
+          "typed_custom_fields": {},
+          "custom_field_errors": null,
+          "modality": "account",
+          "source_display_name": "Requested from Apollo",
+          "crm_record_url": null
+        },
+        "departments": [],
+        "subdepartments": [],
+        "seniority": "entry",
+        "functions": [],
+        "intent_strength": null,
+        "show_intent": false,
+        "email_domain_catchall": false,
+        "revealed_for_current_team": true,
+        "personal_emails": ["cmyds@hotmail.com"]
+      }
+    ],
+    "kpiCards": [
+      {
+        "title": "Breached Accounts",
+        "id": "breachedAccounts",
+        "value": 53,
+        "description": "Total breached accounts",
+        "tags": ["high"],
+        "sidepanel": {
+          "total": 53,
+          "list": [],
+          "riskText": {
+            "title": "Active Threat Window",
+            "description": "Recent exposures indicate ongoing targeting and require response",
+            "severity": "high"
+          },
+          "recommendations": {
+            "considerations": [
+              {
+                "title": "Incident response activation",
+                "description": "Activate incident response procedures for recent exposures",
+                "priority": "critical",
+                "implementationSteps": [
+                  "Activate exposure scope",
+                  "Contain potential damage",
+                  "Notify stakeholders"
+                ],
+                "successMetrics": [
+                  "Response time",
+                  "Containment effectiveness"
+                ],
+                "riskMitigation": ["Active exploitation", "Reputation damage"]
+              }
+            ],
+            "strategicInitiatives": [
+              {
+                "title": "Passwordless authentication",
+                "description": "Transition to passwordless authentication methods"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "title": "Total Exposures",
+        "id": "totalExposures",
+        "value": 224,
+        "description": "Total number of exposures found for the domain",
+        "tags": ["info"],
+        "sidepanel": {
+          "total": 224,
+          "list": [
+            {
+              "title": "With Passwords",
+              "value": 53
+            },
+            {
+              "title": "Email Only",
+              "value": 171
+            }
+          ],
+          "recommendations": {
+            "considerations": [
+              {
+                "title": "Password Policy Enforcement",
+                "description": "Implement a strong password policy that requires complex passwords and regular rotation.",
+                "priority": "critical",
+                "implementationSteps": [
+                  "Define password requirements",
+                  "Enforce password complexity",
+                  "Implement password rotation policy"
+                ],
+                "successMetrics": [
+                  "Number of accounts audited",
+                  "Time to complete audit"
+                ],
+                "riskMitigation": [
+                  "Continued unauthorized access",
+                  "Data exfiltration"
+                ]
+              },
+              {
+                "title": "Enable MFA on all exposed accounts",
+                "description": "Deploy multi-factor authentication to prevent unauthorized access",
+                "priority": "high"
+              }
+            ],
+            "strategicInitiatives": [
+              {
+                "title": "Implement zero trust architecture",
+                "description": "Deploy zero trust security model for credential protection"
+              },
+              {
+                "title": "Deploy passwordless authentication",
+                "description": "Transition to passwordless authentication methods"
+              },
+              {
+                "title": "Establish threat intelligence program",
+                "description": "Create ongoing threat intelligence and monitoring capabilities"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "title": "Critical Risk",
+        "id": "criticalRisk",
+        "value": 15,
+        "description": "Accounts with password exposures within the last year",
+        "tags": ["critical"],
+        "sidepanel": {
+          "total": 15,
+          "list": [],
+          "riskText": {
+            "title": "Risk",
+            "description": "These accounts require attention due to recent exposure with full credentials",
+            "severity": "critical"
+          },
+          "recommendations": {
+            "considerations": [
+              {
+                "title": "Emergency password rotation",
+                "description": "Rotate all critical risk passwords and enable MFA",
+                "priority": "critical",
+                "implementationSteps": [
+                  "Identify critical accounts",
+                  "Force logout",
+                  "Require MFA setup"
+                ],
+                "successMetrics": [
+                  "Critical accounts secured",
+                  "MFA adoption rate"
+                ],
+                "riskMitigation": [
+                  "Account compromise",
+                  "Administrative access loss"
+                ]
+              }
+            ],
+            "strategicInitiatives": [
+              {
+                "title": "Zero trust implementation",
+                "description": "Implement zero trust architecture for critical systems"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "title": "Password Exposures",
+        "id": "passwordExposures",
+        "value": 15,
+        "description": "28% of breached accounts with exposed passwords",
+        "tags": ["high"],
+        "sidepanel": {
+          "total": 15,
+          "list": [
+            {
+              "title": "Weak Passwords",
+              "value": 12,
+              "severity": "High Risk",
+              "status": "High Risk"
+            },
+            {
+              "title": "Medium Strength",
+              "value": 3,
+              "severity": "Medium Risk",
+              "status": "Medium Risk"
+            },
+            {
+              "title": "Strong Passwords",
+              "value": 0,
+              "severity": "Low Risk",
+              "status": "Low Risk"
+            }
+          ],
+          "riskText": {
+            "title": "",
+            "description": "",
+            "severity": ""
+          },
+          "recommendations": {
+            "considerations": [
+              {
+                "title": "Password policy enforcement",
+                "description": "Enforce strong password policies and complexity requirements",
+                "priority": "high",
+                "implementationSteps": [
+                  "Update password policies",
+                  "Scan for weak passwords",
+                  "Force compliance"
+                ],
+                "successMetrics": [
+                  "Policy compliance rate",
+                  "Weak password elimination"
+                ],
+                "riskMitigation": ["Brute force attacks", "Credential stuffing"]
+              }
+            ],
+            "strategicInitiatives": [
+              {
+                "title": "Passwordless authentication",
+                "description": "Transition to passwordless authentication methods"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "breachSourcesByCriticality": {
+      "description": "Sources sorted by recency and impact",
+      "data": [
+        {
+          "Breach Name": "SynthientCredentialStuffingThreatData",
+          "Count": 14,
+          "Recent": true
+        },
+        {
+          "Breach Name": "AlienStealerLogs",
+          "Count": 2,
+          "Recent": true
+        },
+        {
+          "Breach Name": "AllianzLife",
+          "Count": 1,
+          "Recent": true
+        },
+        {
+          "Breach Name": "Apollo",
+          "Count": 29,
+          "Recent": null
+        },
+        {
+          "Breach Name": "PDL",
+          "Count": 28,
+          "Recent": null
+        }
+      ]
+    },
+    "passwordStrengthAnalysis": {
+      "description": "Password security analysis",
+      "categories": [
+        {
+          "title": "Weak Passwords",
+          "value": 12,
+          "severity": "High Risk",
+          "status": "High Risk"
+        },
+        {
+          "title": "Medium Strength",
+          "value": 3,
+          "severity": "Medium Risk",
+          "status": "Medium Risk"
+        },
+        {
+          "title": "Strong Passwords",
+          "value": 0,
+          "severity": "Low Risk",
+          "status": "Low Risk"
+        }
+      ]
+    },
+    "criticalFindings": {
+      "attentionRequired": [
+        {
+          "title": "Critical Risk Exposures",
+          "description": "Email+password exposures within the last year",
+          "value": 15
+        },
+        {
+          "title": "Accounts with repeated breaches",
+          "description": "Accounts with repeated breaches",
+          "value": 53
+        },
+        {
+          "title": "Recent Exposures",
+          "description": "Exposures in the last 12 months",
+          "value": 17
+        },
+        {
+          "title": "Accounts with Exposed Passwords",
+          "description": "Total accounts with exposed passwords",
+          "value": 15
+        }
+      ],
+      "riskIndicators": [
+        {
+          "title": "Multiple Breach Sources",
+          "description": "Multiple breach sources targeting organization",
+          "value": null
+        },
+        {
+          "title": "Recent Breach Activity",
+          "description": "Recent breach activity indicates ongoing threats",
+          "value": null
+        },
+        {
+          "title": "Password Reuse",
+          "description": "Password reuse across multiple services",
+          "value": null
+        },
+        {
+          "title": "Geographic Spread",
+          "description": "Geographic spread indicates targeted campaigns",
+          "value": null
+        }
+      ]
+    },
+    "exposedAccounts": {
+      "description": "Exposed accounts",
+      "data": [
+        {
+          "Addeddate": "2025-11-06T04:58:49Z",
+          "Attribution": null,
+          "Breachdate": "2025-04-11",
+          "Dataclasses": "Email addresses, Passwords",
+          "Description": "During 2025, <a href=\"https://www.troyhunt.com/2-billion-email-addresses-were-exposed-and-we-indexed-them-all-in-have-i-been-pwned\" target=\"_blank\" rel=\"noopener\">the threat-intelligence firm Synthient aggregated 2 billion unique email addresses disclosed in credential-stuffing lists found across multiple malicious internet sources</a>. Comprised of email addresses and passwords from previous data breaches, these lists are used by attackers to compromise other, unrelated accounts of victims who have reused their passwords. The data also included 1.3 billion unique passwords, which are now searchable in Pwned Passwords. Working to turn breached data into awareness, Synthient partnered with HIBP to help victims of cybercrime understand their exposure.",
+          "Disclosureurl": null,
+          "Domain": null,
+          "Isfabricated": null,
+          "Ismalware": null,
+          "Isretired": null,
+          "Issensitive": null,
+          "Isspamlist": null,
+          "Isstealerlog": null,
+          "Issubscriptionfree": null,
+          "Isverified": true,
+          "Logopath": "https://logos.haveibeenpwned.com/List.png",
+          "Modifieddate": "2025-11-08T09:44:24Z",
+          "Name": "SynthientCredentialStuffingThreatData",
+          "Pwncount": 1957476021,
+          "Title": "Synthient Credential Stuffing Threat Data",
+          "Breach Date": "2025-04-11",
+          "Breach Name": "SynthientCredentialStuffingThreatData",
+          "Criticality": "critical",
+          "Details": {
+            "Name": "SynthientCredentialStuffingThreatData",
+            "Title": "Synthient Credential Stuffing Threat Data",
+            "Domain": "",
+            "BreachDate": "2025-04-11",
+            "AddedDate": "2025-11-06T04:58:49Z",
+            "ModifiedDate": "2025-11-08T09:44:24Z",
+            "PwnCount": 1957476021,
+            "Description": "During 2025, <a href=\"https://www.troyhunt.com/2-billion-email-addresses-were-exposed-and-we-indexed-them-all-in-have-i-been-pwned\" target=\"_blank\" rel=\"noopener\">the threat-intelligence firm Synthient aggregated 2 billion unique email addresses disclosed in credential-stuffing lists found across multiple malicious internet sources</a>. Comprised of email addresses and passwords from previous data breaches, these lists are used by attackers to compromise other, unrelated accounts of victims who have reused their passwords. The data also included 1.3 billion unique passwords, which are now searchable in Pwned Passwords. Working to turn breached data into awareness, Synthient partnered with HIBP to help victims of cybercrime understand their exposure.",
+            "LogoPath": "https://logos.haveibeenpwned.com/List.png",
+            "Attribution": null,
+            "DisclosureUrl": null,
+            "DataClasses": ["Email addresses", "Passwords"],
+            "IsVerified": true,
+            "IsFabricated": false,
+            "IsSensitive": false,
+            "IsRetired": false,
+            "IsSpamList": false,
+            "IsMalware": false,
+            "IsSubscriptionFree": false,
+            "IsStealerLog": false
+          },
+          "Email": "JAN.ZARZYCKI@SCLOWY.COM",
+          "Password": "Pa55word",
+          "Recent": true,
+          "Source": "Synthient",
+          "Source Category": "DATA_AGGREGATOR"
+        },
+        {
+          "Addeddate": "2025-11-06T04:58:49Z",
+          "Attribution": null,
+          "Breachdate": "2025-04-11",
+          "Dataclasses": "Email addresses, Passwords",
+          "Description": "During 2025, <a href=\"https://www.troyhunt.com/2-billion-email-addresses-were-exposed-and-we-indexed-them-all-in-have-i-been-pwned\" target=\"_blank\" rel=\"noopener\">the threat-intelligence firm Synthient aggregated 2 billion unique email addresses disclosed in credential-stuffing lists found across multiple malicious internet sources</a>. Comprised of email addresses and passwords from previous data breaches, these lists are used by attackers to compromise other, unrelated accounts of victims who have reused their passwords. The data also included 1.3 billion unique passwords, which are now searchable in Pwned Passwords. Working to turn breached data into awareness, Synthient partnered with HIBP to help victims of cybercrime understand their exposure.",
+          "Disclosureurl": null,
+          "Domain": null,
+          "Isfabricated": null,
+          "Ismalware": null,
+          "Isretired": null,
+          "Issensitive": null,
+          "Isspamlist": null,
+          "Isstealerlog": null,
+          "Issubscriptionfree": null,
+          "Isverified": true,
+          "Logopath": "https://logos.haveibeenpwned.com/List.png",
+          "Modifieddate": "2025-11-08T09:44:24Z",
+          "Name": "SynthientCredentialStuffingThreatData",
+          "Pwncount": 1957476021,
+          "Title": "Synthient Credential Stuffing Threat Data",
+          "Breach Date": "2025-04-11",
+          "Breach Name": "SynthientCredentialStuffingThreatData",
+          "Criticality": "critical",
+          "Details": {
+            "Name": "SynthientCredentialStuffingThreatData",
+            "Title": "Synthient Credential Stuffing Threat Data",
+            "Domain": "",
+            "BreachDate": "2025-04-11",
+            "AddedDate": "2025-11-06T04:58:49Z",
+            "ModifiedDate": "2025-11-08T09:44:24Z",
+            "PwnCount": 1957476021,
+            "Description": "During 2025, <a href=\"https://www.troyhunt.com/2-billion-email-addresses-were-exposed-and-we-indexed-them-all-in-have-i-been-pwned\" target=\"_blank\" rel=\"noopener\">the threat-intelligence firm Synthient aggregated 2 billion unique email addresses disclosed in credential-stuffing lists found across multiple malicious internet sources</a>. Comprised of email addresses and passwords from previous data breaches, these lists are used by attackers to compromise other, unrelated accounts of victims who have reused their passwords. The data also included 1.3 billion unique passwords, which are now searchable in Pwned Passwords. Working to turn breached data into awareness, Synthient partnered with HIBP to help victims of cybercrime understand their exposure.",
+            "LogoPath": "https://logos.haveibeenpwned.com/List.png",
+            "Attribution": null,
+            "DisclosureUrl": null,
+            "DataClasses": ["Email addresses", "Passwords"],
+            "IsVerified": true,
+            "IsFabricated": false,
+            "IsSensitive": false,
+            "IsRetired": false,
+            "IsSpamList": false,
+            "IsMalware": false,
+            "IsSubscriptionFree": false,
+            "IsStealerLog": false
+          },
+          "Email": "jan.zarzycki@sclowy.com",
+          "Password": "Pa55word",
+          "Recent": true,
+          "Source": "Synthient",
+          "Source Category": "DATA_AGGREGATOR"
+        }
+      ]
+    },
+    "breachSourcesAnalysis": {
+      "description": "Click on a source to view detailed account information",
+      "data": [
+        {
+          "source": "Unknown",
+          "accountCount": 18,
+          "accounts": [
+            {
+              "email": "sclowy.com@lookiero.com",
+              "password": "",
+              "breachDate": null
+            },
+            {
+              "email": "sclowy.com@lookiero.com",
+              "password": "",
+              "breachDate": null
+            },
+            {
+              "email": "sclowy.com@lookiero.com",
+              "password": "",
+              "breachDate": null
+            },
+            {
+              "email": "erkay.oncel@sclowy.com",
+              "password": "",
+              "breachDate": null
+            },
+            {
+              "email": "erkay.oncel@sclowy.com",
+              "password": "",
+              "breachDate": null
+            }
+          ],
+          "year": "0000",
+          "dataTypes": "",
+          "riskLevel": "critical",
+          "domain": null,
+          "breachDate": null,
+          "addedDate": null,
+          "modifiedDate": null,
+          "pwnCount": null,
+          "description": null,
+          "logoPath": null,
+          "attribution": null,
+          "disclosureUrl": null,
+          "isVerified": null,
+          "isFabricated": null,
+          "isSensitive": null,
+          "isRetired": null,
+          "isSpamList": null,
+          "isMalware": null,
+          "isSubscriptionFree": null,
+          "isStealerLog": null
+        },
+        {
+          "source": "Adobe",
+          "accountCount": 5,
+          "accounts": [
+            {
+              "email": "JAN.ZARZYCKI@SCLOWY.COM",
+              "password": "Pa55word",
+              "breachDate": "2013-10-04"
+            },
+            {
+              "email": "jan.zarzycki@sclowy.com",
+              "password": "Pa55word",
+              "breachDate": "2013-10-04"
+            },
+            {
+              "email": "peter.tolhurst@sclowy.com",
+              "password": "Charlotte1",
+              "breachDate": "2013-10-04"
+            },
+            {
+              "email": "steve.lyons@sclowy.com",
+              "password": null,
+              "breachDate": "2013-10-04"
+            },
+            {
+              "email": "mark.spehn@sclowy.com",
+              "password": null,
+              "breachDate": "2013-10-04"
+            }
+          ],
+          "year": "2013",
+          "dataTypes": "",
+          "riskLevel": "critical",
+          "domain": null,
+          "breachDate": null,
+          "addedDate": null,
+          "modifiedDate": null,
+          "pwnCount": null,
+          "description": null,
+          "logoPath": null,
+          "attribution": null,
+          "disclosureUrl": null,
+          "isVerified": null,
+          "isFabricated": null,
+          "isSensitive": null,
+          "isRetired": null,
+          "isSpamList": null,
+          "isMalware": null,
+          "isSubscriptionFree": null,
+          "isStealerLog": null
+        },
+        {
+          "source": "LinkedIn",
+          "accountCount": 10,
+          "accounts": [
+            {
+              "email": "JAN.ZARZYCKI@SCLOWY.COM",
+              "password": "Pa55word",
+              "breachDate": "2012-05-05"
+            },
+            {
+              "email": "jan.zarzycki@sclowy.com",
+              "password": "Pa55word",
+              "breachDate": "2012-05-05"
+            },
+            {
+              "email": "Dorothy.sze@sclowy.com",
+              "password": "2BZsVaaB",
+              "breachDate": "2012-05-05"
+            },
+            {
+              "email": "dorothy.sze@sclowy.com",
+              "password": "2BZsVaaB",
+              "breachDate": "2012-05-05"
+            },
+            {
+              "email": "jamie.tadelis@sclowy.com",
+              "password": "jamiehal",
+              "breachDate": "2012-05-05"
+            }
+          ],
+          "year": "2012",
+          "dataTypes": "",
+          "riskLevel": "critical",
+          "domain": null,
+          "breachDate": null,
+          "addedDate": null,
+          "modifiedDate": null,
+          "pwnCount": null,
+          "description": null,
+          "logoPath": null,
+          "attribution": null,
+          "disclosureUrl": null,
+          "isVerified": null,
+          "isFabricated": null,
+          "isSensitive": null,
+          "isRetired": null,
+          "isSpamList": null,
+          "isMalware": null,
+          "isSubscriptionFree": null,
+          "isStealerLog": null
+        },
+        {
+          "source": "AntiPublic",
+          "accountCount": 3,
+          "accounts": [
+            {
+              "email": "JAN.ZARZYCKI@SCLOWY.COM",
+              "password": "Pa55word",
+              "breachDate": "2016-12-16"
+            },
+            {
+              "email": "jan.zarzycki@sclowy.com",
+              "password": "Pa55word",
+              "breachDate": "2016-12-16"
+            },
+            {
+              "email": "jamie.tadelis@sclowy.com",
+              "password": "jamiehal",
+              "breachDate": "2016-12-16"
+            }
+          ],
+          "year": "2016",
+          "dataTypes": "",
+          "riskLevel": "critical",
+          "domain": null,
+          "breachDate": null,
+          "addedDate": null,
+          "modifiedDate": null,
+          "pwnCount": null,
+          "description": null,
+          "logoPath": null,
+          "attribution": null,
+          "disclosureUrl": null,
+          "isVerified": null,
+          "isFabricated": null,
+          "isSensitive": null,
+          "isRetired": null,
+          "isSpamList": null,
+          "isMalware": null,
+          "isSubscriptionFree": null,
+          "isStealerLog": null
+        },
+        {
+          "source": "ExploitIn",
+          "accountCount": 3,
+          "accounts": [
+            {
+              "email": "JAN.ZARZYCKI@SCLOWY.COM",
+              "password": "Pa55word",
+              "breachDate": "2016-10-13"
+            },
+            {
+              "email": "jan.zarzycki@sclowy.com",
+              "password": "Pa55word",
+              "breachDate": "2016-10-13"
+            },
+            {
+              "email": "peter.tolhurst@sclowy.com",
+              "password": "Charlotte1",
+              "breachDate": "2016-10-13"
+            }
+          ],
+          "year": "2016",
+          "dataTypes": "",
+          "riskLevel": "critical",
+          "domain": null,
+          "breachDate": null,
+          "addedDate": null,
+          "modifiedDate": null,
+          "pwnCount": null,
+          "description": null,
+          "logoPath": null,
+          "attribution": null,
+          "disclosureUrl": null,
+          "isVerified": null,
+          "isFabricated": null,
+          "isSensitive": null,
+          "isRetired": null,
+          "isSpamList": null,
+          "isMalware": null,
+          "isSubscriptionFree": null,
+          "isStealerLog": null
+        }
+      ]
+    },
+    "breachExposureTimeline": {
+      "description": "Breach timeline",
+      "data": [
+        {
+          "year": "2011",
+          "count": 2,
+          "accounts": [
+            {
+              "email": "michel.lowy@sclowy.com",
+              "breachName": "Stratfor",
+              "breachDate": "2011-12-24",
+              "password": "843941"
+            },
+            {
+              "email": "jp.kobarg@sclowy.com",
+              "breachName": "Stratfor",
+              "breachDate": "2011-12-24",
+              "password": "910215"
+            }
+          ]
+        },
+        {
+          "year": "2012",
+          "count": 10,
+          "accounts": [
+            {
+              "email": "JAN.ZARZYCKI@SCLOWY.COM",
+              "breachName": "LinkedIn",
+              "breachDate": "2012-05-05",
+              "password": "Pa55word"
+            },
+            {
+              "email": "jan.zarzycki@sclowy.com",
+              "breachName": "LinkedIn",
+              "breachDate": "2012-05-05",
+              "password": "Pa55word"
+            },
+            {
+              "email": "Dorothy.sze@sclowy.com",
+              "breachName": "LinkedIn",
+              "breachDate": "2012-05-05",
+              "password": "2BZsVaaB"
+            },
+            {
+              "email": "dorothy.sze@sclowy.com",
+              "breachName": "LinkedIn",
+              "breachDate": "2012-05-05",
+              "password": "2BZsVaaB"
+            },
+            {
+              "email": "jamie.tadelis@sclowy.com",
+              "breachName": "LinkedIn",
+              "breachDate": "2012-05-05",
+              "password": "jamiehal"
+            }
+          ]
+        },
+        {
+          "year": "2013",
+          "count": 8,
+          "accounts": [
+            {
+              "email": "JAN.ZARZYCKI@SCLOWY.COM",
+              "breachName": "Adobe",
+              "breachDate": "2013-10-04",
+              "password": "Pa55word"
+            },
+            {
+              "email": "jan.zarzycki@sclowy.com",
+              "breachName": "Adobe",
+              "breachDate": "2013-10-04",
+              "password": "Pa55word"
+            },
+            {
+              "email": "jamie.tadelis@sclowy.com",
+              "breachName": "Evite",
+              "breachDate": "2013-08-11",
+              "password": "jamiehal"
+            },
+            {
+              "email": "peter.tolhurst@sclowy.com",
+              "breachName": "Adobe",
+              "breachDate": "2013-10-04",
+              "password": "Charlotte1"
+            },
+            {
+              "email": "tami.ooka@sclowy.com",
+              "breachName": "Evite",
+              "breachDate": "2013-08-11",
+              "password": "spencer"
+            }
+          ]
+        }
+      ]
+    },
+    "geographicDistribution": {
+      "data": [
+        {
+          "country": "United Kingdom",
+          "accounts": [
+            {
+              "Email": "jerrard.zive@sclowy.com",
+              "Password": "",
+              "Criticality": "low"
+            },
+            {
+              "Email": "jan.zarzycki@sclowy.com",
+              "Password": "Pa55word",
+              "Criticality": "medium"
+            },
+            {
+              "Email": "fabrice.quinet@sclowy.com",
+              "Password": "",
+              "Criticality": "low"
+            },
+            {
+              "Email": "ramona.racz@sclowy.com",
+              "Password": "",
+              "Criticality": "low"
+            },
+            {
+              "Email": "peter.tolhurst@sclowy.com",
+              "Password": "Charlotte1",
+              "Criticality": "medium"
+            }
+          ],
+          "lat": 54,
+          "lng": -2,
+          "riskLevel": "medium"
+        },
+        {
+          "country": "Hong Kong",
+          "accounts": [
+            {
+              "Email": "lin.zhou@sclowy.com",
+              "Password": "",
+              "Criticality": "low"
+            },
+            {
+              "Email": "theron.alldis@sclowy.com",
+              "Password": "",
+              "Criticality": "low"
+            },
+            {
+              "Email": "dorothy.sze@sclowy.com",
+              "Password": "2BZsVaaB",
+              "Criticality": "medium"
+            },
+            {
+              "Email": "patricia.beveridge@sclowy.com",
+              "Password": "",
+              "Criticality": "low"
+            },
+            {
+              "Email": "soocheon.lee@sclowy.com",
+              "Password": "",
+              "Criticality": "low"
+            }
+          ],
+          "lat": 22.267,
+          "lng": 114.188,
+          "riskLevel": "medium"
+        }
+      ]
+    },
+    "mitreAttackMapping": {
+      "initialAccess": [
+        {
+          "techniqueId": "T1078",
+          "techniqueName": "Valid Accounts",
+          "evidence": "53 exposed passwords",
+          "relatedSources": [],
+          "severity": "critical"
+        },
+        {
+          "techniqueId": "T1566",
+          "techniqueName": "Phishing",
+          "evidence": "37 breach sources indicate probability of phishing operations",
+          "relatedSources": [],
+          "severity": "medium"
+        }
+      ],
+      "credentialAccess": [
+        {
+          "techniqueId": "T1555",
+          "techniqueName": "Credentials from Password Stores",
+          "evidence": "Evidence from Antioch, SQLiteBase, and other breach sources - 37 breach sources identified",
+          "relatedSources": [],
+          "severity": "critical"
+        },
+        {
+          "techniqueId": "T1110",
+          "techniqueName": "Brute Force",
+          "evidence": "53 evidence of cracking using password collections",
+          "relatedSources": [],
+          "severity": "high"
+        }
+      ],
+      "collection": [
+        {
+          "techniqueId": "T1005",
+          "techniqueName": "Data from Local System",
+          "evidence": "70 accounts with personal information",
+          "relatedSources": [],
+          "severity": "medium"
+        }
+      ]
+    },
+    "securityRecommendations": {
+      "description": "Based on credential exposure analysis, consider implementing these security measures.",
+      "considerations": [
+        {
+          "title": "Password Policy Enforcement",
+          "description": "Implement a strong password policy that requires complex passwords and regular rotation.",
+          "priority": "critical"
+        },
+        {
+          "title": "Enable MFA on all exposed accounts",
+          "description": "Deploy multi-factor authentication to prevent unauthorized access",
+          "priority": "high"
+        },
+        {
+          "title": "Audit account access logs",
+          "description": "Review recent login activities for signs of unauthorized access",
+          "priority": "high"
+        }
+      ],
+      "strategicInitiatives": [
+        {
+          "title": "Implement zero trust architecture",
+          "description": "Deploy zero trust security model for credential protection",
+          "priority": "high"
+        },
+        {
+          "title": "Deploy passwordless authentication",
+          "description": "Transition to passwordless authentication methods",
+          "priority": "high"
+        },
+        {
+          "title": "Establish threat intelligence program",
+          "description": "Create ongoing threat intelligence and monitoring capabilities",
+          "priority": "high"
+        }
+      ],
+      "shortTermInitiatives": [
+        {
+          "title": "Implement credential monitoring system",
+          "description": "Deploy continuous monitoring for credential exposures",
+          "priority": "Medium"
+        },
+        {
+          "title": "Deploy password policy enforcement",
+          "description": "Implement and enforce strong password complexity requirements",
+          "priority": "Medium"
+        },
+        {
+          "title": "Conduct security awareness training",
+          "description": "Train users on password security and breach prevention",
+          "priority": "Medium"
+        }
+      ],
+      "monitoringMetrics": [
+        "Track credential exposure reduction rate",
+        "Monitor password policy compliance",
+        "Measure MFA adoption rates",
+        "Assess incident response effectiveness",
+        "Review security awareness training impact"
+      ]
+    },
+    "riskScore": {
+      "overallScore": 76.38,
+      "severity": "low",
+      "breakdown": {
+        "criticalRisk": {
+          "score": 28.3,
+          "weight": 0.3,
+          "contribution": 8.49
+        },
+        "passwordExposureRate": {
+          "score": 28.3,
+          "weight": 0.25,
+          "contribution": 7.08
+        },
+        "recentBreachActivity": {
+          "score": 7.59,
+          "weight": 0.2,
+          "contribution": 1.52
+        },
+        "passwordSecurityQuality": {
+          "score": 22.64,
+          "weight": 0.15,
+          "contribution": 3.4
+        },
+        "breachSourceDiversity": {
+          "score": 31.36,
+          "weight": 0.1,
+          "contribution": 3.14
+        }
+      },
+      "interpretation": "Low risk level. Minimal credential exposure detected. Continue monitoring and maintain security best practices."
+    },
+    "breachesByEmail": {
+      "description": "Breaches by email",
+      "data": [
+        {
+          "email": "sclowy.com@lookiero.com",
+          "breach_name": "",
+          "breach_date": null,
+          "password": "",
+          "description": "",
+          "source": null,
+          "source_category": null
+        },
+        {
+          "email": "sclowy.com@lookiero.com",
+          "breach_name": "",
+          "breach_date": null,
+          "password": "",
+          "description": "",
+          "source": null,
+          "source_category": null
+        },
+        {
+          "email": "sclowy.com@lookiero.com",
+          "breach_name": "",
+          "breach_date": null,
+          "password": "",
+          "description": "",
+          "source": null,
+          "source_category": null
+        },
+        {
+          "email": "JAN.ZARZYCKI@SCLOWY.COM",
+          "breach_name": "Adobe",
+          "breach_date": "2013-10-04",
+          "password": "Pa55word",
+          "description": "In October 2013, 153 million Adobe accounts were breached with each containing an internal ID, username, email, <em>encrypted</em> password and a password hint in plain text. The password cryptography was poorly done and many were quickly resolved back to plain text. The unencrypted hints also <a href=\"http://www.troyhunt.com/2013/11/adobe-credentials-and-serious.html\" target=\"_blank\" rel=\"noopener\">disclosed much about the passwords</a> adding further to the risk that hundreds of millions of Adobe customers already faced.",
+          "source": "Adobe",
+          "source_category": "ACCOUNT_LOGIN_SITE"
+        },
+        {
+          "email": "JAN.ZARZYCKI@SCLOWY.COM",
+          "breach_name": "LinkedIn",
+          "breach_date": "2012-05-05",
+          "password": "Pa55word",
+          "description": "In May 2016, <a href=\"https://www.troyhunt.com/observations-and-thoughts-on-the-linkedin-data-breach\" target=\"_blank\" rel=\"noopener\">LinkedIn had 164 million email addresses and passwords exposed</a>. Originally hacked in 2012, the data remained out of sight until being offered for sale on a dark market site 4 years later. The passwords in the breach were stored as SHA1 hashes without salt, the vast majority of which were quickly cracked in the days following the release of the data.",
+          "source": "LinkedIn",
+          "source_category": "ACCOUNT_LOGIN_SITE"
+        }
+      ]
+    }
+  },
+  "userType": 0
+}

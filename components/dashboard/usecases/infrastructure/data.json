@@ -1,0 +1,3039 @@
+{
+  "sessionId": "f4151f34434f486fb0c37139f260155b",
+  "data": {
+    "total_ips": 7,
+    "kpiCards": [
+      {
+        "title": "Total Subdomains",
+        "id": "totalSubdomains",
+        "value": 18,
+        "description": "Size of the domain's subdomain space",
+        "sidepanel": {
+          "total": 18,
+          "list": [
+            {
+              "domain": "www.sclowy.com",
+              "ip": "159.65.201.6",
+              "risk_score": 8,
+              "risk_level": "Low",
+              "screenshot": "",
+              "status": "200 (OK)",
+              "registrar": "GoDaddy.com, LLC",
+              "risk_factors": ["Has A record (active host)", "HTTP reachable"],
+              "dns_a": ["159.65.201.6"],
+              "dns_mx": [],
+              "named_servers": [
+                "ns55.domaincontrol.com",
+                "ns56.domaincontrol.com"
+              ],
+              "created_at": "2009-07-17T01:43:11",
+              "expires_at": "2026-07-17T01:43:11"
+            },
+            {
+              "domain": "mlo.sclowy.com",
+              "ip": "217.111.152.34",
+              "risk_score": 8,
+              "risk_level": "Low",
+              "screenshot": "",
+              "status": "500 (Unreachable)",
+              "registrar": "GoDaddy.com, LLC",
+              "risk_factors": ["Has A record (active host)", "HTTP reachable"],
+              "dns_a": ["217.111.152.34"],
+              "dns_mx": [],
+              "named_servers": [
+                "ns55.domaincontrol.com",
+                "ns56.domaincontrol.com"
+              ],
+              "created_at": "2009-07-17T01:43:11",
+              "expires_at": "2026-07-17T01:43:11"
+            },
+            {
+              "domain": "scl-mivb-01.sclowy.com",
+              "ip": "85.236.133.218",
+              "risk_score": 8,
+              "risk_level": "Low",
+              "screenshot": "",
+              "status": "500 (Unreachable)",
+              "registrar": "GoDaddy.com, LLC",
+              "risk_factors": ["Has A record (active host)", "HTTP reachable"],
+              "dns_a": ["85.236.133.218"],
+              "dns_mx": [],
+              "named_servers": [
+                "ns55.domaincontrol.com",
+                "ns56.domaincontrol.com"
+              ],
+              "created_at": "2009-07-17T01:43:11",
+              "expires_at": "2026-07-17T01:43:11"
+            },
+            {
+              "domain": "mb.vpn.sclowy.com",
+              "ip": "202.149.205.234",
+              "risk_score": 12,
+              "risk_level": "Low",
+              "screenshot": "",
+              "status": "500 (Unreachable)",
+              "registrar": "GoDaddy.com, LLC",
+              "risk_factors": [
+                "Deeply nested subdomain",
+                "Has A record (active host)",
+                "HTTP reachable"
+              ],
+              "dns_a": ["202.149.205.234"],
+              "dns_mx": [],
+              "named_servers": [
+                "ns55.domaincontrol.com",
+                "ns56.domaincontrol.com"
+              ],
+              "created_at": "2009-07-17T01:43:11",
+              "expires_at": "2026-07-17T01:43:11"
+            },
+            {
+              "domain": "owa.hkg.sclowy.com",
+              "ip": "175.45.3.131",
+              "risk_score": 12,
+              "risk_level": "Low",
+              "screenshot": "",
+              "status": "500 (Unreachable)",
+              "registrar": "GoDaddy.com, LLC",
+              "risk_factors": [
+                "Deeply nested subdomain",
+                "Has A record (active host)",
+                "HTTP reachable"
+              ],
+              "dns_a": ["175.45.3.131"],
+              "dns_mx": [],
+              "named_servers": [
+                "ns55.domaincontrol.com",
+                "ns56.domaincontrol.com"
+              ],
+              "created_at": "2009-07-17T01:43:11",
+              "expires_at": "2026-07-17T01:43:11"
+            },
+            {
+              "domain": "ldo.sclowy.com",
+              "ip": "185.38.112.80",
+              "risk_score": 8,
+              "risk_level": "Low",
+              "screenshot": "",
+              "status": "500 (Unreachable)",
+              "registrar": "GoDaddy.com, LLC",
+              "risk_factors": ["Has A record (active host)", "HTTP reachable"],
+              "dns_a": ["185.38.112.80"],
+              "dns_mx": [],
+              "named_servers": [
+                "ns55.domaincontrol.com",
+                "ns56.domaincontrol.com"
+              ],
+              "created_at": "2009-07-17T01:43:11",
+              "expires_at": "2026-07-17T01:43:11"
+            },
+            {
+              "domain": "mbo.sclowy.com",
+              "ip": "202.149.205.234",
+              "risk_score": 8,
+              "risk_level": "Low",
+              "screenshot": "",
+              "status": "500 (Unreachable)",
+              "registrar": "GoDaddy.com, LLC",
+              "risk_factors": ["Has A record (active host)", "HTTP reachable"],
+              "dns_a": ["202.149.205.234"],
+              "dns_mx": [],
+              "named_servers": [
+                "ns55.domaincontrol.com",
+                "ns56.domaincontrol.com"
+              ],
+              "created_at": "2009-07-17T01:43:11",
+              "expires_at": "2026-07-17T01:43:11"
+            },
+            {
+              "domain": "hk-mbg-01.sclowy.com",
+              "ip": "175.45.3.134",
+              "risk_score": 8,
+              "risk_level": "Low",
+              "screenshot": "",
+              "status": "500 (Unreachable)",
+              "registrar": "GoDaddy.com, LLC",
+              "risk_factors": ["Has A record (active host)", "HTTP reachable"],
+              "dns_a": ["175.45.3.134"],
+              "dns_mx": [],
+              "named_servers": [
+                "ns55.domaincontrol.com",
+                "ns56.domaincontrol.com"
+              ],
+              "created_at": "2009-07-17T01:43:11",
+              "expires_at": "2026-07-17T01:43:11"
+            },
+            {
+              "domain": "www.owa.hkg.sclowy.com",
+              "ip": "",
+              "risk_score": 6,
+              "risk_level": "Low",
+              "screenshot": "",
+              "status": "500 (Unreachable)",
+              "registrar": "GoDaddy.com, LLC",
+              "risk_factors": ["Deeply nested subdomain", "HTTP reachable"],
+              "dns_a": [],
+              "dns_mx": [],
+              "named_servers": [
+                "ns55.domaincontrol.com",
+                "ns56.domaincontrol.com"
+              ],
+              "created_at": "2009-07-17T01:43:11",
+              "expires_at": "2026-07-17T01:43:11"
+            },
+            {
+              "domain": "hko.sclowy.com",
+              "ip": "118.140.88.115",
+              "risk_score": 8,
+              "risk_level": "Low",
+              "screenshot": "",
+              "status": "500 (Unreachable)",
+              "registrar": "GoDaddy.com, LLC",
+              "risk_factors": ["Has A record (active host)", "HTTP reachable"],
+              "dns_a": ["118.140.88.115"],
+              "dns_mx": [],
+              "named_servers": [
+                "ns55.domaincontrol.com",
+                "ns56.domaincontrol.com"
+              ],
+              "created_at": "2009-07-17T01:43:11",
+              "expires_at": "2026-07-17T01:43:11"
+            },
+            {
+              "domain": "mail.sclowy.com",
+              "ip": "175.45.3.134",
+              "risk_score": 20,
+              "risk_level": "Low",
+              "screenshot": "",
+              "status": "500 (Unreachable)",
+              "registrar": "GoDaddy.com, LLC",
+              "risk_factors": [
+                "Suspicious keyword in subdomain: mail",
+                "Has A record (active host)",
+                "HTTP reachable"
+              ],
+              "dns_a": ["175.45.3.134"],
+              "dns_mx": [],
+              "named_servers": [
+                "ns55.domaincontrol.com",
+                "ns56.domaincontrol.com"
+              ],
+              "created_at": "2009-07-17T01:43:11",
+              "expires_at": "2026-07-17T01:43:11"
+            },
+            {
+              "domain": "qlik.sclowy.com",
+              "ip": "104.208.67.236",
+              "risk_score": 8,
+              "risk_level": "Low",
+              "screenshot": "",
+              "status": "500 (Unreachable)",
+              "registrar": "GoDaddy.com, LLC",
+              "risk_factors": ["Has A record (active host)", "HTTP reachable"],
+              "dns_a": ["104.208.67.236"],
+              "dns_mx": [],
+              "named_servers": [
+                "ns55.domaincontrol.com",
+                "ns56.domaincontrol.com"
+              ],
+              "created_at": "2009-07-17T01:43:11",
+              "expires_at": "2026-07-17T01:43:11"
+            },
+            {
+              "domain": "scl-micollab-01.sclowy.com",
+              "ip": "85.236.133.218",
+              "risk_score": 8,
+              "risk_level": "Low",
+              "screenshot": "",
+              "status": "500 (Unreachable)",
+              "registrar": "GoDaddy.com, LLC",
+              "risk_factors": ["Has A record (active host)", "HTTP reachable"],
+              "dns_a": ["85.236.133.218"],
+              "dns_mx": [],
+              "named_servers": [
+                "ns55.domaincontrol.com",
+                "ns56.domaincontrol.com"
+              ],
+              "created_at": "2009-07-17T01:43:11",
+              "expires_at": "2026-07-17T01:43:11"
+            },
+            {
+              "domain": "autodiscover.sclowy.com",
+              "ip": "52.98.34.200",
+              "risk_score": 8,
+              "risk_level": "Low",
+              "screenshot": "",
+              "status": "200 (OK)",
+              "registrar": "GoDaddy.com, LLC",
+              "risk_factors": ["Has A record (active host)", "HTTP reachable"],
+              "dns_a": [
+                "52.98.34.200",
+                "52.98.88.248",
+                "40.100.141.168",
+                "52.98.88.72"
+              ],
+              "dns_mx": [],
+              "named_servers": [
+                "ns55.domaincontrol.com",
+                "ns56.domaincontrol.com"
+              ],
+              "created_at": "2009-07-17T01:43:11",
+              "expires_at": "2026-07-17T01:43:11"
+            },
+            {
+              "domain": "smtp.hkg.sclowy.com",
+              "ip": "175.45.3.131",
+              "risk_score": 12,
+              "risk_level": "Low",
+              "screenshot": "",
+              "status": "500 (Unreachable)",
+              "registrar": "GoDaddy.com, LLC",
+              "risk_factors": [
+                "Deeply nested subdomain",
+                "Has A record (active host)",
+                "HTTP reachable"
+              ],
+              "dns_a": ["175.45.3.131"],
+              "dns_mx": [],
+              "named_servers": [
+                "ns55.domaincontrol.com",
+                "ns56.domaincontrol.com"
+              ],
+              "created_at": "2009-07-17T01:43:11",
+              "expires_at": "2026-07-17T01:43:11"
+            },
+            {
+              "domain": "scl-mbg-01.sclowy.com",
+              "ip": "85.236.133.218",
+              "risk_score": 8,
+              "risk_level": "Low",
+              "screenshot": "",
+              "status": "500 (Unreachable)",
+              "registrar": "GoDaddy.com, LLC",
+              "risk_factors": ["Has A record (active host)", "HTTP reachable"],
+              "dns_a": ["85.236.133.218"],
+              "dns_mx": [],
+              "named_servers": [
+                "ns55.domaincontrol.com",
+                "ns56.domaincontrol.com"
+              ],
+              "created_at": "2009-07-17T01:43:11",
+              "expires_at": "2026-07-17T01:43:11"
+            },
+            {
+              "domain": "hk.vpn.sclowy.com",
+              "ip": "168.63.219.152",
+              "risk_score": 12,
+              "risk_level": "Low",
+              "screenshot": "",
+              "status": "500 (Unreachable)",
+              "registrar": "GoDaddy.com, LLC",
+              "risk_factors": [
+                "Deeply nested subdomain",
+                "Has A record (active host)",
+                "HTTP reachable"
+              ],
+              "dns_a": ["168.63.219.152"],
+              "dns_mx": [],
+              "named_servers": [
+                "ns55.domaincontrol.com",
+                "ns56.domaincontrol.com"
+              ],
+              "created_at": "2009-07-17T01:43:11",
+              "expires_at": "2026-07-17T01:43:11"
+            },
+            {
+              "domain": "uk.vpn.sclowy.com",
+              "ip": "20.50.98.71",
+              "risk_score": 12,
+              "risk_level": "Low",
+              "screenshot": "",
+              "status": "500 (Unreachable)",
+              "registrar": "GoDaddy.com, LLC",
+              "risk_factors": [
+                "Deeply nested subdomain",
+                "Has A record (active host)",
+                "HTTP reachable"
+              ],
+              "dns_a": ["20.50.98.71"],
+              "dns_mx": [],
+              "named_servers": [
+                "ns55.domaincontrol.com",
+                "ns56.domaincontrol.com"
+              ],
+              "created_at": "2009-07-17T01:43:11",
+              "expires_at": "2026-07-17T01:43:11"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Total Hosts Detected",
+        "id": "totalHostsDetected",
+        "value": 11,
+        "description": "Actual reachable infrastructure",
+        "sidepanel": {
+          "total": 11,
+          "list": [
+            {
+              "ip_str": "202.149.205.234",
+              "ip": 3398815210,
+              "ports": "4433,7547",
+              "country_code": "IN",
+              "country_name": "India",
+              "city": "Mumbai",
+              "latitude": 19.07283,
+              "longitude": 72.88261,
+              "org": "Tata Teleservices Maharashtra Ltd",
+              "isp": "Tata Teleservices Maharashtra Ltd",
+              "asn": "AS17762",
+              "tags": "",
+              "last_update": "2025-11-27T01:28:59.447709"
+            },
+            {
+              "ip_str": null,
+              "ip": "175.45.3.134",
+              "ports": "",
+              "country_code": null,
+              "country_name": null,
+              "city": null,
+              "latitude": null,
+              "longitude": null,
+              "org": null,
+              "isp": null,
+              "asn": null,
+              "tags": "",
+              "last_update": null
+            },
+            {
+              "ip_str": null,
+              "ip": "217.111.152.34",
+              "ports": "",
+              "country_code": null,
+              "country_name": null,
+              "city": null,
+              "latitude": null,
+              "longitude": null,
+              "org": null,
+              "isp": null,
+              "asn": null,
+              "tags": "",
+              "last_update": null
+            },
+            {
+              "ip_str": null,
+              "ip": "175.45.3.131",
+              "ports": "",
+              "country_code": null,
+              "country_name": null,
+              "city": null,
+              "latitude": null,
+              "longitude": null,
+              "org": null,
+              "isp": null,
+              "asn": null,
+              "tags": "",
+              "last_update": null
+            },
+            {
+              "ip_str": null,
+              "ip": "85.236.133.218",
+              "ports": "",
+              "country_code": null,
+              "country_name": null,
+              "city": null,
+              "latitude": null,
+              "longitude": null,
+              "org": null,
+              "isp": null,
+              "asn": null,
+              "tags": "",
+              "last_update": null
+            },
+            {
+              "ip_str": "168.63.219.152",
+              "ip": 2822757272,
+              "ports": "4433",
+              "country_code": "HK",
+              "country_name": "Hong Kong",
+              "city": "Hong Kong",
+              "latitude": 22.27832,
+              "longitude": 114.17469,
+              "org": "Microsoft Corp",
+              "isp": "Microsoft Corporation",
+              "asn": "AS8075",
+              "tags": "cloud",
+              "last_update": "2025-11-23T03:41:45.852780"
+            },
+            {
+              "ip_str": "20.50.98.71",
+              "ip": 338846279,
+              "ports": "4433,443",
+              "country_code": "GB",
+              "country_name": "United Kingdom",
+              "city": "London",
+              "latitude": 51.50853,
+              "longitude": -0.12574,
+              "org": "Microsoft Corporation",
+              "isp": "Microsoft Corporation",
+              "asn": "AS8075",
+              "tags": "cloud",
+              "last_update": "2025-11-27T16:29:54.649941"
+            },
+            {
+              "ip_str": "185.38.112.80",
+              "ip": 3106304080,
+              "ports": "80,4433,179,22,8443",
+              "country_code": "GB",
+              "country_name": "United Kingdom",
+              "city": "London",
+              "latitude": 51.50853,
+              "longitude": -0.12574,
+              "org": "WEBCORE CLOUD",
+              "isp": "Backbone Connect Limited",
+              "asn": "AS41107",
+              "tags": "",
+              "last_update": "2025-11-25T15:33:10.163002"
+            },
+            {
+              "ip_str": "118.140.88.115",
+              "ip": 1988909171,
+              "ports": "4433",
+              "country_code": "HK",
+              "country_name": "Hong Kong",
+              "city": "Hong Kong",
+              "latitude": 22.27832,
+              "longitude": 114.17469,
+              "org": "HGC Global Communications Limited",
+              "isp": "HGC Global Communications Limited",
+              "asn": "AS9304",
+              "tags": "",
+              "last_update": "2025-11-26T02:34:49.043296"
+            },
+            {
+              "ip_str": "104.208.67.236",
+              "ip": 1758479340,
+              "ports": "443",
+              "country_code": "HK",
+              "country_name": "Hong Kong",
+              "city": "Hong Kong",
+              "latitude": 22.27832,
+              "longitude": 114.17469,
+              "org": "Microsoft Corporation",
+              "isp": "Microsoft Corporation",
+              "asn": "AS8075",
+              "tags": "cloud",
+              "last_update": "2025-11-23T10:58:50.828355"
+            },
+            {
+              "ip_str": "159.65.201.6",
+              "ip": 2671888646,
+              "ports": "80,443,22",
+              "country_code": "NL",
+              "country_name": "Netherlands",
+              "city": "Amsterdam",
+              "latitude": 52.37403,
+              "longitude": 4.88969,
+              "org": "DigitalOcean, LLC",
+              "isp": "DigitalOcean, LLC",
+              "asn": "AS14061",
+              "tags": "cloud",
+              "last_update": "2025-11-23T14:54:43.358768"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Total Services Discovered",
+        "id": "totalServicesDiscovered",
+        "value": 15,
+        "description": "Potential attack paths identified",
+        "sidepanel": {
+          "total": 15,
+          "list": [
+            {
+              "host_ip_str": "202.149.205.234",
+              "svc_port": 4433,
+              "svc_transport": "tcp",
+              "svc_timestamp": "2025-11-27T01:28:59.447709",
+              "host_asn": "AS17762",
+              "svc_hash": 1973172759,
+              "svc_isp": "Tata Teleservices Maharashtra Ltd",
+              "svc_tags": "",
+              "svc_http_status": 200,
+              "svc_http_title": null,
+              "svc_http_location": "/"
+            },
+            {
+              "host_ip_str": "202.149.205.234",
+              "svc_port": 7547,
+              "svc_transport": "tcp",
+              "svc_timestamp": "2025-11-24T04:46:36.494797",
+              "host_asn": "AS17762",
+              "svc_hash": -679880629,
+              "svc_isp": "Tata Teleservices Maharashtra Ltd",
+              "svc_tags": "",
+              "svc_http_status": 404,
+              "svc_http_title": null,
+              "svc_http_location": "/"
+            },
+            {
+              "host_ip_str": "168.63.219.152",
+              "svc_port": 4433,
+              "svc_transport": "tcp",
+              "svc_timestamp": "2025-11-23T03:41:45.852780",
+              "host_asn": "AS8075",
+              "svc_hash": 1867895839,
+              "svc_isp": "Microsoft Corporation",
+              "svc_tags": "cloud",
+              "svc_http_status": 200,
+              "svc_http_title": null,
+              "svc_http_location": "/"
+            },
+            {
+              "host_ip_str": "20.50.98.71",
+              "svc_port": 443,
+              "svc_transport": "tcp",
+              "svc_timestamp": "2025-11-27T16:29:54.649941",
+              "host_asn": "AS8075",
+              "svc_hash": -2101040173,
+              "svc_isp": "Microsoft Corporation",
+              "svc_tags": "cloud",
+              "svc_http_status": 200,
+              "svc_http_title": "FortiGate",
+              "svc_http_location": "/"
+            },
+            {
+              "host_ip_str": "20.50.98.71",
+              "svc_port": 4433,
+              "svc_transport": "tcp",
+              "svc_timestamp": "2025-11-27T02:16:53.138279",
+              "host_asn": "AS8075",
+              "svc_hash": 265567819,
+              "svc_isp": "Microsoft Corporation",
+              "svc_tags": "cloud",
+              "svc_http_status": 200,
+              "svc_http_title": null,
+              "svc_http_location": "/"
+            },
+            {
+              "host_ip_str": "185.38.112.80",
+              "svc_port": 22,
+              "svc_transport": "tcp",
+              "svc_timestamp": "2025-11-20T18:17:55.608546",
+              "host_asn": "AS41107",
+              "svc_hash": -1058493471,
+              "svc_isp": "Backbone Connect Limited",
+              "svc_tags": "",
+              "svc_http_status": null,
+              "svc_http_title": null,
+              "svc_http_location": null
+            },
+            {
+              "host_ip_str": "185.38.112.80",
+              "svc_port": 80,
+              "svc_transport": "tcp",
+              "svc_timestamp": "2025-11-23T22:27:49.044065",
+              "host_asn": "AS41107",
+              "svc_hash": 1133839505,
+              "svc_isp": "Backbone Connect Limited",
+              "svc_tags": "",
+              "svc_http_status": 301,
+              "svc_http_title": null,
+              "svc_http_location": "/"
+            },
+            {
+              "host_ip_str": "185.38.112.80",
+              "svc_port": 179,
+              "svc_transport": "tcp",
+              "svc_timestamp": "2025-11-11T23:28:33.687517",
+              "host_asn": "AS41107",
+              "svc_hash": 0,
+              "svc_isp": "Backbone Connect Limited",
+              "svc_tags": "",
+              "svc_http_status": null,
+              "svc_http_title": null,
+              "svc_http_location": null
+            },
+            {
+              "host_ip_str": "185.38.112.80",
+              "svc_port": 4433,
+              "svc_transport": "tcp",
+              "svc_timestamp": "2025-11-25T13:15:07.488271",
+              "host_asn": "AS41107",
+              "svc_hash": -289056975,
+              "svc_isp": "Backbone Connect Limited",
+              "svc_tags": "",
+              "svc_http_status": 200,
+              "svc_http_title": null,
+              "svc_http_location": "/"
+            },
+            {
+              "host_ip_str": "185.38.112.80",
+              "svc_port": 8443,
+              "svc_transport": "tcp",
+              "svc_timestamp": "2025-11-25T15:33:10.163002",
+              "host_asn": "AS41107",
+              "svc_hash": -1360741742,
+              "svc_isp": "Backbone Connect Limited",
+              "svc_tags": "",
+              "svc_http_status": 200,
+              "svc_http_title": "FortiGate",
+              "svc_http_location": "/"
+            },
+            {
+              "host_ip_str": "118.140.88.115",
+              "svc_port": 4433,
+              "svc_transport": "tcp",
+              "svc_timestamp": "2025-11-26T02:34:49.043296",
+              "host_asn": "AS9304",
+              "svc_hash": -1733393843,
+              "svc_isp": "HGC Global Communications Limited",
+              "svc_tags": "",
+              "svc_http_status": 200,
+              "svc_http_title": null,
+              "svc_http_location": "/"
+            },
+            {
+              "host_ip_str": "104.208.67.236",
+              "svc_port": 443,
+              "svc_transport": "tcp",
+              "svc_timestamp": "2025-11-23T10:58:50.828355",
+              "host_asn": "AS8075",
+              "svc_hash": -976976792,
+              "svc_isp": "Microsoft Corporation",
+              "svc_tags": "cloud",
+              "svc_http_status": 400,
+              "svc_http_title": "400 - Bad Request - Qlik Sense",
+              "svc_http_location": "/"
+            },
+            {
+              "host_ip_str": "159.65.201.6",
+              "svc_port": 22,
+              "svc_transport": "tcp",
+              "svc_timestamp": "2025-11-23T14:54:43.358768",
+              "host_asn": "AS14061",
+              "svc_hash": -548062777,
+              "svc_isp": "DigitalOcean, LLC",
+              "svc_tags": "cloud",
+              "svc_http_status": null,
+              "svc_http_title": null,
+              "svc_http_location": null
+            },
+            {
+              "host_ip_str": "159.65.201.6",
+              "svc_port": 80,
+              "svc_transport": "tcp",
+              "svc_timestamp": "2025-11-16T16:53:18.212219",
+              "host_asn": "AS14061",
+              "svc_hash": 1409617417,
+              "svc_isp": "DigitalOcean, LLC",
+              "svc_tags": "cloud",
+              "svc_http_status": 200,
+              "svc_http_title": "Artboard",
+              "svc_http_location": "/"
+            },
+            {
+              "host_ip_str": "159.65.201.6",
+              "svc_port": 443,
+              "svc_transport": "tcp",
+              "svc_timestamp": "2025-11-12T11:05:32.799686",
+              "host_asn": "AS14061",
+              "svc_hash": 1326801314,
+              "svc_isp": "DigitalOcean, LLC",
+              "svc_tags": "cloud",
+              "svc_http_status": null,
+              "svc_http_title": null,
+              "svc_http_location": null
+            }
+          ]
+        }
+      },
+      {
+        "title": "SSL Certificates Found",
+        "id": "sslCertificatesFound",
+        "value": 8,
+        "description": "Trust boundary indicators",
+        "sidepanel": {
+          "total": 8,
+          "list": [
+            {
+              "host_ip_str": "202.149.205.234",
+              "svc_port": 4433,
+              "ssl_sha256": "6c244e06b6abe37f38ec7654ae1eb78fbf8c922f1cad78c487b45ea984b2a82a",
+              "ssl_issuer": "R13",
+              "ssl_subject": "mbo.sclowy.com",
+              "ssl_expired": false
+            },
+            {
+              "host_ip_str": "168.63.219.152",
+              "svc_port": 4433,
+              "ssl_sha256": "db1c7beecc9a64d7e97c796f080e4f215ac72c49d6b6b746b6e8957738a5b77f",
+              "ssl_issuer": "R10",
+              "ssl_subject": "hk.vpn.sclowy.com",
+              "ssl_expired": true
+            },
+            {
+              "host_ip_str": "20.50.98.71",
+              "svc_port": 443,
+              "ssl_sha256": "f6531fd0b9e5ae7f79905f620dd4f0b58bde17474a54c74d483f7c636b5323b9",
+              "ssl_issuer": "R10",
+              "ssl_subject": "uk.vpn.sclowy.com",
+              "ssl_expired": true
+            },
+            {
+              "host_ip_str": "20.50.98.71",
+              "svc_port": 4433,
+              "ssl_sha256": "f6531fd0b9e5ae7f79905f620dd4f0b58bde17474a54c74d483f7c636b5323b9",
+              "ssl_issuer": "R10",
+              "ssl_subject": "uk.vpn.sclowy.com",
+              "ssl_expired": true
+            },
+            {
+              "host_ip_str": "185.38.112.80",
+              "svc_port": 4433,
+              "ssl_sha256": "e2fc4bba6bd0511c222b30f7b1bb7842bc072684d0de651bf8445cfd03f5be2f",
+              "ssl_issuer": "R10",
+              "ssl_subject": "ldo.sclowy.com",
+              "ssl_expired": true
+            },
+            {
+              "host_ip_str": "185.38.112.80",
+              "svc_port": 8443,
+              "ssl_sha256": "e2fc4bba6bd0511c222b30f7b1bb7842bc072684d0de651bf8445cfd03f5be2f",
+              "ssl_issuer": "R10",
+              "ssl_subject": "ldo.sclowy.com",
+              "ssl_expired": true
+            },
+            {
+              "host_ip_str": "118.140.88.115",
+              "svc_port": 4433,
+              "ssl_sha256": "48394b52a3b409f9dfdcd3af9ed1b47e0e5eb335894e05670b831e720d590f9a",
+              "ssl_issuer": "R11",
+              "ssl_subject": "hko.sclowy.com",
+              "ssl_expired": true
+            },
+            {
+              "host_ip_str": "104.208.67.236",
+              "svc_port": 443,
+              "ssl_sha256": "61d15bc401053c091699c76efc6a11633cadbce23981d820e964ff3d5274fa8c",
+              "ssl_issuer": "SCL-SFTP-QLIK.sclowy.local-CA",
+              "ssl_subject": "SCL-SFTP-QLIK.sclowy.local",
+              "ssl_expired": false
+            }
+          ]
+        }
+      }
+    ],
+    "hostingAndCloudProviderDistribution": {
+      "data": [
+        {
+          "provider": "Azure",
+          "count": 3,
+          "percentage": 75
+        },
+        {
+          "provider": "DigitalOcean",
+          "count": 1,
+          "percentage": 25
+        }
+      ]
+    },
+    "subdomainCategories": {
+      "data": [
+        {
+          "category": "Other",
+          "count": 13
+        },
+        {
+          "category": "VPN / Remote Access",
+          "count": 3
+        },
+        {
+          "category": "Email Services",
+          "count": 2
+        }
+      ]
+    },
+    "domainRanking": {
+      "data": [
+        {
+          "rankProvider": "Statvoo",
+          "rank": 268797
+        },
+        {
+          "rankProvider": "Alexa",
+          "rank": 268797
+        },
+        {
+          "rankProvider": "Cloudflare Radar",
+          "rank": 1000000
+        }
+      ]
+    },
+    "geographicalDistribution": {
+      "data": [
+        {
+          "ip_str": "202.149.205.234",
+          "ip": 3398815210,
+          "ports": "4433,7547",
+          "country_code": "IN",
+          "country_name": "India",
+          "city": "Mumbai",
+          "latitude": 19.07283,
+          "longitude": 72.88261,
+          "org": "Tata Teleservices Maharashtra Ltd",
+          "isp": "Tata Teleservices Maharashtra Ltd",
+          "asn": "AS17762",
+          "tags": "",
+          "last_update": "2025-11-27T01:28:59.447709"
+        },
+        {
+          "ip_str": null,
+          "ip": "175.45.3.134",
+          "ports": "",
+          "country_code": null,
+          "country_name": null,
+          "city": null,
+          "latitude": null,
+          "longitude": null,
+          "org": null,
+          "isp": null,
+          "asn": null,
+          "tags": "",
+          "last_update": null
+        },
+        {
+          "ip_str": null,
+          "ip": "217.111.152.34",
+          "ports": "",
+          "country_code": null,
+          "country_name": null,
+          "city": null,
+          "latitude": null,
+          "longitude": null,
+          "org": null,
+          "isp": null,
+          "asn": null,
+          "tags": "",
+          "last_update": null
+        },
+        {
+          "ip_str": null,
+          "ip": "175.45.3.131",
+          "ports": "",
+          "country_code": null,
+          "country_name": null,
+          "city": null,
+          "latitude": null,
+          "longitude": null,
+          "org": null,
+          "isp": null,
+          "asn": null,
+          "tags": "",
+          "last_update": null
+        },
+        {
+          "ip_str": null,
+          "ip": "85.236.133.218",
+          "ports": "",
+          "country_code": null,
+          "country_name": null,
+          "city": null,
+          "latitude": null,
+          "longitude": null,
+          "org": null,
+          "isp": null,
+          "asn": null,
+          "tags": "",
+          "last_update": null
+        },
+        {
+          "ip_str": "168.63.219.152",
+          "ip": 2822757272,
+          "ports": "4433",
+          "country_code": "HK",
+          "country_name": "Hong Kong",
+          "city": "Hong Kong",
+          "latitude": 22.27832,
+          "longitude": 114.17469,
+          "org": "Microsoft Corp",
+          "isp": "Microsoft Corporation",
+          "asn": "AS8075",
+          "tags": "cloud",
+          "last_update": "2025-11-23T03:41:45.852780"
+        },
+        {
+          "ip_str": "20.50.98.71",
+          "ip": 338846279,
+          "ports": "4433,443",
+          "country_code": "GB",
+          "country_name": "United Kingdom",
+          "city": "London",
+          "latitude": 51.50853,
+          "longitude": -0.12574,
+          "org": "Microsoft Corporation",
+          "isp": "Microsoft Corporation",
+          "asn": "AS8075",
+          "tags": "cloud",
+          "last_update": "2025-11-27T16:29:54.649941"
+        },
+        {
+          "ip_str": "185.38.112.80",
+          "ip": 3106304080,
+          "ports": "80,4433,179,22,8443",
+          "country_code": "GB",
+          "country_name": "United Kingdom",
+          "city": "London",
+          "latitude": 51.50853,
+          "longitude": -0.12574,
+          "org": "WEBCORE CLOUD",
+          "isp": "Backbone Connect Limited",
+          "asn": "AS41107",
+          "tags": "",
+          "last_update": "2025-11-25T15:33:10.163002"
+        },
+        {
+          "ip_str": "118.140.88.115",
+          "ip": 1988909171,
+          "ports": "4433",
+          "country_code": "HK",
+          "country_name": "Hong Kong",
+          "city": "Hong Kong",
+          "latitude": 22.27832,
+          "longitude": 114.17469,
+          "org": "HGC Global Communications Limited",
+          "isp": "HGC Global Communications Limited",
+          "asn": "AS9304",
+          "tags": "",
+          "last_update": "2025-11-26T02:34:49.043296"
+        },
+        {
+          "ip_str": "104.208.67.236",
+          "ip": 1758479340,
+          "ports": "443",
+          "country_code": "HK",
+          "country_name": "Hong Kong",
+          "city": "Hong Kong",
+          "latitude": 22.27832,
+          "longitude": 114.17469,
+          "org": "Microsoft Corporation",
+          "isp": "Microsoft Corporation",
+          "asn": "AS8075",
+          "tags": "cloud",
+          "last_update": "2025-11-23T10:58:50.828355"
+        },
+        {
+          "ip_str": "159.65.201.6",
+          "ip": 2671888646,
+          "ports": "80,443,22",
+          "country_code": "NL",
+          "country_name": "Netherlands",
+          "city": "Amsterdam",
+          "latitude": 52.37403,
+          "longitude": 4.88969,
+          "org": "DigitalOcean, LLC",
+          "isp": "DigitalOcean, LLC",
+          "asn": "AS14061",
+          "tags": "cloud",
+          "last_update": "2025-11-23T14:54:43.358768"
+        }
+      ]
+    },
+    "websiteSecurity": {
+      "virus_total_data": {
+        "data": {
+          "id": "sclowy.com",
+          "type": "domain",
+          "links": {
+            "self": "https://www.virustotal.com/api/v3/domains/sclowy.com"
+          },
+          "attributes": {
+            "popularity_ranks": {
+              "Statvoo": {
+                "timestamp": 1667667487,
+                "rank": 268797
+              },
+              "Alexa": {
+                "timestamp": 1667667485,
+                "rank": 268797
+              },
+              "Cloudflare Radar": {
+                "rank": 1000000,
+                "timestamp": 1761489499
+              }
+            },
+            "last_analysis_stats": {
+              "malicious": 0,
+              "suspicious": 0,
+              "undetected": 33,
+              "harmless": 62,
+              "timeout": 0
+            },
+            "total_votes": {
+              "harmless": 0,
+              "malicious": 0
+            },
+            "whois": "Creation Date: 2009-07-17T01:43:11Z\nDNSSEC: unsigned\nDomain Name: SCLOWY.COM\nDomain Status: clientDeleteProhibited https://icann.org/epp#clientDeleteProhibited\nDomain Status: clientRenewProhibited https://icann.org/epp#clientRenewProhibited\nDomain Status: clientTransferProhibited https://icann.org/epp#clientTransferProhibited\nDomain Status: clientUpdateProhibited https://icann.org/epp#clientUpdateProhibited\nName Server: NS55.DOMAINCONTROL.COM\nName Server: NS56.DOMAINCONTROL.COM\nRegistrar Abuse Contact Email: abuse@godaddy.com\nRegistrar Abuse Contact Phone: 480-624-2505\nRegistrar IANA ID: 146\nRegistrar URL: http://www.godaddy.com\nRegistrar WHOIS Server: whois.godaddy.com\nRegistrar: GoDaddy.com, LLC\nRegistry Domain ID: 1562634848_DOMAIN_COM-VRSN\nRegistry Expiry Date: 2026-07-17T01:43:11Z\nUpdated Date: 2023-06-23T07:09:23Z",
+            "last_modification_date": 1762442117,
+            "tags": [],
+            "whois_date": 1760022728,
+            "expiration_date": 1784252591,
+            "reputation": 0,
+            "categories": {},
+            "last_dns_records": [
+              {
+                "type": "SOA",
+                "ttl": 600,
+                "value": "ns55.domaincontrol.com",
+                "rname": "dns.jomax.net",
+                "serial": 2025040203,
+                "refresh": 28800,
+                "retry": 7200,
+                "expire": 604800,
+                "minimum": 600
+              },
+              {
+                "type": "TXT",
+                "ttl": 3600,
+                "value": "v=spf1 include:spf.protection.outlook.com -all"
+              },
+              {
+                "type": "NS",
+                "ttl": 3600,
+                "value": "ns56.domaincontrol.com"
+              },
+              {
+                "type": "MX",
+                "ttl": 3600,
+                "priority": 0,
+                "value": "sclowy-com.mail.protection.outlook.com"
+              },
+              {
+                "type": "A",
+                "ttl": 3600,
+                "value": "159.65.201.6"
+              },
+              {
+                "type": "NS",
+                "ttl": 3600,
+                "value": "ns55.domaincontrol.com"
+              },
+              {
+                "type": "TXT",
+                "ttl": 3600,
+                "value": "brevo-code:4687919215120305181465aefa79ad79"
+              }
+            ],
+            "last_https_certificate": {
+              "cert_signature": {
+                "signature_algorithm": "1.2.840.10045.4.3.3",
+                "signature": "306502303b674d3c011af8407eb9e1b37fa73fc9f8a1f151d09dcdd0312f920e0a0b9227925c3758112e20c817809c57aaafc95d023100df4f508ec74160936c15c13c849ba0d4ddbf18a171a687c8b50ed0d1fe083b6859cedefbd96bb900842fae4f2367e02a"
+              },
+              "extensions": {
+                "key_usage": ["digitalSignature"],
+                "extended_key_usage": ["serverAuth", "clientAuth"],
+                "CA": false,
+                "subject_key_identifier": "6acd2a591259d25e1c4ad5b2dbabfec060bfb5bb",
+                "authority_key_identifier": {
+                  "keyid": "ae489edc871d44a06fdaa2e560740478c29c0080"
+                },
+                "ca_information_access": {
+                  "CA Issuers": "http://e7.i.lencr.org/"
+                },
+                "subject_alternative_name": ["sclowy.com", "www.sclowy.com"],
+                "certificate_policies": ["2.23.140.1.2.1"],
+                "crl_distribution_points": ["http://e7.c.lencr.org/11.crl"],
+                "1.3.6.1.4.1.11129.2.4.2": "0481f200f0007600ccfb0f6a85710965fe959b53cee9b27c22e9855c0d978db6"
+              },
+              "validity": {
+                "not_after": "2025-12-15 12:14:51",
+                "not_before": "2025-09-16 12:14:52"
+              },
+              "size": 946,
+              "version": "V3",
+              "public_key": {
+                "algorithm": "EC",
+                "ec": {
+                  "oid": "secp384r1",
+                  "pub": "3076301006072a8648ce3d020106052b810400220362000425e1351fe3d62ae73e7cd4c164a75a28f1eb3a8d08df72ee1492bc8eeacd81d8f539031159c6973d48ebb600228c3e78f52c3669e8e82bb8aa3211e5ff68afffb7d0c201c9d541f9e59b88f14e8122bd2403b9685f40f5599c2186d8f93eaab2"
+                }
+              },
+              "thumbprint_sha256": "23fbacb39400f24f0d9579a9bab26a68898774fa975ce06f55037fb9e7d25a66",
+              "thumbprint": "cabdca7ebf28249f9e4a847df0b91c88363b4818",
+              "serial_number": "61dcfbb7f7e02fa701bb19e22345cd29c8a",
+              "issuer": {
+                "C": "US",
+                "O": "Let's Encrypt",
+                "CN": "E7"
+              },
+              "subject": {
+                "CN": "sclowy.com"
+              }
+            },
+            "tld": "com",
+            "jarm": "27d40d40d00040d00042d43d000000e1ea2a807a629b496b664cf07ad7c08d",
+            "rdap": {
+              "handle": "1562634848_DOMAIN_COM-VRSN",
+              "ldh_name": "SCLOWY.COM",
+              "events": [
+                {
+                  "event_action": "registration",
+                  "event_date": "2009-07-17T01:43:11Z",
+                  "event_actor": "",
+                  "links": []
+                },
+                {
+                  "event_action": "expiration",
+                  "event_date": "2026-07-17T01:43:11Z",
+                  "event_actor": "",
+                  "links": []
+                },
+                {
+                  "event_action": "last changed",
+                  "event_date": "2023-06-23T07:09:23Z",
+                  "event_actor": "",
+                  "links": []
+                },
+                {
+                  "event_action": "last update of RDAP database",
+                  "event_date": "2025-10-09T15:11:58Z",
+                  "event_actor": "",
+                  "links": []
+                }
+              ],
+              "links": [
+                {
+                  "href": "https://rdap.verisign.com/com/v1/domain/SCLOWY.COM",
+                  "rel": "self",
+                  "type": "application/rdap+json",
+                  "value": "https://rdap.verisign.com/com/v1/domain/SCLOWY.COM",
+                  "title": "",
+                  "media": "",
+                  "href_lang": []
+                },
+                {
+                  "href": "https://rdap.godaddy.com/v1/domain/SCLOWY.COM",
+                  "rel": "related",
+                  "type": "application/rdap+json",
+                  "value": "https://rdap.godaddy.com/v1/domain/SCLOWY.COM",
+                  "title": "",
+                  "media": "",
+                  "href_lang": []
+                }
+              ],
+              "notices": [
+                {
+                  "title": "Terms of Service",
+                  "description": ["Service subject to Terms of Use."],
+                  "links": [
+                    {
+                      "href": "https://www.verisign.com/domain-names/registration-data-access-protocol/terms-service/index.xhtml",
+                      "rel": "terms-of-service",
+                      "type": "text/html",
+                      "value": "https://rdap.verisign.com/com/v1/domain/sclowy.com",
+                      "title": "",
+                      "media": "",
+                      "href_lang": []
+                    }
+                  ],
+                  "type": ""
+                },
+                {
+                  "title": "Status Codes",
+                  "description": [
+                    "For more information on domain status codes, please visit https://icann.org/epp"
+                  ],
+                  "links": [
+                    {
+                      "href": "https://icann.org/epp",
+                      "type": "text/html",
+                      "rel": "",
+                      "title": "",
+                      "value": "",
+                      "media": "",
+                      "href_lang": []
+                    }
+                  ],
+                  "type": ""
+                },
+                {
+                  "title": "RDDS Inaccuracy Complaint Form",
+                  "description": [
+                    "URL of the ICANN RDDS Inaccuracy Complaint Form: https://icann.org/wicf"
+                  ],
+                  "links": [
+                    {
+                      "href": "https://icann.org/wicf",
+                      "rel": "help",
+                      "type": "text/html",
+                      "value": "https://rdap.verisign.com/com/v1/domain/sclowy.com",
+                      "title": "",
+                      "media": "",
+                      "href_lang": []
+                    }
+                  ],
+                  "type": ""
+                }
+              ],
+              "nameservers": [
+                {
+                  "ldh_name": "NS55.DOMAINCONTROL.COM",
+                  "object_class_name": "nameserver",
+                  "handle": "",
+                  "unicode_name": "",
+                  "events": [],
+                  "links": [],
+                  "notices": [],
+                  "status": [],
+                  "lang": "",
+                  "port43": "",
+                  "entities": [],
+                  "remarks": []
+                },
+                {
+                  "ldh_name": "NS56.DOMAINCONTROL.COM",
+                  "object_class_name": "nameserver",
+                  "handle": "",
+                  "unicode_name": "",
+                  "events": [],
+                  "links": [],
+                  "notices": [],
+                  "status": [],
+                  "lang": "",
+                  "port43": "",
+                  "entities": [],
+                  "remarks": []
+                }
+              ],
+              "rdap_conformance": [
+                "rdap_level_0",
+                "icann_rdap_technical_implementation_guide_1",
+                "icann_rdap_response_profile_1"
+              ],
+              "entities": [
+                {
+                  "object_class_name": "entity",
+                  "handle": "146",
+                  "vcard_array": [
+                    {
+                      "name": "version",
+                      "type": "text",
+                      "values": ["4.0"],
+                      "parameters": {}
+                    },
+                    {
+                      "name": "fn",
+                      "type": "text",
+                      "values": ["GoDaddy.com, LLC"],
+                      "parameters": {}
+                    }
+                  ],
+                  "roles": ["registrar"],
+                  "public_ids": [
+                    {
+                      "type": "IANA Registrar ID",
+                      "identifier": "146"
+                    }
+                  ],
+                  "entities": [
+                    {
+                      "object_class_name": "entity",
+                      "vcard_array": [
+                        {
+                          "name": "version",
+                          "type": "text",
+                          "values": ["4.0"],
+                          "parameters": {}
+                        },
+                        {
+                          "name": "fn",
+                          "type": "text",
+                          "values": [""],
+                          "parameters": {}
+                        },
+                        {
+                          "name": "tel",
+                          "parameters": {
+                            "type": ["voice"]
+                          },
+                          "type": "uri",
+                          "values": ["tel:480-624-2505"]
+                        },
+                        {
+                          "name": "email",
+                          "type": "text",
+                          "values": ["abuse@godaddy.com"],
+                          "parameters": {}
+                        }
+                      ],
+                      "roles": ["abuse"],
+                      "handle": "",
+                      "public_ids": [],
+                      "entities": [],
+                      "remarks": [],
+                      "links": [],
+                      "events": [],
+                      "as_event_actor": [],
+                      "status": [],
+                      "port43": "",
+                      "networks": [],
+                      "autnums": [],
+                      "url": "",
+                      "lang": "",
+                      "rdap_conformance": []
+                    }
+                  ],
+                  "links": [
+                    {
+                      "href": "http://www.godaddy.com",
+                      "rel": "about",
+                      "type": "text/html",
+                      "value": "https://rdap.godaddy.com/v1/",
+                      "title": "",
+                      "media": "",
+                      "href_lang": []
+                    }
+                  ],
+                  "remarks": [],
+                  "events": [],
+                  "as_event_actor": [],
+                  "status": [],
+                  "port43": "",
+                  "networks": [],
+                  "autnums": [],
+                  "url": "",
+                  "lang": "",
+                  "rdap_conformance": []
+                }
+              ],
+              "object_class_name": "domain",
+              "status": [
+                "client delete prohibited",
+                "client renew prohibited",
+                "client transfer prohibited",
+                "client update prohibited"
+              ],
+              "secure_dns": {
+                "delegation_signed": false,
+                "zone_signed": false,
+                "max_sig_life": 0,
+                "ds_data": [],
+                "key_data": []
+              },
+              "unicode_name": "",
+              "punycode": "",
+              "type": "",
+              "port43": "",
+              "switch_name": "",
+              "public_ids": [],
+              "lang": "",
+              "remarks": [],
+              "nask0_state": "",
+              "variants": []
+            },
+            "last_analysis_results": {
+              "Acronis": {
+                "method": "blacklist",
+                "engine_name": "Acronis",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "0xSI_f33d": {
+                "method": "blacklist",
+                "engine_name": "0xSI_f33d",
+                "category": "undetected",
+                "result": "unrated"
+              },
+              "Abusix": {
+                "method": "blacklist",
+                "engine_name": "Abusix",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "ADMINUSLabs": {
+                "method": "blacklist",
+                "engine_name": "ADMINUSLabs",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "Axur": {
+                "method": "blacklist",
+                "engine_name": "Axur",
+                "category": "undetected",
+                "result": "unrated"
+              },
+              "ChainPatrol": {
+                "method": "blacklist",
+                "engine_name": "ChainPatrol",
+                "category": "undetected",
+                "result": "unrated"
+              },
+              "Criminal IP": {
+                "method": "blacklist",
+                "engine_name": "Criminal IP",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "AILabs (MONITORAPP)": {
+                "method": "blacklist",
+                "engine_name": "AILabs (MONITORAPP)",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "AlienVault": {
+                "method": "blacklist",
+                "engine_name": "AlienVault",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "alphaMountain.ai": {
+                "method": "blacklist",
+                "engine_name": "alphaMountain.ai",
+                "category": "undetected",
+                "result": "unrated"
+              },
+              "AlphaSOC": {
+                "method": "blacklist",
+                "engine_name": "AlphaSOC",
+                "category": "undetected",
+                "result": "unrated"
+              },
+              "Antiy-AVL": {
+                "method": "blacklist",
+                "engine_name": "Antiy-AVL",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "ArcSight Threat Intelligence": {
+                "method": "blacklist",
+                "engine_name": "ArcSight Threat Intelligence",
+                "category": "undetected",
+                "result": "unrated"
+              },
+              "AutoShun": {
+                "method": "blacklist",
+                "engine_name": "AutoShun",
+                "category": "undetected",
+                "result": "unrated"
+              },
+              "benkow.cc": {
+                "method": "blacklist",
+                "engine_name": "benkow.cc",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "Bfore.Ai PreCrime": {
+                "method": "blacklist",
+                "engine_name": "Bfore.Ai PreCrime",
+                "category": "undetected",
+                "result": "unrated"
+              },
+              "BitDefender": {
+                "method": "blacklist",
+                "engine_name": "BitDefender",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "Bkav": {
+                "method": "blacklist",
+                "engine_name": "Bkav",
+                "category": "undetected",
+                "result": "unrated"
+              },
+              "Blueliv": {
+                "method": "blacklist",
+                "engine_name": "Blueliv",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "Certego": {
+                "method": "blacklist",
+                "engine_name": "Certego",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "Chong Lua Dao": {
+                "method": "blacklist",
+                "engine_name": "Chong Lua Dao",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "CINS Army": {
+                "method": "blacklist",
+                "engine_name": "CINS Army",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "Cluster25": {
+                "method": "blacklist",
+                "engine_name": "Cluster25",
+                "category": "undetected",
+                "result": "unrated"
+              },
+              "CRDF": {
+                "method": "blacklist",
+                "engine_name": "CRDF",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "CSIS Security Group": {
+                "method": "blacklist",
+                "engine_name": "CSIS Security Group",
+                "category": "undetected",
+                "result": "unrated"
+              },
+              "Snort IP sample list": {
+                "method": "blacklist",
+                "engine_name": "Snort IP sample list",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "CMC Threat Intelligence": {
+                "method": "blacklist",
+                "engine_name": "CMC Threat Intelligence",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "Cyan": {
+                "method": "blacklist",
+                "engine_name": "Cyan",
+                "category": "undetected",
+                "result": "unrated"
+              },
+              "Cyble": {
+                "method": "blacklist",
+                "engine_name": "Cyble",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "CyRadar": {
+                "method": "blacklist",
+                "engine_name": "CyRadar",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "DNS8": {
+                "method": "blacklist",
+                "engine_name": "DNS8",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "Dr.Web": {
+                "method": "blacklist",
+                "engine_name": "Dr.Web",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "Ermes": {
+                "method": "blacklist",
+                "engine_name": "Ermes",
+                "category": "undetected",
+                "result": "unrated"
+              },
+              "ESET": {
+                "method": "blacklist",
+                "engine_name": "ESET",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "ESTsecurity": {
+                "method": "blacklist",
+                "engine_name": "ESTsecurity",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "EmergingThreats": {
+                "method": "blacklist",
+                "engine_name": "EmergingThreats",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "Emsisoft": {
+                "method": "blacklist",
+                "engine_name": "Emsisoft",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "Forcepoint ThreatSeeker": {
+                "method": "blacklist",
+                "engine_name": "Forcepoint ThreatSeeker",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "Fortinet": {
+                "method": "blacklist",
+                "engine_name": "Fortinet",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "G-Data": {
+                "method": "blacklist",
+                "engine_name": "G-Data",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "GCP Abuse Intelligence": {
+                "method": "blacklist",
+                "engine_name": "GCP Abuse Intelligence",
+                "category": "undetected",
+                "result": "unrated"
+              },
+              "Google Safebrowsing": {
+                "method": "blacklist",
+                "engine_name": "Google Safebrowsing",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "GreenSnow": {
+                "method": "blacklist",
+                "engine_name": "GreenSnow",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "Gridinsoft": {
+                "method": "blacklist",
+                "engine_name": "Gridinsoft",
+                "category": "undetected",
+                "result": "unrated"
+              },
+              "Heimdal Security": {
+                "method": "blacklist",
+                "engine_name": "Heimdal Security",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "Hunt.io Intelligence": {
+                "method": "blacklist",
+                "engine_name": "Hunt.io Intelligence",
+                "category": "undetected",
+                "result": "unrated"
+              },
+              "IPsum": {
+                "method": "blacklist",
+                "engine_name": "IPsum",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "Juniper Networks": {
+                "method": "blacklist",
+                "engine_name": "Juniper Networks",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "Kaspersky": {
+                "method": "blacklist",
+                "engine_name": "Kaspersky",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "Lionic": {
+                "method": "blacklist",
+                "engine_name": "Lionic",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "Lumu": {
+                "method": "blacklist",
+                "engine_name": "Lumu",
+                "category": "undetected",
+                "result": "unrated"
+              },
+              "MalwarePatrol": {
+                "method": "blacklist",
+                "engine_name": "MalwarePatrol",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "MalwareURL": {
+                "method": "blacklist",
+                "engine_name": "MalwareURL",
+                "category": "undetected",
+                "result": "unrated"
+              },
+              "Malwared": {
+                "method": "blacklist",
+                "engine_name": "Malwared",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "Mimecast": {
+                "method": "blacklist",
+                "engine_name": "Mimecast",
+                "category": "undetected",
+                "result": "unrated"
+              },
+              "Netcraft": {
+                "method": "blacklist",
+                "engine_name": "Netcraft",
+                "category": "undetected",
+                "result": "unrated"
+              },
+              "OpenPhish": {
+                "method": "blacklist",
+                "engine_name": "OpenPhish",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "Phishing Database": {
+                "method": "blacklist",
+                "engine_name": "Phishing Database",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "PhishFort": {
+                "method": "blacklist",
+                "engine_name": "PhishFort",
+                "category": "undetected",
+                "result": "unrated"
+              },
+              "PhishLabs": {
+                "method": "blacklist",
+                "engine_name": "PhishLabs",
+                "category": "undetected",
+                "result": "unrated"
+              },
+              "Phishtank": {
+                "method": "blacklist",
+                "engine_name": "Phishtank",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "PREBYTES": {
+                "method": "blacklist",
+                "engine_name": "PREBYTES",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "PrecisionSec": {
+                "method": "blacklist",
+                "engine_name": "PrecisionSec",
+                "category": "undetected",
+                "result": "unrated"
+              },
+              "Quick Heal": {
+                "method": "blacklist",
+                "engine_name": "Quick Heal",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "Quttera": {
+                "method": "blacklist",
+                "engine_name": "Quttera",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "SafeToOpen": {
+                "method": "blacklist",
+                "engine_name": "SafeToOpen",
+                "category": "undetected",
+                "result": "unrated"
+              },
+              "Sansec eComscan": {
+                "method": "blacklist",
+                "engine_name": "Sansec eComscan",
+                "category": "undetected",
+                "result": "unrated"
+              },
+              "Scantitan": {
+                "method": "blacklist",
+                "engine_name": "Scantitan",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "SCUMWARE.org": {
+                "method": "blacklist",
+                "engine_name": "SCUMWARE.org",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "Seclookup": {
+                "method": "blacklist",
+                "engine_name": "Seclookup",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "SecureBrain": {
+                "method": "blacklist",
+                "engine_name": "SecureBrain",
+                "category": "undetected",
+                "result": "unrated"
+              },
+              "SOCRadar": {
+                "method": "blacklist",
+                "engine_name": "SOCRadar",
+                "category": "undetected",
+                "result": "unrated"
+              },
+              "Sophos": {
+                "method": "blacklist",
+                "engine_name": "Sophos",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "Spam404": {
+                "method": "blacklist",
+                "engine_name": "Spam404",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "StopForumSpam": {
+                "method": "blacklist",
+                "engine_name": "StopForumSpam",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "Sucuri SiteCheck": {
+                "method": "blacklist",
+                "engine_name": "Sucuri SiteCheck",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "ThreatHive": {
+                "method": "blacklist",
+                "engine_name": "ThreatHive",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "Threatsourcing": {
+                "method": "blacklist",
+                "engine_name": "Threatsourcing",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "Trustwave": {
+                "method": "blacklist",
+                "engine_name": "Trustwave",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "Underworld": {
+                "method": "blacklist",
+                "engine_name": "Underworld",
+                "category": "undetected",
+                "result": "unrated"
+              },
+              "URLhaus": {
+                "method": "blacklist",
+                "engine_name": "URLhaus",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "URLQuery": {
+                "method": "blacklist",
+                "engine_name": "URLQuery",
+                "category": "undetected",
+                "result": "unrated"
+              },
+              "Viettel Threat Intelligence": {
+                "method": "blacklist",
+                "engine_name": "Viettel Threat Intelligence",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "VIPRE": {
+                "method": "blacklist",
+                "engine_name": "VIPRE",
+                "category": "undetected",
+                "result": "unrated"
+              },
+              "VX Vault": {
+                "method": "blacklist",
+                "engine_name": "VX Vault",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "ViriBack": {
+                "method": "blacklist",
+                "engine_name": "ViriBack",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "Webroot": {
+                "method": "blacklist",
+                "engine_name": "Webroot",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "Yandex Safebrowsing": {
+                "method": "blacklist",
+                "engine_name": "Yandex Safebrowsing",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "ZeroCERT": {
+                "method": "blacklist",
+                "engine_name": "ZeroCERT",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "desenmascara.me": {
+                "method": "blacklist",
+                "engine_name": "desenmascara.me",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "malwares.com URL checker": {
+                "method": "blacklist",
+                "engine_name": "malwares.com URL checker",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "securolytics": {
+                "method": "blacklist",
+                "engine_name": "securolytics",
+                "category": "harmless",
+                "result": "clean"
+              },
+              "Xcitium Verdict Cloud": {
+                "method": "blacklist",
+                "engine_name": "Xcitium Verdict Cloud",
+                "category": "undetected",
+                "result": "unrated"
+              },
+              "zvelo": {
+                "method": "blacklist",
+                "engine_name": "zvelo",
+                "category": "undetected",
+                "result": "unrated"
+              },
+              "ZeroFox": {
+                "method": "blacklist",
+                "engine_name": "ZeroFox",
+                "category": "undetected",
+                "result": "unrated"
+              }
+            },
+            "registrar": "GoDaddy.com, LLC",
+            "last_https_certificate_date": 1760022728,
+            "last_dns_records_date": 1760022728,
+            "last_update_date": 1687504163,
+            "creation_date": 1247794991,
+            "last_analysis_date": 1760022710
+          }
+        }
+      },
+      "summary": "Your website has not been flagged for malicious or suspicious activities by any threat intelligence sources.",
+      "analysisStats": {
+        "malicious": 0,
+        "suspicious": 0,
+        "undetected": 33,
+        "harmless": 62,
+        "timeout": 0
+      },
+      "data": [
+        {
+          "Vendor": "Acronis",
+          "Detection Method": "blacklist",
+          "Engine Name": "Acronis",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "0xSI_f33d",
+          "Detection Method": "blacklist",
+          "Engine Name": "0xSI_f33d",
+          "Category": "undetected",
+          "Result": "unrated"
+        },
+        {
+          "Vendor": "Abusix",
+          "Detection Method": "blacklist",
+          "Engine Name": "Abusix",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "ADMINUSLabs",
+          "Detection Method": "blacklist",
+          "Engine Name": "ADMINUSLabs",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "Axur",
+          "Detection Method": "blacklist",
+          "Engine Name": "Axur",
+          "Category": "undetected",
+          "Result": "unrated"
+        },
+        {
+          "Vendor": "ChainPatrol",
+          "Detection Method": "blacklist",
+          "Engine Name": "ChainPatrol",
+          "Category": "undetected",
+          "Result": "unrated"
+        },
+        {
+          "Vendor": "Criminal IP",
+          "Detection Method": "blacklist",
+          "Engine Name": "Criminal IP",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "AILabs (MONITORAPP)",
+          "Detection Method": "blacklist",
+          "Engine Name": "AILabs (MONITORAPP)",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "AlienVault",
+          "Detection Method": "blacklist",
+          "Engine Name": "AlienVault",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "alphaMountain.ai",
+          "Detection Method": "blacklist",
+          "Engine Name": "alphaMountain.ai",
+          "Category": "undetected",
+          "Result": "unrated"
+        },
+        {
+          "Vendor": "AlphaSOC",
+          "Detection Method": "blacklist",
+          "Engine Name": "AlphaSOC",
+          "Category": "undetected",
+          "Result": "unrated"
+        },
+        {
+          "Vendor": "Antiy-AVL",
+          "Detection Method": "blacklist",
+          "Engine Name": "Antiy-AVL",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "ArcSight Threat Intelligence",
+          "Detection Method": "blacklist",
+          "Engine Name": "ArcSight Threat Intelligence",
+          "Category": "undetected",
+          "Result": "unrated"
+        },
+        {
+          "Vendor": "AutoShun",
+          "Detection Method": "blacklist",
+          "Engine Name": "AutoShun",
+          "Category": "undetected",
+          "Result": "unrated"
+        },
+        {
+          "Vendor": "benkow.cc",
+          "Detection Method": "blacklist",
+          "Engine Name": "benkow.cc",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "Bfore.Ai PreCrime",
+          "Detection Method": "blacklist",
+          "Engine Name": "Bfore.Ai PreCrime",
+          "Category": "undetected",
+          "Result": "unrated"
+        },
+        {
+          "Vendor": "BitDefender",
+          "Detection Method": "blacklist",
+          "Engine Name": "BitDefender",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "Bkav",
+          "Detection Method": "blacklist",
+          "Engine Name": "Bkav",
+          "Category": "undetected",
+          "Result": "unrated"
+        },
+        {
+          "Vendor": "Blueliv",
+          "Detection Method": "blacklist",
+          "Engine Name": "Blueliv",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "Certego",
+          "Detection Method": "blacklist",
+          "Engine Name": "Certego",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "Chong Lua Dao",
+          "Detection Method": "blacklist",
+          "Engine Name": "Chong Lua Dao",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "CINS Army",
+          "Detection Method": "blacklist",
+          "Engine Name": "CINS Army",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "Cluster25",
+          "Detection Method": "blacklist",
+          "Engine Name": "Cluster25",
+          "Category": "undetected",
+          "Result": "unrated"
+        },
+        {
+          "Vendor": "CRDF",
+          "Detection Method": "blacklist",
+          "Engine Name": "CRDF",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "CSIS Security Group",
+          "Detection Method": "blacklist",
+          "Engine Name": "CSIS Security Group",
+          "Category": "undetected",
+          "Result": "unrated"
+        },
+        {
+          "Vendor": "Snort IP sample list",
+          "Detection Method": "blacklist",
+          "Engine Name": "Snort IP sample list",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "CMC Threat Intelligence",
+          "Detection Method": "blacklist",
+          "Engine Name": "CMC Threat Intelligence",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "Cyan",
+          "Detection Method": "blacklist",
+          "Engine Name": "Cyan",
+          "Category": "undetected",
+          "Result": "unrated"
+        },
+        {
+          "Vendor": "Cyble",
+          "Detection Method": "blacklist",
+          "Engine Name": "Cyble",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "CyRadar",
+          "Detection Method": "blacklist",
+          "Engine Name": "CyRadar",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "DNS8",
+          "Detection Method": "blacklist",
+          "Engine Name": "DNS8",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "Dr.Web",
+          "Detection Method": "blacklist",
+          "Engine Name": "Dr.Web",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "Ermes",
+          "Detection Method": "blacklist",
+          "Engine Name": "Ermes",
+          "Category": "undetected",
+          "Result": "unrated"
+        },
+        {
+          "Vendor": "ESET",
+          "Detection Method": "blacklist",
+          "Engine Name": "ESET",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "ESTsecurity",
+          "Detection Method": "blacklist",
+          "Engine Name": "ESTsecurity",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "EmergingThreats",
+          "Detection Method": "blacklist",
+          "Engine Name": "EmergingThreats",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "Emsisoft",
+          "Detection Method": "blacklist",
+          "Engine Name": "Emsisoft",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "Forcepoint ThreatSeeker",
+          "Detection Method": "blacklist",
+          "Engine Name": "Forcepoint ThreatSeeker",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "Fortinet",
+          "Detection Method": "blacklist",
+          "Engine Name": "Fortinet",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "G-Data",
+          "Detection Method": "blacklist",
+          "Engine Name": "G-Data",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "GCP Abuse Intelligence",
+          "Detection Method": "blacklist",
+          "Engine Name": "GCP Abuse Intelligence",
+          "Category": "undetected",
+          "Result": "unrated"
+        },
+        {
+          "Vendor": "Google Safebrowsing",
+          "Detection Method": "blacklist",
+          "Engine Name": "Google Safebrowsing",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "GreenSnow",
+          "Detection Method": "blacklist",
+          "Engine Name": "GreenSnow",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "Gridinsoft",
+          "Detection Method": "blacklist",
+          "Engine Name": "Gridinsoft",
+          "Category": "undetected",
+          "Result": "unrated"
+        },
+        {
+          "Vendor": "Heimdal Security",
+          "Detection Method": "blacklist",
+          "Engine Name": "Heimdal Security",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "Hunt.io Intelligence",
+          "Detection Method": "blacklist",
+          "Engine Name": "Hunt.io Intelligence",
+          "Category": "undetected",
+          "Result": "unrated"
+        },
+        {
+          "Vendor": "IPsum",
+          "Detection Method": "blacklist",
+          "Engine Name": "IPsum",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "Juniper Networks",
+          "Detection Method": "blacklist",
+          "Engine Name": "Juniper Networks",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "Kaspersky",
+          "Detection Method": "blacklist",
+          "Engine Name": "Kaspersky",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "Lionic",
+          "Detection Method": "blacklist",
+          "Engine Name": "Lionic",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "Lumu",
+          "Detection Method": "blacklist",
+          "Engine Name": "Lumu",
+          "Category": "undetected",
+          "Result": "unrated"
+        },
+        {
+          "Vendor": "MalwarePatrol",
+          "Detection Method": "blacklist",
+          "Engine Name": "MalwarePatrol",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "MalwareURL",
+          "Detection Method": "blacklist",
+          "Engine Name": "MalwareURL",
+          "Category": "undetected",
+          "Result": "unrated"
+        },
+        {
+          "Vendor": "Malwared",
+          "Detection Method": "blacklist",
+          "Engine Name": "Malwared",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "Mimecast",
+          "Detection Method": "blacklist",
+          "Engine Name": "Mimecast",
+          "Category": "undetected",
+          "Result": "unrated"
+        },
+        {
+          "Vendor": "Netcraft",
+          "Detection Method": "blacklist",
+          "Engine Name": "Netcraft",
+          "Category": "undetected",
+          "Result": "unrated"
+        },
+        {
+          "Vendor": "OpenPhish",
+          "Detection Method": "blacklist",
+          "Engine Name": "OpenPhish",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "Phishing Database",
+          "Detection Method": "blacklist",
+          "Engine Name": "Phishing Database",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "PhishFort",
+          "Detection Method": "blacklist",
+          "Engine Name": "PhishFort",
+          "Category": "undetected",
+          "Result": "unrated"
+        },
+        {
+          "Vendor": "PhishLabs",
+          "Detection Method": "blacklist",
+          "Engine Name": "PhishLabs",
+          "Category": "undetected",
+          "Result": "unrated"
+        },
+        {
+          "Vendor": "Phishtank",
+          "Detection Method": "blacklist",
+          "Engine Name": "Phishtank",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "PREBYTES",
+          "Detection Method": "blacklist",
+          "Engine Name": "PREBYTES",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "PrecisionSec",
+          "Detection Method": "blacklist",
+          "Engine Name": "PrecisionSec",
+          "Category": "undetected",
+          "Result": "unrated"
+        },
+        {
+          "Vendor": "Quick Heal",
+          "Detection Method": "blacklist",
+          "Engine Name": "Quick Heal",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "Quttera",
+          "Detection Method": "blacklist",
+          "Engine Name": "Quttera",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "SafeToOpen",
+          "Detection Method": "blacklist",
+          "Engine Name": "SafeToOpen",
+          "Category": "undetected",
+          "Result": "unrated"
+        },
+        {
+          "Vendor": "Sansec eComscan",
+          "Detection Method": "blacklist",
+          "Engine Name": "Sansec eComscan",
+          "Category": "undetected",
+          "Result": "unrated"
+        },
+        {
+          "Vendor": "Scantitan",
+          "Detection Method": "blacklist",
+          "Engine Name": "Scantitan",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "SCUMWARE.org",
+          "Detection Method": "blacklist",
+          "Engine Name": "SCUMWARE.org",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "Seclookup",
+          "Detection Method": "blacklist",
+          "Engine Name": "Seclookup",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "SecureBrain",
+          "Detection Method": "blacklist",
+          "Engine Name": "SecureBrain",
+          "Category": "undetected",
+          "Result": "unrated"
+        },
+        {
+          "Vendor": "SOCRadar",
+          "Detection Method": "blacklist",
+          "Engine Name": "SOCRadar",
+          "Category": "undetected",
+          "Result": "unrated"
+        },
+        {
+          "Vendor": "Sophos",
+          "Detection Method": "blacklist",
+          "Engine Name": "Sophos",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "Spam404",
+          "Detection Method": "blacklist",
+          "Engine Name": "Spam404",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "StopForumSpam",
+          "Detection Method": "blacklist",
+          "Engine Name": "StopForumSpam",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "Sucuri SiteCheck",
+          "Detection Method": "blacklist",
+          "Engine Name": "Sucuri SiteCheck",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "ThreatHive",
+          "Detection Method": "blacklist",
+          "Engine Name": "ThreatHive",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "Threatsourcing",
+          "Detection Method": "blacklist",
+          "Engine Name": "Threatsourcing",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "Trustwave",
+          "Detection Method": "blacklist",
+          "Engine Name": "Trustwave",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "Underworld",
+          "Detection Method": "blacklist",
+          "Engine Name": "Underworld",
+          "Category": "undetected",
+          "Result": "unrated"
+        },
+        {
+          "Vendor": "URLhaus",
+          "Detection Method": "blacklist",
+          "Engine Name": "URLhaus",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "URLQuery",
+          "Detection Method": "blacklist",
+          "Engine Name": "URLQuery",
+          "Category": "undetected",
+          "Result": "unrated"
+        },
+        {
+          "Vendor": "Viettel Threat Intelligence",
+          "Detection Method": "blacklist",
+          "Engine Name": "Viettel Threat Intelligence",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "VIPRE",
+          "Detection Method": "blacklist",
+          "Engine Name": "VIPRE",
+          "Category": "undetected",
+          "Result": "unrated"
+        },
+        {
+          "Vendor": "VX Vault",
+          "Detection Method": "blacklist",
+          "Engine Name": "VX Vault",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "ViriBack",
+          "Detection Method": "blacklist",
+          "Engine Name": "ViriBack",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "Webroot",
+          "Detection Method": "blacklist",
+          "Engine Name": "Webroot",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "Yandex Safebrowsing",
+          "Detection Method": "blacklist",
+          "Engine Name": "Yandex Safebrowsing",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "ZeroCERT",
+          "Detection Method": "blacklist",
+          "Engine Name": "ZeroCERT",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "desenmascara.me",
+          "Detection Method": "blacklist",
+          "Engine Name": "desenmascara.me",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "malwares.com URL checker",
+          "Detection Method": "blacklist",
+          "Engine Name": "malwares.com URL checker",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "securolytics",
+          "Detection Method": "blacklist",
+          "Engine Name": "securolytics",
+          "Category": "harmless",
+          "Result": "clean"
+        },
+        {
+          "Vendor": "Xcitium Verdict Cloud",
+          "Detection Method": "blacklist",
+          "Engine Name": "Xcitium Verdict Cloud",
+          "Category": "undetected",
+          "Result": "unrated"
+        },
+        {
+          "Vendor": "zvelo",
+          "Detection Method": "blacklist",
+          "Engine Name": "zvelo",
+          "Category": "undetected",
+          "Result": "unrated"
+        },
+        {
+          "Vendor": "ZeroFox",
+          "Detection Method": "blacklist",
+          "Engine Name": "ZeroFox",
+          "Category": "undetected",
+          "Result": "unrated"
+        }
+      ],
+      "registrar": "GoDaddy.com, LLC",
+      "lastAnalysisDate": "2025-10-09T15:11:50",
+      "lastDnsRecordsDate": "2025-10-09T15:12:08",
+      "lastHttpsCertificateDate": "2025-10-09T15:12:08",
+      "lastModificationDate": "2025-11-06T15:15:17",
+      "lastUpdateDate": "2023-06-23T07:09:23"
+    },
+    "criticalFindings": "",
+    "securityRecommendations": "",
+    "subdomains": [
+      {
+        "domain": "www.sclowy.com",
+        "ip": "159.65.201.6",
+        "risk_score": 8,
+        "risk_level": "Low",
+        "screenshot": "",
+        "status": "200 (OK)",
+        "registrar": "GoDaddy.com, LLC",
+        "risk_factors": ["Has A record (active host)", "HTTP reachable"],
+        "dns_a": ["159.65.201.6"],
+        "dns_mx": [],
+        "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
+        "created_at": "2009-07-17T01:43:11",
+        "expires_at": "2026-07-17T01:43:11"
+      },
+      {
+        "domain": "mlo.sclowy.com",
+        "ip": "217.111.152.34",
+        "risk_score": 8,
+        "risk_level": "Low",
+        "screenshot": "",
+        "status": "500 (Unreachable)",
+        "registrar": "GoDaddy.com, LLC",
+        "risk_factors": ["Has A record (active host)", "HTTP reachable"],
+        "dns_a": ["217.111.152.34"],
+        "dns_mx": [],
+        "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
+        "created_at": "2009-07-17T01:43:11",
+        "expires_at": "2026-07-17T01:43:11"
+      },
+      {
+        "domain": "scl-mivb-01.sclowy.com",
+        "ip": "85.236.133.218",
+        "risk_score": 8,
+        "risk_level": "Low",
+        "screenshot": "",
+        "status": "500 (Unreachable)",
+        "registrar": "GoDaddy.com, LLC",
+        "risk_factors": ["Has A record (active host)", "HTTP reachable"],
+        "dns_a": ["85.236.133.218"],
+        "dns_mx": [],
+        "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
+        "created_at": "2009-07-17T01:43:11",
+        "expires_at": "2026-07-17T01:43:11"
+      },
+      {
+        "domain": "mb.vpn.sclowy.com",
+        "ip": "202.149.205.234",
+        "risk_score": 12,
+        "risk_level": "Low",
+        "screenshot": "",
+        "status": "500 (Unreachable)",
+        "registrar": "GoDaddy.com, LLC",
+        "risk_factors": [
+          "Deeply nested subdomain",
+          "Has A record (active host)",
+          "HTTP reachable"
+        ],
+        "dns_a": ["202.149.205.234"],
+        "dns_mx": [],
+        "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
+        "created_at": "2009-07-17T01:43:11",
+        "expires_at": "2026-07-17T01:43:11"
+      },
+      {
+        "domain": "owa.hkg.sclowy.com",
+        "ip": "175.45.3.131",
+        "risk_score": 12,
+        "risk_level": "Low",
+        "screenshot": "",
+        "status": "500 (Unreachable)",
+        "registrar": "GoDaddy.com, LLC",
+        "risk_factors": [
+          "Deeply nested subdomain",
+          "Has A record (active host)",
+          "HTTP reachable"
+        ],
+        "dns_a": ["175.45.3.131"],
+        "dns_mx": [],
+        "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
+        "created_at": "2009-07-17T01:43:11",
+        "expires_at": "2026-07-17T01:43:11"
+      },
+      {
+        "domain": "ldo.sclowy.com",
+        "ip": "185.38.112.80",
+        "risk_score": 8,
+        "risk_level": "Low",
+        "screenshot": "",
+        "status": "500 (Unreachable)",
+        "registrar": "GoDaddy.com, LLC",
+        "risk_factors": ["Has A record (active host)", "HTTP reachable"],
+        "dns_a": ["185.38.112.80"],
+        "dns_mx": [],
+        "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
+        "created_at": "2009-07-17T01:43:11",
+        "expires_at": "2026-07-17T01:43:11"
+      },
+      {
+        "domain": "mbo.sclowy.com",
+        "ip": "202.149.205.234",
+        "risk_score": 8,
+        "risk_level": "Low",
+        "screenshot": "",
+        "status": "500 (Unreachable)",
+        "registrar": "GoDaddy.com, LLC",
+        "risk_factors": ["Has A record (active host)", "HTTP reachable"],
+        "dns_a": ["202.149.205.234"],
+        "dns_mx": [],
+        "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
+        "created_at": "2009-07-17T01:43:11",
+        "expires_at": "2026-07-17T01:43:11"
+      },
+      {
+        "domain": "hk-mbg-01.sclowy.com",
+        "ip": "175.45.3.134",
+        "risk_score": 8,
+        "risk_level": "Low",
+        "screenshot": "",
+        "status": "500 (Unreachable)",
+        "registrar": "GoDaddy.com, LLC",
+        "risk_factors": ["Has A record (active host)", "HTTP reachable"],
+        "dns_a": ["175.45.3.134"],
+        "dns_mx": [],
+        "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
+        "created_at": "2009-07-17T01:43:11",
+        "expires_at": "2026-07-17T01:43:11"
+      },
+      {
+        "domain": "www.owa.hkg.sclowy.com",
+        "ip": "",
+        "risk_score": 6,
+        "risk_level": "Low",
+        "screenshot": "",
+        "status": "500 (Unreachable)",
+        "registrar": "GoDaddy.com, LLC",
+        "risk_factors": ["Deeply nested subdomain", "HTTP reachable"],
+        "dns_a": [],
+        "dns_mx": [],
+        "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
+        "created_at": "2009-07-17T01:43:11",
+        "expires_at": "2026-07-17T01:43:11"
+      },
+      {
+        "domain": "hko.sclowy.com",
+        "ip": "118.140.88.115",
+        "risk_score": 8,
+        "risk_level": "Low",
+        "screenshot": "",
+        "status": "500 (Unreachable)",
+        "registrar": "GoDaddy.com, LLC",
+        "risk_factors": ["Has A record (active host)", "HTTP reachable"],
+        "dns_a": ["118.140.88.115"],
+        "dns_mx": [],
+        "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
+        "created_at": "2009-07-17T01:43:11",
+        "expires_at": "2026-07-17T01:43:11"
+      },
+      {
+        "domain": "mail.sclowy.com",
+        "ip": "175.45.3.134",
+        "risk_score": 20,
+        "risk_level": "Low",
+        "screenshot": "",
+        "status": "500 (Unreachable)",
+        "registrar": "GoDaddy.com, LLC",
+        "risk_factors": [
+          "Suspicious keyword in subdomain: mail",
+          "Has A record (active host)",
+          "HTTP reachable"
+        ],
+        "dns_a": ["175.45.3.134"],
+        "dns_mx": [],
+        "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
+        "created_at": "2009-07-17T01:43:11",
+        "expires_at": "2026-07-17T01:43:11"
+      },
+      {
+        "domain": "qlik.sclowy.com",
+        "ip": "104.208.67.236",
+        "risk_score": 8,
+        "risk_level": "Low",
+        "screenshot": "",
+        "status": "500 (Unreachable)",
+        "registrar": "GoDaddy.com, LLC",
+        "risk_factors": ["Has A record (active host)", "HTTP reachable"],
+        "dns_a": ["104.208.67.236"],
+        "dns_mx": [],
+        "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
+        "created_at": "2009-07-17T01:43:11",
+        "expires_at": "2026-07-17T01:43:11"
+      },
+      {
+        "domain": "scl-micollab-01.sclowy.com",
+        "ip": "85.236.133.218",
+        "risk_score": 8,
+        "risk_level": "Low",
+        "screenshot": "",
+        "status": "500 (Unreachable)",
+        "registrar": "GoDaddy.com, LLC",
+        "risk_factors": ["Has A record (active host)", "HTTP reachable"],
+        "dns_a": ["85.236.133.218"],
+        "dns_mx": [],
+        "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
+        "created_at": "2009-07-17T01:43:11",
+        "expires_at": "2026-07-17T01:43:11"
+      },
+      {
+        "domain": "autodiscover.sclowy.com",
+        "ip": "52.98.34.200",
+        "risk_score": 8,
+        "risk_level": "Low",
+        "screenshot": "",
+        "status": "200 (OK)",
+        "registrar": "GoDaddy.com, LLC",
+        "risk_factors": ["Has A record (active host)", "HTTP reachable"],
+        "dns_a": [
+          "52.98.34.200",
+          "52.98.88.248",
+          "40.100.141.168",
+          "52.98.88.72"
+        ],
+        "dns_mx": [],
+        "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
+        "created_at": "2009-07-17T01:43:11",
+        "expires_at": "2026-07-17T01:43:11"
+      },
+      {
+        "domain": "smtp.hkg.sclowy.com",
+        "ip": "175.45.3.131",
+        "risk_score": 12,
+        "risk_level": "Low",
+        "screenshot": "",
+        "status": "500 (Unreachable)",
+        "registrar": "GoDaddy.com, LLC",
+        "risk_factors": [
+          "Deeply nested subdomain",
+          "Has A record (active host)",
+          "HTTP reachable"
+        ],
+        "dns_a": ["175.45.3.131"],
+        "dns_mx": [],
+        "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
+        "created_at": "2009-07-17T01:43:11",
+        "expires_at": "2026-07-17T01:43:11"
+      },
+      {
+        "domain": "scl-mbg-01.sclowy.com",
+        "ip": "85.236.133.218",
+        "risk_score": 8,
+        "risk_level": "Low",
+        "screenshot": "",
+        "status": "500 (Unreachable)",
+        "registrar": "GoDaddy.com, LLC",
+        "risk_factors": ["Has A record (active host)", "HTTP reachable"],
+        "dns_a": ["85.236.133.218"],
+        "dns_mx": [],
+        "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
+        "created_at": "2009-07-17T01:43:11",
+        "expires_at": "2026-07-17T01:43:11"
+      },
+      {
+        "domain": "hk.vpn.sclowy.com",
+        "ip": "168.63.219.152",
+        "risk_score": 12,
+        "risk_level": "Low",
+        "screenshot": "",
+        "status": "500 (Unreachable)",
+        "registrar": "GoDaddy.com, LLC",
+        "risk_factors": [
+          "Deeply nested subdomain",
+          "Has A record (active host)",
+          "HTTP reachable"
+        ],
+        "dns_a": ["168.63.219.152"],
+        "dns_mx": [],
+        "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
+        "created_at": "2009-07-17T01:43:11",
+        "expires_at": "2026-07-17T01:43:11"
+      },
+      {
+        "domain": "uk.vpn.sclowy.com",
+        "ip": "20.50.98.71",
+        "risk_score": 12,
+        "risk_level": "Low",
+        "screenshot": "",
+        "status": "500 (Unreachable)",
+        "registrar": "GoDaddy.com, LLC",
+        "risk_factors": [
+          "Deeply nested subdomain",
+          "Has A record (active host)",
+          "HTTP reachable"
+        ],
+        "dns_a": ["20.50.98.71"],
+        "dns_mx": [],
+        "named_servers": ["ns55.domaincontrol.com", "ns56.domaincontrol.com"],
+        "created_at": "2009-07-17T01:43:11",
+        "expires_at": "2026-07-17T01:43:11"
+      }
+    ],
+    "riskScore": {
+      "overallScore": 25.78,
+      "severity": "medium",
+      "breakdown": {
+        "attackSurface": {
+          "score": 28.23,
+          "weight": 0.25,
+          "contribution": 7.06
+        },
+        "serviceExposure": {
+          "score": 64.08,
+          "weight": 0.2,
+          "contribution": 12.82
+        },
+        "websiteReputation": {
+          "score": 5,
+          "weight": 0.2,
+          "contribution": 1
+        },
+        "infrastructureDiversity": {
+          "score": 17.12,
+          "weight": 0.1,
+          "contribution": 1.71
+        },
+        "geographicSpread": {
+          "score": 17.47,
+          "weight": 0.1,
+          "contribution": 1.75
+        },
+        "subdomainRisk": {
+          "score": 9.67,
+          "weight": 0.15,
+          "contribution": 1.45
+        }
+      },
+      "interpretation": "Moderate infrastructure exposure with expanding attack surface and services. Overall infrastructure risk score: 25.78. Observed 7 public IP address(es). 15 exposed service endpoint(s) detected. Detected 6 expired SSL certificate(s) in the exposed infrastructure. Average risk score across enriched subdomains is 9.7."
+    }
+  }
+}

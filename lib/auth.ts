@@ -28,6 +28,7 @@ declare module "next-auth" {
       id: string;
       googleId?: string;
       isVerified?: boolean;
+      userType?: number;
       userCookieExpires?: string;
     };
     // NextAuth v4 keeps expires on Session (not on user)
@@ -39,6 +40,7 @@ declare module "next-auth" {
     googleId?: string;
     isVerified?: boolean;
     userCookieExpires?: string;
+    userType?: number;
   }
 }
 
@@ -67,6 +69,7 @@ export const authOptions: NextAuthOptions = {
       credentials: {
         name: { label: "Name", type: "text" },
         isVerified: { label: "Is Verified", type: "boolean" },
+        userType: { label: "User Type", type: "number" },
       },
       async authorize(credentials, _req) {
         if (!credentials?.name) {
@@ -102,11 +105,22 @@ export const authOptions: NextAuthOptions = {
         //   ? new Date(expiresMatch[1]).toISOString()
         //   : null;
 
+        const isVerified =
+          typeof credentials.isVerified === "string"
+            ? credentials.isVerified === "true"
+            : !!credentials.isVerified;
+
+        const userType =
+          typeof credentials.userType === "string"
+            ? Number(credentials.userType)
+            : credentials.userType;
+
         try {
           return {
             id: uuid(),
             name: credentials.name,
-            isVerified: credentials.isVerified as unknown as boolean,
+            isVerified: isVerified,
+            userType: userType,
             userCookieExpires: expires,
           };
         } catch (error) {
@@ -158,6 +172,8 @@ export const authOptions: NextAuthOptions = {
           }
 
           user.isVerified = data?.isVerified;
+          user.userType = data?.userType;
+          // user.userType = data?.userType;
 
           // console.log("Google sign-in successful:", {
           //   email: user.email,
@@ -179,6 +195,7 @@ export const authOptions: NextAuthOptions = {
         token.name = user.name ?? undefined;
         token.picture = user.image ?? undefined;
         token.isVerified = user.isVerified;
+        token.userType = user.userType;
         if (user?.userCookieExpires) {
           token.userCookieExpires = user?.userCookieExpires;
           token.backendExp = toSeconds(user.userCookieExpires) - 60;
@@ -197,6 +214,7 @@ export const authOptions: NextAuthOptions = {
       }
       if (trigger === "update" && session?.user) {
         token.isVerified = session.user.isVerified;
+        // token.userType = session.user.userType;
       }
 
       // Handle Google OAuth profile data
@@ -213,7 +231,7 @@ export const authOptions: NextAuthOptions = {
         session.user.name = (token.name as string) || session.user.name;
         session.user.email = (token.email as string) || session.user.email;
         session.user.isVerified = token.isVerified as boolean;
-
+        session.user.userType = token.userType as number;
         if (token.userCookieExpires) {
           session.expires = token.userCookieExpires as string;
         }

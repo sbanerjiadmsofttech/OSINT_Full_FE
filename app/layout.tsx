@@ -1,5 +1,5 @@
 // import type { Metadata } from "next";
-// import localFont from "next/font/local";
+import localFont from "next/font/local";
 import "./globals.css";
 import Providers from "../components/providers";
 import { Montserrat, Plus_Jakarta_Sans, Poppins } from "next/font/google";
@@ -12,11 +12,11 @@ import toast, { Toaster } from "react-hot-toast";
 //   variable: "--font-geist-sans",
 //   weight: "100 900",
 // });
-// const geistMono = localFont({
-//   src: "./fonts/GeistMonoVF.woff",
-//   variable: "--font-geist-mono",
-//   weight: "100 900",
-// });
+const geistMono = localFont({
+  src: "./fonts/GeistMonoVF.woff",
+  variable: "--font-geist-mono",
+  weight: "100 900",
+});
 
 const poppins = Poppins({
   subsets: ["latin"], // Customize as needed
@@ -65,7 +65,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${poppins.className} ${montserrat.className} ${plusJakartaSans.className} antialiased`}
+        className={`${geistMono.className} ${poppins.className} ${montserrat.className} ${plusJakartaSans.className}  antialiased`}
       >
         <Providers>{children}</Providers>
         {/* <Toaster

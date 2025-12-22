@@ -30,7 +30,7 @@
 }
 .scanning-page .main .content .scanning-steps {
   /* width: min(100%); */
-  max-width: 700px;
+  max-width: 800px;
   /* border: 1px solid blue; */
 }
 .scanning-page .main .content .scanning-steps .step {
@@ -55,16 +55,16 @@
   height: 0;
 }
 .scanning-page .main .content .scanning-steps .step .step-number {
-  width: 28px;
-  height: 28px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  background-color: rgba(0, 0, 0, 0.39);
-  border: 2px solid rgba(255, 255, 255, 0.507);
+  /* background-color: rgba(0, 0, 0, 0.39); */
+  border: 2px solid rgba(255, 255, 255, 0.178);
   color: white;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 13px;
+  font-size: 10px;
   font-weight: 600;
   margin-top: 3px;
 }

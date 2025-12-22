@@ -4,7 +4,7 @@ import {
   CardHeader,
   CardTitle,
   CardContent,
-} from "../customComponents/card";
+} from "../../customComponents/card";
 import { useEffect, useState } from "react";
 import {
   Select,
@@ -15,11 +15,13 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { capitalizeFirstLetter } from "@/lib/utils";
-import { RiskBadge } from "../customComponents/riskbadges";
+import { RiskBadge } from "../../customComponents/riskbadges";
 import { useSearchParams } from "next/navigation";
-import { Toaster } from "../ui/sonner";
+import { Toaster } from "../../ui/sonner";
 import { toast } from "sonner";
-import { Progress } from "../ui/progress";
+import { Progress } from "../../ui/progress";
+import Image from "next/image";
+import UpgradeToPremiumBtn from "@/components/customComponents/UpgradeToPremiumBtn";
 
 // TypeScript interfaces for recommendation data
 interface Recommendation {
@@ -31,12 +33,14 @@ interface Recommendation {
   kpiCardIdTags?: string[];
 }
 
-const CExRecommendations = ({
+const SecurityRecommendations = ({
   view,
   kpiId,
+  userType,
 }: {
   view?: "kpi" | "detailed" | undefined;
   kpiId?: string | undefined;
+  userType?: number | undefined;
 }) => {
   // if (!recommendations) return null;
 
@@ -130,8 +134,11 @@ const CExRecommendations = ({
   }, [recommendations, kpiId]);
 
   useEffect(() => {
+    if (userType === 0) {
+      return;
+    }
     fetchRecommendations();
-  }, []);
+  }, [userType]);
 
   const fetchRecommendations = async () => {
     try {
@@ -184,6 +191,43 @@ const CExRecommendations = ({
       toast.error("Failed to update status");
     }
   };
+
+  if (userType === 0) {
+    return (
+      <Card className="">
+        <CardHeader>
+          <CardTitle className=" text-2xl font-semibold">
+            Security Recommendations
+          </CardTitle>
+          <p className=" text-[--Gray400] font-normal pb-5">
+            {activePage === "credential_exposure"
+              ? "Based on credential exposure analysis, consider implementing these security measures."
+              : activePage === "spoofed_domains"
+              ? "Based on spoofed domains analysis, consider implementing these security measures."
+              : activePage === "infrastructure"
+              ? "Based on infrastructure analysis, consider implementing these security measures."
+              : ""}
+          </p>
+          <div className="w-full relative">
+            <Image
+              src="/backgrounds/recommendations_placeholder.png"
+              alt="Security Recommendations"
+              width={1200}
+              height={1000}
+              className=" object-cover blur-md"
+            />
+            <div className="absolute top-0 left-0 w-full h-full flex flex-col items-center justify-center gap-4">
+              <h2 className="text-[20px] font-semibold text-[#ffffffb7] text-center">
+                Available in Premium Plan
+              </h2>
+              <UpgradeToPremiumBtn className="text-[14px]" />
+            </div>
+          </div>
+        </CardHeader>
+        <CardContent></CardContent>
+      </Card>
+    );
+  }
 
   if (!recommendations || recommendations.length === 0) return null;
 
@@ -521,8 +565,13 @@ const CExRecommendations = ({
               Security Recommendations
             </CardTitle>
             <p className=" text-[--Gray400] font-normal">
-              Based on credential exposure analysis, consider implementing these
-              security measures.
+              {activePage === "credential_exposure"
+                ? "Based on credential exposure analysis, consider implementing these security measures."
+                : activePage === "spoofed_domains"
+                ? "Based on spoofed domains analysis, consider implementing these security measures."
+                : activePage === "infrastructure"
+                ? "Based on infrastructure analysis, consider implementing these security measures."
+                : ""}
             </p>
           </CardHeader>
           <CardContent>
@@ -868,4 +917,4 @@ const CExRecommendations = ({
   );
 };
 
-export default CExRecommendations;
+export default SecurityRecommendations;
