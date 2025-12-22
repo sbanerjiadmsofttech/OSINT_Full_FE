@@ -38,6 +38,14 @@ import {
 } from "@/components/ui/table";
 import Image from "next/image";
 import { CiGlobe } from "react-icons/ci";
+import {
+  Drawer,
+  DrawerContent,
+  DrawerHeader,
+  DrawerTitle,
+} from "@/components/ui/drawer";
+import { Button } from "@/components/ui/button";
+import { X } from "lucide-react";
 
 const InfrastructureMapping = () => {
   const [loading, setLoading] = useState(false);
@@ -50,6 +58,16 @@ const InfrastructureMapping = () => {
   const [selectedDomain, setSelectedDomain] = useState<any>(null);
   const [dialogOpen, setDialogOpen] = useState<boolean>(false);
   const [userType, setUserType] = useState<number>(0);
+  const [listDataOpen, setListDataOpen] = useState(false);
+  const [listData, setListData] = useState<any>({
+    data: [],
+    title: "",
+  });
+
+  const handleListDataClick = (data: any, title: string) => {
+    setListData({ data: data, title: title });
+    setListDataOpen(true);
+  };
   const handleKPIClick = (
     kpiTitle: string,
     data: any,
@@ -215,6 +233,7 @@ const InfrastructureMapping = () => {
                     data={
                       dashboard?.hostingAndCloudProviderDistribution?.data || []
                     }
+                    handleListDataClick={handleListDataClick}
                   />
                 }
                 {/* <SpoofingTechniquesBarChart
@@ -232,6 +251,7 @@ const InfrastructureMapping = () => {
               <ul className="mt-4 flex flex-col ">
                 <SubdomainCategories
                   data={dashboard?.subdomainCategories?.data || []}
+                  handleListDataClick={handleListDataClick}
                 />
                 {/* {dashboard?.riskDistribution?.map((item: any) => (
                   <li
@@ -738,6 +758,118 @@ const InfrastructureMapping = () => {
               </DialogContent>
             )}
           </Dialog>
+          <Drawer open={listDataOpen} onOpenChange={setListDataOpen}>
+            <DrawerContent className="max-h-[80vh] animate-in slide-in-from-right duration-300 custom-drawer">
+              {listData?.title === "Hosting Providers" ? (
+                <>
+                  <DrawerHeader>
+                    <DrawerTitle className="flex items-center justify-between">
+                      {listData?.title === "Hosting Providers" ? (
+                        <span>
+                          Details of Hosting Providers:{" "}
+                          {listData?.data?.[0]?.cloud_provider}
+                        </span>
+                      ) : null}
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => setListDataOpen(false)}
+                      >
+                        <X className="h-4 w-4" />
+                      </Button>
+                    </DrawerTitle>
+                  </DrawerHeader>
+
+                  {listData?.data?.length > 0 && (
+                    <div className="p-[24px] min-h-[40svh]">
+                      <Table
+                        className="w-full custom-table"
+                        containerClassName="max-h-[300px] overflow-y-auto"
+                      >
+                        <TableHeader>
+                          <TableRow>
+                            <TableHead>Host IP</TableHead>
+                            <TableHead>Cloud Region</TableHead>
+                            <TableHead>Cloud Service</TableHead>
+                          </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                          {listData?.data?.map(
+                            (account: any, index: number) => (
+                              <TableRow key={index}>
+                                <TableCell>{account["host_ip_str"]}</TableCell>
+                                <TableCell>
+                                  {account["cloud_region"] || "--"}
+                                </TableCell>
+                                <TableCell>
+                                  {account["cloud_service"] || "--"}
+                                </TableCell>
+                              </TableRow>
+                            )
+                          )}
+                        </TableBody>
+                      </Table>
+                    </div>
+                  )}
+                </>
+              ) : listData?.title === "Subdomain Categories" ? (
+                <>
+                  <DrawerHeader>
+                    <DrawerTitle className="flex items-center justify-between">
+                      <span>
+                        Details of Subdomain Category:{" "}
+                        {listData?.data?.[0]?.category}
+                      </span>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => setListDataOpen(false)}
+                      >
+                        <X className="h-4 w-4" />
+                      </Button>
+                    </DrawerTitle>
+                  </DrawerHeader>
+                  <div className="p-[24px] min-h-[40svh]">
+                    <Table
+                      className="w-full custom-table"
+                      containerClassName="max-h-[300px] overflow-y-auto"
+                    >
+                      <TableHeader>
+                        <TableRow>
+                          <TableHead>Subdomain</TableHead>
+                          <TableHead>IP Address</TableHead>
+                          <TableHead>Risk Score</TableHead>
+                          <TableHead>Risk Level</TableHead>
+                          <TableHead>Registrar</TableHead>
+                          <TableHead>DNS A Records</TableHead>
+                        </TableRow>
+                      </TableHeader>
+                      <TableBody>
+                        {listData?.data?.map((account: any, index: number) => (
+                          <TableRow key={index}>
+                            <TableCell>{account["domain"]}</TableCell>
+                            <TableCell>{account["ip"] || "--"}</TableCell>
+                            <TableCell>
+                              {account["risk_score"] || "--"}
+                            </TableCell>
+                            <TableCell>
+                              {account["risk_level"] || "--"}
+                            </TableCell>
+                            <TableCell>
+                              {account["registrar"] || "--"}
+                            </TableCell>
+                            <TableCell>
+                              {account["dns_a"]?.join(", ") || "--"}
+                            </TableCell>
+                          </TableRow>
+                        ))}
+                      </TableBody>
+                    </Table>
+                  </div>
+                </>
+              ) : null}
+            </DrawerContent>
+          </Drawer>
         </>
       )}
     </div>
