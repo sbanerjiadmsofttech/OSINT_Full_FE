@@ -473,7 +473,7 @@ const CredentialExposure = () => {
                 geographicData={dashboard?.geographicDistribution?.data || []}
               />
               {/* Critical Findings Section */}
-              <div className="p-[24px]">
+              {/* <div className="p-[24px]">
                 <h2 className="text-[24px] font-semibold text-[#fff]">
                   Critical Findings{" "}
                   <span className="text-[#d4d4d4] text-[20px] font-normal ml-2">
@@ -503,7 +503,7 @@ const CredentialExposure = () => {
                     )
                   )}
                 </div>
-              </div>
+              </div> */}
               {/* Risk Indicators Section */}
               <div className="p-[24px]">
                 <h2 className="text-[24px] font-semibold text-[#fff]">
