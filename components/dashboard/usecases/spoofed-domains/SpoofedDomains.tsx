@@ -174,8 +174,16 @@ const SpoofedDomains = () => {
                   </div>
                 )}
                 <h5 className="value">{kpi.value}</h5>
-                <p className="title">{kpi.title}</p>
-                <p className="description h-full">{kpi.description}</p>
+                <p className="title">
+                  {kpi.title === "Active Threats"
+                    ? "Spoofed Domains"
+                    : kpi.title}
+                </p>
+                <p className="description h-full">
+                  {kpi.title === "Active Threats"
+                    ? "Total number of spoofed domains detected"
+                    : kpi.description}
+                </p>
                 <button
                   disabled={userType === 0}
                   className="text-[#77a9ff] text-[14px] font-medium cursor-pointer mt-2 hover:underline text-left disabled:opacity-50 disabled:cursor-not-allowed disabled:text-[#878f9c]"
@@ -348,7 +356,7 @@ const SpoofedDomains = () => {
             />
           </div>
           {/* Critical Findings Section */}
-          <div className="p-[24px]">
+          {/* <div className="p-[24px]">
             <h2 className="text-[24px] font-semibold text-[#fff]">
               Critical Findings{" "}
               <span className="text-[#d4d4d4] text-[20px] font-normal ml-2">
@@ -373,7 +381,7 @@ const SpoofedDomains = () => {
                 </div>
               ))}
             </div>
-          </div>
+          </div> */}
           {/* Risk Indicators Section */}
           <div className="p-[24px]">
             <h2 className="text-[24px] font-semibold text-[#fff]">
