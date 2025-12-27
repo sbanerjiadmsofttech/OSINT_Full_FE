@@ -13,6 +13,7 @@ import {
   MdOutlineArrowRight,
 } from "react-icons/md";
 import { TiArrowSortedUp, TiArrowSortedDown } from "react-icons/ti";
+import { Gauge, History } from "lucide-react";
 
 const Sidebar = () => {
   const { data: session } = useSession({ required: true });
@@ -79,7 +80,7 @@ const Sidebar = () => {
             }}
             className={`link ${pathname === "/dashboard" ? "active" : ""}`}
           >
-            <FaChartPie className=" icon" />{" "}
+            <Gauge className=" icon" />{" "}
             <span className="text flex-1">Dashboard</span>
             <RiArrowDropDownLine />
           </div>
@@ -127,7 +128,7 @@ const Sidebar = () => {
               pathname === "/dashboard/search-history" ? "active" : ""
             }`}
           >
-            <FaHistory className=" icon" />
+            <History className=" icon" />
             <span className="text flex-1">History</span>
             {/* <RiArrowDropDownLine /> */}
           </Link>
