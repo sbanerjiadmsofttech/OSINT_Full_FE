@@ -241,7 +241,7 @@ export const WorldMapAcceternity = ({
       <div className="absolute inset-0">
         <Image
           // src={`data:image/svg+xml;utf8,${encodeURIComponent(baseMap)}`}
-          src="/img/world-map-dark.svg"
+          src="/img/world-map-dark-purple.svg"
           className="w-full pointer-events-none select-none"
           alt="world map"
           height="400"

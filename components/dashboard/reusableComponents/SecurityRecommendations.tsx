@@ -22,6 +22,7 @@ import { toast } from "sonner";
 import { Progress } from "../../ui/progress";
 import Image from "next/image";
 import UpgradeToPremiumBtn from "@/components/customComponents/UpgradeToPremiumBtn";
+import { CircleCheck, Clock, Loader } from "lucide-react";
 
 // TypeScript interfaces for recommendation data
 interface Recommendation {
@@ -235,16 +236,27 @@ const SecurityRecommendations = ({
     <>
       {view === "kpi" ? (
         <>
-          <div className="flex flex-col gap-6 pl-2">
-            <div className="flex gap-4">
-              <div className="flex flex-col gap-2">
-                <div className="flex items-center gap-8 ">
-                  <h4 className="font-medium text-base  flex items-center gap-2">
-                    Considerations
-                  </h4>
+          <div className="flex flex-col gap-6">
+            <div className="flex flex-col gap-2">
+              <div className="flex items-center justify-between gap-8 ">
+                <h4 className="font-medium text-xl  flex items-center gap-2">
+                  Considerations
+                </h4>
+                <div className="flex items-end flex-col gap-2 w-[300px] mb-2">
+                  <span className="text-sm text-[--theme-color]">
+                    {allConsiderations.length > 0
+                      ? (
+                          (allConsiderations.filter(
+                            (rec: any) => rec.status === "COMPLETED"
+                          ).length /
+                            allConsiderations.length) *
+                          100
+                        ).toFixed(0)
+                      : 0}
+                    %
+                  </span>
                   <Progress
-                    color="#fff"
-                    gradient="linear-gradient(to right, #FFFFFF, #B2AEAE,#898383)"
+                    gradient={"var(--theme-gradient)"}
                     value={
                       allConsiderations.length > 0
                         ? (allConsiderations.filter(
@@ -254,507 +266,37 @@ const SecurityRecommendations = ({
                           100
                         : 0
                     }
-                    className="h-[8px]  bg-[#5c65754b] w-[300px]"
+                    className="h-2 w-full "
                   />
                 </div>
-                <div className="grid grid-cols-3 gap-2">
-                  {allConsiderations.map((rec: any, index: any) => (
-                    <div
-                      key={index}
-                      className={`p-6 flex-1 flex flex-col justify-between border rounded-lg relative ${
-                        rec?.priority.toLowerCase() === "critical"
-                          ? "border-[--Error600] bg-[#BB2C210D]"
-                          : rec?.priority.toLowerCase() === "high"
-                          ? "border-[#dd7a4d]/50 bg-[#97BBF80D]"
-                          : rec?.priority.toLowerCase() === "medium"
-                          ? "border-[--Blue800] bg-[#97BBF80D]"
-                          : "border-gray-500/40 bg-gray-700/10"
-                      }`}
-                    >
-                      {/* {rec?.status?.toLowerCase() !== "completed" && (
-                        <span className="absolute top-[7px] right-[7px] w-[8px] h-[8px] bg-[--Error600] rounded-full"></span>
-                      )} */}
-                      <div className="flex items-start justify-between mb-2">
-                        <h5 className="font-medium text-sm leading-1">
-                          {rec?.name}
-                        </h5>
-                        <RiskBadge
-                          variant={
-                            rec?.priority?.toLowerCase() === "critical"
-                              ? "destructive"
-                              : rec?.priority?.toLowerCase() === "medium"
-                              ? "secondary"
-                              : rec?.priority?.toLowerCase() === "high"
-                              ? "destructive"
-                              : "outline"
-                          }
-                          className="text-xs rounded-full px-3 ml-1"
-                        >
-                          {capitalizeFirstLetter(rec?.priority)}
-                        </RiskBadge>
-                      </div>
-                      <p className="text-[12px] text-[--Neutral400] ">
-                        {rec?.description}
-                      </p>
-                      <Select
-                        value={rec?.status?.toLowerCase() || "planned"}
-                        onValueChange={(value) =>
-                          changeRecommendationStatus(
-                            "considerations",
-                            index,
-                            value,
-                            rec?.recommendationId
-                          )
-                        }
-                      >
-                        <SelectTrigger
-                          className={`w-[180px] mt-3 border border-[--Neutral600] rounded-full text-white/90 ${
-                            rec?.status?.toLowerCase() === "started"
-                              ? "text-amber-500"
-                              : rec?.status?.toLowerCase() === "completed"
-                              ? "text-green-500"
-                              : ""
-                          }`}
-                        >
-                          <SelectValue placeholder="Select Status" />
-                        </SelectTrigger>
-                        <SelectContent className="bg-[--Neutral900] text-[--Neutral400] rounded-2xl border-Gray600">
-                          <SelectGroup>
-                            <SelectItem
-                              value="planned"
-                              className="text-white/90"
-                            >
-                              Planned
-                            </SelectItem>
-                            <SelectItem
-                              value="started"
-                              className="text-amber-500"
-                            >
-                              Started
-                            </SelectItem>
-                            <SelectItem
-                              value="completed"
-                              className="text-green-500"
-                            >
-                              Completed
-                            </SelectItem>
-                          </SelectGroup>
-                        </SelectContent>
-                      </Select>
-                    </div>
-                  ))}
-                </div>
               </div>
-            </div>
-            <div>
-              <div className="flex items-center gap-8">
-                <h4 className="font-medium text-base mb-2">
-                  Short-term Initiatives{" "}
-                </h4>
-                <Progress
-                  color="#fff"
-                  gradient="linear-gradient(to right, #FFFFFF, #B2AEAE,#898383)"
-                  value={
-                    allShortTermInitiatives.length > 0
-                      ? (allShortTermInitiatives.filter(
-                          (rec: any) => rec.status === "COMPLETED"
-                        ).length /
-                          allShortTermInitiatives.length) *
-                        100
-                      : 0
-                  }
-                  className="h-[8px]  bg-[#5c65754b] w-[300px]"
-                />
-              </div>
-              <div className="grid grid-cols-3 gap-2">
-                {allShortTermInitiatives.map((rec: any, index: any) => (
+              <div className="flex gap-2">
+                {allConsiderations.map((rec: any, index: any) => (
                   <div
                     key={index}
-                    className={`p-6 flex-1 flex flex-col justify-between border rounded-lg relative ${
-                      rec?.priority.toLowerCase() === "critical"
-                        ? "border-[--Error600] bg-[#BB2C210D]"
-                        : rec?.priority.toLowerCase() === "high"
-                        ? "border-[#dd7a4d]/50 bg-[#97BBF80D]"
-                        : rec?.priority.toLowerCase() === "medium"
-                        ? "border-[--Blue800] bg-[#97BBF80D]"
-                        : "border-gray-500/40 bg-gray-700/10"
-                    }`}
+                    className={`p-6 py-5 flex-1 flex flex-col gap-2 justify-between rounded-lg  border border-[var(--table-border)] bg-[var(--theme-card-bg)]`}
                   >
-                    {/* {rec?.status?.toLowerCase() !== "completed" && (
-                      <span className="absolute top-[7px] right-[7px] w-[8px] h-[8px] bg-[--Error600] rounded-full"></span>
-                    )} */}
-                    <div className="flex items-start justify-between mb-2">
-                      <h5 className="font-medium text-sm leading-1">
-                        {rec.name}
-                      </h5>
-                      <RiskBadge
-                        variant={
-                          rec?.priority?.toLowerCase() === "critical"
-                            ? "destructive"
-                            : rec?.priority?.toLowerCase() === "medium"
-                            ? "secondary"
-                            : rec?.priority?.toLowerCase() === "high"
-                            ? "destructive"
-                            : "outline"
-                        }
-                        className="text-xs rounded-full px-3 ml-1"
-                      >
-                        {capitalizeFirstLetter(rec?.priority)}
-                      </RiskBadge>
-                    </div>
-                    <p className="text-[12px] text-[--Neutral400]">
+                    <h5 className="font-normal text-[16px] leading-6">
+                      {rec.name}
+                    </h5>
+                    <p className="text-[12px] font-normal text-[--Neutral400]">
                       {rec.description}
                     </p>
-                    <Select
-                      value={rec?.status?.toLowerCase() || "planned"}
-                      onValueChange={(value) =>
-                        changeRecommendationStatus(
-                          "shortTermInitiatives",
-                          index,
-                          value,
-                          rec?.recommendationId
-                        )
-                      }
-                    >
-                      <SelectTrigger
-                        className={`w-[180px] mt-3 border border-[--Neutral600] rounded-full text-white/90 ${
-                          rec?.status?.toLowerCase() === "started"
-                            ? "text-amber-500"
-                            : rec?.status?.toLowerCase() === "completed"
-                            ? "text-green-500"
-                            : ""
-                        }`}
-                      >
-                        <SelectValue placeholder="Select Status" />
-                      </SelectTrigger>
-                      <SelectContent className="bg-[--Neutral900] text-[--Neutral400] rounded-2xl border-Gray600">
-                        <SelectGroup>
-                          <SelectItem value="planned" className="text-white/90">
-                            Planned
-                          </SelectItem>
-                          <SelectItem
-                            value="started"
-                            className="text-amber-500"
-                          >
-                            Started
-                          </SelectItem>
-                          <SelectItem
-                            value="completed"
-                            className="text-green-500"
-                          >
-                            Completed
-                          </SelectItem>
-                        </SelectGroup>
-                      </SelectContent>
-                    </Select>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div>
-              <div className="flex items-center  gap-8">
-                <h4 className="font-medium text-base mb-2 ">
-                  Strategic Initiatives
-                </h4>
-                <Progress
-                  color="#fff"
-                  gradient="linear-gradient(to right, #FFFFFF, #B2AEAE,#898383)"
-                  value={
-                    allStrategicInitiatives.length > 0
-                      ? (allStrategicInitiatives.filter(
-                          (rec: any) => rec.status === "COMPLETED"
-                        ).length /
-                          allStrategicInitiatives.length) *
-                        100
-                      : 0
-                  }
-                  className="h-[8px]  bg-[#5c65754b] w-[300px]"
-                />
-              </div>
-              <div className="grid grid-cols-3 gap-2">
-                {allStrategicInitiatives.map((rec: any, index: any) => (
-                  <div
-                    key={index}
-                    className={`p-6 flex-1 flex flex-col justify-between border rounded-lg relative ${
-                      rec?.priority.toLowerCase() === "critical"
-                        ? "border-[--Error600] bg-[#BB2C210D]"
-                        : rec?.priority.toLowerCase() === "high"
-                        ? "border-[#dd7a4d]/50 bg-[#97BBF80D]"
-                        : rec?.priority.toLowerCase() === "medium"
-                        ? "border-[--Blue800] bg-[#97BBF80D]"
-                        : "border-gray-500/40 bg-gray-700/10"
-                    }`}
-                  >
-                    {/* {rec?.status?.toLowerCase() !== "completed" && (
-                      <span className="absolute top-[7px] right-[7px] w-[8px] h-[8px] bg-[--Error600] rounded-full"></span>
-                    )} */}
-                    <div className="flex items-start justify-between mb-2">
-                      <h5 className="font-medium text-sm leading-1">
-                        {rec.name}
-                      </h5>
-                      <RiskBadge
-                        variant={
-                          rec?.priority?.toLowerCase() === "critical"
-                            ? "destructive"
-                            : rec?.priority?.toLowerCase() === "medium"
-                            ? "secondary"
-                            : rec?.priority?.toLowerCase() === "high"
-                            ? "destructive"
-                            : "outline"
-                        }
-                        className="text-xs rounded-full px-3 ml-1"
-                      >
-                        {capitalizeFirstLetter(rec?.priority)}
-                      </RiskBadge>
-                    </div>
-                    <p className="text-[12px] text-[--Neutral400]">
-                      {rec?.description}
-                    </p>
-                    <Select
-                      value={rec?.status?.toLowerCase() || "planned"}
-                      onValueChange={(value) =>
-                        changeRecommendationStatus(
-                          "strategicInitiatives",
-                          index,
-                          value,
-                          rec?.recommendationId
-                        )
-                      }
-                    >
-                      <SelectTrigger
-                        className={`w-[180px] mt-3 border border-[--Neutral600] rounded-full text-white/90 ${
-                          rec?.status?.toLowerCase() === "started"
-                            ? "text-amber-500"
-                            : rec?.status?.toLowerCase() === "completed"
-                            ? "text-green-500"
-                            : ""
-                        }`}
-                      >
-                        <SelectValue placeholder="Select Status" />
-                      </SelectTrigger>
-                      <SelectContent className="bg-[--Neutral900] text-[--Neutral400] rounded-2xl border-Gray600">
-                        <SelectGroup>
-                          <SelectItem value="planned" className="text-white/90">
-                            Planned
-                          </SelectItem>
-                          <SelectItem
-                            value="started"
-                            className="text-amber-500"
-                          >
-                            Started
-                          </SelectItem>
-                          <SelectItem
-                            value="completed"
-                            className="text-green-500"
-                          >
-                            Completed
-                          </SelectItem>
-                        </SelectGroup>
-                      </SelectContent>
-                    </Select>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </>
-      ) : (
-        <Card className="">
-          <CardHeader>
-            <CardTitle className=" text-2xl font-semibold">
-              Security Recommendations
-            </CardTitle>
-            <p className=" text-[--Gray400] font-normal">
-              {activePage === "credential_exposure"
-                ? "Based on credential exposure analysis, consider implementing these security measures."
-                : activePage === "spoofed_domains"
-                ? "Based on spoofed domains analysis, consider implementing these security measures."
-                : activePage === "infrastructure"
-                ? "Based on infrastructure analysis, consider implementing these security measures."
-                : ""}
-            </p>
-          </CardHeader>
-          <CardContent>
-            <div className="flex flex-col gap-6">
-              {" "}
-              <div className="flex gap-4">
-                <div className="flex flex-col gap-2">
-                  <div className="flex items-center gap-8 ">
-                    <h4 className="font-semibold text-2xl  flex items-center gap-2">
-                      Considerations
-                    </h4>
-                    <Progress
-                      color="#fff"
-                      gradient="linear-gradient(to right, #FFFFFF, #B2AEAE,#898383)"
-                      value={
-                        allConsiderations.length > 0
-                          ? (allConsiderations.filter(
-                              (rec: any) => rec.status === "COMPLETED"
-                            ).length /
-                              allConsiderations.length) *
-                            100
-                          : 0
-                      }
-                      className="h-[8px]  bg-[#5c65754b] w-[300px]"
-                    />
-                  </div>
-                  <div className="flex gap-2">
-                    {allConsiderations.map((rec: any, index: any) => (
-                      <div
-                        key={index}
-                        className={`p-6 flex-1 flex flex-col justify-between  border rounded-lg ${
-                          rec?.priority.toLowerCase() === "critical"
-                            ? "border-[--Error600] bg-[#BB2C210D]"
-                            : rec?.priority.toLowerCase() === "high"
-                            ? "border-[--Error600] bg-[#97BBF80D]"
-                            : rec?.priority.toLowerCase() === "medium"
-                            ? "border-[--Blue800] bg-[#97BBF80D]"
-                            : "border-gray-500/40 bg-gray-700/10"
-                        }`}
-                      >
-                        <div className="flex items-start justify-between mb-2">
-                          <h5 className="font-medium text-lg leading-6">
-                            {rec?.name}
-                          </h5>
-                          <RiskBadge
-                            variant={
-                              rec?.priority?.toLowerCase() === "critical"
-                                ? "destructive"
-                                : rec?.priority?.toLowerCase() === "medium"
-                                ? "secondary"
-                                : rec?.priority?.toLowerCase() === "high"
-                                ? "destructive"
-                                : "outline"
-                            }
-                            className="text-xs rounded-full px-3 ml-1"
-                          >
-                            {capitalizeFirstLetter(rec?.priority)}
-                          </RiskBadge>
-                        </div>
-                        <p className="text-sm text-[--Neutral400]">
-                          {rec?.description}
-                        </p>
-                        <Select
-                          value={rec?.status?.toLowerCase() || "planned"}
-                          onValueChange={(value) =>
-                            changeRecommendationStatus(
-                              "considerations",
-                              index,
-                              value,
-                              rec?.recommendationId
-                            )
-                          }
-                        >
-                          <SelectTrigger
-                            className={`w-[180px] mt-3 border border-[--Neutral600] rounded-full text-white/90 ${
-                              rec?.status?.toLowerCase() === "started"
-                                ? "text-amber-500"
-                                : rec?.status?.toLowerCase() === "completed"
-                                ? "text-green-500"
-                                : ""
-                            }`}
-                          >
-                            <SelectValue placeholder="Select Status" />
-                          </SelectTrigger>
-                          <SelectContent className="bg-[--Neutral900] text-[--Neutral400] rounded-2xl border-Gray600">
-                            <SelectGroup>
-                              <SelectItem
-                                value="planned"
-                                className="text-white/90"
-                              >
-                                Planned
-                              </SelectItem>
-                              <SelectItem
-                                value="started"
-                                className="text-amber-500"
-                              >
-                                Started
-                              </SelectItem>
-                              <SelectItem
-                                value="completed"
-                                className="text-green-500"
-                              >
-                                Completed
-                              </SelectItem>
-                            </SelectGroup>
-                          </SelectContent>
-                        </Select>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* <div className="space-y-4">
-            <div>
-              <h4 className="font-semibold text-2xl mb-2">
-                Monitoring & Metrics
-              </h4>
-              <ul className="text-sm space-y-2">
-                {recommendations.monitoringMetrics.map(
-                  (item: string, idx: number) => (
-                    <li key={idx}>{item}</li>
-                  )
-                )}
-              </ul>
-            </div>
-          </div> */}
-              </div>
-              <div>
-                <div className="flex items-center gap-8">
-                  <h4 className="font-semibold text-2xl mb-2">
-                    Short-term Initiatives{" "}
-                  </h4>
-                  <Progress
-                    color="#fff"
-                    gradient="linear-gradient(to right, #FFFFFF, #B2AEAE,#898383)"
-                    value={
-                      allShortTermInitiatives.length > 0
-                        ? (allShortTermInitiatives.filter(
-                            (rec: any) => rec.status === "COMPLETED"
-                          ).length /
-                            allShortTermInitiatives.length) *
-                          100
-                        : 0
+                    <div className="flex items-center justify-between gap-2 mt-auto">
+                      {/* <RiskBadge
+                    variant={
+                      rec?.priority?.toLowerCase() === "critical"
+                        ? "destructive"
+                        : rec?.priority?.toLowerCase() === "medium"
+                        ? "secondary"
+                        : rec?.priority?.toLowerCase() === "high"
+                        ? "destructive"
+                        : "outline"
                     }
-                    className="h-[8px]  bg-[#5c65754b] w-[300px]"
-                  />
-                </div>
-                <div className="flex gap-2  ">
-                  {allShortTermInitiatives.map((rec: any, index: any) => (
-                    <div
-                      key={index}
-                      className={`p-6 flex-1 flex flex-col justify-between  border rounded-lg ${
-                        rec?.priority.toLowerCase() === "critical"
-                          ? "border-[--Error600] bg-[#BB2C210D]"
-                          : rec?.priority.toLowerCase() === "high"
-                          ? "border-[--Error600] bg-[#97BBF80D]"
-                          : rec?.priority.toLowerCase() === "medium"
-                          ? "border-[--Blue800] bg-[#97BBF80D]"
-                          : "border-gray-500/40 bg-gray-700/10"
-                      }`}
-                    >
-                      <div className="flex items-start justify-between mb-2">
-                        <h5 className="font-medium text-lg leading-6">
-                          {rec.name}
-                        </h5>
-                        <RiskBadge
-                          variant={
-                            rec?.priority?.toLowerCase() === "critical"
-                              ? "destructive"
-                              : rec?.priority?.toLowerCase() === "medium"
-                              ? "secondary"
-                              : rec?.priority?.toLowerCase() === "high"
-                              ? "destructive"
-                              : "outline"
-                          }
-                          className="text-xs rounded-full px-3 ml-1"
-                        >
-                          {capitalizeFirstLetter(rec?.priority)}
-                        </RiskBadge>
-                      </div>
-                      <p className="text-sm text-[--Neutral400]">
-                        {rec.description}
-                      </p>
+                    className="text-xs rounded-full px-3 "
+                  >
+                    {capitalizeFirstLetter(rec?.priority)}
+                  </RiskBadge> */}
                       <Select
                         value={rec?.status?.toLowerCase() || "planned"}
                         onValueChange={(value) =>
@@ -767,12 +309,12 @@ const SecurityRecommendations = ({
                         }
                       >
                         <SelectTrigger
-                          className={`w-[180px] mt-3 border border-[--Neutral600] rounded-full text-white/90 ${
+                          className={`w-[180px] border border-[var(--table-border)] rounded-full text-white/90 ${
                             rec?.status?.toLowerCase() === "started"
-                              ? "text-amber-500"
+                              ? "text-amber-500 bg-amber-500/10"
                               : rec?.status?.toLowerCase() === "completed"
-                              ? "text-green-500"
-                              : ""
+                              ? "text-green-500 bg-green-500/10"
+                              : "bg-[#3D74FF]/10"
                           }`}
                         >
                           <SelectValue placeholder="Select Status" />
@@ -783,35 +325,174 @@ const SecurityRecommendations = ({
                               value="planned"
                               className="text-white/90"
                             >
-                              Planned
+                              <span className="flex items-center gap-2">
+                                <Clock className="w-4 h-4" />
+                                <span>Planned</span>
+                              </span>
                             </SelectItem>
                             <SelectItem
                               value="started"
                               className="text-amber-500"
                             >
-                              Started
+                              <span className="flex items-center gap-2">
+                                <Loader className="w-4 h-4" />
+                                <span>Started</span>
+                              </span>
                             </SelectItem>
                             <SelectItem
                               value="completed"
                               className="text-green-500"
                             >
-                              Completed
+                              <span className="flex items-center gap-2">
+                                <CircleCheck className="w-4 h-4" />
+                                <span>Completed</span>
+                              </span>
                             </SelectItem>
                           </SelectGroup>
                         </SelectContent>
                       </Select>
                     </div>
-                  ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div>
+              <div className="flex items-center justify-between gap-8 mb-2">
+                <h4 className="font-medium text-xl ">
+                  Short-term Initiatives{" "}
+                </h4>
+                <div className="flex items-end flex-col gap-2 w-[300px] mb-2">
+                  <span className="text-sm text-[--theme-color]">
+                    {allShortTermInitiatives.length > 0
+                      ? (
+                          (allShortTermInitiatives.filter(
+                            (rec: any) => rec.status === "COMPLETED"
+                          ).length /
+                            allShortTermInitiatives.length) *
+                          100
+                        ).toFixed(0)
+                      : 0}
+                    %
+                  </span>
+                  <Progress
+                    gradient={"var(--theme-gradient)"}
+                    value={
+                      allShortTermInitiatives.length > 0
+                        ? (allShortTermInitiatives.filter(
+                            (rec: any) => rec.status === "COMPLETED"
+                          ).length /
+                            allShortTermInitiatives.length) *
+                          100
+                        : 0
+                    }
+                    className="h-2 w-full "
+                  />
                 </div>
               </div>
-              <div>
-                <div className="flex items-center  gap-8">
-                  <h4 className="font-semibold text-2xl mb-2 ">
-                    Strategic Initiatives
-                  </h4>
+              <div className="flex gap-2  ">
+                {allShortTermInitiatives.map((rec: any, index: any) => (
+                  <div
+                    key={index}
+                    className={`p-6 py-5 flex-1 flex flex-col gap-2 justify-between rounded-lg  border border-[var(--table-border)] bg-[var(--theme-card-bg)]`}
+                  >
+                    <h5 className="font-normal text-[16px] leading-6">
+                      {rec.name}
+                    </h5>
+                    <p className="text-[12px] font-normal text-[--Neutral400]">
+                      {rec.description}
+                    </p>
+                    <div className="flex items-center justify-between gap-2 mt-auto">
+                      {/* <RiskBadge
+                      variant={
+                        rec?.priority?.toLowerCase() === "critical"
+                          ? "destructive"
+                          : rec?.priority?.toLowerCase() === "medium"
+                          ? "secondary"
+                          : rec?.priority?.toLowerCase() === "high"
+                          ? "destructive"
+                          : "outline"
+                      }
+                      className="text-xs rounded-full px-3 "
+                    >
+                      {capitalizeFirstLetter(rec?.priority)}
+                    </RiskBadge> */}
+                      <Select
+                        value={rec?.status?.toLowerCase() || "planned"}
+                        onValueChange={(value) =>
+                          changeRecommendationStatus(
+                            "shortTermInitiatives",
+                            index,
+                            value,
+                            rec?.recommendationId
+                          )
+                        }
+                      >
+                        <SelectTrigger
+                          className={`w-[180px] border border-[var(--table-border)] rounded-full text-white/90 ${
+                            rec?.status?.toLowerCase() === "started"
+                              ? "text-amber-500 bg-amber-500/10"
+                              : rec?.status?.toLowerCase() === "completed"
+                              ? "text-green-500 bg-green-500/10"
+                              : "bg-[#3D74FF]/10"
+                          }`}
+                        >
+                          <SelectValue placeholder="Select Status" />
+                        </SelectTrigger>
+                        <SelectContent className="bg-[--Neutral900] text-[--Neutral400] rounded-2xl border-Gray600">
+                          <SelectGroup>
+                            <SelectItem
+                              value="planned"
+                              className="text-white/90"
+                            >
+                              <span className="flex items-center gap-2">
+                                <Clock className="w-4 h-4" />
+                                <span>Planned</span>
+                              </span>
+                            </SelectItem>
+                            <SelectItem
+                              value="started"
+                              className="text-amber-500"
+                            >
+                              <span className="flex items-center gap-2">
+                                <Loader className="w-4 h-4" />
+                                <span>Started</span>
+                              </span>
+                            </SelectItem>
+                            <SelectItem
+                              value="completed"
+                              className="text-green-500"
+                            >
+                              <span className="flex items-center gap-2">
+                                <CircleCheck className="w-4 h-4" />
+                                <span>Completed</span>
+                              </span>
+                            </SelectItem>
+                          </SelectGroup>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div>
+              <div className="flex items-center justify-between gap-8 mb-2">
+                <h4 className="font-medium text-xl  ">Strategic Initiatives</h4>
+                <div className="flex items-end flex-col gap-2 w-[300px] mb-2">
+                  <span className="text-sm text-[--theme-color]">
+                    {allStrategicInitiatives.length > 0
+                      ? (
+                          (allStrategicInitiatives.filter(
+                            (rec: any) => rec.status === "COMPLETED"
+                          ).length /
+                            allStrategicInitiatives.length) *
+                          100
+                        ).toFixed(0)
+                      : 0}
+                    %
+                  </span>
                   <Progress
-                    color="#fff"
-                    gradient="linear-gradient(to right, #FFFFFF, #B2AEAE,#898383)"
+                    gradient={"var(--theme-gradient)"}
                     value={
                       allStrategicInitiatives.length > 0
                         ? (allStrategicInitiatives.filter(
@@ -821,50 +502,42 @@ const SecurityRecommendations = ({
                           100
                         : 0
                     }
-                    className="h-[8px]  bg-[#5c65754b] w-[300px]"
+                    className="h-2 w-full "
                   />
                 </div>
-                <div className="flex gap-2">
-                  {allStrategicInitiatives.map((rec: any, index: any) => (
-                    <div
-                      key={index}
-                      className={`p-6 flex-1 flex flex-col justify-between  border rounded-lg ${
-                        rec?.priority.toLowerCase() === "critical"
-                          ? "border-[--Error600] bg-[#BB2C210D]"
-                          : rec?.priority.toLowerCase() === "high"
-                          ? "border-[--Error600] bg-[#97BBF80D]"
-                          : rec?.priority.toLowerCase() === "medium"
-                          ? "border-[--Blue800] bg-[#97BBF80D]"
-                          : "border-gray-500/40 bg-gray-700/10"
-                      }`}
-                    >
-                      <div className="flex items-start justify-between mb-2">
-                        <h5 className="font-medium text-lg leading-6">
-                          {rec.name}
-                        </h5>
-                        <RiskBadge
-                          variant={
-                            rec?.priority?.toLowerCase() === "critical"
-                              ? "destructive"
-                              : rec?.priority?.toLowerCase() === "medium"
-                              ? "secondary"
-                              : rec?.priority?.toLowerCase() === "high"
-                              ? "destructive"
-                              : "outline"
-                          }
-                          className="text-xs rounded-full px-3 ml-1"
-                        >
-                          {capitalizeFirstLetter(rec?.priority)}
-                        </RiskBadge>
-                      </div>
-                      <p className="text-sm text-[--Neutral400]">
-                        {rec?.description}
-                      </p>
+              </div>
+              <div className="flex gap-2">
+                {allStrategicInitiatives.map((rec: any, index: any) => (
+                  <div
+                    key={index}
+                    className={`p-6 py-5 flex-1 flex flex-col gap-2 justify-between rounded-lg  border border-[var(--table-border)] bg-[var(--theme-card-bg)]`}
+                  >
+                    <h5 className="font-normal text-[16px] leading-6">
+                      {rec.name}
+                    </h5>
+                    <p className="text-[12px] font-normal text-[--Neutral400]">
+                      {rec.description}
+                    </p>
+                    <div className="flex items-center justify-between gap-2 mt-auto">
+                      {/* <RiskBadge
+                    variant={
+                      rec?.priority?.toLowerCase() === "critical"
+                        ? "destructive"
+                        : rec?.priority?.toLowerCase() === "medium"
+                        ? "secondary"
+                        : rec?.priority?.toLowerCase() === "high"
+                        ? "destructive"
+                        : "outline"
+                    }
+                    className="text-xs rounded-full px-3 "
+                  >
+                    {capitalizeFirstLetter(rec?.priority)}
+                  </RiskBadge> */}
                       <Select
                         value={rec?.status?.toLowerCase() || "planned"}
                         onValueChange={(value) =>
                           changeRecommendationStatus(
-                            "strategicInitiatives",
+                            "shortTermInitiatives",
                             index,
                             value,
                             rec?.recommendationId
@@ -872,12 +545,12 @@ const SecurityRecommendations = ({
                         }
                       >
                         <SelectTrigger
-                          className={`w-[180px] mt-3 border border-[--Neutral600] rounded-full text-white/90 ${
+                          className={`w-[180px] border border-[var(--table-border)] rounded-full text-white/90 ${
                             rec?.status?.toLowerCase() === "started"
-                              ? "text-amber-500"
+                              ? "text-amber-500 bg-amber-500/10"
                               : rec?.status?.toLowerCase() === "completed"
-                              ? "text-green-500"
-                              : ""
+                              ? "text-green-500 bg-green-500/10"
+                              : "bg-[#3D74FF]/10"
                           }`}
                         >
                           <SelectValue placeholder="Select Status" />
@@ -888,30 +561,411 @@ const SecurityRecommendations = ({
                               value="planned"
                               className="text-white/90"
                             >
-                              Planned
+                              <span className="flex items-center gap-2">
+                                <Clock className="w-4 h-4" />
+                                <span>Planned</span>
+                              </span>
                             </SelectItem>
                             <SelectItem
                               value="started"
                               className="text-amber-500"
                             >
-                              Started
+                              <span className="flex items-center gap-2">
+                                <Loader className="w-4 h-4" />
+                                <span>Started</span>
+                              </span>
                             </SelectItem>
                             <SelectItem
                               value="completed"
                               className="text-green-500"
                             >
-                              Completed
+                              <span className="flex items-center gap-2">
+                                <CircleCheck className="w-4 h-4" />
+                                <span>Completed</span>
+                              </span>
                             </SelectItem>
                           </SelectGroup>
                         </SelectContent>
                       </Select>
                     </div>
-                  ))}
-                </div>
+                  </div>
+                ))}
               </div>
             </div>
-          </CardContent>
-        </Card>
+          </div>
+        </>
+      ) : (
+        <>
+          <h2 className="dashboard-section-title mt-5">
+            Security Recommendations
+          </h2>
+          <p className="dashboard-section-description mb-5">
+            {activePage === "credential_exposure"
+              ? "Based on credential exposure analysis, consider implementing these security measures."
+              : activePage === "spoofed_domains"
+              ? "Based on spoofed domains analysis, consider implementing these security measures."
+              : activePage === "infrastructure"
+              ? "Based on infrastructure analysis, consider implementing these security measures."
+              : ""}
+          </p>
+          <div className="flex flex-col gap-6">
+            <div className="flex flex-col gap-2">
+              <div className="flex items-center justify-between gap-8 ">
+                <h4 className="font-medium text-xl  flex items-center gap-2">
+                  Considerations
+                </h4>
+                <div className="flex items-end flex-col gap-2 w-[300px] mb-2">
+                  <span className="text-sm text-[--theme-color]">
+                    {allConsiderations.length > 0
+                      ? (
+                          (allConsiderations.filter(
+                            (rec: any) => rec.status === "COMPLETED"
+                          ).length /
+                            allConsiderations.length) *
+                          100
+                        ).toFixed(0)
+                      : 0}
+                    %
+                  </span>
+                  <Progress
+                    gradient={"var(--theme-gradient)"}
+                    value={
+                      allConsiderations.length > 0
+                        ? (allConsiderations.filter(
+                            (rec: any) => rec.status === "COMPLETED"
+                          ).length /
+                            allConsiderations.length) *
+                          100
+                        : 0
+                    }
+                    className="h-2 w-full "
+                  />
+                </div>
+              </div>
+              <div className="flex gap-2">
+                {allConsiderations.map((rec: any, index: any) => (
+                  <div
+                    key={index}
+                    className={`p-6 py-5 flex-1 flex flex-col gap-2 justify-between rounded-lg  border border-[var(--table-border)] bg-[var(--theme-card-bg)]`}
+                  >
+                    <h5 className="font-normal text-[20px] leading-6">
+                      {rec.name}
+                    </h5>
+                    <p className="text-[12px] font-normal text-[--Neutral400]">
+                      {rec.description}
+                    </p>
+                    <div className="flex items-center justify-between gap-2 mt-auto">
+                      {/* <RiskBadge
+                    variant={
+                      rec?.priority?.toLowerCase() === "critical"
+                        ? "destructive"
+                        : rec?.priority?.toLowerCase() === "medium"
+                        ? "secondary"
+                        : rec?.priority?.toLowerCase() === "high"
+                        ? "destructive"
+                        : "outline"
+                    }
+                    className="text-xs rounded-full px-3 "
+                  >
+                    {capitalizeFirstLetter(rec?.priority)}
+                  </RiskBadge> */}
+                      <Select
+                        value={rec?.status?.toLowerCase() || "planned"}
+                        onValueChange={(value) =>
+                          changeRecommendationStatus(
+                            "shortTermInitiatives",
+                            index,
+                            value,
+                            rec?.recommendationId
+                          )
+                        }
+                      >
+                        <SelectTrigger
+                          className={`w-[180px] border border-[var(--table-border)] rounded-full text-white/90 ${
+                            rec?.status?.toLowerCase() === "started"
+                              ? "text-amber-500 bg-amber-500/10"
+                              : rec?.status?.toLowerCase() === "completed"
+                              ? "text-green-500 bg-green-500/10"
+                              : "bg-[#3D74FF]/10"
+                          }`}
+                        >
+                          <SelectValue placeholder="Select Status" />
+                        </SelectTrigger>
+                        <SelectContent className="bg-[--Neutral900] text-[--Neutral400] rounded-2xl border-Gray600">
+                          <SelectGroup>
+                            <SelectItem
+                              value="planned"
+                              className="text-white/90"
+                            >
+                              <span className="flex items-center gap-2">
+                                <Clock className="w-4 h-4" />
+                                <span>Planned</span>
+                              </span>
+                            </SelectItem>
+                            <SelectItem
+                              value="started"
+                              className="text-amber-500"
+                            >
+                              <span className="flex items-center gap-2">
+                                <Loader className="w-4 h-4" />
+                                <span>Started</span>
+                              </span>
+                            </SelectItem>
+                            <SelectItem
+                              value="completed"
+                              className="text-green-500"
+                            >
+                              <span className="flex items-center gap-2">
+                                <CircleCheck className="w-4 h-4" />
+                                <span>Completed</span>
+                              </span>
+                            </SelectItem>
+                          </SelectGroup>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div>
+              <div className="flex items-center justify-between gap-8 mb-2">
+                <h4 className="font-medium text-xl ">
+                  Short-term Initiatives{" "}
+                </h4>
+                <div className="flex items-end flex-col gap-2 w-[300px] mb-2">
+                  <span className="text-sm text-[--theme-color]">
+                    {allShortTermInitiatives.length > 0
+                      ? (
+                          (allShortTermInitiatives.filter(
+                            (rec: any) => rec.status === "COMPLETED"
+                          ).length /
+                            allShortTermInitiatives.length) *
+                          100
+                        ).toFixed(0)
+                      : 0}
+                    %
+                  </span>
+                  <Progress
+                    gradient={"var(--theme-gradient)"}
+                    value={
+                      allShortTermInitiatives.length > 0
+                        ? (allShortTermInitiatives.filter(
+                            (rec: any) => rec.status === "COMPLETED"
+                          ).length /
+                            allShortTermInitiatives.length) *
+                          100
+                        : 0
+                    }
+                    className="h-2 w-full "
+                  />
+                </div>
+              </div>
+              <div className="flex gap-2  ">
+                {allShortTermInitiatives.map((rec: any, index: any) => (
+                  <div
+                    key={index}
+                    className={`p-6 py-5 flex-1 flex flex-col gap-2 justify-between rounded-lg  border border-[var(--table-border)] bg-[var(--theme-card-bg)]`}
+                  >
+                    <h5 className="font-normal text-[20px] leading-6">
+                      {rec.name}
+                    </h5>
+                    <p className="text-[12px] font-normal text-[--Neutral400]">
+                      {rec.description}
+                    </p>
+                    <div className="flex items-center justify-between gap-2 mt-auto">
+                      {/* <RiskBadge
+                      variant={
+                        rec?.priority?.toLowerCase() === "critical"
+                          ? "destructive"
+                          : rec?.priority?.toLowerCase() === "medium"
+                          ? "secondary"
+                          : rec?.priority?.toLowerCase() === "high"
+                          ? "destructive"
+                          : "outline"
+                      }
+                      className="text-xs rounded-full px-3 "
+                    >
+                      {capitalizeFirstLetter(rec?.priority)}
+                    </RiskBadge> */}
+                      <Select
+                        value={rec?.status?.toLowerCase() || "planned"}
+                        onValueChange={(value) =>
+                          changeRecommendationStatus(
+                            "shortTermInitiatives",
+                            index,
+                            value,
+                            rec?.recommendationId
+                          )
+                        }
+                      >
+                        <SelectTrigger
+                          className={`w-[180px] border border-[var(--table-border)] rounded-full text-white/90 ${
+                            rec?.status?.toLowerCase() === "started"
+                              ? "text-amber-500 bg-amber-500/10"
+                              : rec?.status?.toLowerCase() === "completed"
+                              ? "text-green-500 bg-green-500/10"
+                              : "bg-[#3D74FF]/10"
+                          }`}
+                        >
+                          <SelectValue placeholder="Select Status" />
+                        </SelectTrigger>
+                        <SelectContent className="bg-[--Neutral900] text-[--Neutral400] rounded-2xl border-Gray600">
+                          <SelectGroup>
+                            <SelectItem
+                              value="planned"
+                              className="text-white/90"
+                            >
+                              <span className="flex items-center gap-2">
+                                <Clock className="w-4 h-4" />
+                                <span>Planned</span>
+                              </span>
+                            </SelectItem>
+                            <SelectItem
+                              value="started"
+                              className="text-amber-500"
+                            >
+                              <span className="flex items-center gap-2">
+                                <Loader className="w-4 h-4" />
+                                <span>Started</span>
+                              </span>
+                            </SelectItem>
+                            <SelectItem
+                              value="completed"
+                              className="text-green-500"
+                            >
+                              <span className="flex items-center gap-2">
+                                <CircleCheck className="w-4 h-4" />
+                                <span>Completed</span>
+                              </span>
+                            </SelectItem>
+                          </SelectGroup>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div>
+              <div className="flex items-center justify-between gap-8 mb-2">
+                <h4 className="font-medium text-xl  ">Strategic Initiatives</h4>
+                <div className="flex items-end flex-col gap-2 w-[300px] mb-2">
+                  <span className="text-sm text-[--theme-color]">
+                    {allStrategicInitiatives.length > 0
+                      ? (
+                          (allStrategicInitiatives.filter(
+                            (rec: any) => rec.status === "COMPLETED"
+                          ).length /
+                            allStrategicInitiatives.length) *
+                          100
+                        ).toFixed(0)
+                      : 0}
+                    %
+                  </span>
+                  <Progress
+                    gradient={"var(--theme-gradient)"}
+                    value={
+                      allStrategicInitiatives.length > 0
+                        ? (allStrategicInitiatives.filter(
+                            (rec: any) => rec.status === "COMPLETED"
+                          ).length /
+                            allStrategicInitiatives.length) *
+                          100
+                        : 0
+                    }
+                    className="h-2 w-full "
+                  />
+                </div>
+              </div>
+              <div className="flex gap-2">
+                {allStrategicInitiatives.map((rec: any, index: any) => (
+                  <div
+                    key={index}
+                    className={`p-6 py-5 flex-1 flex flex-col gap-2 justify-between rounded-lg  border border-[var(--table-border)] bg-[var(--theme-card-bg)]`}
+                  >
+                    <h5 className="font-normal text-[20px] leading-6">
+                      {rec.name}
+                    </h5>
+                    <p className="text-[12px] font-normal text-[--Neutral400]">
+                      {rec.description}
+                    </p>
+                    <div className="flex items-center justify-between gap-2 mt-auto">
+                      {/* <RiskBadge
+                    variant={
+                      rec?.priority?.toLowerCase() === "critical"
+                        ? "destructive"
+                        : rec?.priority?.toLowerCase() === "medium"
+                        ? "secondary"
+                        : rec?.priority?.toLowerCase() === "high"
+                        ? "destructive"
+                        : "outline"
+                    }
+                    className="text-xs rounded-full px-3 "
+                  >
+                    {capitalizeFirstLetter(rec?.priority)}
+                  </RiskBadge> */}
+                      <Select
+                        value={rec?.status?.toLowerCase() || "planned"}
+                        onValueChange={(value) =>
+                          changeRecommendationStatus(
+                            "shortTermInitiatives",
+                            index,
+                            value,
+                            rec?.recommendationId
+                          )
+                        }
+                      >
+                        <SelectTrigger
+                          className={`w-[180px] border border-[var(--table-border)] rounded-full text-white/90 ${
+                            rec?.status?.toLowerCase() === "started"
+                              ? "text-amber-500 bg-amber-500/10"
+                              : rec?.status?.toLowerCase() === "completed"
+                              ? "text-green-500 bg-green-500/10"
+                              : "bg-[#3D74FF]/10"
+                          }`}
+                        >
+                          <SelectValue placeholder="Select Status" />
+                        </SelectTrigger>
+                        <SelectContent className="bg-[--Neutral900] text-[--Neutral400] rounded-2xl border-Gray600">
+                          <SelectGroup>
+                            <SelectItem
+                              value="planned"
+                              className="text-white/90"
+                            >
+                              <span className="flex items-center gap-2">
+                                <Clock className="w-4 h-4" />
+                                <span>Planned</span>
+                              </span>
+                            </SelectItem>
+                            <SelectItem
+                              value="started"
+                              className="text-amber-500"
+                            >
+                              <span className="flex items-center gap-2">
+                                <Loader className="w-4 h-4" />
+                                <span>Started</span>
+                              </span>
+                            </SelectItem>
+                            <SelectItem
+                              value="completed"
+                              className="text-green-500"
+                            >
+                              <span className="flex items-center gap-2">
+                                <CircleCheck className="w-4 h-4" />
+                                <span>Completed</span>
+                              </span>
+                            </SelectItem>
+                          </SelectGroup>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </>
       )}
     </>
   );

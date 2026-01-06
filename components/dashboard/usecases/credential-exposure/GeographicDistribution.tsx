@@ -40,27 +40,21 @@ const GeographicDistribution = ({
     },
   }));
   return (
-    <Card className="col-span-2">
-      <CardHeader>
-        <CardTitle className="text-2xl font-semibold">
-          Geographic Distribution
-        </CardTitle>
-        <p className="text-sm text-muted-foreground">
-          Exposure intensity by country
-        </p>
-      </CardHeader>
-      <CardContent>
+    <>
+      <h2 className="dashboard-section-title mt-5">Geographic Distribution</h2>
+      <p className="dashboard-section-description mb-2">
+        Exposure intensity by country
+      </p>
+
+      <div>
         {/* Map Visualization */}
-        <div className="grid grid-cols-3 gap-4 w-full">
-          <div className="col-span-2 mb-6 p-4 bg-transparent rounded-lg border-2 border-dashed border-slate-200/10">
-            <div className="text-center text-sm text-muted-foreground mb-4">
-              🗺️ Global Exposure Heat Map
-            </div>
+        <div className="grid grid-cols-4 gap-4 w-full mt-4 mb-6">
+          <div className="col-span-2 p-2 bg-[var(--theme-card-bg)] rounded-lg border border-[var(--table-border)]">
             <WorldMapAcceternity
               dots={dots}
               showLines={false}
               // highlightColor="#ffffff" // Bright indigo for better visibility
-              containerClassName="col-span-3"
+              containerClassName="col-span-4"
             />
             <div className="flex justify-center gap-4 mt-4 text-xs">
               <div className="flex items-center gap-1">
@@ -77,16 +71,35 @@ const GeographicDistribution = ({
               </div>
             </div>
           </div>
+          <Table
+            className="w-full dashboard-table"
+            containerClassName="max-h-[370px] min-h-[370px] w-full overflow-y-auto col-span-2 rounded-lg border border-[var(--table-border)] scrollbar-thin"
+          >
+            <TableHeader>
+              <TableRow>
+                <TableHead>Country</TableHead>
+                <TableHead>Exposure Count</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {geographicData.map((country, index) => (
+                <TableRow key={index}>
+                  <TableCell>{country.country}</TableCell>
+                  <TableCell>{country.accounts.length}</TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
         </div>
 
         {/* Country List */}
-        <div className="space-y-3 max-h-[600px] overflow-y-auto pr-2">
+        <div className=" bg-[var(--theme-card-bg)] rounded-lg border border-[var(--table-border)]">
           {geographicData.length > 0 ? (
             geographicData.map((country, index) => (
               <Accordion
                 type="single"
                 collapsible
-                className="w-full bg-[#FFFFFF08] py-[10px] px-[20px] rounded-xl border border-[#FFFFFF1A]"
+                className="w-full bg-[#ffffff00] py-[10px] px-[20px]"
                 defaultValue=""
                 key={index}
               >
@@ -136,9 +149,7 @@ const GeographicDistribution = ({
                         </RiskBadge>
                       </div>
                       <Progress
-                        gradient={
-                          "linear-gradient(to right, #FFFFFF, #B2AEAE,#898383)"
-                        }
+                        gradient={"var(--theme-gradient)"}
                         value={
                           (country.accounts.length /
                             geographicData[0].accounts.length) *
@@ -151,7 +162,7 @@ const GeographicDistribution = ({
                   <AccordionContent className="flex flex-col gap-4 text-balance">
                     <Table
                       className="w-full custom-table"
-                      containerClassName="max-h-[200px] overflow-y-auto"
+                      containerClassName="max-h-[200px] overflow-y-auto scrollbar-thin"
                     >
                       <TableHeader>
                         <TableRow className="border-[#FFFFFF1A]">
@@ -223,8 +234,8 @@ const GeographicDistribution = ({
             <></>
           )}
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </>
   );
 };
 

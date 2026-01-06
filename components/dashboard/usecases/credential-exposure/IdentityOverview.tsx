@@ -27,7 +27,7 @@ import { FaBuildingUser, FaFolderClosed, FaLinkedin } from "react-icons/fa6";
 import Link from "next/link";
 import { AiFillDatabase } from "react-icons/ai";
 import { GoPasskeyFill } from "react-icons/go";
-import { ArrowLeft, Loader2 } from "lucide-react";
+import { ArrowLeft, Circle, CircleCheck, CircleX, Loader2 } from "lucide-react";
 import ClassicLoader from "@/components/loader";
 
 const sampleData = [
@@ -171,23 +171,23 @@ const IdentityOverview = ({
           <ClassicLoader />
         </div>
       ) : (
-        <div className="p-[24px]">
-          <h2 className="text-[24px] font-semibold text-[#fff]">
+        <>
+          <h2 className="dashboard-section-title mt-5 mb-2">
             Identity Overview
           </h2>
-          <p className="text-[16px] font-normal text-[#A8A8A8] mt-2">
+          {/* <p className="text-[16px] font-normal text-[#A8A8A8] mt-2">
             Core identification and role information extracted from OSINT
             sources.
-          </p>
+          </p> */}
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-2 p-2 bg-[#47474734] rounded-lg mt-4">
-            <div className="col-span-1 flex flex-col gap-2 bg-[#141414] p-2 rounded-md overflow-y-auto max-h-[450px]">
+          <div className="p-[6px] dashboard-card grid grid-cols-1 lg:grid-cols-4 gap-2 bg-[--theme-card-bg] rounded-lg">
+            <div className="col-span-1 flex flex-col gap-2 bg-[--theme-bg] p-2 rounded-md overflow-auto max-h-[660px] scrollbar-thin">
               {breachesByEmailData?.map((account: any, index: number) => (
                 <div
-                  className={`flex items-center gap-2 px-2 py-2 pb-3 rounded-sm  cursor-pointer ${
+                  className={`flex items-center gap-2 px-2 py-3 rounded-lg  cursor-pointer transition-all ease-in duration-200 ${
                     selectedItemIndex === index
-                      ? "bg-[#365aa8]"
-                      : "hover:bg-[#2b2b2b]"
+                      ? "bg-[--theme-color]"
+                      : "bg-[--theme-card-bg]"
                   }`}
                   key={index}
                   onClick={() => setSelectedItemIndex(index)}
@@ -202,7 +202,7 @@ const IdentityOverview = ({
                         account?.apolloResponse?._imgFailed ? "" : undefined
                       }
                       alt=""
-                      className="rounded-lg"
+                      className="rounded-full"
                       onError={(e) => {
                         (e.target as HTMLImageElement).onerror = null; // Prevents infinite callback loop
                         (e.target as HTMLImageElement).src =
@@ -217,17 +217,17 @@ const IdentityOverview = ({
                     <IoPersonCircleOutline className="w-[32px] h-[32px] text-[#A8A8A8]" />
                   )}
                   <div>
-                    <p className="text-[13px] font-semibold text-[#fff]">
+                    <p className="text-[16px] font-semibold text-[#fff]">
                       {account?.apolloResponse?.name || "Name not found"}
                     </p>
-                    <p className="text-[10px] font-normal text-[#dfdfdf]">
+                    <p className="text-[14px] font-semibold text-[#ffffffe5]">
                       {account?.apolloResponse?.email || account?.email}
                     </p>
                   </div>
                 </div>
               ))}
             </div>
-            <div className="col-span-2 p-3 bg-[#141414] rounded-md">
+            <div className="col-span-1 lg:col-span-3 p-3 bg-[--theme-bg] rounded-md">
               <div className="px-2 border-b border-[#2b2b2b] pb-3">
                 <div className="flex items-end  gap-2">
                   <h2 className="text-[18px] font-normal text-[#fff]">
@@ -363,7 +363,7 @@ const IdentityOverview = ({
                 </div>
               )}
               {/* breaches List */}
-              {breachesByEmailData[selectedItemIndex]?.breaches?.length > 0 && (
+              {/* {breachesByEmailData[selectedItemIndex]?.breaches?.length > 0 && (
                 <Accordion
                   type="single"
                   collapsible
@@ -430,10 +430,80 @@ const IdentityOverview = ({
                     </AccordionContent>
                   </AccordionItem>
                 </Accordion>
+              )} */}
+              {breachesByEmailData[selectedItemIndex]?.breaches?.length > 0 && (
+                <Accordion
+                  type="single"
+                  collapsible
+                  className="w-full bg-[#ffffff00] py-[10px] px-[16px] rounded-xl border border-[#ffffff00] mt-2"
+                  defaultValue="item-1"
+                >
+                  <AccordionItem
+                    value="item-1"
+                    className="border-b-0 items-baseline"
+                    defaultChecked={true}
+                  >
+                    <AccordionTrigger className="p-0 pb-2 m-0 no-underline hover:no-underline focus:no-underline">
+                      <p className="text-[18px] font-normal text-[#CCCCCC] ">
+                        <span className="text-[48px] font-medium text-[#E78300] mr-2">
+                          {
+                            breachesByEmailData[selectedItemIndex]?.breaches
+                              ?.length
+                          }
+                        </span>
+                        Total Breach Sources
+                      </p>
+                    </AccordionTrigger>
+                    <AccordionContent className="flex flex-col gap-4 text-balance">
+                      <Table
+                        className="w-full dashboard-table"
+                        containerClassName="max-h-[300px] overflow-y-auto mt-2 scrollbar-thin"
+                      >
+                        <TableHeader>
+                          <TableRow>
+                            <TableHead>Breach Source</TableHead>
+                            <TableHead>Breach Date</TableHead>
+                            <TableHead>Password</TableHead>
+                            <TableHead>Leak Type</TableHead>
+                            <TableHead>Status</TableHead>
+                          </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                          {breachesByEmailData[
+                            selectedItemIndex
+                          ]?.breaches?.map((breach: any, index: number) => (
+                            <TableRow key={index}>
+                              <TableCell
+                                className="cursor-pointer hover:underline"
+                                onClick={() => handleBreachDataClick(breach)}
+                              >
+                                {breach.source}
+                              </TableCell>
+                              <TableCell>{breach.breach_date}</TableCell>
+                              <TableCell>{breach.password}</TableCell>
+                              <TableCell>{breach.source_category}</TableCell>
+                              <TableCell>
+                                <span className="flex items-center gap-2">
+                                  {breach.resolved ? (
+                                    <CircleCheck className="w-4 h-4 text-[#1cb85d]" />
+                                  ) : (
+                                    <Circle className="w-4 h-4 " />
+                                  )}
+
+                                  {breach.resolved ? "Resolved" : "Unresolved"}
+                                </span>
+                              </TableCell>
+                            </TableRow>
+                          ))}
+                        </TableBody>
+                      </Table>
+                    </AccordionContent>
+                  </AccordionItem>
+                </Accordion>
               )}
             </div>
           </div>
-        </div>
+        </>
       )}
       <Dialog open={breachDataOpen} onOpenChange={setBreachDataOpen}>
         {breachData && (
