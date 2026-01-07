@@ -88,11 +88,12 @@ const MittreAttack = ({
                           </div>
                           <RiskBadge
                             variant={
-                              technique.severity?.toLowerCase() === "critical"
+                              technique?.severity?.toLowerCase() === "critical"
                                 ? "destructive"
-                                : technique.severity?.toLowerCase() === "medium"
+                                : technique?.severity?.toLowerCase() ===
+                                  "medium"
                                 ? "secondary"
-                                : technique.severity?.toLowerCase() === "high"
+                                : technique?.severity?.toLowerCase() === "high"
                                 ? "destructive"
                                 : "outline"
                             }
@@ -149,11 +150,11 @@ const MittreAttack = ({
                       <div
                         key={techIndex}
                         className={`p-4 rounded-lg border cursor-pointer hover:shadow-md transition-shadow flex flex-col gap-6  ${
-                          technique.severity === "critical"
+                          technique?.severity === "critical"
                             ? "border-[--Error600] bg-red-400/5"
-                            : technique.severity === "high"
+                            : technique?.severity === "high"
                             ? "border-[orange]/60 bg-[#6352520d]"
-                            : technique.severity === "medium"
+                            : technique?.severity === "medium"
                             ? "border-[--Blue800] bg-[#97BBF80D]"
                             : "border-gray-500/40 bg-gray-700/10"
                         }`}
@@ -162,7 +163,8 @@ const MittreAttack = ({
                         <div className="flex items-start justify-between mb-2">
                           <div className="flex flex-col gap-2">
                             <h4 className="font-semibold text-lg">
-                              {technique.techniqueId}: {technique.techniqueName}
+                              {technique?.techniqueId}:{" "}
+                              {technique?.techniqueName}
                             </h4>
                             <p className="text-sm text-[--Gray400] ">
                               {/* {technique.description} */}
@@ -171,24 +173,25 @@ const MittreAttack = ({
                           </div>
                           <RiskBadge
                             variant={
-                              technique.severity?.toLowerCase() === "critical"
+                              technique?.severity?.toLowerCase() === "critical"
                                 ? "destructive"
-                                : technique.severity?.toLowerCase() === "medium"
+                                : technique?.severity?.toLowerCase() ===
+                                  "medium"
                                 ? "secondary"
-                                : technique.severity?.toLowerCase() === "high"
+                                : technique?.severity?.toLowerCase() === "high"
                                 ? "destructive"
                                 : "outline"
                             }
                             className="text-xs rounded-full"
                           >
-                            {capitalizeFirstLetter(technique.severity)}
+                            {capitalizeFirstLetter(technique?.severity)}
                           </RiskBadge>
                         </div>
 
                         <div className="flex flex-col gap-2">
                           <p className="text-base font-normal">Evidence:</p>
                           <p className="text-sm  text-[--Gray400]">
-                            {technique.evidence}
+                            {technique?.evidence}
                           </p>
                         </div>
 

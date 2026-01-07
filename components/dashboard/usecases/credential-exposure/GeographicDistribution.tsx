@@ -195,20 +195,24 @@ const GeographicDistribution = ({
 
                               <RiskBadge
                                 variant={
-                                  account["Criticality"]?.toLowerCase() ===
+                                  account?.["Criticality"]?.toLowerCase() ===
                                   "critical"
                                     ? "destructive"
-                                    : account["Criticality"]?.toLowerCase() ===
-                                      "medium"
+                                    : account?.[
+                                        "Criticality"
+                                      ]?.toLowerCase() === "medium"
                                     ? "secondary"
-                                    : account["Criticality"]?.toLowerCase() ===
-                                      "high"
+                                    : account?.[
+                                        "Criticality"
+                                      ]?.toLowerCase() === "high"
                                     ? "destructive"
                                     : "outline"
                                 }
                                 className="text-xs rounded-full px-3"
                               >
-                                {capitalizeFirstLetter(account["Criticality"])}
+                                {capitalizeFirstLetter(
+                                  account?.["Criticality"]
+                                )}
                               </RiskBadge>
                             </TableCell>
                           </TableRow>
