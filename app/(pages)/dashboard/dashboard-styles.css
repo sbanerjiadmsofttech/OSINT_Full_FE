@@ -12,8 +12,8 @@
 .dashboard .sidebar {
   width: 74px;
   height: 100%;
-  background-color: #18181b;
-  color: #ededed;
+  background-color: var(--theme-sidebar-bg);
+  color: var(--theme-text);
   position: relative;
   left: 0;
   top: 0;
@@ -150,9 +150,10 @@
 .dashboard .sidebar .content .list .sub-menu .item .text {
   font-size: 12px;
   transition: all 0.2s ease;
+  color: var(--theme-text-secondary);
 }
 .dashboard .sidebar .content .list .sub-menu .item.active .text {
-  color: #5d93ed;
+  color: var(--theme-text);
 }
 
 /* dashboard header {start} */

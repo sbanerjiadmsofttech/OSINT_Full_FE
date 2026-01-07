@@ -4,7 +4,16 @@ import { useDashboard } from "@/components/dashboard/DashboardProvider";
 import { IoIosBulb } from "react-icons/io";
 import { BsPersonFillExclamation } from "react-icons/bs";
 
-import { ChevronLeft, Clock, Download, Eye, Loader2, X } from "lucide-react";
+import {
+  ChevronLeft,
+  CircleX,
+  Clock,
+  Download,
+  Eye,
+  Loader2,
+  Search,
+  X,
+} from "lucide-react";
 import { RiErrorWarningFill } from "react-icons/ri";
 import { MdOutlineKey } from "react-icons/md";
 
@@ -61,6 +70,14 @@ import BreachDetailsModalContent from "./BreachDetailsModalContent";
 import PasswordStrengthAnalysis from "./PasswordStrengthAnalysis";
 import ExposedAccountsSection from "./ExposedAccountsSection";
 import BreachSourceAnalysisSection from "./BreachSourceAnalysisSection";
+import ExposureCategories from "./ExposureCategories";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 const CredentialExposure = () => {
   const { sessionId, data, updateData } = useDashboard();
@@ -227,72 +244,9 @@ const CredentialExposure = () => {
                     []
                   }
                 />
-                <div className="col-span-1 lg:col-span-3 xl:col-span-3">
-                  <Table
-                    className="w-full dashboard-table"
-                    containerClassName="max-h-[400px] overflow-y-auto mt-3 scrollbar-thin bg-[var(--theme-card-bg)] border border-[var(--table-border)] rounded-lg p-2"
-                  >
-                    <TableHeader>
-                      <TableRow>
-                        <TableHead>Exposure Type</TableHead>
-                        <TableHead>Count</TableHead>
-                        <TableHead>Severity</TableHead>
-                        <TableHead>Description</TableHead>
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      <TableRow>
-                        <TableCell>Password Exposures</TableCell>
-                        <TableCell>27</TableCell>
-                        <TableCell>
-                          <span className="px-3 py-1 rounded-full bg-[#4e202024] text-[#FF4444] font-semibold text-xs">
-                            Critical
-                          </span>
-                        </TableCell>
-                        <TableCell>
-                          Weak, reused, or compromised passwords detected
-                        </TableCell>
-                      </TableRow>
-                      <TableRow>
-                        <TableCell>Email Exposures</TableCell>
-                        <TableCell>41</TableCell>
-                        <TableCell>
-                          <span className="px-3 py-1 rounded-full bg-[#ffa5001a] text-[#FFA500] font-semibold text-xs">
-                            High
-                          </span>
-                        </TableCell>
-                        <TableCell>
-                          Exposed email addresses found in breach data
-                        </TableCell>
-                      </TableRow>
-                      <TableRow>
-                        <TableCell>PII Exposures</TableCell>
-                        <TableCell>6</TableCell>
-                        <TableCell>
-                          <span className="px-3 py-1 rounded-full bg-[#1e4e2b24] text-[#41E17D] font-semibold text-xs">
-                            Low
-                          </span>
-                        </TableCell>
-                        <TableCell>
-                          Personal identifiable information leaked
-                        </TableCell>
-                      </TableRow>
-                      <TableRow>
-                        <TableCell>Username Exposures</TableCell>
-                        <TableCell>12</TableCell>
-                        <TableCell>
-                          <span className="px-3 py-1 rounded-full bg-[#ffa5001a] text-[#FFA500] font-semibold text-xs">
-                            High
-                          </span>
-                        </TableCell>
-                        <TableCell>
-                          Usernames discovered in external breach sources
-                        </TableCell>
-                      </TableRow>
-                    </TableBody>
-                    <TableFooter></TableFooter>
-                  </Table>
-                </div>
+                <ExposureCategories
+                  data={dashboard?.exposureCategories?.data || []}
+                />
                 {/* <div className="p-[24px] bg-[#19191954] rounded-[24px] border border-[#474747a6]">
                   <h2 className="text-[24px] font-semibold text-[#fff]">
                     Breach Sources by Recency and Impact
@@ -442,7 +396,7 @@ const CredentialExposure = () => {
           <Drawer open={listDataOpen} onOpenChange={setListDataOpen}>
             <DrawerContent className="max-h-[80vh] animate-in slide-in-from-right duration-300 custom-drawer">
               <DrawerHeader>
-                <DrawerTitle className="flex items-center justify-between">
+                <DrawerTitle className="flex items-start justify-between text-2xl font-normal">
                   {listData?.source ? (
                     <span>
                       Details of Breach Exposures for Source: {listData?.source}
@@ -457,10 +411,31 @@ const CredentialExposure = () => {
                     size="sm"
                     onClick={() => setListDataOpen(false)}
                   >
-                    <X className="h-4 w-4" />
+                    <CircleX className="h-4 w-4" />
                   </Button>
                 </DrawerTitle>
               </DrawerHeader>
+
+              <div className="px-[24px] mt-4 flex items-center justify-between gap-2">
+                <div className="relative w-[400px] flex items-center gap-2">
+                  <input
+                    type="text"
+                    placeholder="Search"
+                    className="w-full bg-[var(--table-header-bg)]  rounded-sm p-1.5 px-4 pl-10 text-[14px] font-normal text-[var(--table-header-text)] placeholder:text-[#ffffff7a]"
+                  />
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[#ffffff7a] h-4 w-4" />
+                </div>
+                <Select>
+                  <SelectTrigger className="w-[200px] bg-[var(--table-header-bg)] ">
+                    <SelectValue placeholder="Select Column" />
+                  </SelectTrigger>
+                  <SelectContent className="bg-[var(--table-header-bg)] text-[var(--table-header-text)]">
+                    <SelectItem value="email">Email</SelectItem>
+                    <SelectItem value="password">Password</SelectItem>
+                    <SelectItem value="breachDate">Breach Date</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
 
               {listData?.accounts && (
                 <div className="p-[24px] min-h-[40svh]">
@@ -492,7 +467,7 @@ const CredentialExposure = () => {
                     </Table>
                   ) : (
                     <Table
-                      className="w-full custom-table"
+                      className="w-full dashboard-table"
                       containerClassName="max-h-[300px] overflow-y-auto"
                     >
                       <TableHeader>
