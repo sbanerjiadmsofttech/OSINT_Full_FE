@@ -83,18 +83,12 @@ const GeographicDistribution = ({
         <div className="space-y-3 max-h-[600px] overflow-y-auto pr-2">
           {geographicData.length > 0 ? (
             geographicData.map((country, index) => (
-              <Accordion
-                type="single"
-                collapsible
-                className="w-full bg-[#FFFFFF08] py-[10px] px-[20px] rounded-xl border border-[#FFFFFF1A]"
-                defaultValue=""
-                key={index}
-              >
-                <AccordionItem
-                  value="item-1"
-                  className="border-b-0 items-baseline"
-                >
-                  <AccordionTrigger className="p-0 m-0 no-underline hover:no-underline focus:no-underline">
+              <>
+                {country.country === "MASKED_DATA" ? (
+                  <div
+                    className="w-full bg-[#FFFFFF08] py-[10px] px-[20px] rounded-xl border border-[#FFFFFF1A] masked"
+                    key={index}
+                  >
                     <div className="flex flex-col gap-4 w-full">
                       <div className="flex items-center justify-between text-sm">
                         <div className="flex items-center gap-2  ">
@@ -147,40 +141,112 @@ const GeographicDistribution = ({
                         className="h-2 w-full "
                       />
                     </div>
-                  </AccordionTrigger>
-                  <AccordionContent className="flex flex-col gap-4 text-balance">
-                    <Table
-                      className="w-full custom-table"
-                      containerClassName="max-h-[200px] overflow-y-auto"
+                  </div>
+                ) : (
+                  <Accordion
+                    type="single"
+                    collapsible
+                    className="w-full bg-[#FFFFFF08] py-[10px] px-[20px] rounded-xl border border-[#FFFFFF1A]"
+                    defaultValue=""
+                    key={index}
+                  >
+                    <AccordionItem
+                      value="item-1"
+                      className="border-b-0 items-baseline"
                     >
-                      <TableHeader>
-                        <TableRow className="border-[#FFFFFF1A]">
-                          <TableHead>Email</TableHead>
-                          <TableHead className="text-left">Password</TableHead>
-                          <TableHead className="text-center">
-                            Criticality
-                          </TableHead>
-                        </TableRow>
-                      </TableHeader>
-                      <TableBody className="max-h-[200px] overflow-y-auto">
-                        {country.accounts.map((account: any) => (
-                          <TableRow
-                            key={index}
-                            className={`border-[#FFFFFF1A] ${
-                              account["Email"] === "MASKED_DATA" ? "masked" : ""
-                            }`}
-                          >
-                            <TableCell>{account["Email"]}</TableCell>
-                            <TableCell className="text-left">
-                              {account["Password"] &&
-                              account["Password"] !== "" ? (
-                                <ShowPassword password={account["Password"]} />
-                              ) : (
-                                <div className="w-full"> ---</div>
-                              )}
-                            </TableCell>
-                            <TableCell className="text-center">
-                              {/* <span
+                      <AccordionTrigger className="p-0 m-0 no-underline hover:no-underline focus:no-underline">
+                        <div className="flex flex-col gap-4 w-full">
+                          <div className="flex items-center justify-between text-sm">
+                            <div className="flex items-center gap-2  ">
+                              <MapPin className="h-4 w-4 text-muted-foreground font-semibold" />
+                              <span className="font-semibold">
+                                {country.country}
+                              </span>
+                            </div>
+                            <span
+                              className="font-normal ml-auto mr-2 text-[--Neutral300]"
+                              style={{}}
+                            >
+                              {country.accounts.length} exposures
+                            </span>
+                            {/* <span
+                        className={`font-medium px-4 ml-2 ${
+                          country.riskLevel === "high"
+                            ? "border-[--Error600] bg-transparent border px-2 py-1 pt-1 rounded-full capitalize"
+                            : country.riskLevel === "medium"
+                            ? "border-[--Blue800] bg-[#97BBF80D] border px-1 py-2 pt-1  rounded-full capitalize  "
+                            : "border-gray-500/40 bg-gray-700/10 border px-2 py-1 pt-1  rounded-full capitalize"
+                        }`}
+                      >
+                        {country.riskLevel}
+                      </span> */}
+                            <RiskBadge
+                              variant={
+                                country.riskLevel === "critical"
+                                  ? "destructive"
+                                  : country.riskLevel === "medium"
+                                  ? "secondary"
+                                  : country.riskLevel === "high"
+                                  ? "destructive"
+                                  : "outline"
+                              }
+                              className="text-xs rounded-full px-3 mr-3"
+                            >
+                              {capitalizeFirstLetter(country.riskLevel)}
+                            </RiskBadge>
+                          </div>
+                          <Progress
+                            gradient={
+                              "linear-gradient(to right, #FFFFFF, #B2AEAE,#898383)"
+                            }
+                            value={
+                              (country.accounts.length /
+                                geographicData[0].accounts.length) *
+                              100
+                            }
+                            className="h-2 w-full "
+                          />
+                        </div>
+                      </AccordionTrigger>
+                      <AccordionContent className="flex flex-col gap-4 text-balance">
+                        <Table
+                          className="w-full custom-table"
+                          containerClassName="max-h-[200px] overflow-y-auto"
+                        >
+                          <TableHeader>
+                            <TableRow className="border-[#FFFFFF1A]">
+                              <TableHead>Email</TableHead>
+                              <TableHead className="text-left">
+                                Password
+                              </TableHead>
+                              <TableHead className="text-center">
+                                Criticality
+                              </TableHead>
+                            </TableRow>
+                          </TableHeader>
+                          <TableBody className="max-h-[200px] overflow-y-auto">
+                            {country.accounts.map((account: any) => (
+                              <TableRow
+                                key={index}
+                                className={`border-[#FFFFFF1A] ${
+                                  account["Email"] === "MASKED_DATA"
+                                    ? "masked"
+                                    : ""
+                                }`}
+                              >
+                                <TableCell>{account["Email"]}</TableCell>
+                                <TableCell className="text-left">
+                                  {account["Password"] &&
+                                  account["Password"] !== "" ? (
+                                    <ShowPassword
+                                      password={account["Password"]}
+                                    />
+                                  ) : (
+                                    <div className="w-full"> ---</div>
+                                  )}
+                                </TableCell>
+                                <TableCell className="text-center">
+                                  {/* <span
                               className={`font-medium px-4 ml-2 ${
                                 account["Criticality"].toLowerCase() === "high"
                                   ? "text-red-500 bg-red-500/10 px-2 py-1 pt-1 rounded-full capitalize"
@@ -193,35 +259,38 @@ const GeographicDistribution = ({
                               {account["Criticality"]}
                             </span> */}
 
-                              <RiskBadge
-                                variant={
-                                  account?.["Criticality"]?.toLowerCase() ===
-                                  "critical"
-                                    ? "destructive"
-                                    : account?.[
+                                  <RiskBadge
+                                    variant={
+                                      account?.[
                                         "Criticality"
-                                      ]?.toLowerCase() === "medium"
-                                    ? "secondary"
-                                    : account?.[
-                                        "Criticality"
-                                      ]?.toLowerCase() === "high"
-                                    ? "destructive"
-                                    : "outline"
-                                }
-                                className="text-xs rounded-full px-3"
-                              >
-                                {capitalizeFirstLetter(
-                                  account?.["Criticality"]
-                                )}
-                              </RiskBadge>
-                            </TableCell>
-                          </TableRow>
-                        ))}
-                      </TableBody>
-                    </Table>
-                  </AccordionContent>
-                </AccordionItem>
-              </Accordion>
+                                      ]?.toLowerCase() === "critical"
+                                        ? "destructive"
+                                        : account?.[
+                                            "Criticality"
+                                          ]?.toLowerCase() === "medium"
+                                        ? "secondary"
+                                        : account?.[
+                                            "Criticality"
+                                          ]?.toLowerCase() === "high"
+                                        ? "destructive"
+                                        : "outline"
+                                    }
+                                    className="text-xs rounded-full px-3"
+                                  >
+                                    {capitalizeFirstLetter(
+                                      account?.["Criticality"]
+                                    )}
+                                  </RiskBadge>
+                                </TableCell>
+                              </TableRow>
+                            ))}
+                          </TableBody>
+                        </Table>
+                      </AccordionContent>
+                    </AccordionItem>
+                  </Accordion>
+                )}
+              </>
             ))
           ) : (
             <></>
