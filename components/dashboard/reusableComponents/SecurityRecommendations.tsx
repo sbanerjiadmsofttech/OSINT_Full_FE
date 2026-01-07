@@ -262,11 +262,11 @@ const SecurityRecommendations = ({
                     <div
                       key={index}
                       className={`p-6 flex-1 flex flex-col justify-between border rounded-lg relative ${
-                        rec?.priority.toLowerCase() === "critical"
+                        rec?.priority?.toLowerCase() === "critical"
                           ? "border-[--Error600] bg-[#BB2C210D]"
-                          : rec?.priority.toLowerCase() === "high"
+                          : rec?.priority?.toLowerCase() === "high"
                           ? "border-[#dd7a4d]/50 bg-[#97BBF80D]"
-                          : rec?.priority.toLowerCase() === "medium"
+                          : rec?.priority?.toLowerCase() === "medium"
                           ? "border-[--Blue800] bg-[#97BBF80D]"
                           : "border-gray-500/40 bg-gray-700/10"
                       }`}
@@ -371,11 +371,11 @@ const SecurityRecommendations = ({
                   <div
                     key={index}
                     className={`p-6 flex-1 flex flex-col justify-between border rounded-lg relative ${
-                      rec?.priority.toLowerCase() === "critical"
+                      rec?.priority?.toLowerCase() === "critical"
                         ? "border-[--Error600] bg-[#BB2C210D]"
-                        : rec?.priority.toLowerCase() === "high"
+                        : rec?.priority?.toLowerCase() === "high"
                         ? "border-[#dd7a4d]/50 bg-[#97BBF80D]"
-                        : rec?.priority.toLowerCase() === "medium"
+                        : rec?.priority?.toLowerCase() === "medium"
                         ? "border-[--Blue800] bg-[#97BBF80D]"
                         : "border-gray-500/40 bg-gray-700/10"
                     }`}
@@ -476,11 +476,11 @@ const SecurityRecommendations = ({
                   <div
                     key={index}
                     className={`p-6 flex-1 flex flex-col justify-between border rounded-lg relative ${
-                      rec?.priority.toLowerCase() === "critical"
+                      rec?.priority?.toLowerCase() === "critical"
                         ? "border-[--Error600] bg-[#BB2C210D]"
-                        : rec?.priority.toLowerCase() === "high"
+                        : rec?.priority?.toLowerCase() === "high"
                         ? "border-[#dd7a4d]/50 bg-[#97BBF80D]"
-                        : rec?.priority.toLowerCase() === "medium"
+                        : rec?.priority?.toLowerCase() === "medium"
                         ? "border-[--Blue800] bg-[#97BBF80D]"
                         : "border-gray-500/40 bg-gray-700/10"
                     }`}
@@ -603,11 +603,11 @@ const SecurityRecommendations = ({
                       <div
                         key={index}
                         className={`p-6 flex-1 flex flex-col justify-between  border rounded-lg ${
-                          rec?.priority.toLowerCase() === "critical"
+                          rec?.priority?.toLowerCase() === "critical"
                             ? "border-[--Error600] bg-[#BB2C210D]"
-                            : rec?.priority.toLowerCase() === "high"
+                            : rec?.priority?.toLowerCase() === "high"
                             ? "border-[--Error600] bg-[#97BBF80D]"
-                            : rec?.priority.toLowerCase() === "medium"
+                            : rec?.priority?.toLowerCase() === "medium"
                             ? "border-[--Blue800] bg-[#97BBF80D]"
                             : "border-gray-500/40 bg-gray-700/10"
                         }`}
@@ -724,11 +724,11 @@ const SecurityRecommendations = ({
                     <div
                       key={index}
                       className={`p-6 flex-1 flex flex-col justify-between  border rounded-lg ${
-                        rec?.priority.toLowerCase() === "critical"
+                        rec?.priority?.toLowerCase() === "critical"
                           ? "border-[--Error600] bg-[#BB2C210D]"
-                          : rec?.priority.toLowerCase() === "high"
+                          : rec?.priority?.toLowerCase() === "high"
                           ? "border-[--Error600] bg-[#97BBF80D]"
-                          : rec?.priority.toLowerCase() === "medium"
+                          : rec?.priority?.toLowerCase() === "medium"
                           ? "border-[--Blue800] bg-[#97BBF80D]"
                           : "border-gray-500/40 bg-gray-700/10"
                       }`}
@@ -829,11 +829,11 @@ const SecurityRecommendations = ({
                     <div
                       key={index}
                       className={`p-6 flex-1 flex flex-col justify-between  border rounded-lg ${
-                        rec?.priority.toLowerCase() === "critical"
+                        rec?.priority?.toLowerCase() === "critical"
                           ? "border-[--Error600] bg-[#BB2C210D]"
-                          : rec?.priority.toLowerCase() === "high"
+                          : rec?.priority?.toLowerCase() === "high"
                           ? "border-[--Error600] bg-[#97BBF80D]"
-                          : rec?.priority.toLowerCase() === "medium"
+                          : rec?.priority?.toLowerCase() === "medium"
                           ? "border-[--Blue800] bg-[#97BBF80D]"
                           : "border-gray-500/40 bg-gray-700/10"
                       }`}

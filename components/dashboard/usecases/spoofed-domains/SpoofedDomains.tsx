@@ -418,7 +418,7 @@ const SpoofedDomains = () => {
                           selectedDomain.domain
                             ? "https://" + selectedDomain.domain
                             : "https://www.google.com/search?q=" +
-                              selectedDomain.domain.toLowerCase()
+                              selectedDomain.domain?.toLowerCase()
                         }`}
                         target="_blank"
                         className="hover:underline flex items-center gap-3"
