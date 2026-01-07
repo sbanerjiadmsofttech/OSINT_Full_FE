@@ -690,7 +690,10 @@ const SearchPage = () => {
                         <TableCell className="max-w-[350px]">
                           {history.usecases.map((usecase: any) => (
                             <>
-                              <div className="flex justify-between mb-1 items-center border border-[#cccccc3b] rounded-lg p-2">
+                              <div
+                                className="flex justify-between mb-1 items-center border border-[#cccccc3b] rounded-lg p-2"
+                                key={usecase.name}
+                              >
                                 <p className="flex items-center gap-2">
                                   {usecase.status === "COMPLETED" ? (
                                     <IoCheckmarkCircleOutline
