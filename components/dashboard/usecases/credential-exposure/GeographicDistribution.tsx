@@ -195,13 +195,13 @@ const GeographicDistribution = ({
 
                               <RiskBadge
                                 variant={
-                                  account["Criticality"].toLowerCase() ===
+                                  account["Criticality"]?.toLowerCase() ===
                                   "critical"
                                     ? "destructive"
-                                    : account["Criticality"].toLowerCase() ===
+                                    : account["Criticality"]?.toLowerCase() ===
                                       "medium"
                                     ? "secondary"
-                                    : account["Criticality"].toLowerCase() ===
+                                    : account["Criticality"]?.toLowerCase() ===
                                       "high"
                                     ? "destructive"
                                     : "outline"
