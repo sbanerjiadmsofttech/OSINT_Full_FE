@@ -26,6 +26,7 @@ import {
   ChartTooltipContent,
 } from "@/components/ui/chart";
 import { getRandomChartColor } from "@/lib/utils";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
 export const description = "A bar chart with a custom label";
 
@@ -106,64 +107,82 @@ export function SubdomainCategories({
     );
   };
   return (
-    <ChartContainer config={chartConfig}>
-      <BarChart
-        accessibilityLayer
-        data={chartData}
-        layout="vertical"
-        margin={{
-          right: 16,
-        }}
-      >
-        <CartesianGrid horizontal={false} vertical={false} />
-        <YAxis
-          dataKey="category"
-          type="category"
-          tickLine={false}
-          tickMargin={0}
-          axisLine={false}
-          tick={{ fill: "#ffffff", fontSize: 12, fontWeight: "bold" }}
+    <>
+      <h2 className="dashboard-section-title mt-5">
+        Subdomain Categories
+      </h2>
+      <p className="dashboard-section-description mb-2">
+        Service types and exposure patterns
+      </p>
+      {/* <ChartContainer config={chartConfig}>
+        <BarChart
+          accessibilityLayer
+          data={chartData}
+          layout="vertical"
+          margin={{
+            right: 16,
+          }}
+        >
+          <CartesianGrid horizontal={false} vertical={false} />
+          <YAxis
+            dataKey="category"
+            type="category"
+            tickLine={false}
+            tickMargin={0}
+            axisLine={false}
+            tick={{ fill: "#ffffff", fontSize: 12, fontWeight: "bold" }}
           // tickFormatter={(value) => value.slice(0, 3)}
           // hide
-        />
-        <XAxis dataKey="count" type="number" hide />
-        <ChartTooltip
-          cursor={false}
-          cursorStyle={{
-            borderRight: "2px solid #4b99f2",
-          }}
-          content={
-            <CustomTooltip
-              active={undefined}
-              payload={undefined}
-              label={undefined}
-            />
-          }
-        />
-        <Bar
-          dataKey="count"
-          layout="vertical"
-          // fill="var(--color-desktop)"
-          radius={4}
-          onClick={handleClick}
-        >
-          {/* <LabelList
-            dataKey="category"
-            position="insideLeft"
-            offset={8}
-            className="fill-[#000000]"
-            fontSize={12}
-          /> */}
-          <LabelList
-            dataKey="count"
-            position="right"
-            offset={8}
-            className="fill-[#ffffff]"
-            fontSize={12}
           />
-        </Bar>
-        {/* <Legend verticalAlign="bottom" height={36} color="#ffffff" /> */}
-      </BarChart>
-    </ChartContainer>
+          <XAxis dataKey="count" type="number" hide />
+          <ChartTooltip
+            cursor={false}
+            cursorStyle={{
+              borderRight: "2px solid #4b99f2",
+            }}
+            content={
+              <CustomTooltip
+                active={undefined}
+                payload={undefined}
+                label={undefined}
+              />
+            }
+          />
+          <Bar
+            dataKey="count"
+            layout="vertical"
+            // fill="var(--color-desktop)"
+            radius={4}
+            onClick={handleClick}
+          >
+           
+            <LabelList
+              dataKey="count"
+              position="right"
+              offset={8}
+              className="fill-[#ffffff]"
+              fontSize={12}
+            />
+          </Bar>
+        </BarChart>
+      </ChartContainer> */}
+      <Table className="dashboard-table" containerClassName="max-h-[400px] overflow-y-auto mt-4 scrollbar-thin">
+        <TableHeader>
+          <TableRow>
+            <TableHead>Category</TableHead>
+            <TableHead>Subdomains Count</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {chartData.map((item: any, index: number) => (
+            <TableRow key={index}>
+              <TableCell className="text-[--theme-text] text-[14px] font-normal cursor-pointer hover:text-[--theme-color] hover:underline"
+                onClick={() => handleListDataClick(item.data, "Subdomain Categories")}>{item.category}</TableCell>
+              <TableCell>{item.count}</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </>
   );
 }

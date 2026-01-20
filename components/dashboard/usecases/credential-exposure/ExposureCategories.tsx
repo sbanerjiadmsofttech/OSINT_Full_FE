@@ -15,7 +15,7 @@ const ExposureCategories = ({ data }: { data: any[] }) => {
     <div className="col-span-1 lg:col-span-3 xl:col-span-3">
       <Table
         className="w-full dashboard-table"
-        containerClassName="max-h-[400px] min-h-[400px] overflow-y-auto scrollbar-thin bg-[var(--theme-card-bg)] rounded-lg p-2"
+        containerClassName="max-h-[425px] min-h-[425px] overflow-y-auto scrollbar-thin bg-[var(--theme-card-bg)] rounded-lg p-2"
       >
         <TableHeader>
           <TableRow>

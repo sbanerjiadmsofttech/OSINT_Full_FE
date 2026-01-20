@@ -40,6 +40,8 @@ import {
 } from "@/components/ui/table";
 import { AnimatedCircularProgressBar } from "@/components/ui/animated-circular-progress-bar";
 import { useSearchParams } from "next/navigation";
+import { Download, Eye } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 
 const SpoofedDomains = () => {
   const [loading, setLoading] = useState(false);
@@ -101,112 +103,77 @@ const SpoofedDomains = () => {
       ) : (
         <>
           <div className="flex items-center gap-4">
-            <AnimatedCircularProgressBar
-              max={100}
-              min={0}
-              value={dashboard?.riskScore?.overallScore}
-              gaugePrimaryColor="#3074cf"
-              gaugeSecondaryColor="rgba(209, 14, 0, 0.2)"
-              className="w-[80px] h-[80px]"
-              severity={dashboard?.riskScore?.severity}
-            />
             <div className="flex-1">
               <h1 className="usecase-heading flex justify-between items-center gap-2 ">
                 <span>Brand Reputation</span>
+              </h1>
 
+              <p className="usecase-description flex items-center gap-2">
+                Identify and mitigate risks related to spoofed domains and their
+                impact on your brand.
                 <button
                   disabled={userType === 0}
-                  className="text-[#77a9ff] text-[14px] font-medium cursor-pointer mt-2 mr-5 hover:underline text-left flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:text-[#878f9c]"
+                  className="text-[10px] bg-[--theme-color] text-white  rounded-full flex items-center gap-1 p-1 pr-2"
                   title={
                     userType === 0
                       ? "Download report is available for premium users only"
                       : ""
                   }
                 >
-                  <FaDownload />
+                  <Download className="w-5 h-5 bg-white rounded-full p-1 text-[--theme-color]" />
                   Download Report (Coming Soon)
                 </button>
-              </h1>
-              <p className="text-[16px] font-normal text-[#c9c9c9b6] my-1">
-                scan results for:
-                {searchQuery && searchQuery.length > 0 && (
-                  <Link
-                    href={`https://${searchQuery}`}
-                    target="_blank"
-                    className="text-[#87adff] font-medium hover:underline ml-2"
-                  >
-                    {searchQuery}
-                  </Link>
-                )}
-              </p>
-              <p className="usecase-description">
-                Identify and mitigate risks related to spoofed domains and their
-                impact on your brand.
               </p>
             </div>
           </div>
-          {/* kpi cards  */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mt-10">
+
+          {/* kpi cards section */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
             {dashboard?.kpiCards.map((kpi: any, kpiIndex: number) => (
               <div className="kpi-card" key={kpiIndex}>
-                {kpi.title === "Active Threats" ? (
-                  <div className="symbol bg-[#ff00001a]">
-                    <CgDanger size={24} className="text-[#ff0000]" />
-                  </div>
-                ) : kpi.title === "Active Domains" ? (
-                  <div className="symbol bg-[#ff00001a]">
-                    <TbWorldExclamation size={24} className="text-[#ff0000]" />
-                  </div>
-                ) : kpi.title === "Email Capable" ? (
-                  <div className="symbol bg-[#ffa5001a]">
-                    <LuMailWarning size={24} className="text-[#ffa500]" />
-                  </div>
-                ) : kpi.title === "Applicable Spoofing Techniques" ? (
-                  <div className="symbol bg-[#ffa5001a]">
-                    <BsPersonFillExclamation
-                      size={24}
-                      className="text-[#ffa500]"
-                    />
-                  </div>
-                ) : (
-                  <div className="symbol">
-                    <IoIosBulb size={24} className="text-[#77a9ff]" />
-                  </div>
-                )}
-                <h5 className="value">{kpi.value}</h5>
-                <p className="title">
-                  {kpi.title === "Active Threats"
-                    ? "Spoofed Domains"
-                    : kpi.title}
+                <h5 className="value flex items-end gap-3">
+                  {kpi.value}
+                  {kpi.title === "Active Threats" ? (
+                    <span className="symbol">Spoofed Domains</span>
+                  ) : kpi.title === "Active Domains" ? (
+                    <span className="symbol ">Active Domains</span>
+                  ) : kpi.title === "Email Capable" ? (
+                    <span className="symbol ">Email Capable</span>
+                  ) : kpi.title === "Applicable Spoofing Techniques" ? (
+                    <span className="symbol ">
+                      Applicable Spoofing Techniques
+                    </span>
+                  ) : (
+                    <span className="symbol">Active Threats</span>
+                  )}
+                </h5>
+                <p className="title flex justify-between items-center gap-2">
+                  {kpi.title}
+                  <button
+                    disabled={userType === 0}
+                    className="more-details"
+                    onClick={() =>
+                      handleKPIClick(
+                        kpi.title,
+                        kpi.sidepanel,
+                        kpi.id,
+                        kpi.description
+                      )
+                    }
+                    title={
+                      userType === 0
+                        ? "Show more details is available for premium users only"
+                        : ""
+                    }
+                  >
+                    <Eye className="w-4 h-4" /> View
+                  </button>
                 </p>
-                <p className="description h-full">
-                  {kpi.title === "Active Threats"
-                    ? "Total number of spoofed domains detected"
-                    : kpi.description}
-                </p>
-                <button
-                  disabled={userType === 0}
-                  className="text-[#77a9ff] text-[14px] font-medium cursor-pointer mt-2 hover:underline text-left disabled:opacity-50 disabled:cursor-not-allowed disabled:text-[#878f9c]"
-                  onClick={() => {
-                    // console.log(kpi);
-                    handleKPIClick(
-                      kpi.title,
-                      kpi.sidepanel,
-                      kpi.id,
-                      kpi.description
-                    );
-                  }}
-                  title={
-                    userType === 0
-                      ? "Show more details is available for premium users only"
-                      : ""
-                  }
-                >
-                  Show more details
-                </button>
+                <p className="description h-full">{kpi.description}</p>
               </div>
             ))}
           </div>
+
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-10">
             <div className="p-[24px] bg-[#19191954] rounded-[24px] border border-[#474747a6]">
               <h2 className="text-[24px] font-semibold text-[#fff]">
@@ -342,19 +309,56 @@ const SpoofedDomains = () => {
               </ul>
             </div>
           </div>
-          <div className="p-[24px] bg-[#19191954] rounded-[24px] border border-[#474747a6] mt-10">
-            <h2 className="text-[24px] font-semibold text-[#fff]">
-              Spoofed Domains
-            </h2>
-            <p className="text-[16px] font-normal text-[#A8A8A8] mt-2">
-              List of spoofed domains
+          <div>
+            <h2 className="dashboard-section-title mt-5">Risk Distribution</h2>
+            <p className="dashboard-section-description mb-2">
+              Classification of detected spoofed domains based on assessed
+              threat severity and exploitation potential.
             </p>
-            <SpoofedDomainsList
-              data={dashboard?.spoofedDomains?.data || []}
-              handleSelectDomain={handleSelectDomain}
-              userType={userType}
-            />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
+              {dashboard?.riskDistribution?.map((item: any) => (
+                <div className="p-[24px] gap-5 flex items-center justify-between bg-[--theme-card-bg] rounded-[16px] border border-[--table-border]">
+                  <span className="text-[48px] font-medium text-[--theme-text-primary]">
+                    {item.count}
+                  </span>
+                  <div className="flex flex-col gap-1 flex-1">
+                    <p className="text-[20px] font-semibold text-[--theme-text-primary]">
+                      Domains
+                    </p>
+                    <p className="text-[12px] font-normal text-[--theme-text-secondary]">
+                      {item.description}
+                    </p>
+                  </div>
+                  <Badge
+                    variant={
+                      item.criticality === "critical"
+                        ? "critical"
+                        : item.criticality === "high"
+                        ? "high"
+                        : item.criticality === "medium"
+                        ? "medium"
+                        : "low"
+                    }
+                    className="w-fit text-[14px] font-semibold "
+                  >
+                    {item.criticality === "critical"
+                      ? "Critical"
+                      : item.criticality === "high"
+                      ? "High"
+                      : item.criticality === "medium"
+                      ? "Medium"
+                      : "Low"}
+                  </Badge>
+                </div>
+              ))}
+            </div>
           </div>
+
+          <SpoofedDomainsList
+            data={dashboard?.spoofedDomains?.data || []}
+            handleSelectDomain={handleSelectDomain}
+            userType={userType}
+          />
           {/* Critical Findings Section */}
           {/* <div className="p-[24px]">
             <h2 className="text-[24px] font-semibold text-[#fff]">
@@ -408,7 +412,7 @@ const SpoofedDomains = () => {
           <SecurityRecommendations userType={userType} />
           <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
             {selectedDomain && (
-              <DialogContent className="sm:max-w-[425px] custom-dialog">
+              <DialogContent className="sm:max-w-[425px] custom-dialog no-visible-scrollbar">
                 <DialogHeader>
                   <DialogTitle>
                     <span className="flex items-center gap-2 text-xl">
@@ -587,142 +591,135 @@ const SpoofedDomains = () => {
 
           <Dialog open={showKpiModal} onOpenChange={setShowKpiModal}>
             {kpiData && (
-              <form>
-                {/* <DialogTrigger asChild>
-                <Button variant="outline">Open Dialog</Button>
-              </DialogTrigger> */}
-                <DialogContent className="sm:max-w-[425px] custom-dialog">
-                  <div className="grid grid-cols-2 gap-4 mr-5">
-                    <DialogHeader>
-                      <DialogTitle>{kpiData.title}</DialogTitle>
-                      <p className="text-2xl font-bold pt-1">{kpiData.total}</p>
-                      <DialogDescription>
-                        {kpiData.description}
-                        {/* Total unique credential exposures detected */}
-                      </DialogDescription>
-                    </DialogHeader>
-                  </div>
-                  {kpiData?.list.length > 0 ? (
-                    <>
-                      {kpiData.title === "Applicable Spoofing Techniques" ? (
-                        <>
-                          {" "}
-                          <h2 className="text-lg font-semibold mt-3">
-                            Spoofing Techniques
-                          </h2>
-                          <Table
-                            className="w-full custom-table"
-                            containerClassName="max-h-[300px] overflow-y-auto mt-1"
-                          >
-                            <TableHeader>
+              <DialogContent className="sm:max-w-[425px] custom-dialog no-visible-scrollbar">
+                <div className="grid grid-cols-2 gap-4 mr-5">
+                  <DialogHeader>
+                    <DialogTitle className="text-3xl font-medium pt-1 text-[var(--theme-text)]">
+                      {kpiData.total}
+                    </DialogTitle>
+                    <DialogDescription className="text-sm text-[var(--theme-text)]">
+                      {kpiData.description}
+                    </DialogDescription>
+                  </DialogHeader>
+                </div>
+                {kpiData?.list.length > 0 ? (
+                  <>
+                    {kpiData.title === "Applicable Spoofing Techniques" ? (
+                      <>
+                        {" "}
+                        <h2 className="text-[24px] font-medium mt-3">
+                          Spoofing Techniques
+                        </h2>
+                        <Table
+                          className="w-full dashboard-table"
+                          containerClassName="max-h-[300px] overflow-y-auto mt-1"
+                        >
+                          <TableHeader>
+                            <TableRow>
+                              <TableHead className="w-[150px]">
+                                Technique
+                              </TableHead>
+                              <TableHead className="w-[150px]">Count</TableHead>
+                            </TableRow>
+                          </TableHeader>
+                          <TableBody>
+                            {kpiData.list.map((item: any, index: number) => (
                               <TableRow>
-                                <TableHead className="w-[150px]">
-                                  Technique
-                                </TableHead>
-                                <TableHead className="w-[150px]">
-                                  Count
-                                </TableHead>
+                                <TableCell className="w-[150px]">
+                                  {item?.technique}
+                                </TableCell>
+                                <TableCell className="w-[150px]">
+                                  {item?.count}
+                                </TableCell>
                               </TableRow>
-                            </TableHeader>
-                            <TableBody>
-                              {kpiData.list.map((item: any, index: number) => (
-                                <TableRow>
-                                  <TableCell className="w-[150px]">
-                                    {item?.technique}
-                                  </TableCell>
-                                  <TableCell className="w-[150px]">
-                                    {item?.count}
-                                  </TableCell>
-                                </TableRow>
-                              ))}
-                            </TableBody>
-                          </Table>
-                        </>
-                      ) : (
-                        <>
-                          {" "}
-                          <h2 className="text-lg font-semibold mt-3">
-                            Spoofed Domains
-                          </h2>
-                          <Table
-                            className="w-full custom-table"
-                            containerClassName="max-h-[300px] overflow-y-auto mt-1"
-                          >
-                            <TableHeader>
-                              <TableRow>
-                                <TableHead className="w-[150px]">
-                                  Domain
-                                </TableHead>
-                                <TableHead className="w-[150px]">
-                                  DNS A Records
-                                </TableHead>
-                                <TableHead className="w-[120px]">
-                                  DNS MX Records
-                                </TableHead>
-                                {/* <TableHead className="w-[120px]">
+                            ))}
+                          </TableBody>
+                        </Table>
+                      </>
+                    ) : (
+                      <>
+                        {" "}
+                        <h2 className="text-[24px] font-medium mt-3">
+                          Spoofed Domains
+                        </h2>
+                        <Table
+                          className="w-full dashboard-table"
+                          containerClassName="max-h-[300px] overflow-y-auto mt-1"
+                        >
+                          <TableHeader>
+                            <TableRow>
+                              <TableHead className="w-[150px]">
+                                Domain
+                              </TableHead>
+                              <TableHead className="w-[150px]">
+                                DNS A Records
+                              </TableHead>
+                              <TableHead className="w-[120px]">
+                                DNS MX Records
+                              </TableHead>
+                              {/* <TableHead className="w-[120px]">
                               DNS NS Records
                             </TableHead> */}
-                                <TableHead className="w-[100px]">
-                                  Fuzzer
-                                </TableHead>
-                              </TableRow>
-                            </TableHeader>
-                            <TableBody>
-                              {kpiData.list.map((item: any, index: number) => (
-                                <TableRow>
-                                  <TableCell className="w-[150px]">
-                                    {item?.domain}
-                                  </TableCell>
-                                  <TableCell className="w-[150px]">
-                                    {item?.dns_a
-                                      ? item?.dns_a?.join(", ")
-                                      : "---"}
-                                  </TableCell>
-                                  <TableCell className="w-[120px]">
-                                    {item?.dns_mx
-                                      ? item?.dns_mx?.join(", ")
-                                      : "---"}
-                                  </TableCell>
-                                  {/* <TableCell className="w-[120px]">
+                              <TableHead className="w-[100px]">
+                                Fuzzer
+                              </TableHead>
+                            </TableRow>
+                          </TableHeader>
+                          <TableBody>
+                            {kpiData.list.map((item: any, index: number) => (
+                              <TableRow>
+                                <TableCell className="w-[150px]">
+                                  {item?.domain}
+                                </TableCell>
+                                <TableCell className="w-[150px]">
+                                  {item?.dns_a
+                                    ? item?.dns_a?.join(", ")
+                                    : "---"}
+                                </TableCell>
+                                <TableCell className="w-[120px]">
+                                  {item?.dns_mx
+                                    ? item?.dns_mx?.join(", ")
+                                    : "---"}
+                                </TableCell>
+                                {/* <TableCell className="w-[120px]">
                                 {item?.dns_ns
                                   ? item?.dns_ns?.join(", ")
                                   : "---"}
                               </TableCell> */}
-                                  <TableCell className="w-[100px]">
-                                    {item?.fuzzer ? item?.fuzzer : "---"}
-                                  </TableCell>
-                                </TableRow>
-                              ))}
-                            </TableBody>
-                          </Table>
-                        </>
-                      )}
-                    </>
-                  ) : null}
-                  {/* <ExposedAccountsTable
+                                <TableCell className="w-[100px]">
+                                  {item?.fuzzer ? item?.fuzzer : "---"}
+                                </TableCell>
+                              </TableRow>
+                            ))}
+                          </TableBody>
+                        </Table>
+                      </>
+                    )}
+                  </>
+                ) : null}
+                {/* <ExposedAccountsTable
                     data={dashboard?.detailedAccounts?.exposedAccounts?.data}
                     filter={kpiData.title}
                   /> */}
 
-                  <div className="p-2">
-                    <h3 className="text-lg font-semibold mt-3">
-                      Advisory Recommendations
-                    </h3>
-                    <p className="text-sm text-muted-foreground mt-1">
-                      Consider these actions based on the OSINT findings
-                      for Spoofed Domains
-                    </p>
-                  </div>
-                  <SecurityRecommendations view="kpi" kpiId={kpiData.kpiId} />
+                <div className="p-2">
+                  <h3 className="text-lg font-semibold mt-3">
+                    Advisory Recommendations
+                  </h3>
+                  <p className="text-sm text-muted-foreground mt-1">
+                    Consider these actions based on the OSINT findings
+                    for Spoofed Domains
+                  </p>
+                </div>
+                <SecurityRecommendations view="kpi" kpiId={kpiData.kpiId} />
 
-                  {/* <DialogFooter>
+                {/* <DialogFooter>
                   <DialogClose asChild>
                     <Button variant="outline">Cancel</Button>
                   </DialogClose>
                   <Button type="submit">Save changes</Button>
                 </DialogFooter> */}
-                </DialogContent>
-              </form>
+              </DialogContent>
             )}
           </Dialog>
         </>

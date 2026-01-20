@@ -45,7 +45,8 @@ import {
   DrawerTitle,
 } from "@/components/ui/drawer";
 import { Button } from "@/components/ui/button";
-import { X } from "lucide-react";
+import { Download, Eye, X } from "lucide-react";
+import CloudProviderDistribution from "./CloudProviderDistribution";
 
 const InfrastructureMapping = () => {
   const [loading, setLoading] = useState(false);
@@ -113,7 +114,7 @@ const InfrastructureMapping = () => {
         </div>
       ) : (
         <>
-          <div className="flex items-center gap-4">
+          {/* <div className="flex items-center gap-4">
             <AnimatedCircularProgressBar
               max={100}
               min={0}
@@ -157,9 +158,32 @@ const InfrastructureMapping = () => {
                 impact on your business.
               </p>
             </div>
+          </div> */}
+          <div className="flex items-center gap-4">
+            <div className="flex-1">
+              <h1 className="usecase-heading flex justify-between items-center gap-2 ">
+                <span>Infrastructure Overview</span>
+              </h1>
+
+              <p className="usecase-description flex items-center gap-2">
+                Visibility into discovered infrastructure assets, exposed services, and associated security risks.
+                <button
+                  disabled={userType === 0}
+                  className="text-[10px] bg-[--theme-color] text-white  rounded-full flex items-center gap-1 p-1 pr-2"
+                  title={
+                    userType === 0
+                      ? "Download report is available for premium users only"
+                      : ""
+                  }
+                >
+                  <Download className="w-5 h-5 bg-white rounded-full p-1 text-[--theme-color]" />
+                  Download Report (Coming Soon)
+                </button>
+              </p>
+            </div>
           </div>
           {/* kpi cards  */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mt-10">
+          {/* <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mt-10">
             {dashboard?.kpiCards?.map((kpi: any, kpiIndex: number) => (
               <div className="kpi-card" key={kpiIndex}>
                 {kpi.title === "Total Subdomains" ? (
@@ -211,14 +235,58 @@ const InfrastructureMapping = () => {
                 </button>
               </div>
             ))}
+          </div> */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+            {dashboard?.kpiCards.map((kpi: any, kpiIndex: number) => (
+              <div className="kpi-card" key={kpiIndex}>
+                <h5 className="value flex items-end gap-3">
+                  {kpi.value}
+                  {kpi.title === "Total Subdomains" ? (
+                    <span className="symbol">Total Subdomains</span>
+                  ) : kpi.title === "Total Hosts Detected" ? (
+                    <span className="symbol ">Total Hosts Detected</span>
+                  ) : kpi.title === "Total Services Discovered" ? (
+                    <span className="symbol ">Total Services Discovered</span>
+                  ) : kpi.title === "SSL Certificates Found" ? (
+                    <span className="symbol ">SSL Certificates Found</span>
+                  ) : (
+                    <span className="symbol"></span>
+                  )}
+                </h5>
+                <p className="title flex justify-between items-center gap-2">
+                  {kpi.title}
+                  <button
+                    disabled={userType === 0}
+                    className="more-details"
+                    onClick={() =>
+                      handleKPIClick(
+                        kpi.title,
+                        kpi.sidepanel,
+                        kpi.id,
+                        kpi.description
+                      )
+                    }
+                    title={
+                      userType === 0
+                        ? "Show more details is available for premium users only"
+                        : ""
+                    }
+                  >
+                    <Eye className="w-4 h-4" /> View
+                  </button>
+                </p>
+                {/* <p className="description h-full">{kpi.description}</p> */}
+              </div>
+            ))}
           </div>
           <WebsiteSecurityVerdict
             data={dashboard?.websiteSecurity || {}}
             domain={searchQuery || ""}
             userType={userType}
           />
-          {/* grid 2 columns */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-10">
+          {/* Hosting & Cloud Provider Distribution */}
+
+          {/* <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-10">
             <div className="p-[24px] bg-[#19191954] rounded-[24px] border border-[#474747a6]">
               <h2 className="text-[24px] font-semibold text-[#fff]">
                 Hosting & Cloud Provider Distribution
@@ -236,9 +304,7 @@ const InfrastructureMapping = () => {
                     handleListDataClick={handleListDataClick}
                   />
                 }
-                {/* <SpoofingTechniquesBarChart
-                  data={dashboard?.applicableSpoofingTechniques?.data || []}
-                /> */}
+
               </div>
             </div>
             <div className="p-[24px] bg-[#19191954] rounded-[24px] border border-[#474747a6]">
@@ -253,78 +319,12 @@ const InfrastructureMapping = () => {
                   data={dashboard?.subdomainCategories?.data || []}
                   handleListDataClick={handleListDataClick}
                 />
-                {/* {dashboard?.riskDistribution?.map((item: any) => (
-                  <li
-                    key={item.title}
-                    className={`mb-4 rounded-lg flex justify-between items-center ${
-                      item.criticality === "critical"
-                        ? "bg-[#230c0c] border border-[#ad3030d5]"
-                        : item.criticality === "high"
-                        ? "bg-[#23150c] border border-[#eb7200a9]"
-                        : item.criticality === "medium"
-                        ? "bg-[#231f0c] border border-[#ffe67780]"
-                        : "bg-[#171b25] border border-[#383e5aa6]"
-                    }`}
-                  >
-                    <div className={`flex items-center gap-2 px-4 py-3 `}>
-                      <span
-                        className={`text-lg ${
-                          item.criticality === "critical"
-                            ? "text-[#ff6363]"
-                            : item.criticality === "high"
-                            ? "text-[#eb7200]"
-                            : item.criticality === "medium"
-                            ? "text-[#ffe677]"
-                            : "text-[#7a88c5]"
-                        }`}
-                      >
-                        {item.criticality === "critical" ? (
-                          <IoWarningOutline className=" mr-2" />
-                        ) : item.criticality === "high" ? (
-                          <GoShield className=" mr-2" />
-                        ) : item.criticality === "medium" ? (
-                          <BsExclamationCircle className=" mr-2" />
-                        ) : (
-                          <BsExclamationCircle className=" mr-2" />
-                        )}
-                      </span>
-                      <div>
-                        <span
-                          className={`font-semibold text-[14px] ${
-                            item.criticality === "critical"
-                              ? "text-[#ff6363]"
-                              : item.criticality === "high"
-                              ? "text-[#eb7200]"
-                              : item.criticality === "medium"
-                              ? "text-[#ffe677c5]"
-                              : "text-[#8fa0e9]"
-                          }`}
-                        >
-                          {item.title}
-                        </span>
-                        <p className="text-[#d6d6d6a1] text-[12px] mt-1">
-                          {item.description}
-                        </p>
-                      </div>
-                    </div>
-                    <span
-                      className={`text-[18px] font-semibold mr-5 ${
-                        item.criticality === "critical"
-                          ? "text-[#ff6363]"
-                          : item.criticality === "high"
-                          ? "text-[#eb7200]"
-                          : item.criticality === "medium"
-                          ? "text-[#ffe677]"
-                          : "text-[#7a88c5]"
-                      }`}
-                    >
-                      {item.count}
-                    </span>
-                  </li>
-                ))} */}
+
               </ul>
             </div>
-          </div>
+          </div> */}
+          <CloudProviderDistribution data={dashboard?.hostingAndCloudProviderDistribution?.data || []} handleListDataClick={handleListDataClick} />
+          <SubdomainCategories data={dashboard?.subdomainCategories?.data || []} handleListDataClick={handleListDataClick} />
           {/* Website reputation (virustotal) data  */}
 
           {/* Host Infrastructure */}
@@ -393,9 +393,9 @@ const InfrastructureMapping = () => {
                                     <TableCell className="w-[250px]">
                                       <span
                                         className="flex items-center gap-2  "
-                                        // onClick={() =>
-                                        //   handleSelectDomainClick(item)
-                                        // }
+                                      // onClick={() =>
+                                      //   handleSelectDomainClick(item)
+                                      // }
                                       >
                                         {item.domain}
 
@@ -588,12 +588,11 @@ const InfrastructureMapping = () => {
                     <span className="flex items-center gap-2 text-xl">
                       <CiGlobe className="text-[#77a9ff] " />
                       <Link
-                        href={`${
-                          selectedDomain.domain
-                            ? "https://" + selectedDomain.domain
-                            : "https://www.google.com/search?q=" +
-                              selectedDomain.domain.toLowerCase()
-                        }`}
+                        href={`${selectedDomain.domain
+                          ? "https://" + selectedDomain.domain
+                          : "https://www.google.com/search?q=" +
+                          selectedDomain.domain.toLowerCase()
+                          }`}
                         target="_blank"
                         className="hover:underline flex items-center gap-3"
                       >
@@ -605,13 +604,12 @@ const InfrastructureMapping = () => {
 
                   <DialogDescription className="flex items-center gap-2 pt-3 text-white w-full">
                     <span
-                      className={`${
-                        selectedDomain.risk_level === "High"
-                          ? "text-[#ff0000] bg-[#ff00001a] rounded-md px-2 py-1 text-[12px]"
-                          : selectedDomain.risk_level === "Medium"
+                      className={`${selectedDomain.risk_level === "High"
+                        ? "text-[#ff0000] bg-[#ff00001a] rounded-md px-2 py-1 text-[12px]"
+                        : selectedDomain.risk_level === "Medium"
                           ? "text-[#ffa500] bg-[#ffa5001a] rounded-md px-2 py-1 text-[12px]"
                           : "text-[#77a9ff] bg-[#77a9ff1a] rounded-md px-2 py-1 text-[12px]"
-                      }`}
+                        }`}
                     >
                       {selectedDomain.risk_level} Risk
                     </span>

@@ -185,21 +185,13 @@ const CredentialExposure = () => {
                       <h5 className="value flex items-end gap-3">
                         {kpi.value}
                         {kpi.title === "Total Exposures" ? (
-                          <span className="symbol bg-[#77a9ff1a]">
-                            Total Exposures
-                          </span>
+                          <span className="symbol">Total Exposures</span>
                         ) : kpi.title === "Critical Risk" ? (
-                          <span className="symbol bg-[#ff00001a]">
-                            Critical Risk
-                          </span>
+                          <span className="symbol ">Critical Risk</span>
                         ) : kpi.title === "Password Exposures" ? (
-                          <span className="symbol bg-[#ffa5001a]">
-                            Password Exposures
-                          </span>
+                          <span className="symbol ">Password Exposures</span>
                         ) : kpi.title === "Breached Accounts" ? (
-                          <span className="symbol bg-[#ffa5001a]">
-                            Breached Accounts
-                          </span>
+                          <span className="symbol ">Breached Accounts</span>
                         ) : (
                           <span className="symbol">Total Exposures</span>
                         )}
@@ -223,7 +215,7 @@ const CredentialExposure = () => {
                               : ""
                           }
                         >
-                          <Eye />
+                          <Eye className="w-4 h-4" /> View
                         </button>
                       </p>
                       {/* <p className="description h-full">{kpi.description}</p> */}
@@ -369,14 +361,19 @@ const CredentialExposure = () => {
                     (indicator: any, index: number) => (
                       <div
                         key={index}
-                        className="p-[24px] bg-[var(--theme-card-bg)] border border-[var(--table-border)] rounded-[12px]"
+                        className="p-[24px] bg-[var(--theme-card-bg)] border border-[var(--table-border)] rounded-[12px] flex items-center gap-4"
                       >
-                        <p className="text-[#fff] text-[16px] font-semibold mb-2">
-                          {indicator?.title || "Unknown"}
+                        <p className="text-[--table-header-text] text-[48px] font-medium w-12">
+                          {indicator?.value}
                         </p>
-                        <p className="text-[#A8A8A8] text-[14px] font-normal">
-                          {indicator?.description || "Unknown"}
-                        </p>
+                        <div className="flex-1">
+                          <p className="text-[--table-header-text] text-[16px] font-semibold mb-2">
+                            {indicator?.title || "Unknown"}
+                          </p>
+                          <p className="text-[--table-body-text] text-[14px] font-normal">
+                            {indicator?.description || "Unknown"}
+                          </p>
+                        </div>
                       </div>
                     )
                   )}
@@ -430,7 +427,9 @@ const CredentialExposure = () => {
                     <SelectValue placeholder="Select Column" />
                   </SelectTrigger>
                   <SelectContent className="bg-[var(--table-header-bg)] text-[var(--table-header-text)]">
-                    <SelectItem value="email">Email</SelectItem>
+                    <SelectItem value="email" className="hover:bg-[#fff]">
+                      Email
+                    </SelectItem>
                     <SelectItem value="password">Password</SelectItem>
                     <SelectItem value="breachDate">Breach Date</SelectItem>
                   </SelectContent>
@@ -503,31 +502,36 @@ const CredentialExposure = () => {
               <DialogContent className="sm:max-w-[425px] custom-dialog no-visible-scrollbar">
                 <div className="grid grid-cols-2 gap-4 mr-5">
                   <DialogHeader>
-                    <DialogTitle>{kpiSidePanel.title}</DialogTitle>
-                    <p className="text-2xl font-bold pt-1">
+                    <DialogTitle className="text-3xl font-medium pt-1 text-[var(--theme-text)]">
                       {kpiSidePanel.total}
-                    </p>
-                    <DialogDescription>
+                    </DialogTitle>
+                    <DialogDescription className="text-sm text-[var(--theme-text)]">
                       {kpiSidePanel.description}
                     </DialogDescription>
                   </DialogHeader>
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-3 gap-2">
                     {kpiSidePanel.list.map((item: any, index: number) => (
-                      <p
-                        className="  border border-gray-400/10 rounded-lg p-2"
+                      <div
+                        className="  border border-gray-400/10 rounded-lg p-2 flex flex-col gap-1"
                         key={index}
                       >
-                        <p className="text-sm text-gray-100 mb-1">
+                        <p className="text-2xl text-[var(--theme-text)]">
+                          {item.value}
+                        </p>
+                        <p className="text-[12px] text-[var(--theme-text-secondary)] mb-1">
                           {item.title}
                         </p>
-                        <p className="text-2xl text-gray-100">{item.value}</p>
-                      </p>
+                      </div>
                     ))}
                   </div>
                 </div>
                 <ExposedAccountsTable
                   data={dashboard?.detailedAccounts?.exposedAccounts?.data}
                   filter={kpiSidePanel.title}
+                  onBreachDataClick={handleBreachDataClick}
+                  sessionId={sessionId}
+                  apolloData={dashboard?.apolloResponse}
+                  userType={userType}
                 />
 
                 <div className="p-2">

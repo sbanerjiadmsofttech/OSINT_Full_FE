@@ -8,13 +8,14 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
+        critical:
+          " bg-[var(--critical-bg)] text-[--critical] shadow pb-1 px-4 rounded-full",
+        high: " bg-[var(--high-bg)] text-[--high] shadow pb-1 px-4 rounded-full",
+        medium:
+          " bg-[var(--medium-bg)] text-[--medium] shadow pb-1 px-4 rounded-full",
+        low: " bg-[var(--low-bg)] text-[--low] shadow pb-1 px-4 rounded-full",
         default:
-          "border-transparent bg-primary text-primary-foreground shadow hover:bg-primary/80",
-        secondary:
-          "border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80",
-        destructive:
-          "border-transparent bg-destructive text-destructive-foreground shadow hover:bg-destructive/80",
-        outline: "text-foreground",
+          " bg-[var(--theme-card-bg)] text-[--low] shadow pb-1 px-4 rounded-full",
       },
     },
     defaultVariants: {
@@ -29,7 +30,7 @@ export interface BadgeProps
 
 function Badge({ className, variant, ...props }: BadgeProps) {
   return (
-    <div className={cn(badgeVariants({ variant }), className)} {...props} />
+    <span className={cn(badgeVariants({ variant }), className)} {...props} />
   );
 }
 

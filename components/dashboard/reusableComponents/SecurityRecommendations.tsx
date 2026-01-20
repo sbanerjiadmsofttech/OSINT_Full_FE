@@ -655,20 +655,6 @@ const SecurityRecommendations = ({
                       {rec.description}
                     </p>
                     <div className="flex items-center justify-between gap-2 mt-auto">
-                      {/* <RiskBadge
-                    variant={
-                      rec?.priority?.toLowerCase() === "critical"
-                        ? "destructive"
-                        : rec?.priority?.toLowerCase() === "medium"
-                        ? "secondary"
-                        : rec?.priority?.toLowerCase() === "high"
-                        ? "destructive"
-                        : "outline"
-                    }
-                    className="text-xs rounded-full px-3 "
-                  >
-                    {capitalizeFirstLetter(rec?.priority)}
-                  </RiskBadge> */}
                       <Select
                         value={rec?.status?.toLowerCase() || "planned"}
                         onValueChange={(value) =>

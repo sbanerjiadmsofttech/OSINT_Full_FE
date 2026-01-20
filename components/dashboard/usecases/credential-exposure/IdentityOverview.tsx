@@ -66,6 +66,7 @@ const sampleData = [
 ];
 
 const IdentityOverview = ({
+  filteredEmails,
   onBreachDataClick,
   sessionId,
   apolloData,
@@ -75,6 +76,7 @@ const IdentityOverview = ({
   sessionId: string | null;
   apolloData: any[];
   userType: number;
+  filteredEmails?: string[];
 }) => {
   // console.log(breachesByEmailData, "breachesByEmailData");
 
@@ -90,6 +92,9 @@ const IdentityOverview = ({
         "/api/dashboard/breaches-by-email?sessionId=" + sessionId
       );
       const data = await response.json();
+      const filteredData = data.filter((item: any) =>
+        filteredEmails?.includes(item?.apolloResponse?.email)
+      );
       setBreachesByEmailData(data);
     } catch (error) {
       console.error(error, "Error fetching breaches by email data");

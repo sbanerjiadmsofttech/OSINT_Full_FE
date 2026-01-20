@@ -218,43 +218,49 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
+  color: var(--theme-text);
 }
 .dashboard .main .content .kpi-card .symbol {
   font-size: 12px;
   font-weight: 400;
-  color: #c5c5c5;
+  color: var(--theme-text-secondary);
 }
 .dashboard .main .content .kpi-card .value {
   font-size: 48px;
   font-weight: 500;
-  color: #ededed;
+  /* color: #ededed; */
   line-height: 1;
   margin-bottom: 10px;
 }
 .dashboard .main .content .kpi-card .title {
   font-size: 16px;
   font-weight: 400;
-  color: #edededec;
+  /* color: #edededec; */
 }
 .dashboard .main .content .kpi-card .description {
   font-size: 12px;
   font-weight: 400;
-  color: #a8a8a8;
+  color: var(--theme-text-secondary);
+  /* color: #a8a8a8; */
 }
 .dashboard .main .content .kpi-card .tags {
   font-size: 14px;
   font-weight: 500;
-  color: #ededed;
+  /* color: #ededed; */
 }
 .dashboard .main .content .kpi-card .more-details {
-  background-color: #ffffff18;
-  border: 1px solid #ffffff57;
+  background-color: var(--action-btn-bg);
+  border: none;
   border-radius: 18px;
   padding: 5px 8px;
   cursor: pointer;
-  color: #ededed;
-  font-size: 14px;
-  font-weight: 500;
+  color: var(--theme-text-secondary);
+  /* color: #ededed; */
+  font-size: 10px;
+  font-weight: 300;
+  display: flex;
+  align-items: center;
+  gap: 5px;
 }
 
 /* breach details modal content {start} */
@@ -307,11 +313,11 @@
 .custom-dialog {
   background-color: #0d0c0e;
   backdrop-filter: blur(10px);
-  border: 1px solid var(--theme-color);
+  border: 1px solid var(--modal-border);
   border-radius: 20px;
   padding: 30px;
   width: 80%;
-  max-width: 900px;
+  max-width: 1100px;
   color: white;
   max-height: 90svh;
   overflow-y: auto;
@@ -542,15 +548,21 @@
   position: relative;
   border-collapse: separate;
   width: 100%;
+  background-color: var(--table-border);
+  border: solid 1px var(--table-border);
+  border-spacing: 0px 1px;
   /* padding: 5px; */
   /* box-shadow: 0 0 5px 0 rgba(255, 255, 255, 0.459); */
 }
 .dashboard-table.history {
-  /* border: 1px solid #6b6b6b88; */
   border-radius: 10px;
+  overflow: hidden;
   position: relative;
   border-collapse: separate;
   width: 100%;
+  background-color: var(--table-border);
+
+  border-spacing: 1px;
   /* box-shadow: 0 0 5px 0 rgba(255, 255, 255, 0.459); */
 }
 .dashboard-table thead {
@@ -559,12 +571,16 @@
   top: 0px;
   z-index: 1;
   width: 100%;
+  /* border-radius: 10px 10px 0 0; */
+  inset: 0;
 }
 
 .dashboard-table thead tr {
   background-color: var(--table-header-bg);
   color: var(--table-header-text);
   border: none;
+  border-top-right-radius: 10px;
+  border-top-left-radius: 10px;
   width: 100%;
   backdrop-filter: blur(10px);
   transition: all 0.2s ease;

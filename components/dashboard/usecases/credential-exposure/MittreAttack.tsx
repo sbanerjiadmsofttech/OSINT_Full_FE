@@ -24,6 +24,12 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 
 type Tab = {
   title: string;
@@ -47,121 +53,246 @@ const propTabs = [
   {
     tactic: "Initial Access",
     value: "initialAccess",
-    technique: {
-      id: "T1078",
-      name: "Valid Accounts",
-      description:
-        "Unauthorized access gained through exposed or compromised account credentials.",
-    },
-    associatedExposures: {
-      count: 6,
-      severity: "High",
-      label: "Exposure Events",
-    },
-    affectedIdentities: [
+    techniques: [
       {
-        identity: "john.doe@example.com",
-        details: "Password exposed in SecureMail breach",
-        dateDetected: "2024-02-10",
-        severity: "Low",
+        id: "T1078",
+        name: "Valid Accounts",
+        description:
+          "Unauthorized access gained through exposed or compromised account credentials.",
+        associatedExposures: {
+          count: 6,
+          severity: "High",
+          label: "Exposure Events",
+        },
+        affectedIdentities: [
+          {
+            identity: "john.doe@example.com",
+            details: "Password exposed in SecureMail breach",
+            dateDetected: "2024-02-10",
+            severity: "Low",
+          },
+          {
+            identity: "michael.t@workmail.com",
+            details: "Reused password detected across two platforms",
+            dateDetected: "2024-02-10",
+            severity: "High",
+          },
+        ],
+        exposureDetails: {
+          exposureSource: ["SecureMail", "CloudSync"],
+          passwordType: "Weak / Reused",
+          potentialImpact: "Unauthorized login, account compromise",
+          recommendedMitigation: "Enforce MFA, reset credentials",
+        },
       },
       {
-        identity: "michael.t@workmail.com",
-        details: "Reused password detected across two platforms",
-        dateDetected: "2024-02-10",
-        severity: "High",
+        id: "T1078",
+        name: "Valid Accounts",
+        description:
+          "Unauthorized access gained through exposed or compromised account credentials.",
+        associatedExposures: {
+          count: 6,
+          severity: "High",
+          label: "Exposure Events",
+        },
+        affectedIdentities: [
+          {
+            identity: "john.doe@example.com",
+            details: "Password exposed in SecureMail breach",
+            dateDetected: "2024-02-10",
+            severity: "Low",
+          },
+          {
+            identity: "michael.t@workmail.com",
+            details: "Reused password detected across two platforms",
+            dateDetected: "2024-02-10",
+            severity: "High",
+          },
+        ],
+        exposureDetails: {
+          exposureSource: ["SecureMail", "CloudSync"],
+          passwordType: "Weak / Reused",
+          potentialImpact: "Unauthorized login, account compromise",
+          recommendedMitigation: "Enforce MFA, reset credentials",
+        },
       },
     ],
-    exposureDetails: {
-      exposureSource: ["SecureMail", "CloudSync"],
-      passwordType: "Weak / Reused",
-      potentialImpact: "Unauthorized login, account compromise",
-      recommendedMitigation: "Enforce MFA, reset credentials",
-    },
   },
   {
     tactic: "Credential Access",
     value: "credentialAccess",
-    technique: {
-      id: "T1555",
-      name: "Credentials from Password Stores",
-      description: "Use of legitimate credentials from breaches",
-    },
-    associatedExposures: {
-      count: 6,
-      severity: "High",
-      label: "Exposure Events",
-    },
-    affectedIdentities: [
+    techniques: [
       {
-        identity: "john.doe@example.com",
-        details: "Password exposed in SecureMail breach",
-        dateDetected: "2024-02-10",
-        severity: "Low",
+        techniqueId: "T1555",
+        techniqueName: "Credentials from Password Stores",
+        description: "Use of legitimate credentials from breaches",
+        associatedExposures: {
+          count: 6,
+          severity: "High",
+          label: "Exposure Events",
+        },
+        affectedIdentities: [
+          {
+            identity: "john.doe@example.com",
+            details: "Password exposed in SecureMail breach",
+            dateDetected: "2024-02-10",
+            severity: "Low",
+          },
+          {
+            identity: "michael.t@workmail.com",
+            details: "Reused password detected across two platforms",
+            dateDetected: "2024-02-10",
+            severity: "High",
+          },
+        ],
+        exposureDetails: {
+          exposureSource: ["SecureMail", "CloudSync"],
+          passwordType: "Weak / Reused",
+          potentialImpact: "Unauthorized login, account compromise",
+          recommendedMitigation: "Enforce MFA, reset credentials",
+        },
+      },
+      {
+        techniqueId: "T1110",
+        techniqueName: "Brute Force",
+        description: "Automated and manual password guessing attacks detected.",
+        associatedExposures: {
+          count: 2,
+          severity: "Medium",
+          label: "Attempted Logins",
+        },
+        affectedIdentities: [
+          {
+            identity: "lucy.jones@corporate.com",
+            details: "Suspicious login attempts from unusual locations",
+            dateDetected: "2024-02-09",
+            severity: "Medium",
+          },
+        ],
+        exposureDetails: {
+          exposureSource: ["CloudSync"],
+          passwordType: "Guessed",
+          potentialImpact: "Account compromise, potential lateral movement",
+          recommendedMitigation:
+            "Monitor failed login attempts, enforce account lockout policies",
+        },
       },
     ],
-    exposureDetails: {
-      exposureSource: ["SecureMail", "CloudSync"],
-      passwordType: "Weak / Reused",
-      potentialImpact: "Unauthorized login, account compromise",
-      recommendedMitigation: "Enforce MFA, reset credentials",
-    },
   },
   {
     tactic: "Collection",
     value: "collection",
-    technique: {
-      id: "T1005",
-      name: "Data from Local System",
-      description: "Use of legitimate credentials from breaches",
-    },
-    associatedExposures: {
-      count: 6,
-      severity: "High",
-      label: "Exposure Events",
-    },
-    affectedIdentities: [
+    techniques: [
       {
-        identity: "john.doe@example.com",
-        details: "Password exposed in SecureMail breach",
-        dateDetected: "2024-02-10",
-        severity: "Low",
+        techniqueId: "T1005",
+        techniqueName: "Data from Local System",
+        description:
+          "Collection of legitimate credentials from the local environment.",
+        associatedExposures: {
+          count: 6,
+          severity: "High",
+          label: "Exposure Events",
+        },
+        affectedIdentities: [
+          {
+            identity: "john.doe@example.com",
+            details: "Password exposed in SecureMail breach",
+            dateDetected: "2024-02-10",
+            severity: "Low",
+          },
+        ],
+        exposureDetails: {
+          exposureSource: ["SecureMail", "CloudSync"],
+          passwordType: "Weak / Reused",
+          potentialImpact: "Unauthorized login, account compromise",
+          recommendedMitigation: "Enforce MFA, reset credentials",
+        },
+      },
+      {
+        techniqueId: "T1119",
+        techniqueName: "Automated Collection",
+        description:
+          "Automated tools detected collecting credential information.",
+        associatedExposures: {
+          count: 1,
+          severity: "Medium",
+          label: "Automated Attempt",
+        },
+        affectedIdentities: [
+          {
+            identity: "lucy.jones@corporate.com",
+            details: "Suspicious automated scraping of login information",
+            dateDetected: "2024-02-08",
+            severity: "Medium",
+          },
+        ],
+        exposureDetails: {
+          exposureSource: ["CloudSync"],
+          passwordType: "Harvested",
+          potentialImpact: "Bulk compromise, credential stuffing risk",
+          recommendedMitigation:
+            "Rate limit credential-related access, monitor automation patterns",
+        },
       },
     ],
-    exposureDetails: {
-      exposureSource: ["SecureMail", "CloudSync"],
-      passwordType: "Weak / Reused",
-      potentialImpact: "Unauthorized login, account compromise",
-      recommendedMitigation: "Enforce MFA, reset credentials",
-    },
   },
   {
     tactic: "Discovery",
     value: "discovery",
-    technique: {
-      id: "T1005",
-      name: "Data from Local System",
-      description: "Use of legitimate credentials from breaches",
-    },
-    associatedExposures: {
-      count: 6,
-      severity: "High",
-      label: "Exposure Events",
-    },
-    affectedIdentities: [
+    techniques: [
       {
-        identity: "john.doe@example.com",
-        details: "Password exposed in SecureMail breach",
-        dateDetected: "2024-02-10",
-        severity: "Low",
+        techniqueId: "T1087",
+        techniqueName: "Account Discovery",
+        description:
+          "Identifying accounts for further exploitation post-breach.",
+        associatedExposures: {
+          count: 3,
+          severity: "Medium",
+          label: "Discovery Events",
+        },
+        affectedIdentities: [
+          {
+            identity: "john.doe@example.com",
+            details: "Enumerated in breach data dump",
+            dateDetected: "2024-02-10",
+            severity: "Low",
+          },
+        ],
+        exposureDetails: {
+          exposureSource: ["SecureMail", "CloudSync"],
+          passwordType: "Enumerated Account",
+          potentialImpact: "Targeted phishing, reconnaissance",
+          recommendedMitigation:
+            "Monitor listing of internal accounts in public breaches",
+        },
+      },
+      {
+        techniqueId: "T1049",
+        techniqueName: "System Network Connections Discovery",
+        description:
+          "Discovery of network connections via exposed credentials.",
+        associatedExposures: {
+          count: 2,
+          severity: "Low",
+          label: "Network Mapping",
+        },
+        affectedIdentities: [
+          {
+            identity: "michael.t@workmail.com",
+            details: "Detected in network scan logs",
+            dateDetected: "2024-02-10",
+            severity: "Low",
+          },
+        ],
+        exposureDetails: {
+          exposureSource: ["CloudSync"],
+          passwordType: "Used for scan",
+          potentialImpact: "Mapping organization infrastructure",
+          recommendedMitigation:
+            "Restrict credential usage, monitor new connection attempts",
+        },
       },
     ],
-    exposureDetails: {
-      exposureSource: ["SecureMail", "CloudSync"],
-      passwordType: "Weak / Reused",
-      potentialImpact: "Unauthorized login, account compromise",
-      recommendedMitigation: "Enforce MFA, reset credentials",
-    },
   },
 ];
 
@@ -463,113 +594,138 @@ const MittreAttack = ({
               </button>
             ))}
           </div>
-          <div className="mt-4 bg-[var(--theme-card-bg)] rounded-lg border border-[var(--table-border)] p-4">
-            <div className="flex justify-between items-center gap-2">
-              <div>
-                <h3 className="text-[28px] font-semibold">
-                  {active.technique.id}: {active.technique.name}
-                </h3>
-                <p className="text-[12px] font-normal text-[var(--theme-text-secondary)]">
-                  {active.technique.description}
-                </p>
-              </div>
-              <div className="flex items-center gap-4 bg-[var(--theme-bg)] rounded-lg border border-[var(--table-border)] p-3 px-5 ">
-                <span className="text-[48px] font-medium text-[var(--theme-text)]">
-                  6
-                </span>
-                <div className="flex flex-col gap-1">
-                  <p className="text-[20px] font-semibold text-[var(--theme-text)]">
-                    Associated Exposures
-                  </p>
-                  <p className="text-[12px] font-normal text-[var(--theme-text-secondary)]">
-                    Exposure events
-                  </p>
-                </div>
-                <Badge
-                  variant="outline"
-                  className="text-xs px-2 py-1 rounded-full text-[var(--medium)] bg-[var(--medium-bg)]"
-                >
-                  {active.associatedExposures.severity}
-                </Badge>
-              </div>
-            </div>
-            <div className="mt-4">
-              <h3 className="text-[20px] font-semibold">Affected Identities</h3>
-              <Table
-                className="w-full dashboard-table"
-                containerClassName="max-h-[300px] overflow-y-auto mt-2"
+          <div>
+            {active.techniques.map((technique: any, techIndex: number) => (
+              <Accordion
+                type="single"
+                collapsible
+                className="bg-[--theme-card-bg] rounded-lg mt-2 border border-[--table-border]"
+                key={techIndex}
               >
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Identity</TableHead>
-                    <TableHead>Details</TableHead>
-                    <TableHead>Date detected</TableHead>
-                    <TableHead>Severity</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {active.affectedIdentities.map(
-                    (identity: any, index: number) => (
-                      <TableRow key={index}>
-                        <TableCell>{identity.identity}</TableCell>
-                        <TableCell>{identity.details}</TableCell>
-                        <TableCell>{identity.dateDetected}</TableCell>
-                        <TableCell>
-                          <RiskBadge
-                            variant={
-                              identity.severity?.toLowerCase() === "critical"
-                                ? "destructive"
-                                : identity.severity?.toLowerCase() === "medium"
-                                ? "secondary"
-                                : identity.severity?.toLowerCase() === "high"
-                                ? "destructive"
-                                : "outline"
-                            }
-                            className="text-xs rounded-full  "
+                <AccordionItem value="item-1" className="border-b-0">
+                  <AccordionTrigger className="border-b-0 px-2 leading-6">
+                    {technique.id}:{technique.name}
+                  </AccordionTrigger>
+                  <AccordionContent className="border-t border-[--table-border] pb-0 mb-0 overflow-hidden">
+                    <div className="bg-[var(--theme-bg)] rounded-lg p-4">
+                      <div className="flex justify-between items-center gap-2">
+                        <div>
+                          <h3 className="text-[28px] font-semibold">
+                            {technique.id}: {technique.name}
+                          </h3>
+                          <p className="text-[12px] font-normal text-[var(--theme-text-secondary)] mt-3">
+                            {technique.description}
+                          </p>
+                        </div>
+                        <div className="flex items-center gap-4 bg-[var(--theme-bg)] rounded-lg border border-[var(--table-border)] p-3 px-5 ">
+                          <span className="text-[48px] font-medium text-[var(--theme-text)]">
+                            6
+                          </span>
+                          <div className="flex flex-col gap-1">
+                            <p className="text-[20px] font-semibold text-[var(--theme-text)]">
+                              Associated Exposures
+                            </p>
+                            <p className="text-[12px] font-normal text-[var(--theme-text-secondary)]">
+                              Exposure events
+                            </p>
+                          </div>
+                          <Badge
+                            variant="outline"
+                            className="text-xs px-2 py-1 rounded-full text-[var(--medium)] bg-[var(--medium-bg)]"
                           >
-                            {capitalizeFirstLetter(identity.severity)}
-                          </RiskBadge>
-                        </TableCell>
-                      </TableRow>
-                    )
-                  )}
-                </TableBody>
-              </Table>
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mt-2 p-4">
-                <div className="flex flex-col gap-2">
-                  <h4 className="text-[14px] font-semibold text-[var(--theme-text)]">
-                    Exposure Source
-                  </h4>
-                  <p className="text-[12px] font-normal text-[var(--theme-text-secondary)]">
-                    {active.exposureDetails.exposureSource.join(", ")}
-                  </p>
-                </div>
-                <div className="flex flex-col gap-2">
-                  <h4 className="text-[14px] font-semibold text-[var(--theme-text)]">
-                    Password Type
-                  </h4>
-                  <p className="text-[12px] font-normal text-[var(--theme-text-secondary)]">
-                    {active.exposureDetails.passwordType}
-                  </p>
-                </div>
-                <div className="flex flex-col gap-2">
-                  <h4 className="text-[14px] font-semibold text-[var(--theme-text)]">
-                    Potential Impact
-                  </h4>
-                  <p className="text-[12px] font-normal text-[var(--theme-text-secondary)]">
-                    {active.exposureDetails.potentialImpact}
-                  </p>
-                </div>
-                <div className="flex flex-col gap-2">
-                  <h4 className="text-[14px] font-semibold text-[var(--theme-text)]">
-                    Recommended Mitigation
-                  </h4>
-                  <p className="text-[12px] font-normal text-[var(--theme-text-secondary)]">
-                    {active.exposureDetails.recommendedMitigation}
-                  </p>
-                </div>
-              </div>
-            </div>
+                            {technique.associatedExposures.severity}
+                          </Badge>
+                        </div>
+                      </div>
+                      <div className="mt-4">
+                        <h3 className="text-[20px] font-semibold">
+                          Affected Identities
+                        </h3>
+                        <Table
+                          className="w-full dashboard-table"
+                          containerClassName="max-h-[300px] overflow-y-auto mt-2"
+                        >
+                          <TableHeader>
+                            <TableRow>
+                              <TableHead>Identity</TableHead>
+                              <TableHead>Details</TableHead>
+                              <TableHead>Date detected</TableHead>
+                              <TableHead>Severity</TableHead>
+                            </TableRow>
+                          </TableHeader>
+                          <TableBody>
+                            {technique.affectedIdentities.map(
+                              (identity: any, index: number) => (
+                                <TableRow key={index}>
+                                  <TableCell>{identity.identity}</TableCell>
+                                  <TableCell>{identity.details}</TableCell>
+                                  <TableCell>{identity.dateDetected}</TableCell>
+                                  <TableCell>
+                                    <RiskBadge
+                                      variant={
+                                        identity.severity?.toLowerCase() ===
+                                        "critical"
+                                          ? "destructive"
+                                          : identity.severity?.toLowerCase() ===
+                                            "medium"
+                                          ? "secondary"
+                                          : identity.severity?.toLowerCase() ===
+                                            "high"
+                                          ? "destructive"
+                                          : "outline"
+                                      }
+                                      className="text-xs rounded-full  "
+                                    >
+                                      {capitalizeFirstLetter(identity.severity)}
+                                    </RiskBadge>
+                                  </TableCell>
+                                </TableRow>
+                              )
+                            )}
+                          </TableBody>
+                        </Table>
+                        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mt-2 p-4">
+                          <div className="flex flex-col gap-2">
+                            <h4 className="text-[14px] font-semibold text-[var(--theme-text)]">
+                              Exposure Source
+                            </h4>
+                            <p className="text-[12px] font-normal text-[var(--theme-text-secondary)]">
+                              {technique.exposureDetails.exposureSource.join(
+                                ", "
+                              )}
+                            </p>
+                          </div>
+                          <div className="flex flex-col gap-2">
+                            <h4 className="text-[14px] font-semibold text-[var(--theme-text)]">
+                              Password Type
+                            </h4>
+                            <p className="text-[12px] font-normal text-[var(--theme-text-secondary)]">
+                              {technique.exposureDetails.passwordType}
+                            </p>
+                          </div>
+                          <div className="flex flex-col gap-2">
+                            <h4 className="text-[14px] font-semibold text-[var(--theme-text)]">
+                              Potential Impact
+                            </h4>
+                            <p className="text-[12px] font-normal text-[var(--theme-text-secondary)]">
+                              {technique.exposureDetails.potentialImpact}
+                            </p>
+                          </div>
+                          <div className="flex flex-col gap-2">
+                            <h4 className="text-[14px] font-semibold text-[var(--theme-text)]">
+                              Recommended Mitigation
+                            </h4>
+                            <p className="text-[12px] font-normal text-[var(--theme-text-secondary)]">
+                              {technique.exposureDetails.recommendedMitigation}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </AccordionContent>
+                </AccordionItem>
+              </Accordion>
+            ))}
           </div>
         </div>
       )}

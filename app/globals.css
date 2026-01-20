@@ -38,14 +38,18 @@
   --theme-gradient: linear-gradient(to right, #7748ff, #4c39ac);
   --theme-text: #ffffff;
   --theme-text-secondary: #ffffffb6;
+  --theme-text-label: #ccccccd2;
   --theme-bg: #0e0e11;
   --theme-sidebar-bg: #18181b;
   --theme-card-bg: #18181b;
+  --action-btn-bg: #ffffff1a;
   --table-header-bg: #222222;
   --table-header-text: #ffffff;
   --table-body-bg: #18181b;
   --table-body-text: #ffffffb6;
   --table-border: #333333;
+  --modal-bg: #111111;
+  --modal-border: #333333;
   --critical: #e70000;
   --critical-bg: #e700001a;
   --high: #e78300;
