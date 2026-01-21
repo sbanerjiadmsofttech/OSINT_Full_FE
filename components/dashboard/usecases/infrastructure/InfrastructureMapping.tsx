@@ -342,242 +342,238 @@ const InfrastructureMapping = () => {
 
           <Dialog open={showKpiModal} onOpenChange={setShowKpiModal}>
             {kpiData && (
-              <form>
-                {/* <DialogTrigger asChild>
-                <Button variant="outline">Open Dialog</Button>
-              </DialogTrigger> */}
-                <DialogContent className="sm:max-w-[425px] custom-dialog">
-                  <div className="grid grid-cols-2 gap-4 mr-5">
-                    <DialogHeader>
-                      <DialogTitle>{kpiData.title}</DialogTitle>
-                      <p className="text-2xl font-bold pt-1">{kpiData.total}</p>
-                      <DialogDescription>
-                        {kpiData.description}
-                        {/* Total unique credential exposures detected */}
-                      </DialogDescription>
-                    </DialogHeader>
-                  </div>
-                  {kpiData?.list.length > 0 ? (
-                    <>
-                      {kpiData.title === "Total Subdomains" ? (
-                        <>
-                          <h2 className="text-lg font-semibold mt-3">
-                            Subdomains
-                          </h2>
-                          <Table
-                            className="w-full custom-table"
-                            containerClassName="max-h-[350px] overflow-y-auto mt-3"
-                          >
-                            <TableHeader>
-                              <TableRow>
-                                <TableHead className="w-[250px]">
-                                  Domain
-                                </TableHead>
-                                <TableHead className="w-[100px]">
-                                  IP Address
-                                </TableHead>
 
-                                <TableHead className="">Registrar</TableHead>
-                                <TableHead className="w-[100px]">
-                                  DNS A Records
-                                </TableHead>
-                              </TableRow>
-                            </TableHeader>
-                            <TableBody>
-                              {kpiData?.list?.map(
-                                (item: any, index: number) => (
-                                  <TableRow
-                                    className="cursor-pointer"
-                                    key={index}
-                                  >
-                                    <TableCell className="w-[250px]">
-                                      <span
-                                        className="flex items-center gap-2  "
-                                      // onClick={() =>
-                                      //   handleSelectDomainClick(item)
-                                      // }
-                                      >
-                                        {item.domain}
+              <DialogContent className="sm:max-w-[425px] custom-dialog no-visible-scrollbar">
+                <div className="grid grid-cols-2 gap-4 mr-5">
+                  <DialogHeader>
+                    <DialogTitle className="text-3xl font-medium pt-1 text-[var(--theme-text)]">
+                      {kpiData.total}
+                    </DialogTitle>
+                    <DialogDescription className="text-sm text-[var(--theme-text)]">
+                      {kpiData.description}
+                    </DialogDescription>
+                  </DialogHeader>
+                </div>
+                {kpiData?.list.length > 0 ? (
+                  <>
+                    {kpiData.title === "Total Subdomains" ? (
+                      <>
+                        <h2 className="mt-5">
+                          Subdomains
+                        </h2>
+                        <Table
+                          className="w-full dashboard-table"
+                          containerClassName="max-h-[350px] overflow-y-auto "
+                        >
+                          <TableHeader>
+                            <TableRow>
+                              <TableHead className="w-[250px]">
+                                Domain
+                              </TableHead>
+                              <TableHead className="w-[100px]">
+                                IP Address
+                              </TableHead>
 
-                                        {/* <MdOutlineInfo className="text-[20px]  hover:text-[#77a9ff] cursor-pointer" /> */}
-                                      </span>
-                                    </TableCell>
-                                    <TableCell className="w-[100px]">
-                                      {item.ip || "---"}
-                                    </TableCell>
+                              <TableHead className="">Registrar</TableHead>
+                              <TableHead className="w-[100px]">
+                                DNS A Records
+                              </TableHead>
+                            </TableRow>
+                          </TableHeader>
+                          <TableBody>
+                            {kpiData?.list?.map(
+                              (item: any, index: number) => (
+                                <TableRow
+                                  className="cursor-pointer"
+                                  key={index}
+                                >
+                                  <TableCell className="w-[250px]">
+                                    <span
+                                      className="flex items-center gap-2  "
+                                    // onClick={() =>
+                                    //   handleSelectDomainClick(item)
+                                    // }
+                                    >
+                                      {item.domain}
 
-                                    <TableCell className="">
-                                      {item.registrar || "---"}
-                                    </TableCell>
-                                    <TableCell className="w-[100px]">
-                                      {item.dns_a?.join(", ")}
-                                    </TableCell>
-                                  </TableRow>
-                                )
-                              )}
-                            </TableBody>
-                          </Table>
-                        </>
-                      ) : kpiData.title === "Total Hosts Detected" ? (
-                        <>
-                          <h2 className="text-lg font-semibold mt-3">Hosts</h2>
-                          <Table
-                            className="w-full custom-table"
-                            containerClassName="max-h-[300px] overflow-y-auto mt-1"
-                          >
-                            <TableHeader>
-                              <TableRow>
-                                <TableHead className="w-[150px]">
-                                  IP Address
-                                </TableHead>
-                                <TableHead className="w-[150px]">
-                                  Ports
-                                </TableHead>
-                                <TableHead className="w-[120px]">
-                                  Country
-                                </TableHead>
-                                <TableHead className="w-[100px]">
-                                  City
-                                </TableHead>
-                              </TableRow>
-                            </TableHeader>
-                            <TableBody>
-                              {kpiData.list.map((item: any, index: number) => (
-                                <TableRow key={index}>
-                                  <TableCell className="w-[150px]">
-                                    {item?.ip_str || "---"}
-                                  </TableCell>
-                                  <TableCell className="w-[150px]">
-                                    {item?.ports || "---"}
-                                  </TableCell>
-                                  <TableCell className="w-[120px]">
-                                    {item?.country_name || "---"}
+                                      {/* <MdOutlineInfo className="text-[20px]  hover:text-[#77a9ff] cursor-pointer" /> */}
+                                    </span>
                                   </TableCell>
                                   <TableCell className="w-[100px]">
-                                    {item?.city || "---"}
+                                    {item.ip || "---"}
+                                  </TableCell>
+
+                                  <TableCell className="">
+                                    {item.registrar || "---"}
+                                  </TableCell>
+                                  <TableCell className="w-[100px]">
+                                    {item.dns_a?.join(", ")}
                                   </TableCell>
                                 </TableRow>
-                              ))}
-                            </TableBody>
-                          </Table>
-                        </>
-                      ) : kpiData.title === "Total Services Discovered" ? (
-                        <>
-                          <h2 className="text-lg font-semibold mt-3">
-                            Services
-                          </h2>
-                          <Table
-                            className="w-full custom-table"
-                            containerClassName="max-h-[300px] overflow-y-auto mt-1"
-                          >
-                            <TableHeader>
-                              <TableRow>
-                                <TableHead className="w-[150px]">
-                                  IP Address
-                                </TableHead>
-                                <TableHead className="w-[100px]">
-                                  Port
-                                </TableHead>
-                                <TableHead className="w-[120px]">
-                                  Protocol
-                                </TableHead>
-                                <TableHead className="w-[150px]">
-                                  Network Operator
-                                </TableHead>
-                                <TableHead className="w-[100px]">ASN</TableHead>
+                              )
+                            )}
+                          </TableBody>
+                        </Table>
+                      </>
+                    ) : kpiData.title === "Total Hosts Detected" ? (
+                      <>
+                        <h2 className="mt-5">Hosts</h2>
+                        <Table
+                          className="w-full dashboard-table"
+                          containerClassName="max-h-[300px] overflow-y-auto "
+                        >
+                          <TableHeader>
+                            <TableRow>
+                              <TableHead className="w-[150px]">
+                                IP Address
+                              </TableHead>
+                              <TableHead className="w-[150px]">
+                                Ports
+                              </TableHead>
+                              <TableHead className="w-[120px]">
+                                Country
+                              </TableHead>
+                              <TableHead className="w-[100px]">
+                                City
+                              </TableHead>
+                            </TableRow>
+                          </TableHeader>
+                          <TableBody>
+                            {kpiData.list.map((item: any, index: number) => (
+                              <TableRow key={index}>
+                                <TableCell className="w-[150px]">
+                                  {item?.ip_str || "---"}
+                                </TableCell>
+                                <TableCell className="w-[150px]">
+                                  {item?.ports || "---"}
+                                </TableCell>
+                                <TableCell className="w-[120px]">
+                                  {item?.country_name || "---"}
+                                </TableCell>
+                                <TableCell className="w-[100px]">
+                                  {item?.city || "---"}
+                                </TableCell>
                               </TableRow>
-                            </TableHeader>
-                            <TableBody>
-                              {kpiData.list.map((item: any, index: number) => (
-                                <TableRow key={index}>
-                                  <TableCell className="w-[150px]">
-                                    {item?.host_ip_str || "---"}
-                                  </TableCell>
-                                  <TableCell className="w-[150px]">
-                                    {item?.svc_port || "---"}
-                                  </TableCell>
-                                  <TableCell className="w-[120px]">
-                                    {item?.svc_transport || "---"}
-                                  </TableCell>
-                                  <TableCell className="w-[100px]">
-                                    {item?.svc_isp || "---"}
-                                  </TableCell>
-                                  <TableCell className="w-[100px]">
-                                    {item?.host_asn || "---"}
-                                  </TableCell>
-                                </TableRow>
-                              ))}
-                            </TableBody>
-                          </Table>
-                        </>
-                      ) : kpiData.title === "SSL Certificates Found" ? (
-                        <>
-                          <h2 className="text-lg font-semibold mt-3">
-                            SSL Certificates
-                          </h2>
-                          <Table
-                            className="w-full custom-table"
-                            containerClassName="max-h-[300px] overflow-y-auto mt-1"
-                          >
-                            <TableHeader>
-                              <TableRow>
-                                <TableHead className="w-[150px]">
-                                  IP Address
-                                </TableHead>
-                                <TableHead className="w-[150px]">
-                                  Issuer
-                                </TableHead>
-                                <TableHead className="w-[150px]">
-                                  Subject
-                                </TableHead>
-                                <TableHead className="w-[100px]">
-                                  Status
-                                </TableHead>
+                            ))}
+                          </TableBody>
+                        </Table>
+                      </>
+                    ) : kpiData.title === "Total Services Discovered" ? (
+                      <>
+                        <h2 className="mt-5">
+                          Services
+                        </h2>
+                        <Table
+                          className="w-full dashboard-table"
+                          containerClassName="max-h-[300px] overflow-y-auto "
+                        >
+                          <TableHeader>
+                            <TableRow>
+                              <TableHead className="w-[150px]">
+                                IP Address
+                              </TableHead>
+                              <TableHead className="w-[100px]">
+                                Port
+                              </TableHead>
+                              <TableHead className="w-[120px]">
+                                Protocol
+                              </TableHead>
+                              <TableHead className="w-[150px]">
+                                Network Operator
+                              </TableHead>
+                              <TableHead className="w-[100px]">ASN</TableHead>
+                            </TableRow>
+                          </TableHeader>
+                          <TableBody>
+                            {kpiData.list.map((item: any, index: number) => (
+                              <TableRow key={index}>
+                                <TableCell className="w-[150px]">
+                                  {item?.host_ip_str || "---"}
+                                </TableCell>
+                                <TableCell className="w-[150px]">
+                                  {item?.svc_port || "---"}
+                                </TableCell>
+                                <TableCell className="w-[120px]">
+                                  {item?.svc_transport || "---"}
+                                </TableCell>
+                                <TableCell className="w-[100px]">
+                                  {item?.svc_isp || "---"}
+                                </TableCell>
+                                <TableCell className="w-[100px]">
+                                  {item?.host_asn || "---"}
+                                </TableCell>
                               </TableRow>
-                            </TableHeader>
-                            <TableBody>
-                              {kpiData.list.map((item: any, index: number) => (
-                                <TableRow key={index}>
-                                  <TableCell className="w-[150px]">
-                                    {item?.host_ip_str || "---"}
-                                  </TableCell>
-                                  <TableCell className="w-[150px]">
-                                    {item?.ssl_issuer || "---"}
-                                  </TableCell>
-                                  <TableCell className="w-[150px]">
-                                    {item?.ssl_subject || "---"}
-                                  </TableCell>
-                                  <TableCell className="w-[100px]">
-                                    {item?.ssl_expired ? "Expired" : "Valid"}
-                                  </TableCell>
-                                </TableRow>
-                              ))}
-                            </TableBody>
-                          </Table>
-                        </>
-                      ) : null}
-                    </>
-                  ) : null}
+                            ))}
+                          </TableBody>
+                        </Table>
+                      </>
+                    ) : kpiData.title === "SSL Certificates Found" ? (
+                      <>
+                        <h2 className="mt-5">
+                          SSL Certificates
+                        </h2>
+                        <Table
+                          className="w-full dashboard-table"
+                          containerClassName="max-h-[300px] overflow-y-auto "
+                        >
+                          <TableHeader>
+                            <TableRow>
+                              <TableHead className="w-[150px]">
+                                IP Address
+                              </TableHead>
+                              <TableHead className="w-[150px]">
+                                Issuer
+                              </TableHead>
+                              <TableHead className="w-[150px]">
+                                Subject
+                              </TableHead>
+                              <TableHead className="w-[100px]">
+                                Status
+                              </TableHead>
+                            </TableRow>
+                          </TableHeader>
+                          <TableBody>
+                            {kpiData.list.map((item: any, index: number) => (
+                              <TableRow key={index}>
+                                <TableCell className="w-[150px]">
+                                  {item?.host_ip_str || "---"}
+                                </TableCell>
+                                <TableCell className="w-[150px]">
+                                  {item?.ssl_issuer || "---"}
+                                </TableCell>
+                                <TableCell className="w-[150px]">
+                                  {item?.ssl_subject || "---"}
+                                </TableCell>
+                                <TableCell className="w-[100px]">
+                                  {item?.ssl_expired ? "Expired" : "Valid"}
+                                </TableCell>
+                              </TableRow>
+                            ))}
+                          </TableBody>
+                        </Table>
+                      </>
+                    ) : null}
+                  </>
+                ) : null}
 
-                  <div className="p-2">
-                    <h3 className="text-lg font-semibold mt-3">
-                      Advisory Recommendations
-                    </h3>
-                    <p className="text-sm text-muted-foreground mt-1">
-                      Consider these actions based on the OSINT findings
-                      for Spoofed Domains
-                    </p>
-                  </div>
-                  <SecurityRecommendations view="kpi" kpiId={kpiData?.kpiId} />
+                {/* <div className="p-2">
+                  <h3 className="text-lg font-semibold mt-3">
+                    Advisory Recommendations
+                  </h3>
+                  <p className="text-sm text-muted-foreground mt-1">
+                    Consider these actions based on the OSINT findings
+                    for Spoofed Domains
+                  </p>
+                </div> */}
+                <SecurityRecommendations view="kpi" kpiId={kpiData?.kpiId} />
 
-                  {/* <DialogFooter>
+                {/* <DialogFooter>
                   <DialogClose asChild>
                     <Button variant="outline">Cancel</Button>
                   </DialogClose>
                   <Button type="submit">Save changes</Button>
                 </DialogFooter> */}
-                </DialogContent>
-              </form>
+              </DialogContent>
             )}
           </Dialog>
           <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>

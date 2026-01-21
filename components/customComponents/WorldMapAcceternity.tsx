@@ -235,7 +235,7 @@ export const WorldMapAcceternity = ({
 
   return (
     <div
-      className={`w-full aspect-[2/1] bg-transparent rounded-lg border border-gray-400/20 relative font-sans overflow-hidden ${containerClassName}`}
+      className={`w-full aspect-[2/1] relative font-sans overflow-hidden ${containerClassName}`}
     >
       {/* Base world map layer */}
       <div className="absolute inset-0">

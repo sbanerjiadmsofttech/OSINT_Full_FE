@@ -78,6 +78,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import ShowPassword from "@/components/customComponents/ShowPassword";
+import RiskIndicators from "./RiskIndicators";
 
 const CredentialExposure = () => {
   const { sessionId, data, updateData } = useDashboard();
@@ -349,7 +351,7 @@ const CredentialExposure = () => {
                 </div>
               </div> */}
               {/* Risk Indicators Section */}
-              <>
+              {/* <>
                 <h2 className="dashboard-section-title mt-5">
                   Risk Indicators
                 </h2>
@@ -378,11 +380,12 @@ const CredentialExposure = () => {
                     )
                   )}
                 </div>
-              </>
+              </> */}
+              <RiskIndicators data={dashboard?.riskIndicators || []} />
               {/* Mitre Attack Section */}
 
               <MittreAttack
-                mitreAttackData={dashboard.mitreAttack}
+                mitreAttackData={dashboard.mitreAttackNew}
                 userType={userType}
               />
               {/* Recommendations Section */}
@@ -456,7 +459,7 @@ const CredentialExposure = () => {
                             <TableRow key={index}>
                               <TableCell>{account["email"]}</TableCell>
                               <TableCell>
-                                {account["password"] || "--"}
+                                {account["password"] ? <ShowPassword password={account["password"]} /> : "Unknown"}
                               </TableCell>
                               <TableCell>{account["breachDate"]}</TableCell>
                             </TableRow>
@@ -483,7 +486,7 @@ const CredentialExposure = () => {
                             <TableRow key={index}>
                               <TableCell>{account["email"]}</TableCell>
                               <TableCell>
-                                {account["password"] || "--"}
+                                {account["password"] ? <ShowPassword password={account["password"]} /> : "Unknown"}
                               </TableCell>
                               <TableCell>{account["breachDate"]}</TableCell>
                               <TableCell>{account["breachName"]}</TableCell>
@@ -529,12 +532,12 @@ const CredentialExposure = () => {
                   data={dashboard?.detailedAccounts?.exposedAccounts?.data}
                   filter={kpiSidePanel.title}
                   onBreachDataClick={handleBreachDataClick}
-                  sessionId={sessionId}
+                  sessionId={sessionId || ""}
                   apolloData={dashboard?.apolloResponse}
                   userType={userType}
                 />
 
-                <div className="p-2">
+                {/* <div className="p-2">
                   <h3 className="text-lg font-semibold mt-3">
                     Advisory Recommendations
                   </h3>
@@ -542,7 +545,7 @@ const CredentialExposure = () => {
                     Consider these actions based on the OSINT findings for Total
                     Exposures
                   </p>
-                </div>
+                </div> */}
                 <SecurityRecommendations
                   view="kpi"
                   kpiId={kpiSidePanel.kpiId}

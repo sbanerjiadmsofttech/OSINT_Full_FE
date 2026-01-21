@@ -1,3 +1,4 @@
+import ShowPassword from "@/components/customComponents/ShowPassword";
 import {
   Table,
   TableBody,
@@ -38,7 +39,7 @@ const ExposedAccountsSection = ({ data }: { data: any[] }) => {
               }
             >
               <TableCell>{account["Email"] || "Unknown"}</TableCell>
-              <TableCell>{account["Password"] || "Unknown"}</TableCell>
+              <TableCell>{account["Password"] ? <ShowPassword password={account["Password"]} /> : "Unknown"}</TableCell>
               <TableCell>{account["Breach Name"] || "Unknown"}</TableCell>
               <TableCell>{account["Breachdate"] || "Unknown"}</TableCell>
               <TableCell className="text-right">

@@ -29,6 +29,7 @@ import { AiFillDatabase } from "react-icons/ai";
 import { GoPasskeyFill } from "react-icons/go";
 import { ArrowLeft, Circle, CircleCheck, CircleX, Loader2 } from "lucide-react";
 import ClassicLoader from "@/components/loader";
+import ShowPassword from "@/components/customComponents/ShowPassword";
 
 const sampleData = [
   {
@@ -189,16 +190,15 @@ const IdentityOverview = ({
             <div className="col-span-1 flex flex-col gap-2 bg-[--theme-bg] p-2 rounded-md overflow-auto max-h-[660px] scrollbar-thin">
               {breachesByEmailData?.map((account: any, index: number) => (
                 <div
-                  className={`flex items-center gap-2 px-2 py-3 rounded-lg  cursor-pointer transition-all ease-in duration-200 ${
-                    selectedItemIndex === index
+                  className={`flex items-center gap-2 px-2 py-3 rounded-lg  cursor-pointer transition-all ease-in duration-200 ${selectedItemIndex === index
                       ? "bg-[--theme-color]"
                       : "bg-[--theme-card-bg]"
-                  }`}
+                    }`}
                   key={index}
                   onClick={() => setSelectedItemIndex(index)}
                 >
                   {account?.apolloResponse?.photo_url ||
-                  account?.apolloResponse?.socials?.photo ? (
+                    account?.apolloResponse?.socials?.photo ? (
                     <img
                       width={32}
                       height={32}
@@ -271,12 +271,10 @@ const IdentityOverview = ({
                     <p className="text-[14px] font-normal text-[#dfdfdf]">
                       {breachesByEmailData[selectedItemIndex]?.apolloResponse
                         ?.formatted_address ||
-                        `${
-                          breachesByEmailData[selectedItemIndex]?.city ||
-                          "Not Found"
-                        }, ${
-                          breachesByEmailData[selectedItemIndex]?.country ||
-                          "Not Found"
+                        `${breachesByEmailData[selectedItemIndex]?.city ||
+                        "Not Found"
+                        }, ${breachesByEmailData[selectedItemIndex]?.country ||
+                        "Not Found"
                         }`}
                     </p>
                   </div>
@@ -323,8 +321,8 @@ const IdentityOverview = ({
                           breachesByEmailData[selectedItemIndex]?.apolloResponse
                             ?.organization?.website_url ||
                           "https://www.google.com/search?q=" +
-                            breachesByEmailData[selectedItemIndex]
-                              ?.apolloResponse?.organization?.name
+                          breachesByEmailData[selectedItemIndex]
+                            ?.apolloResponse?.organization?.name
                         }
                         target="_blank"
                         rel="noopener noreferrer"
@@ -485,7 +483,7 @@ const IdentityOverview = ({
                                 {breach.source}
                               </TableCell>
                               <TableCell>{breach.breach_date}</TableCell>
-                              <TableCell>{breach.password}</TableCell>
+                              <TableCell>{breach.password ? <ShowPassword password={breach.password} /> : "Unknown"}</TableCell>
                               <TableCell>{breach.source_category}</TableCell>
                               <TableCell>
                                 <span className="flex items-center gap-2">

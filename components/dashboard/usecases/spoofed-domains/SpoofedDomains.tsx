@@ -199,27 +199,25 @@ const SpoofedDomains = () => {
                 {dashboard?.riskDistribution?.map((item: any) => (
                   <li
                     key={item.title}
-                    className={`mb-4 rounded-lg flex justify-between items-center ${
-                      item.criticality === "critical"
+                    className={`mb-4 rounded-lg flex justify-between items-center ${item.criticality === "critical"
                         ? "bg-[#230c0c] border border-[#ad3030d5]"
                         : item.criticality === "high"
-                        ? "bg-[#23150c] border border-[#eb7200a9]"
-                        : item.criticality === "medium"
-                        ? "bg-[#231f0c] border border-[#ffe67780]"
-                        : "bg-[#171b25] border border-[#383e5aa6]"
-                    }`}
+                          ? "bg-[#23150c] border border-[#eb7200a9]"
+                          : item.criticality === "medium"
+                            ? "bg-[#231f0c] border border-[#ffe67780]"
+                            : "bg-[#171b25] border border-[#383e5aa6]"
+                      }`}
                   >
                     <div className={`flex items-center gap-2 px-4 py-3 `}>
                       <span
-                        className={`text-lg ${
-                          item.criticality === "critical"
+                        className={`text-lg ${item.criticality === "critical"
                             ? "text-[#ff6363]"
                             : item.criticality === "high"
-                            ? "text-[#eb7200]"
-                            : item.criticality === "medium"
-                            ? "text-[#ffe677]"
-                            : "text-[#7a88c5]"
-                        }`}
+                              ? "text-[#eb7200]"
+                              : item.criticality === "medium"
+                                ? "text-[#ffe677]"
+                                : "text-[#7a88c5]"
+                          }`}
                       >
                         {item.criticality === "critical" ? (
                           <IoWarningOutline className=" mr-2" />
@@ -233,15 +231,14 @@ const SpoofedDomains = () => {
                       </span>
                       <div>
                         <span
-                          className={`font-semibold text-[14px] ${
-                            item.criticality === "critical"
+                          className={`font-semibold text-[14px] ${item.criticality === "critical"
                               ? "text-[#ff6363]"
                               : item.criticality === "high"
-                              ? "text-[#eb7200]"
-                              : item.criticality === "medium"
-                              ? "text-[#ffe677c5]"
-                              : "text-[#8fa0e9]"
-                          }`}
+                                ? "text-[#eb7200]"
+                                : item.criticality === "medium"
+                                  ? "text-[#ffe677c5]"
+                                  : "text-[#8fa0e9]"
+                            }`}
                         >
                           {item.title}
                         </span>
@@ -251,15 +248,14 @@ const SpoofedDomains = () => {
                       </div>
                     </div>
                     <span
-                      className={`text-[18px] font-semibold mr-5 ${
-                        item.criticality === "critical"
+                      className={`text-[18px] font-semibold mr-5 ${item.criticality === "critical"
                           ? "text-[#ff6363]"
                           : item.criticality === "high"
-                          ? "text-[#eb7200]"
-                          : item.criticality === "medium"
-                          ? "text-[#ffe677]"
-                          : "text-[#7a88c5]"
-                      }`}
+                            ? "text-[#eb7200]"
+                            : item.criticality === "medium"
+                              ? "text-[#ffe677]"
+                              : "text-[#7a88c5]"
+                        }`}
                     >
                       {item.count}
                     </span>
@@ -334,20 +330,20 @@ const SpoofedDomains = () => {
                       item.criticality === "critical"
                         ? "critical"
                         : item.criticality === "high"
-                        ? "high"
-                        : item.criticality === "medium"
-                        ? "medium"
-                        : "low"
+                          ? "high"
+                          : item.criticality === "medium"
+                            ? "medium"
+                            : "low"
                     }
                     className="w-fit text-[14px] font-semibold "
                   >
                     {item.criticality === "critical"
                       ? "Critical"
                       : item.criticality === "high"
-                      ? "High"
-                      : item.criticality === "medium"
-                      ? "Medium"
-                      : "Low"}
+                        ? "High"
+                        : item.criticality === "medium"
+                          ? "Medium"
+                          : "Low"}
                   </Badge>
                 </div>
               ))}
@@ -418,12 +414,11 @@ const SpoofedDomains = () => {
                     <span className="flex items-center gap-2 text-xl">
                       <CiGlobe className="text-[#77a9ff] " />
                       <Link
-                        href={`${
-                          selectedDomain.domain
+                        href={`${selectedDomain.domain
                             ? "https://" + selectedDomain.domain
                             : "https://www.google.com/search?q=" +
-                              selectedDomain.domain.toLowerCase()
-                        }`}
+                            selectedDomain.domain.toLowerCase()
+                          }`}
                         target="_blank"
                         className="hover:underline flex items-center gap-3"
                       >
@@ -435,13 +430,12 @@ const SpoofedDomains = () => {
 
                   <DialogDescription className="flex items-center gap-2 pt-3 text-white w-full">
                     <span
-                      className={`${
-                        selectedDomain.risk_level === "High"
+                      className={`${selectedDomain.risk_level === "High"
                           ? "text-[#ff0000] bg-[#ff00001a] rounded-md px-2 py-1 text-[12px]"
                           : selectedDomain.risk_level === "Medium"
-                          ? "text-[#ffa500] bg-[#ffa5001a] rounded-md px-2 py-1 text-[12px]"
-                          : "text-[#77a9ff] bg-[#77a9ff1a] rounded-md px-2 py-1 text-[12px]"
-                      }`}
+                            ? "text-[#ffa500] bg-[#ffa5001a] rounded-md px-2 py-1 text-[12px]"
+                            : "text-[#77a9ff] bg-[#77a9ff1a] rounded-md px-2 py-1 text-[12px]"
+                        }`}
                     >
                       {selectedDomain.risk_level} Risk
                     </span>
@@ -702,7 +696,7 @@ const SpoofedDomains = () => {
                     filter={kpiData.title}
                   /> */}
 
-                <div className="p-2">
+                {/* <div className="p-2">
                   <h3 className="text-lg font-semibold mt-3">
                     Advisory Recommendations
                   </h3>
@@ -710,7 +704,7 @@ const SpoofedDomains = () => {
                     Consider these actions based on the OSINT findings
                     for Spoofed Domains
                   </p>
-                </div>
+                </div> */}
                 <SecurityRecommendations view="kpi" kpiId={kpiData.kpiId} />
 
                 {/* <DialogFooter>
