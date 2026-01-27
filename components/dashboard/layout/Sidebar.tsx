@@ -13,7 +13,8 @@ import {
   MdOutlineArrowRight,
 } from "react-icons/md";
 import { TiArrowSortedUp, TiArrowSortedDown } from "react-icons/ti";
-import { Gauge, History } from "lucide-react";
+import { BarChart2, BrickWallShield, ChartNoAxesCombined, Codesandbox, CodeSquare, Gauge, History, Menu, X } from "lucide-react";
+import { FiCodesandbox } from "react-icons/fi";
 
 const Sidebar = () => {
   const { data: session } = useSession({ required: true });
@@ -65,34 +66,75 @@ const Sidebar = () => {
             </Link>
           )}
 
-          <button className="toggle-sidebar" onClick={toggleSidebar}>
+          {/* <button className="toggle-sidebar" onClick={toggleSidebar}>
             {sidebarExpanded ? (
               <MdOutlineArrowLeft className="text-2xl " />
             ) : (
               <MdOutlineArrowRight className="text-2xl" />
             )}
-          </button>
+          </button> */}
         </div>
         <div className="list">
+          <div
+
+            className={`menu ${activePage === "" ? "active" : ""}`}
+          >
+            <Menu strokeWidth={2.25} className=" icon" onClick={toggleSidebar} />{" "}
+            <span className="text flex-1">Quick Navigation</span>
+            <X strokeWidth={1.5} className="close-icon" onClick={toggleSidebar} />
+          </div>
           <div
             onClick={() => {
               setActivePage("");
             }}
-            className={`link ${pathname === "/dashboard" ? "active" : ""}`}
+            className={`link ${activePage === "" ? "active" : ""}`}
           >
             <Gauge className=" icon" />{" "}
-            <span className="text flex-1">Dashboard</span>
-            <RiArrowDropDownLine />
+            <span className="text flex-1">Overview</span>
+            {/* <RiArrowDropDownLine /> */}
           </div>
-          <div className="sub-menu">
+          {useCases.includes("credential_exposure") && (
+
+            <div
+              onClick={() => {
+                setActivePage("credential_exposure");
+              }}
+              className={`link ${activePage === "credential_exposure" ? "active" : ""}`}
+            >
+              <FiCodesandbox strokeWidth={1.25} className=" icon" />
+              <span className="text flex-1">Credential Exposure</span>
+            </div>
+          )}
+          {useCases.includes("spoofed_domains") && (
+            <div
+              onClick={() => {
+                setActivePage("spoofed_domains");
+              }}
+              className={`link ${activePage === "spoofed_domains" ? "active" : ""}`}
+            >
+              <ChartNoAxesCombined strokeWidth={1.5} className=" icon" />{" "}
+              <span className="text flex-1">Brand Reputation</span>
+            </div>
+          )}
+          {useCases.includes("infrastructure") && (
+            <div
+              onClick={() => {
+                setActivePage("infrastructure");
+              }}
+              className={`link ${activePage === "infrastructure" ? "active" : ""}`}
+            >
+              <BrickWallShield strokeWidth={1.5} className=" icon" />{" "}
+              <span className="text flex-1">Infrastructure</span>
+            </div>
+          )}
+          {/* <div className="sub-menu">
             {useCases.includes("credential_exposure") && (
               <div
                 onClick={() => {
                   setActivePage("credential_exposure");
                 }}
-                className={`item ${
-                  activePage === "credential_exposure" ? "active" : ""
-                }`}
+                className={`item ${activePage === "credential_exposure" ? "active" : ""
+                  }`}
               >
                 <span className="text flex-1">Credential Exposure</span>
               </div>
@@ -102,9 +144,8 @@ const Sidebar = () => {
                 onClick={() => {
                   setActivePage("spoofed_domains");
                 }}
-                className={`item ${
-                  activePage === "spoofed_domains" ? "active" : ""
-                }`}
+                className={`item ${activePage === "spoofed_domains" ? "active" : ""
+                  }`}
               >
                 <span className="text flex-1">Brand Reputation</span>
               </div>
@@ -114,19 +155,17 @@ const Sidebar = () => {
                 onClick={() => {
                   setActivePage("infrastructure");
                 }}
-                className={`item ${
-                  activePage === "infrastructure" ? "active" : ""
-                }`}
+                className={`item ${activePage === "infrastructure" ? "active" : ""
+                  }`}
               >
                 <span className="text flex-1">Infrastructure</span>
               </div>
             )}
-          </div>
+          </div> */}
           <Link
             href={`/dashboard/search-history?sessionId=${sessionId}&inputType=${inputType}&searchQuery=${searchQuery}&useCases=${useCases}&activePage=search-history`}
-            className={`link ${
-              pathname === "/dashboard/search-history" ? "active" : ""
-            }`}
+            className={`link ${pathname === "/dashboard/search-history" ? "active" : ""
+              }`}
           >
             <History className=" icon" />
             <span className="text flex-1">History</span>

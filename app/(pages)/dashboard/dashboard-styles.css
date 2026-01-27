@@ -42,10 +42,11 @@
 
 .dashboard .sidebar .content .header {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   padding: 5px 10px 20px 10px;
   /* justify-content: center; */
   /* border-bottom: 1px solid #a0a0a036; */
+  height: 60px;
   position: relative;
 }
 .dashboard .sidebar .content .header .toggle-sidebar {
@@ -74,11 +75,49 @@
   color: #ededed;
   /* transform: scale(1.1); */
 }
+
 .dashboard .sidebar .content .list {
   display: flex;
   flex-direction: column;
   /* gap: 10px; */
 }
+.dashboard .sidebar .content .list .menu {
+  padding: 12px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border: 1px solid transparent;
+  background-color: transparent;
+  transition: all 0.2s ease;
+  margin-top: 10px;
+}
+.dashboard .sidebar .content .list .menu .text{
+  display: none;
+  font-size: 14px;
+  text-wrap: nowrap;
+  color: var(--theme-text-secondary);
+  /* font-weight: 500; */
+}
+.dashboard .sidebar .content .list .menu .close-icon {
+  display: none;
+  
+}
+.dashboard .sidebar.expanded .content .list .menu .icon {
+  display: none;
+}
+.dashboard .sidebar.expanded .content .list .menu .text {
+  display: block;
+  font-size: 14px;
+}
+.dashboard .sidebar.expanded .content .list .menu .close-icon {
+  display: block;
+  position: relative;
+  right: -12px;
+}
+
+
 .dashboard .sidebar .content .list .link {
   padding: 12px 12px;
   border-radius: 6px;
@@ -89,7 +128,7 @@
   border: 1px solid transparent;
   background-color: transparent;
   transition: all 0.2s ease;
-  margin-top: 20px;
+  margin-top: 10px;
 }
 .dashboard .sidebar .content .list .link.active {
   /* border: 1px solid rgba(106, 159, 238, 0.233); */
@@ -113,6 +152,7 @@
   font-weight: 500;
   color: #ededed;
   /* width: 100%; */
+  text-wrap: nowrap;
   overflow: hidden;
 }
 .dashboard .sidebar .content .list .sub-menu {
