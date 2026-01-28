@@ -104,7 +104,19 @@ const IdentityOverviewKpi = ({
         }));
       } else if (filter === "Critical Risk") {
         setBreachesByEmailData(data.filter((item: any) => {
-          return item.breaches.some((breach: any) => breach.breach_date !== null && breach.breach_date !== "");
+          return item.breaches.some((breach: any) => {
+            if (breach.breach_date !== null && breach.breach_date !== "" && breach.password !== null && breach.password !== "") {
+              const breachDate = new Date(breach.breach_date);
+              const now = new Date();
+              const oneYearAgo = new Date();
+              oneYearAgo.setFullYear(now.getFullYear() - 1);
+
+              if (breachDate >= oneYearAgo && breachDate <= now) {
+                return true;
+              }
+            }
+            return false;
+          });
         }));
       } else if (filter === "Breached Accounts") {
         setBreachesByEmailData(data);
