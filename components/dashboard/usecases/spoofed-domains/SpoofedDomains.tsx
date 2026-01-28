@@ -42,6 +42,8 @@ import { AnimatedCircularProgressBar } from "@/components/ui/animated-circular-p
 import { useSearchParams } from "next/navigation";
 import { Download, Eye } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import DetectedRisks from "./DetectedRisks";
+import RelatedNews from "./RelatedNews";
 
 const SpoofedDomains = () => {
   const [loading, setLoading] = useState(false);
@@ -264,32 +266,25 @@ const SpoofedDomains = () => {
 
               </ul>
             </div> */}
-            <div className="col-span-1 lg:col-span-2 flex items-center gap-3 bg-[--theme-card-bg] rounded-[16px] border border-[--table-border] p-3 px-4">
-              <IoWarning className="text-[40px] font-semibold text-[--theme-color]" />
-              <div>
-                <h2 className="text-[16px] font-semibold text-[--theme-text-primary]">
-                  Actionable Insights
-                </h2>
-                <p className="text-[14px] font-normal text-[--theme-text-secondary] ">
-                  Actionable insights to mitigate risks related to spoofed domains
-                </p>
-              </div>
-            </div>
-            <div className="col-span-1 bg-[--theme-card-bg] rounded-[16px] border border-[--table-border] p-3 px-4">
-              <h3 className="text-[24px] font-medium text-[--theme-text-primary]">Detected Risks</h3>
-              <div className="flex justify-end">
-                <button className="text-[14px] font-normal text-[--theme-text-secondary]">
-                  Test
-                </button>
-              </div>
-              <ul className="p-0 list-none flex flex-col gap-2">
-                {dashboard?.sentimentAnalysis?.risks?.map((risk: any) => (
-                  <li key={risk.id} className="flex items-center gap-2">
-                    <span className="text-[14px] font-normal text-[--theme-text-primary]">{risk.source}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            {
+              dashboard?.sentimentAnalysis?.actionableInsight &&
+              (<div className={`col-span-1 lg:col-span-2 flex items-center gap-3 bg-[--theme-card-bg] rounded-[16px] border border-[--table-border] p-3 px-4 ${dashboard?.sentimentAnalysis?.riskLevel === "critical" ? "bg-[--critical-bg]" : dashboard?.sentimentAnalysis?.riskLevel === "warning" ? "bg-[--high-bg]" : dashboard?.sentimentAnalysis?.riskLevel === "medium" ? "bg-[--medium-bg]" : "bg-[--low-bg]"}`}>
+                <RiErrorWarningFill className={`text-[40px] font-semibold ${dashboard?.sentimentAnalysis?.riskLevel === "critical" ? "text-[--critical]" : dashboard?.sentimentAnalysis?.riskLevel === "warning" ? "text-[--high]" : dashboard?.sentimentAnalysis?.riskLevel === "medium" ? "text-[--medium]" : "text-[--low]"}`} />
+                <div>
+                  <h2 className="text-[16px] font-semibold text-[--theme-text-primary]">
+                    Actionable Insights ({dashboard?.sentimentAnalysis?.riskLevel})
+                  </h2>
+                  <p className="text-[14px] font-normal text-[--theme-text-secondary] ">
+                    {dashboard?.sentimentAnalysis?.actionableInsight}
+                  </p>
+                </div>
+              </div>)
+            }
+
+            <DetectedRisks data={dashboard?.sentimentAnalysis?.risks || []} userType={userType} />
+            <RelatedNews data={dashboard?.sentimentAnalysis?.news || []} userType={userType} />
+
+
           </div>
           <SpoofedDomainsList
             data={dashboard?.spoofedDomains?.data || []}

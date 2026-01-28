@@ -26,7 +26,7 @@ const HostGoegraphicDistribution = ({
       ip: item.ip_str,
     },
   }));
-  dots = dots.filter((item: any) => item.start.ip !== "MASKED_DATA");
+  dots = dots.filter((item: any) => item.start.ip !== "MASKED_DATA" && item.start.ip !== null);
 
   let ipsByCountry = data.reduce((acc: Record<string, number>, item: any) => {
     const country =
@@ -79,7 +79,7 @@ const HostGoegraphicDistribution = ({
               <TableBody>
                 {Object.entries(ipsByCountry).map(
                   ([country, count]: [string | null, any], index: number) =>
-                    country && count ? (
+                    country && count && country !== "Unknown" ? (
                       <TableRow
                         key={index}
                         className={`${country === "MASKED_DATA" ? "masked" : ""
@@ -108,7 +108,7 @@ const HostGoegraphicDistribution = ({
               <TableHead className="">Org</TableHead>
               <TableHead className="">ISP</TableHead>
               <TableHead className="">ASN</TableHead>
-              <TableHead className="">Tags</TableHead>
+              {/* <TableHead className="">Tags</TableHead> */}
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -127,7 +127,7 @@ const HostGoegraphicDistribution = ({
                     <TableCell>{item.org || "---"}</TableCell>
                     <TableCell>{item.isp || "---"}</TableCell>
                     <TableCell>{item.asn || "---"}</TableCell>
-                    <TableCell>{item.tags || "---"}</TableCell>
+                    {/* <TableCell>{item.tags || "---"}</TableCell> */}
                   </TableRow>
                 );
               }

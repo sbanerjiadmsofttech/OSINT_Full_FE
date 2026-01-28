@@ -72,12 +72,14 @@ const IdentityOverviewKpi = ({
   sessionId,
   apolloData,
   userType,
+  filter,
 }: {
   onBreachDataClick: (data: any) => void;
   sessionId: string | null;
   apolloData: any[];
   userType: number;
   filteredEmails?: string[];
+  filter?: string;
 }) => {
   // console.log(breachesByEmailData, "breachesByEmailData");
 
@@ -93,10 +95,20 @@ const IdentityOverviewKpi = ({
         "/api/dashboard/breaches-by-email?sessionId=" + sessionId
       );
       const data = await response.json();
-      const filteredData = data.filter((item: any) =>
-        filteredEmails?.includes(item?.apolloResponse?.email)
-      );
-      setBreachesByEmailData(filteredData);
+      console.log("data", data);
+      if (filter === "Total Exposures") {
+        setBreachesByEmailData(data);
+      } else if (filter === "Password Exposures") {
+        setBreachesByEmailData(data.filter((item: any) => {
+          return item.breaches.some((breach: any) => breach.password !== null && breach.password !== "");
+        }));
+      } else if (filter === "Critical Risk") {
+        setBreachesByEmailData(data.filter((item: any) => {
+          return item.breaches.some((breach: any) => breach.breach_date !== null && breach.breach_date !== "");
+        }));
+      } else if (filter === "Breached Accounts") {
+        setBreachesByEmailData(data);
+      }
     } catch (error) {
       console.error(error, "Error fetching breaches by email data");
     } finally {
@@ -183,8 +195,8 @@ const IdentityOverviewKpi = ({
               {breachesByEmailData?.map((account: any, index: number) => (
                 <div
                   className={`flex items-center gap-2 px-2 py-3 rounded-lg  cursor-pointer transition-all ease-in duration-200 ${selectedItemIndex === index
-                      ? "bg-[--theme-color]"
-                      : "bg-[--theme-card-bg]"
+                    ? "bg-[--theme-color]"
+                    : "bg-[--theme-card-bg]"
                     }`}
                   key={index}
                   onClick={() => setSelectedItemIndex(index)}

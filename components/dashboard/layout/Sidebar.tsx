@@ -19,7 +19,7 @@ import { FiCodesandbox } from "react-icons/fi";
 const Sidebar = () => {
   const { data: session } = useSession({ required: true });
   const router = useRouter();
-  const [sidebarExpanded, setSidebarExpanded] = useState(true);
+  const [sidebarExpanded, setSidebarExpanded] = useState(false);
   const pathname = usePathname();
   const toggleSidebar = () => {
     setSidebarExpanded(!sidebarExpanded);

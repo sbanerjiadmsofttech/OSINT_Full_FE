@@ -26,7 +26,7 @@ const ExposedAccountsTable = ({
 }) => {
   if (!data || data.length === 0) return null;
 
-  console.log(data, "data");
+  // console.log(data, "data");
 
   const getFilteredData = () => {
     if (filter === "Total Exposures") {
@@ -144,9 +144,7 @@ const ExposedAccountsTable = ({
       <IdentityOverviewKpi
         onBreachDataClick={onBreachDataClick}
         sessionId={sessionId}
-        filteredEmails={getFilteredApolloData().map(
-          (item: any) => item["email"]
-        )}
+        filter={filter || ""}
         apolloData={getFilteredApolloData() || []}
         userType={userType}
       />

@@ -255,7 +255,7 @@ const SearchPage = () => {
   // const [usecase, setUsecase] = useState<string>("");
   const [selectedUsecases, setSelectedUsecases] = useState<string[]>([]);
   const [inputType, setInputType] = useState<string>("domain");
-  const [searchQuery, setSearchQuery] = useState<string>("witte-automotive.de");
+  const [searchQuery, setSearchQuery] = useState<string>("sclowy.com");
   const [useCasesList, setUseCasesList] = useState<any[]>([]);
   const [scanHistory, setScanHistory] = useState<any[]>([]);
   const { data: session } = useSession({ required: true });
@@ -412,7 +412,7 @@ const SearchPage = () => {
     console.log("selectedUsecases", selectedUsecases);
     setInputType(value);
     if (value === "domain") {
-      setSearchQuery("witte-automotive.de");
+      setSearchQuery("sclowy.com");
     }
     if (value === "email") {
       setSearchQuery("jan.zarzycki@sclowy.com");
@@ -606,10 +606,10 @@ const SearchPage = () => {
                   <input
                     type="text"
                     placeholder={`Enter ${inputType === "domain"
-                        ? "Domain in format example.com"
-                        : inputType === "username"
-                          ? "Username in format example"
-                          : "Email in format example@example.com"
+                      ? "Domain in format example.com"
+                      : inputType === "username"
+                        ? "Username in format example"
+                        : "Email in format example@example.com"
                       }`}
                     className="search-input"
                     value={searchQuery}
