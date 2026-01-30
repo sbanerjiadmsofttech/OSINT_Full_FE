@@ -8,7 +8,7 @@ const SpoofingTechniqueAnalysis = ({ spoofingTechniquesData, riskDistributionDat
             <h2 className="dashboard-section-title">
                 Spoofing Technique Analysis
             </h2>
-            <p className="dashboard-section-description mb-2">
+            <p className="dashboard-section-description mb-1">
                 Analysis of the impersonation techniques used by attackers to create lookalike domains resembling the brand.
             </p>
             <div className='grid grid-cols-5 lg:grid-cols-10 gap-4 mt-5'>

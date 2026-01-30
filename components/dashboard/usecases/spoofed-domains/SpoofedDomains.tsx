@@ -283,7 +283,13 @@ const SpoofedDomains = () => {
                 </div>
               </div>)
             }
+            <div className="col-span-2 lg:col-span-2">
+              <h2 className="dashboard-section-title">Risk & News Overview</h2>
+              <p className="dashboard-section-description mb-1">
+                Publicly sourced risk signals and news mentions associated with the domain.
+              </p>
 
+            </div>
             <DetectedRisks data={dashboard?.sentimentAnalysis?.risks || []} userType={userType} />
             <RelatedNews data={dashboard?.sentimentAnalysis?.news || []} userType={userType} />
 
