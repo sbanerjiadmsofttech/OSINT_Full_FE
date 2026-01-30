@@ -20,7 +20,7 @@ const DetectedRisks = ({ data, userType }: { data: any, userType: number }) => {
   }, [data]);
   console.log(filters);
   return (
-    <div className="col-span-1 bg-[--theme-card-bg] rounded-[16px] border border-[--table-border] p-3 px-4 min-h-[300px]">
+    <div className="col-span-2 lg:col-span-1 bg-[--theme-card-bg] rounded-[16px] border border-[--table-border] p-3 px-4 min-h-[300px]">
 
       <h3 className="text-[24px] font-medium text-[--theme-text-primary]">Detected Risks</h3>
       <div className="flex justify-end">

@@ -18,40 +18,37 @@ import {
   ChartTooltipContent,
 } from "@/components/ui/chart";
 const chartData = [
-  {
-    severity: "Critical",
-    cveCount: 186,
-    cweCount: 80,
-    attackPatterns: 100,
-  },
-  {
-    severity: "High",
-    cveCount: 305,
-    cweCount: 200,
-    attackPatterns: 200,
-  },
-  { severity: "Medium", cveCount: 237, cweCount: 120, attackPatterns: 120 },
-  { severity: "Low", cveCount: 73, cweCount: 190, attackPatterns: 190 },
-];
-
+  { browser: "chrome", visitors: 275, fill: "var(--color-chrome)" },
+  { browser: "safari", visitors: 200, fill: "var(--color-safari)" },
+  { browser: "firefox", visitors: 187, fill: "var(--color-firefox)" },
+  { browser: "edge", visitors: 173, fill: "var(--color-edge)" },
+  { browser: "other", visitors: 90, fill: "var(--color-other)" },
+]
 const chartConfig = {
-  cveCount: {
-    label: "No. of CVEs",
-    color: "red",
+  visitors: {
+    label: "Visitors",
   },
-  cweCount: {
-    label: "No. of CWE",
-    color: "blue",
+  chrome: {
+    label: "Chrome",
+    color: "var(--chart-1)",
   },
-  attackPatterns: {
-    label: "Attack Patterns",
-    color: "green",
+  safari: {
+    label: "Safari",
+    color: "var(--chart-2)",
   },
-  count: {
-    label: "Count",
-    color: "#5c92ed",
+  firefox: {
+    label: "Firefox",
+    color: "var(--chart-3)",
   },
-};
+  edge: {
+    label: "Edge",
+    color: "var(--chart-4)",
+  },
+  other: {
+    label: "Other",
+    color: "var(--chart-5)",
+  },
+} satisfies ChartConfig
 
 const CustomTooltip = ({
   active,
@@ -87,46 +84,98 @@ const CustomTooltip = ({
   return null;
 };
 
+// export function SpoofingTechniquesBarChart({ data }: { data: any }) {
+//   // console.log(data);
+//   if (!data) return null;
+//   return (
+//     <ChartContainer config={chartConfig}>
+//       <BarChart
+//         accessibilityLayer
+//         data={data}
+//         margin={{
+//           left: 0,
+//           right: 0,
+//           top: 0,
+//           bottom: 0,
+//         }}
+//         layout="horizontal"
+//       >
+//         <CartesianGrid vertical={false} horizontal={false} />
+//         <Legend verticalAlign="top" height={36} color="black" />
+//         <XAxis
+//           dataKey="technique"
+//           tickLine={false}
+//           tickMargin={10}
+//           axisLine={false}
+//         //   tickFormatter={(value) => value.slice(0, 3)}
+//         />
+//         <YAxis
+//           // label={{
+//           //   value: "No. of Domains",
+//           //   fill: "#ffffff",
+//           //   fontSize: 12,
+//           //   fontWeight: "semibold",
+//           //   angle: -90,
+//           //   position: "left",
+//           //   offset: 0, // Increase offset for more spacing from numbers
+//           // }}
+//           tickLine={false}
+//           tickMargin={0}
+//           axisLine={false}
+//         //   tickFormatter={(value) => value.slice(0, 3)}
+//         />
+
+//         <ChartTooltip
+//           cursor={false}
+//           content={
+//             <CustomTooltip
+//               active={undefined}
+//               payload={undefined}
+//               label={undefined}
+//             />
+//           }
+//         />
+//         <Bar dataKey="count" fill="#5c92ed" radius={8} />
+//         {/* <Bar dataKey="cweCount" fill="#ff4754" radius={4} /> */}
+//         {/* <Bar dataKey="attackPatterns" fill="#ff845e" radius={4} /> */}
+//       </BarChart>
+//     </ChartContainer>
+//   );
+// }
 export function SpoofingTechniquesBarChart({ data }: { data: any }) {
   // console.log(data);
   if (!data) return null;
   return (
-    <ChartContainer config={chartConfig}>
+    <ChartContainer config={chartConfig} className="max-h-[300px]">
       <BarChart
         accessibilityLayer
         data={data}
+        layout="vertical"
         margin={{
-          left: 0,
-          right: 0,
-          top: 0,
-          bottom: 0,
+          left: 30,
+          top: 20,
+          bottom: 20,
+          right: 20,
         }}
+        barSize={20}
+        barGap={20}
+        barCategoryGap={20}
       >
-        <CartesianGrid vertical={false} horizontal={false} />
-        <Legend verticalAlign="top" height={36} color="black" />
-        <XAxis
+        <YAxis
           dataKey="technique"
+          type="category"
           tickLine={false}
           tickMargin={10}
           axisLine={false}
-          //   tickFormatter={(value) => value.slice(0, 3)}
+          tick={{ fill: "#ffffff", fontSize: 12, fontWeight: "bold" }}
+        // tickFormatter={(value) =>
+        //   chartConfig[value as keyof typeof chartConfig]?.label
+        // }
         />
-        <YAxis
-          // label={{
-          //   value: "No. of Domains",
-          //   fill: "#ffffff",
-          //   fontSize: 12,
-          //   fontWeight: "semibold",
-          //   angle: -90,
-          //   position: "left",
-          //   offset: 0, // Increase offset for more spacing from numbers
-          // }}
+        <XAxis dataKey="count" type="number" tick={{ fill: "#ffffff", fontSize: 12, fontWeight: "bold" }} axisLine={false}
+          tickMargin={5}
           tickLine={false}
-          tickMargin={0}
-          axisLine={false}
-          //   tickFormatter={(value) => value.slice(0, 3)}
         />
-
         <ChartTooltip
           cursor={false}
           content={
@@ -137,9 +186,7 @@ export function SpoofingTechniquesBarChart({ data }: { data: any }) {
             />
           }
         />
-        <Bar dataKey="count" fill="#5c92ed" radius={8} />
-        {/* <Bar dataKey="cweCount" fill="#ff4754" radius={4} /> */}
-        {/* <Bar dataKey="attackPatterns" fill="#ff845e" radius={4} /> */}
+        <Bar dataKey="count" layout="vertical" fill="var(--theme-color)" radius={8} />
       </BarChart>
     </ChartContainer>
   );

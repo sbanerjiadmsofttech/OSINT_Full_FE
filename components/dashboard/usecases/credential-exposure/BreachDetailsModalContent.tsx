@@ -207,10 +207,10 @@ const BreachDetailsModalContent = ({
             {!breachData.password || breachData.password.length === 0
               ? "Your password was not found in this breach, but your personal data (email, name, etc.) was exposed. You are now at higher risk for targeted phishing attacks. Be vigilant with suspicious emails and ensure Multi-Factor Authentication (MFA) is enabled."
               : breachData.source_category === "DATA_AGGREGATOR"
-              ? "A password associated with this email was found in a public database. Attackers use these lists to break into other accounts via 'Credential Stuffing.' If you recognize this password, stop using it immediately on all services."
-              : breachData.source_category === "ACCOUNT_LOGIN_SITE"
-              ? `Your specific password for ${breachData.breach_name} has been exposed. If you still use this password on ${breachData.breach_name} or have reused it on other websites, change it immediately to prevent unauthorized account access.`
-              : ""}
+                ? "A password associated with this email was found in a public database. Attackers use these lists to break into other accounts via 'Credential Stuffing.' If you recognize this password, stop using it immediately on all services."
+                : breachData.source_category === "ACCOUNT_LOGIN_SITE"
+                  ? `Your specific password for ${breachData.breach_name} has been exposed. If you still use this password on ${breachData.breach_name} or have reused it on other websites, change it immediately to prevent unauthorized account access.`
+                  : ""}
           </p>
         </div>
         <div className="flex flex-col my-2 gap-1">
@@ -219,17 +219,16 @@ const BreachDetailsModalContent = ({
           </label>
           {/* <button>Change Password on Website</button> */}
           {breachData.password &&
-          breachData.password.length > 0 &&
-          breachData.source_category === "ACCOUNT_LOGIN_SITE" ? (
+            breachData.password.length > 0 &&
+            breachData.source_category === "ACCOUNT_LOGIN_SITE" ? (
             <>
               <Select
                 value={breachData.resolved ? "resolved" : "not_resolved"}
                 onValueChange={(value) => toggleBreachResolved(breachData)}
               >
                 <SelectTrigger
-                  className={`w-[180px] border border-[--Neutral600] rounded-full text-white/90 ${
-                    breachData.resolved ? "text-green-500" : "text-amber-500"
-                  }`}
+                  className={`w-[180px] border border-[--Neutral600] rounded-full text-white/90 ${breachData.resolved ? "text-green-500" : "text-amber-500"
+                    }`}
                 >
                   <SelectValue placeholder="Select Status" />
                 </SelectTrigger>

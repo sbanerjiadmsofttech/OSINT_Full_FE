@@ -44,6 +44,8 @@ import { Download, Eye } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import DetectedRisks from "./DetectedRisks";
 import RelatedNews from "./RelatedNews";
+import SpoofingTechniqueAnalysis from "./SpoofingTechniqueAnalysis";
+import RiskIndicators from "./RiskIndicators";
 
 const SpoofedDomains = () => {
   const [loading, setLoading] = useState(false);
@@ -189,8 +191,8 @@ const SpoofedDomains = () => {
                   data={dashboard?.applicableSpoofingTechniques?.data || []}
                 />
               </div>
-            </div> */}
-            {/* <div className="p-[24px] bg-[#19191954] rounded-[24px] border border-[#474747a6]">
+            </div>
+            <div className="p-[24px] bg-[#19191954] rounded-[24px] border border-[#474747a6]">
               <h2 className="text-[24px] font-semibold text-[#fff]">
                 Risk Distribution
               </h2>
@@ -266,9 +268,10 @@ const SpoofedDomains = () => {
 
               </ul>
             </div> */}
+            <SpoofingTechniqueAnalysis spoofingTechniquesData={dashboard?.applicableSpoofingTechniques?.data || []} riskDistributionData={dashboard?.riskDistribution || []} />
             {
               dashboard?.sentimentAnalysis?.actionableInsight &&
-              (<div className={`col-span-1 lg:col-span-2 flex items-center gap-3 bg-[--theme-card-bg] rounded-[16px] border border-[--table-border] p-3 px-4 ${dashboard?.sentimentAnalysis?.riskLevel === "critical" ? "bg-[--critical-bg]" : dashboard?.sentimentAnalysis?.riskLevel === "warning" ? "bg-[--high-bg]" : dashboard?.sentimentAnalysis?.riskLevel === "medium" ? "bg-[--medium-bg]" : "bg-[--low-bg]"}`}>
+              (<div className={`col-span-2 lg:col-span-2 flex items-center gap-3 bg-[--theme-card-bg] rounded-[16px] border border-[--table-border] p-3 px-4 ${dashboard?.sentimentAnalysis?.riskLevel === "critical" ? "bg-[--critical-bg]" : dashboard?.sentimentAnalysis?.riskLevel === "warning" ? "bg-[--high-bg]" : dashboard?.sentimentAnalysis?.riskLevel === "medium" ? "bg-[--medium-bg]" : "bg-[--low-bg]"}`}>
                 <RiErrorWarningFill className={`text-[40px] font-semibold ${dashboard?.sentimentAnalysis?.riskLevel === "critical" ? "text-[--critical]" : dashboard?.sentimentAnalysis?.riskLevel === "warning" ? "text-[--high]" : dashboard?.sentimentAnalysis?.riskLevel === "medium" ? "text-[--medium]" : "text-[--low]"}`} />
                 <div>
                   <h2 className="text-[16px] font-semibold text-[--theme-text-primary]">
@@ -291,7 +294,7 @@ const SpoofedDomains = () => {
             handleSelectDomain={handleSelectDomain}
             userType={userType}
           />
-          <div>
+          {/* <div>
             <h2 className="dashboard-section-title mt-5">Risk Distribution</h2>
             <p className="dashboard-section-description mb-2">
               Classification of detected spoofed domains based on assessed
@@ -334,7 +337,7 @@ const SpoofedDomains = () => {
                 </div>
               ))}
             </div>
-          </div>
+          </div> */}
 
 
           {/* Critical Findings Section */}
@@ -365,28 +368,8 @@ const SpoofedDomains = () => {
             </div>
           </div> */}
           {/* Risk Indicators Section */}
-          <div className="p-[24px]">
-            <h2 className="text-[24px] font-semibold text-[#fff]">
-              Risk Indicators
-            </h2>
-            <p className="text-[16px] font-normal text-[#A8A8A8] mt-2">
-              Potential indicators of ongoing threats
-            </p>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
-              {dashboard?.riskIndicators?.map(
-                (indicator: any, index: number) => (
-                  <div className="p-[24px] bg-[#191919] border border-[#bb732194] rounded-[24px]">
-                    <p className="text-[#fff] text-[16px] font-semibold mb-2">
-                      {indicator?.title || "Unknown"}
-                    </p>
-                    <p className="text-[#A8A8A8] text-[14px] font-normal">
-                      {indicator?.description || "Unknown"}
-                    </p>
-                  </div>
-                )
-              )}
-            </div>
-          </div>
+          <RiskIndicators data={dashboard?.riskIndicators || []} />
+
           <SecurityRecommendations userType={userType} />
           <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
             {selectedDomain && (
