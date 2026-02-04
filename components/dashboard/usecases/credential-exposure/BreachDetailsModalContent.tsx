@@ -218,38 +218,44 @@ const BreachDetailsModalContent = ({
             Action
           </label>
           {/* <button>Change Password on Website</button> */}
-          {breachData.password &&
+          {/* {breachData.password &&
             breachData.password.length > 0 &&
-            breachData.source_category === "ACCOUNT_LOGIN_SITE" ? (
-            <>
-              <Select
-                value={breachData.resolved ? "resolved" : "not_resolved"}
-                onValueChange={(value) => toggleBreachResolved(breachData, value)}
+            breachData.source_category === "ACCOUNT_LOGIN_SITE" ? ( */}
+          <>
+            <Select
+              value={breachData.resolved_status === 0 ? "unresolved" : breachData.resolved_status === 1 ? "resolved" : "risk_accepted"}
+              onValueChange={(value) => toggleBreachResolved(breachData, value)}
+            >
+              <SelectTrigger
+                className={`w-[180px] border border-[--Neutral600] rounded-full text-white/90 ${breachData.resolved_status === 1 ? "text-green-500" : breachData.resolved_status === 0 ? "text-amber-500" : "text-amber-500"
+                  }`}
               >
-                <SelectTrigger
-                  className={`w-[180px] border border-[--Neutral600] rounded-full text-white/90 ${breachData.resolved ? "text-green-500" : "text-amber-500"
-                    }`}
-                >
-                  <SelectValue placeholder="Select Status" />
-                </SelectTrigger>
-                <SelectContent className="bg-[--Neutral900] text-[--Neutral400] rounded-2xl border-Gray600">
-                  <SelectGroup>
-                    <SelectItem value="resolved" className="text-green-500">
-                      <span className="flex items-center gap-2">
-                        <CheckCircle className="h-4 w-4 text-green-500" />
-                        Resolved
-                      </span>
-                    </SelectItem>
-                    <SelectItem value="not_resolved" className="text-slate-300">
-                      <span className="flex items-center gap-2">
-                        <Clock className="h-4 w-4 text-yellow-500" />
-                        Pending
-                      </span>
-                    </SelectItem>
-                  </SelectGroup>
-                </SelectContent>
-              </Select>
-              {/* {breachData.resolved ? (
+                <SelectValue placeholder="Select Status" />
+              </SelectTrigger>
+              <SelectContent className="bg-[--Neutral900] text-[--Neutral400] rounded-2xl border-Gray600">
+                <SelectGroup>
+                  <SelectItem value="resolved" className="text-green-500">
+                    <span className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-500" />
+                      Resolved
+                    </span>
+                  </SelectItem>
+                  <SelectItem value="unresolved" className="text-slate-300">
+                    <span className="flex items-center gap-2">
+                      <Clock className="h-4 w-4 text-yellow-500" />
+                      Unresolved
+                    </span>
+                  </SelectItem>
+                  <SelectItem value="risk_accepted" className="text-slate-300">
+                    <span className="flex items-center gap-2">
+                      <Clock className="h-4 w-4 text-slate-200" />
+                      Risk Accepted
+                    </span>
+                  </SelectItem>
+                </SelectGroup>
+              </SelectContent>
+            </Select>
+            {/* {breachData.resolved ? (
                 <button
                   className="not-resolved"
                   onClick={() => toggleBreachResolved(breachData)}
@@ -264,12 +270,12 @@ const BreachDetailsModalContent = ({
                   Mark as Resolved
                 </button>
               )} */}
-            </>
-          ) : (
-            <span className="text-[12px] font-thin text-gray-400">
-              Action Not Available
-            </span>
-          )}
+          </>
+          {/* // ) : (
+          //   <span className="text-[12px] font-thin text-gray-400">
+          //     Action Not Available
+          //   </span>
+          // )} */}
         </div>
         <h4 className="text-sm font-normal text-gray-200 mt-4">
           Breach Information

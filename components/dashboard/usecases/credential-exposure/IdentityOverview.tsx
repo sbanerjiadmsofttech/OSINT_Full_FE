@@ -123,7 +123,8 @@ const IdentityOverview = ({
       body: JSON.stringify({
         sessionId,
         breachId: breach.breach_id,
-        resolved: breach.resolved,
+        // resolved: breach.resolved,
+        resolved_status: breach.resolved_status,
       }),
     };
     const response = await fetch(
@@ -161,15 +162,17 @@ const IdentityOverview = ({
 
   const handleToggleBreachResolved = (breach: any, value: string) => {
     console.log("breach", breach);
+    console.log("value", value);
     const newBreach = {
       ...breach,
-      resolved: value.includes("not-resolved") ? false : value.includes("resolved") ? true : false,
+      resolved_status: value.includes("unresolved") ? 0 : value.includes("resolved") ? 1 : value.includes("risk_accepted") ? 2 : 0,
     };
     toggleBreachResolved(newBreach);
-    // setBreachData({
-    //   ...breach,
-    //   resolved: !breach.resolved,
-    // });
+    setBreachData({
+      ...breach,
+      resolved: value.includes("unresolved") ? false : value.includes("resolved") ? true : false,
+      resolved_status: value.includes("unresolved") ? 0 : value.includes("resolved") ? 1 : value.includes("risk_accepted") ? 2 : 0,
+    });
   };
 
   useEffect(() => {
@@ -205,12 +208,14 @@ const IdentityOverview = ({
         <>
           <h2 className="dashboard-section-title mt-5 mb-2">
             Identity Overview
-            <span className="text-[12px] font-normal text-[#72ec59] ml-3">
-              {totalResolved} Resolved
+            <span className="text-xl font-bold text-[#72ec59] ml-5">
+              {totalResolved}
             </span>
-            <span className="text-[12px] font-normal text-[#d4bf44] ml-3">
-              {totalNotResolved} Not Resolved
+            <span className="text-sm font-normal text-[#9e9e9e] ml-1">Resolved</span>
+            <span className="text-xl font-normal text-[#d4bf44] ml-3">
+              {totalNotResolved}
             </span>
+            <span className="text-sm font-normal text-[#9e9e9e] ml-1">Not Resolved</span>
           </h2>
           {/* <p className="text-[16px] font-normal text-[#A8A8A8] mt-2">
             Core identification and role information extracted from OSINT
@@ -486,18 +491,22 @@ const IdentityOverview = ({
                           }
                         </span>
                         Total Breach Sources
-                        <span className="text-[12px] font-normal text-[#bbbbbb] mx-2 ml-4">
-                          <span>
+                        <span className="text-[12px] font-normal  mx-2 ml-4">
+                          <span className="text-[#3aec58] font-bold text-xl">
                             {
                               breachesByEmailData[selectedItemIndex]?.breaches?.filter((breach: any) => breach.resolved).length
-                            } Resolved
+                            }
                           </span>
+                          <span className="text-[#9e9e9e] font-bold text-sm ml-1">Resolved</span>
 
                         </span>
-                        <span className="text-[12px] font-normal text-[#bbbbbb] mx-2">
-                          {
-                            breachesByEmailData[selectedItemIndex]?.breaches?.filter((breach: any) => !breach.resolved).length
-                          } Not Resolved
+                        <span className="text-[12px] font-normal  mx-2">
+                          <span className="text-[#e96e3d] font-bold text-xl">
+                            {
+                              breachesByEmailData[selectedItemIndex]?.breaches?.filter((breach: any) => !breach.resolved).length
+                            }
+                          </span>
+                          <span className="text-[#9e9e9e] font-bold text-sm ml-1">Not Resolved</span>
                         </span>
                       </p>
                     </AccordionTrigger>
@@ -528,7 +537,7 @@ const IdentityOverview = ({
                                   {breach.source}
 
                                   {breach.source_category === "ACCOUNT_LOGIN_SITE" && breach.password && breach.password.length >
-                                    0 ? "" : "------"}
+                                    0 ? <GoPasskeyFill className="w-3 h-3 text-[#cfcfcf]" /> : <FaFolderClosed className="w-3 h-3 text-[#cfcfcf]" />}
                                 </span>
                               </TableCell>
                               <TableCell>{breach.breach_date}</TableCell>
@@ -549,38 +558,41 @@ const IdentityOverview = ({
             breachData.source_category === "ACCOUNT_LOGIN_SITE" */}
 
 
-                                <Select key={`${selectedItemIndex}-${index}`} defaultValue={breach.resolved ? `resolved` : `not-resolved`}
+                                <Select key={`${selectedItemIndex}-${index}`}
+                                  defaultValue={breach.resolved_status === 0 ? `unresolved` : breach.resolved_status === 1 ? `resolved` : `risk_accepted`}
+                                  value={breach.resolved_status === 0 ? `unresolved` : breach.resolved_status === 1 ? `resolved` : `risk_accepted`}
                                   onValueChange={(value) => handleToggleBreachResolved(breach, value)}>
                                   <SelectTrigger className="w-[180px] border-none" >
                                     <SelectValue placeholder="Select Status" />
                                   </SelectTrigger>
                                   <SelectContent>
 
-                                    <SelectItem value={`resolved`}>
+                                    <SelectItem value={`resolved`} >
                                       <span className="flex items-center gap-2">
                                         <CircleCheck className="w-4 h-4 " />
-                                        {breach.source_category === "ACCOUNT_LOGIN_SITE" && breach.password && breach.password.length > 0 ? "Resolved" : "Risk Accepted"}
+                                        {/* {breach.source_category === "ACCOUNT_LOGIN_SITE" && breach.password && breach.password.length > 0 ? "Resolved" : "Risk Accepted"} */}
+                                        Resolved
                                       </span>
                                     </SelectItem>
-                                    <SelectItem value={`not-resolved`}>
+                                    <SelectItem value={`unresolved`}>
                                       <span className="flex items-center gap-2">
                                         <CircleX className="w-4 h-4 " />
                                         Unresolved
                                       </span>
                                     </SelectItem>
 
-                                    {/* <SelectItem value="risk_accepted">
+                                    <SelectItem value={`risk_accepted`}>
                                       <span className="flex items-center gap-2">
                                         <Circle className="w-4 h-4 " />
                                         Risk Accepted
                                       </span>
-                                    </SelectItem> */}
+                                    </SelectItem>
                                   </SelectContent>
                                 </Select>
                               </TableCell>
-                              <TableCell>
-                                {breach.resolved ? "Resolved" : "Not Resolved"}
-                              </TableCell>
+                              {/* <TableCell>
+                                {breach.resolved_status === 1 ? "Resolved" : breach.resolved_status === 0 ? "Not Resolved" : "Risk Accepted"}
+                              </TableCell> */}
                             </TableRow>
                           ))}
                         </TableBody>

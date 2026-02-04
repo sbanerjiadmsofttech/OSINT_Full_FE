@@ -526,7 +526,7 @@ const CredentialExposure = () => {
                           {item.value}
                         </p>
                         <p className="text-[12px] text-[var(--theme-text-secondary)] mb-1">
-                          {item.title}
+                          {item.category}
                         </p>
                       </div>
                     ))}
