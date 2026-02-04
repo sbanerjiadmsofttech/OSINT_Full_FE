@@ -164,7 +164,7 @@ const BreachDetailsModalContent = ({
   toggleBreachResolved,
 }: {
   breachData: any;
-  toggleBreachResolved: (breach: any) => void;
+  toggleBreachResolved: (breach: any, value: string) => void;
 }) => {
   // if (!breachData || breachData.length === 0) {
   //   return null;
@@ -224,7 +224,7 @@ const BreachDetailsModalContent = ({
             <>
               <Select
                 value={breachData.resolved ? "resolved" : "not_resolved"}
-                onValueChange={(value) => toggleBreachResolved(breachData)}
+                onValueChange={(value) => toggleBreachResolved(breachData, value)}
               >
                 <SelectTrigger
                   className={`w-[180px] border border-[--Neutral600] rounded-full text-white/90 ${breachData.resolved ? "text-green-500" : "text-amber-500"
