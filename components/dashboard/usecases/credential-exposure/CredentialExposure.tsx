@@ -159,7 +159,7 @@ const CredentialExposure = () => {
                 <div className="flex-1">
                   <h1 className="usecase-heading flex justify-between items-center gap-2 ">
                     <span>Credential Exposure & Identity Leaks</span>
-                    <div className="flex items-center gap-2 bg-[--theme-card-bg] rounded-full px-10 py-2 w-24 justify-center">
+                    <div className="flex items-center gap-2 bg-[--theme-card-bg] rounded-full px-10 py-2 min-w-[150px] justify-center">
                       <span className="text-[35px] font-bold text-[--Neutral400]">{dashboard?.riskScore?.overallScore}</span>
                       <span className="text-[16px] font-normal text-[--Neutral400] mt-2">/100</span>
                     </div>
