@@ -110,6 +110,10 @@ const SpoofedDomains = () => {
             <div className="flex-1">
               <h1 className="usecase-heading flex justify-between items-center gap-2 ">
                 <span>Brand Reputation</span>
+                <div className="flex items-center gap-2 bg-[--theme-card-bg] rounded-full px-10 py-2 w-24 justify-center">
+                  <span className="text-[35px] font-bold text-[--Neutral400]">{dashboard?.riskScore?.overallScore}</span>
+                  <span className="text-[16px] font-normal text-[--Neutral400] mt-2">/100</span>
+                </div>
               </h1>
 
               <p className="usecase-description flex items-center gap-2">
