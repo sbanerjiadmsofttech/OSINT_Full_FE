@@ -390,9 +390,9 @@ const SpoofedDomains = () => {
                       <CiGlobe className="text-[#77a9ff] " />
                       <Link
                         href={`${selectedDomain.domain
-                            ? "https://" + selectedDomain.domain
-                            : "https://www.google.com/search?q=" +
-                            selectedDomain.domain?.toLowerCase()
+                          ? "https://" + selectedDomain.domain
+                          : "https://www.google.com/search?q=" +
+                          selectedDomain.domain?.toLowerCase()
                           }`}
                         target="_blank"
                         className="hover:underline flex items-center gap-3"
@@ -436,7 +436,7 @@ const SpoofedDomains = () => {
                 <div className="grid grid-cols-1  lg:grid-cols-2  gap-3">
                   <div className="flex flex-col gap-2">
                     <h3 className="text-lg font-semibold">Risk Factors</h3>
-                    <ul className="list-disc list-inside text-[14px] text-[#A8A8A8]">
+                    <ul className="list-disc list-inside text-[14px] text-[#A8A8A8] flex flex-col gap-2">
                       {selectedDomain?.risk_factors?.map((factor: any) => (
                         <li key={factor}>{factor}</li>
                       ))}
@@ -454,102 +454,102 @@ const SpoofedDomains = () => {
                       (e.target as HTMLImageElement).onerror = null;
                       (e.target as HTMLImageElement).srcset = "";
                     }}
-                    width={250}
-                    height={150}
-                    className="rounded-lg border border-[#618ee2a6] object-cover"
+                    width={428}
+                    height={195}
+                    className="rounded-lg border border-[--table-border] object-cover ml-auto"
                     style={{
                       objectFit: "cover",
-                      width: "250px",
-                      height: "150px",
+                      width: "428px",
+                      height: "195px",
                     }}
                   />
                 </div>
-                <hr className="my-3 border-0  border-t border-[#474747a6]" />
+                {/* <hr className="my-3 border-0  border-t border-[#474747a6]" /> */}
 
-                <div className="grid grid-cols-1 md:grid-cols-2  lg:grid-cols-3  gap-3">
-                  <div className="border-l border-[#474747a6] pl-3">
-                    <h3 className="text-lg font-semibold">Registration Info</h3>
+                <div className="grid grid-cols-1 md:grid-cols-2  lg:grid-cols-3  gap-4">
+                  <div className="rounded-lg bg-[--theme-card-bg] p-4 px-5 border border-[--table-border]">
+                    <h3 className="text-[24px] font-semibold">Registration Info</h3>
                     <div className="flex flex-col gap-1 my-2">
                       <label
                         htmlFor="domain"
-                        className="text-[14px] text-[#A8A8A8]"
+                        className="text-[12px] font-normal text-[#A8A8A8]"
                       >
                         Created At:
                       </label>
-                      <p className="text-[14px] text-[#e0e0e0]">
+                      <p className="text-[14px] font-medium text-[#e0e0e0]">
                         {selectedDomain?.created_at}
                       </p>
                     </div>
                     <div className="flex flex-col gap-1 my-2">
                       <label
                         htmlFor="domain"
-                        className="text-[14px] text-[#A8A8A8]"
+                        className="text-[12px] font-normal text-[#A8A8A8]"
                       >
                         Expires At:
                       </label>
-                      <p className="text-[14px] text-[#e0e0e0]">
+                      <p className="text-[14px] font-medium text-[#e0e0e0]">
                         {selectedDomain?.expires_at}
                       </p>
                     </div>
                     <div className="flex flex-col gap-1 my-2">
                       <label
                         htmlFor="domain"
-                        className="text-[14px] text-[#A8A8A8]"
+                        className="text-[12px] font-normal text-[#A8A8A8]"
                       >
                         Registrar:
                       </label>
-                      <p className="text-[14px] text-[#e0e0e0]">
+                      <p className="text-[14px] font-medium text-[#e0e0e0]">
                         {selectedDomain?.registrar || "---"}
                       </p>
                     </div>
                   </div>
-                  <div className="border-l border-[#474747a6] pl-3">
+                  <div className="rounded-lg bg-[--theme-card-bg] p-4 px-5 border border-[--table-border]">
                     <h3 className="text-lg font-semibold">DNS Info</h3>
                     <div className="flex flex-col gap-1 my-2">
                       <label
                         htmlFor="domain"
-                        className="text-[14px] text-[#A8A8A8]"
+                        className="text-[12px] font-normal text-[#A8A8A8]"
                       >
                         A Records:
                       </label>
                       {selectedDomain?.dns_a?.map((dns: any) => (
-                        <p className="text-[14px] text-[#e0e0e0]">{dns}</p>
+                        <p className="text-[14px] font-medium text-[#e0e0e0]">{dns}</p>
                       ))}
                     </div>
                     <div className="flex flex-col gap-1 my-2">
                       <label
                         htmlFor="domain"
-                        className="text-[14px] text-[#A8A8A8]"
+                        className="text-[12px] font-normal text-[#A8A8A8]"
                       >
                         MX Records:
                       </label>
                       {selectedDomain?.dns_mx?.map((dns: any) => (
-                        <p className="text-[14px] text-[#e0e0e0]">{dns}</p>
+                        <p className="text-[14px] font-medium text-[#e0e0e0]">{dns}</p>
                       ))}
                     </div>
                     <div className="flex flex-col gap-1 my-2">
                       <label
                         htmlFor="domain"
-                        className="text-[14px] text-[#A8A8A8]"
+                        className="text-[12px] font-normal text-[#A8A8A8]"
                       >
                         Registrar:
                       </label>
-                      <p className="text-[14px] text-[#e0e0e0]">
+                      <p className="text-[14px] font-medium text-[#e0e0e0]">
                         {selectedDomain?.registrar || "---"}
                       </p>
                     </div>
                   </div>
-                  <div className="border-l border-[#474747a6] pl-3">
+                  <div className="rounded-lg bg-[--theme-card-bg] p-4 px-5 border border-[--table-border]">
                     <h3 className="text-lg font-semibold">Named Servers</h3>
                     <div className="flex flex-col gap-1 my-2">
                       <label
                         htmlFor="domain"
-                        className="text-[14px] text-[#A8A8A8]"
+                        className="text-[12px] font-normal text-[#A8A8A8]"
                       >
                         Named Servers:
                       </label>
                       {selectedDomain?.named_servers?.map((dns: any) => (
-                        <p className="text-[14px] text-[#e0e0e0]">{dns}</p>
+                        <p className="text-[14px] font-medium text-[#e0e0e0]">{dns}</p>
                       ))}
                     </div>
                   </div>
