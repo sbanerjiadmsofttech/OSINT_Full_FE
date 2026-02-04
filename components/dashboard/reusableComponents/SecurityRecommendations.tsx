@@ -204,10 +204,10 @@ const SecurityRecommendations = ({
             {activePage === "credential_exposure"
               ? "Based on credential exposure analysis, consider implementing these security measures."
               : activePage === "spoofed_domains"
-              ? "Based on spoofed domains analysis, consider implementing these security measures."
-              : activePage === "infrastructure"
-              ? "Based on infrastructure analysis, consider implementing these security measures."
-              : ""}
+                ? "Based on spoofed domains analysis, consider implementing these security measures."
+                : activePage === "infrastructure"
+                  ? "Based on infrastructure analysis, consider implementing these security measures."
+                  : ""}
           </p>
           <div className="w-full relative">
             <Image
@@ -246,12 +246,12 @@ const SecurityRecommendations = ({
                   <span className="text-sm text-[--theme-color]">
                     {allConsiderations.length > 0
                       ? (
-                          (allConsiderations.filter(
-                            (rec: any) => rec.status === "COMPLETED"
-                          ).length /
-                            allConsiderations.length) *
-                          100
-                        ).toFixed(0)
+                        (allConsiderations.filter(
+                          (rec: any) => rec.status === "COMPLETED"
+                        ).length /
+                          allConsiderations.length) *
+                        100
+                      ).toFixed(0)
                       : 0}
                     %
                   </span>
@@ -260,10 +260,10 @@ const SecurityRecommendations = ({
                     value={
                       allConsiderations.length > 0
                         ? (allConsiderations.filter(
-                            (rec: any) => rec.status === "COMPLETED"
-                          ).length /
-                            allConsiderations.length) *
-                          100
+                          (rec: any) => rec.status === "COMPLETED"
+                        ).length /
+                          allConsiderations.length) *
+                        100
                         : 0
                     }
                     className="h-2 w-full "
@@ -309,13 +309,12 @@ const SecurityRecommendations = ({
                         }
                       >
                         <SelectTrigger
-                          className={`w-[180px] border border-[var(--table-border)] rounded-full text-white/90 ${
-                            rec?.status?.toLowerCase() === "started"
+                          className={`w-[180px] border border-[var(--table-border)] rounded-full text-white/90 ${rec?.status?.toLowerCase() === "started"
                               ? "text-amber-500 bg-amber-500/10"
                               : rec?.status?.toLowerCase() === "completed"
-                              ? "text-green-500 bg-green-500/10"
-                              : "bg-[#3D74FF]/10"
-                          }`}
+                                ? "text-green-500 bg-green-500/10"
+                                : "bg-[#3D74FF]/10"
+                            }`}
                         >
                           <SelectValue placeholder="Select Status" />
                         </SelectTrigger>
@@ -365,12 +364,12 @@ const SecurityRecommendations = ({
                   <span className="text-sm text-[--theme-color]">
                     {allShortTermInitiatives.length > 0
                       ? (
-                          (allShortTermInitiatives.filter(
-                            (rec: any) => rec.status === "COMPLETED"
-                          ).length /
-                            allShortTermInitiatives.length) *
-                          100
-                        ).toFixed(0)
+                        (allShortTermInitiatives.filter(
+                          (rec: any) => rec.status === "COMPLETED"
+                        ).length /
+                          allShortTermInitiatives.length) *
+                        100
+                      ).toFixed(0)
                       : 0}
                     %
                   </span>
@@ -379,10 +378,10 @@ const SecurityRecommendations = ({
                     value={
                       allShortTermInitiatives.length > 0
                         ? (allShortTermInitiatives.filter(
-                            (rec: any) => rec.status === "COMPLETED"
-                          ).length /
-                            allShortTermInitiatives.length) *
-                          100
+                          (rec: any) => rec.status === "COMPLETED"
+                        ).length /
+                          allShortTermInitiatives.length) *
+                        100
                         : 0
                     }
                     className="h-2 w-full "
@@ -428,13 +427,12 @@ const SecurityRecommendations = ({
                         }
                       >
                         <SelectTrigger
-                          className={`w-[180px] border border-[var(--table-border)] rounded-full text-white/90 ${
-                            rec?.status?.toLowerCase() === "started"
+                          className={`w-[180px] border border-[var(--table-border)] rounded-full text-white/90 ${rec?.status?.toLowerCase() === "started"
                               ? "text-amber-500 bg-amber-500/10"
                               : rec?.status?.toLowerCase() === "completed"
-                              ? "text-green-500 bg-green-500/10"
-                              : "bg-[#3D74FF]/10"
-                          }`}
+                                ? "text-green-500 bg-green-500/10"
+                                : "bg-[#3D74FF]/10"
+                            }`}
                         >
                           <SelectValue placeholder="Select Status" />
                         </SelectTrigger>
@@ -482,12 +480,12 @@ const SecurityRecommendations = ({
                   <span className="text-sm text-[--theme-color]">
                     {allStrategicInitiatives.length > 0
                       ? (
-                          (allStrategicInitiatives.filter(
-                            (rec: any) => rec.status === "COMPLETED"
-                          ).length /
-                            allStrategicInitiatives.length) *
-                          100
-                        ).toFixed(0)
+                        (allStrategicInitiatives.filter(
+                          (rec: any) => rec.status === "COMPLETED"
+                        ).length /
+                          allStrategicInitiatives.length) *
+                        100
+                      ).toFixed(0)
                       : 0}
                     %
                   </span>
@@ -496,10 +494,10 @@ const SecurityRecommendations = ({
                     value={
                       allStrategicInitiatives.length > 0
                         ? (allStrategicInitiatives.filter(
-                            (rec: any) => rec.status === "COMPLETED"
-                          ).length /
-                            allStrategicInitiatives.length) *
-                          100
+                          (rec: any) => rec.status === "COMPLETED"
+                        ).length /
+                          allStrategicInitiatives.length) *
+                        100
                         : 0
                     }
                     className="h-2 w-full "
@@ -545,13 +543,12 @@ const SecurityRecommendations = ({
                         }
                       >
                         <SelectTrigger
-                          className={`w-[180px] border border-[var(--table-border)] rounded-full text-white/90 ${
-                            rec?.status?.toLowerCase() === "started"
+                          className={`w-[180px] border border-[var(--table-border)] rounded-full text-white/90 ${rec?.status?.toLowerCase() === "started"
                               ? "text-amber-500 bg-amber-500/10"
                               : rec?.status?.toLowerCase() === "completed"
-                              ? "text-green-500 bg-green-500/10"
-                              : "bg-[#3D74FF]/10"
-                          }`}
+                                ? "text-green-500 bg-green-500/10"
+                                : "bg-[#3D74FF]/10"
+                            }`}
                         >
                           <SelectValue placeholder="Select Status" />
                         </SelectTrigger>
@@ -603,10 +600,10 @@ const SecurityRecommendations = ({
             {activePage === "credential_exposure"
               ? "Based on credential exposure analysis, consider implementing these security measures."
               : activePage === "spoofed_domains"
-              ? "Based on spoofed domains analysis, consider implementing these security measures."
-              : activePage === "infrastructure"
-              ? "Based on infrastructure analysis, consider implementing these security measures."
-              : ""}
+                ? "Based on spoofed domains analysis, consider implementing these security measures."
+                : activePage === "infrastructure"
+                  ? "Based on infrastructure analysis, consider implementing these security measures."
+                  : ""}
           </p>
           <div className="flex flex-col gap-6">
             <div className="flex flex-col gap-2">
@@ -618,12 +615,12 @@ const SecurityRecommendations = ({
                   <span className="text-sm text-[--theme-color]">
                     {allConsiderations.length > 0
                       ? (
-                          (allConsiderations.filter(
-                            (rec: any) => rec.status === "COMPLETED"
-                          ).length /
-                            allConsiderations.length) *
-                          100
-                        ).toFixed(0)
+                        (allConsiderations.filter(
+                          (rec: any) => rec.status === "COMPLETED"
+                        ).length /
+                          allConsiderations.length) *
+                        100
+                      ).toFixed(0)
                       : 0}
                     %
                   </span>
@@ -632,10 +629,10 @@ const SecurityRecommendations = ({
                     value={
                       allConsiderations.length > 0
                         ? (allConsiderations.filter(
-                            (rec: any) => rec.status === "COMPLETED"
-                          ).length /
-                            allConsiderations.length) *
-                          100
+                          (rec: any) => rec.status === "COMPLETED"
+                        ).length /
+                          allConsiderations.length) *
+                        100
                         : 0
                     }
                     className="h-2 w-full "
@@ -667,13 +664,12 @@ const SecurityRecommendations = ({
                         }
                       >
                         <SelectTrigger
-                          className={`w-[180px] border border-[var(--table-border)] rounded-full text-white/90 ${
-                            rec?.status?.toLowerCase() === "started"
+                          className={`w-[180px] border border-[var(--table-border)] rounded-full text-white/90 ${rec?.status?.toLowerCase() === "started"
                               ? "text-amber-500 bg-amber-500/10"
                               : rec?.status?.toLowerCase() === "completed"
-                              ? "text-green-500 bg-green-500/10"
-                              : "bg-[#3D74FF]/10"
-                          }`}
+                                ? "text-green-500 bg-green-500/10"
+                                : "bg-[#3D74FF]/10"
+                            }`}
                         >
                           <SelectValue placeholder="Select Status" />
                         </SelectTrigger>
@@ -723,12 +719,12 @@ const SecurityRecommendations = ({
                   <span className="text-sm text-[--theme-color]">
                     {allShortTermInitiatives.length > 0
                       ? (
-                          (allShortTermInitiatives.filter(
-                            (rec: any) => rec.status === "COMPLETED"
-                          ).length /
-                            allShortTermInitiatives.length) *
-                          100
-                        ).toFixed(0)
+                        (allShortTermInitiatives.filter(
+                          (rec: any) => rec.status === "COMPLETED"
+                        ).length /
+                          allShortTermInitiatives.length) *
+                        100
+                      ).toFixed(0)
                       : 0}
                     %
                   </span>
@@ -737,10 +733,10 @@ const SecurityRecommendations = ({
                     value={
                       allShortTermInitiatives.length > 0
                         ? (allShortTermInitiatives.filter(
-                            (rec: any) => rec.status === "COMPLETED"
-                          ).length /
-                            allShortTermInitiatives.length) *
-                          100
+                          (rec: any) => rec.status === "COMPLETED"
+                        ).length /
+                          allShortTermInitiatives.length) *
+                        100
                         : 0
                     }
                     className="h-2 w-full "
@@ -786,13 +782,12 @@ const SecurityRecommendations = ({
                         }
                       >
                         <SelectTrigger
-                          className={`w-[180px] border border-[var(--table-border)] rounded-full text-white/90 ${
-                            rec?.status?.toLowerCase() === "started"
+                          className={`w-[180px] border border-[var(--table-border)] rounded-full text-white/90 ${rec?.status?.toLowerCase() === "started"
                               ? "text-amber-500 bg-amber-500/10"
                               : rec?.status?.toLowerCase() === "completed"
-                              ? "text-green-500 bg-green-500/10"
-                              : "bg-[#3D74FF]/10"
-                          }`}
+                                ? "text-green-500 bg-green-500/10"
+                                : "bg-[#3D74FF]/10"
+                            }`}
                         >
                           <SelectValue placeholder="Select Status" />
                         </SelectTrigger>
@@ -840,12 +835,12 @@ const SecurityRecommendations = ({
                   <span className="text-sm text-[--theme-color]">
                     {allStrategicInitiatives.length > 0
                       ? (
-                          (allStrategicInitiatives.filter(
-                            (rec: any) => rec.status === "COMPLETED"
-                          ).length /
-                            allStrategicInitiatives.length) *
-                          100
-                        ).toFixed(0)
+                        (allStrategicInitiatives.filter(
+                          (rec: any) => rec.status === "COMPLETED"
+                        ).length /
+                          allStrategicInitiatives.length) *
+                        100
+                      ).toFixed(0)
                       : 0}
                     %
                   </span>
@@ -854,10 +849,10 @@ const SecurityRecommendations = ({
                     value={
                       allStrategicInitiatives.length > 0
                         ? (allStrategicInitiatives.filter(
-                            (rec: any) => rec.status === "COMPLETED"
-                          ).length /
-                            allStrategicInitiatives.length) *
-                          100
+                          (rec: any) => rec.status === "COMPLETED"
+                        ).length /
+                          allStrategicInitiatives.length) *
+                        100
                         : 0
                     }
                     className="h-2 w-full "
@@ -903,13 +898,12 @@ const SecurityRecommendations = ({
                         }
                       >
                         <SelectTrigger
-                          className={`w-[180px] border border-[var(--table-border)] rounded-full text-white/90 ${
-                            rec?.status?.toLowerCase() === "started"
+                          className={`w-[180px] border border-[var(--table-border)] rounded-full text-white/90 ${rec?.status?.toLowerCase() === "started"
                               ? "text-amber-500 bg-amber-500/10"
                               : rec?.status?.toLowerCase() === "completed"
-                              ? "text-green-500 bg-green-500/10"
-                              : "bg-[#3D74FF]/10"
-                          }`}
+                                ? "text-green-500 bg-green-500/10"
+                                : "bg-[#3D74FF]/10"
+                            }`}
                         >
                           <SelectValue placeholder="Select Status" />
                         </SelectTrigger>

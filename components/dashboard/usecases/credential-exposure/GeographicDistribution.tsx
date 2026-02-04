@@ -115,10 +115,10 @@ const GeographicDistribution = ({
                           country.riskLevel === "critical"
                             ? "destructive"
                             : country.riskLevel === "medium"
-                            ? "secondary"
-                            : country.riskLevel === "high"
-                            ? "destructive"
-                            : "outline"
+                              ? "secondary"
+                              : country.riskLevel === "high"
+                                ? "destructive"
+                                : "outline"
                         }
                         className="text-xs rounded-full px-3 mr-3"
                       >
@@ -178,10 +178,10 @@ const GeographicDistribution = ({
                                 country.riskLevel === "critical"
                                   ? "destructive"
                                   : country.riskLevel === "medium"
-                                  ? "secondary"
-                                  : country.riskLevel === "high"
-                                  ? "destructive"
-                                  : "outline"
+                                    ? "secondary"
+                                    : country.riskLevel === "high"
+                                      ? "destructive"
+                                      : "outline"
                               }
                               className="text-xs rounded-full px-3 mr-3"
                             >
@@ -219,16 +219,15 @@ const GeographicDistribution = ({
                             {country.accounts.map((account: any) => (
                               <TableRow
                                 key={index}
-                                className={`border-[#FFFFFF1A] ${
-                                  account["Email"] === "MASKED_DATA"
+                                className={`border-[#FFFFFF1A] ${account["Email"] === "MASKED_DATA"
                                     ? "masked"
                                     : ""
-                                }`}
+                                  }`}
                               >
                                 <TableCell>{account["Email"]}</TableCell>
                                 <TableCell className="text-left">
                                   {account["Password"] &&
-                                  account["Password"] !== "" ? (
+                                    account["Password"] !== "" ? (
                                     <ShowPassword
                                       password={account["Password"]}
                                     />
@@ -253,17 +252,17 @@ const GeographicDistribution = ({
                                   <RiskBadge
                                     variant={
                                       account["Criticality"].toLowerCase() ===
-                                      "critical"
+                                        "critical"
                                         ? "destructive"
                                         : account[
-                                            "Criticality"
-                                          ].toLowerCase() === "medium"
-                                        ? "secondary"
-                                        : account[
+                                          "Criticality"
+                                        ].toLowerCase() === "medium"
+                                          ? "secondary"
+                                          : account[
                                             "Criticality"
                                           ].toLowerCase() === "high"
-                                        ? "destructive"
-                                        : "outline"
+                                            ? "destructive"
+                                            : "outline"
                                     }
                                     className="text-xs rounded-full px-3"
                                   >

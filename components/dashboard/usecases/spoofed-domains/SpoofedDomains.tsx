@@ -390,9 +390,9 @@ const SpoofedDomains = () => {
                       <CiGlobe className="text-[#77a9ff] " />
                       <Link
                         href={`${selectedDomain.domain
-                          ? "https://" + selectedDomain.domain
-                          : "https://www.google.com/search?q=" +
-                          selectedDomain.domain.toLowerCase()
+                            ? "https://" + selectedDomain.domain
+                            : "https://www.google.com/search?q=" +
+                            selectedDomain.domain?.toLowerCase()
                           }`}
                         target="_blank"
                         className="hover:underline flex items-center gap-3"

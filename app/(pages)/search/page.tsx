@@ -255,7 +255,7 @@ const SearchPage = () => {
   // const [usecase, setUsecase] = useState<string>("");
   const [selectedUsecases, setSelectedUsecases] = useState<string[]>([]);
   const [inputType, setInputType] = useState<string>("domain");
-  const [searchQuery, setSearchQuery] = useState<string>("sclowy.com");
+  const [searchQuery, setSearchQuery] = useState<string>("");
   const [useCasesList, setUseCasesList] = useState<any[]>([]);
   const [scanHistory, setScanHistory] = useState<any[]>([]);
   const { data: session } = useSession({ required: true });
@@ -411,13 +411,14 @@ const SearchPage = () => {
   const handleInputTypeChange = (value: string) => {
     console.log("selectedUsecases", selectedUsecases);
     setInputType(value);
-    if (value === "domain") {
-      setSearchQuery("sclowy.com");
-    }
-    if (value === "email") {
-      setSearchQuery("jan.zarzycki@sclowy.com");
-      setSelectedUsecases(["credential_exposure"]);
-    }
+    setSearchQuery("");
+    // if (value === "domain") {
+    //   setSearchQuery("");
+    // }
+    // if (value === "email") {
+    //   setSearchQuery("jan.zarzycki@sclowy.com");
+    //   setSelectedUsecases(["credential_exposure"]);
+    // }
     // const usecases = selectedUsecases.filter((usecase) => {
     //   usecase.id === "credential_exposure";
     // });
@@ -613,7 +614,7 @@ const SearchPage = () => {
                       }`}
                     className="search-input"
                     value={searchQuery}
-                    // onChange={(e) => setSearchQuery(e.target.value)}
+                    onChange={(e) => setSearchQuery(e.target.value)}
                     disabled={isLoading}
                     onKeyDown={(e) => {
                       if (e.key === "Enter") {
@@ -691,7 +692,10 @@ const SearchPage = () => {
                         <TableCell className="max-w-[350px]">
                           {history.usecases.map((usecase: any) => (
                             <>
-                              <div className="flex justify-between mb-1 items-center border border-[#cccccc3b] rounded-lg p-2">
+                              <div
+                                className="flex justify-between mb-1 items-center border border-[#cccccc3b] rounded-lg p-2"
+                                key={usecase.name}
+                              >
                                 <p className="flex items-center gap-2">
                                   {usecase.status === "COMPLETED" ? (
                                     <IoCheckmarkCircleOutline
