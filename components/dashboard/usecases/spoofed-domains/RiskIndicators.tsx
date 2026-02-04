@@ -14,7 +14,7 @@ const RiskIndicators = ({ data }: { data: any[] }) => {
                 <TableHeader>
                     <TableRow>
                         <TableHead>Indicator</TableHead>
-                        <TableHead>Value</TableHead>
+                        <TableHead>Count</TableHead>
                         <TableHead>Risk Level</TableHead>
                         <TableHead>Trend</TableHead>
                         <TableHead>Primary Concern</TableHead>
