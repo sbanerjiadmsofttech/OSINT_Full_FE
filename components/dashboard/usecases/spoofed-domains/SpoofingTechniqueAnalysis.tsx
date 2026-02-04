@@ -13,7 +13,7 @@ const SpoofingTechniqueAnalysis = ({ spoofingTechniquesData, riskDistributionDat
             </p>
             <div className='grid grid-cols-5 lg:grid-cols-10 gap-4 mt-5'>
                 <div className='col-span-5 lg:col-span-6 p-[16px] bg-[--theme-card-bg] rounded-[16px] border border-[--table-border]'>
-                    <h2 className='text-[24px] font-normal text-[--theme-text-primary]'>Detected Spoofing Techniques</h2>
+                    <h2 className='text-[24px] font-normal text-[--theme-text-primary]'>Applicable Spoofing Techniques</h2>
 
                     <SpoofingTechniquesBarChart data={spoofingTechniquesData} />
                 </div>

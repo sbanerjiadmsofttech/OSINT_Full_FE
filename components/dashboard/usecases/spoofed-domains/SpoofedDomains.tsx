@@ -295,7 +295,7 @@ const SpoofedDomains = () => {
 
             </div>
             <DetectedRisks data={dashboard?.sentimentAnalysis?.risks || []} userType={userType} />
-            <RelatedNews data={dashboard?.sentimentAnalysis?.news || []} userType={userType} />
+            {/* <RelatedNews data={dashboard?.sentimentAnalysis?.news || []} userType={userType} /> */}
 
 
           </div>
