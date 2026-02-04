@@ -27,8 +27,10 @@ import { FaBuildingUser, FaFolderClosed, FaLinkedin } from "react-icons/fa6";
 import Link from "next/link";
 import { AiFillDatabase } from "react-icons/ai";
 import { GoPasskeyFill } from "react-icons/go";
-import { ArrowLeft, Loader2 } from "lucide-react";
+import { ArrowLeft, Circle, CircleCheck, CircleX, Loader2 } from "lucide-react";
 import ClassicLoader from "@/components/loader";
+import ShowPassword from "@/components/customComponents/ShowPassword";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 const sampleData = [
   {
@@ -66,6 +68,7 @@ const sampleData = [
 ];
 
 const IdentityOverview = ({
+  filteredEmails,
   onBreachDataClick,
   sessionId,
   apolloData,
@@ -75,6 +78,7 @@ const IdentityOverview = ({
   sessionId: string | null;
   apolloData: any[];
   userType: number;
+  filteredEmails?: string[];
 }) => {
   // console.log(breachesByEmailData, "breachesByEmailData");
 
@@ -83,6 +87,8 @@ const IdentityOverview = ({
   const [breachDataOpen, setBreachDataOpen] = useState(false);
   const [selectedItemIndex, setSelectedItemIndex] = useState<number>(0);
   const [loading, setLoading] = useState<boolean>(false);
+  const [totalResolved, setTotalResolved] = useState<number>(0);
+  const [totalNotResolved, setTotalNotResolved] = useState<number>(0);
   const getBreachesByEmailData = async () => {
     try {
       setLoading(true);
@@ -90,6 +96,9 @@ const IdentityOverview = ({
         "/api/dashboard/breaches-by-email?sessionId=" + sessionId
       );
       const data = await response.json();
+      const filteredData = data.filter((item: any) =>
+        filteredEmails?.includes(item?.apolloResponse?.email)
+      );
       setBreachesByEmailData(data);
     } catch (error) {
       console.error(error, "Error fetching breaches by email data");
@@ -114,7 +123,8 @@ const IdentityOverview = ({
       body: JSON.stringify({
         sessionId,
         breachId: breach.breach_id,
-        resolved: !breach.resolved,
+        // resolved: breach.resolved,
+        resolved_status: breach.resolved_status,
       }),
     };
     const response = await fetch(
@@ -150,14 +160,38 @@ const IdentityOverview = ({
     // setBreachDataOpen(true);
   };
 
-  const handleToggleBreachResolved = (breach: any) => {
+  const handleToggleBreachResolved = (breach: any, value: string) => {
     console.log("breach", breach);
-    toggleBreachResolved(breach);
-    // setBreachData({
-    //   ...breach,
-    //   resolved: !breach.resolved,
-    // });
+    console.log("value", value);
+    const newBreach = {
+      ...breach,
+      resolved_status: value.includes("unresolved") ? 0 : value.includes("resolved") ? 1 : value.includes("risk_accepted") ? 2 : 0,
+    };
+    toggleBreachResolved(newBreach);
+    setBreachData({
+      ...breach,
+      resolved: value.includes("unresolved") ? false : value.includes("resolved") ? true : false,
+      resolved_status: value.includes("unresolved") ? 0 : value.includes("resolved") ? 1 : value.includes("risk_accepted") ? 2 : 0,
+    });
   };
+
+  useEffect(() => {
+    let resolvedCount = 0;
+    let notResolvedCount = 0;
+    if (breachesByEmailData.length > 0) {
+      breachesByEmailData.forEach((account: any, accIndex: number) => {
+        if (account.resolved) {
+          resolvedCount++;
+        } else {
+          notResolvedCount++;
+        }
+
+      });
+    }
+    setTotalResolved(resolvedCount);
+    setTotalNotResolved(notResolvedCount);
+  }, [breachesByEmailData]);
+
 
   useEffect(() => {
     if (sessionId && sessionId !== "") {
@@ -171,29 +205,36 @@ const IdentityOverview = ({
           <ClassicLoader />
         </div>
       ) : (
-        <div className="p-[24px]">
-          <h2 className="text-[24px] font-semibold text-[#fff]">
+        <>
+          <h2 className="dashboard-section-title mt-5 mb-2">
             Identity Overview
+            <span className="text-xl font-bold text-[#72ec59] ml-5">
+              {totalResolved}
+            </span>
+            <span className="text-sm font-normal text-[#9e9e9e] ml-1">Resolved</span>
+            <span className="text-xl font-normal text-[#d4bf44] ml-3">
+              {totalNotResolved}
+            </span>
+            <span className="text-sm font-normal text-[#9e9e9e] ml-1">Not Resolved</span>
           </h2>
-          <p className="text-[16px] font-normal text-[#A8A8A8] mt-2">
+          {/* <p className="text-[16px] font-normal text-[#A8A8A8] mt-2">
             Core identification and role information extracted from OSINT
             sources.
-          </p>
+          </p> */}
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-2 p-2 bg-[#47474734] rounded-lg mt-4">
-            <div className="col-span-1 flex flex-col gap-2 bg-[#141414] p-2 rounded-md overflow-y-auto max-h-[450px]">
+          <div className="p-[6px] dashboard-card grid grid-cols-1 lg:grid-cols-4 gap-2 bg-[--theme-card-bg] rounded-lg">
+            <div className="col-span-1 flex flex-col gap-2 bg-[--theme-bg] p-2 rounded-md overflow-auto max-h-[660px] scrollbar-thin">
               {breachesByEmailData?.map((account: any, index: number) => (
                 <div
-                  className={`flex items-center gap-2 px-2 py-2 pb-3 rounded-sm  cursor-pointer ${
-                    selectedItemIndex === index
-                      ? "bg-[#365aa8]"
-                      : "hover:bg-[#2b2b2b]"
-                  }`}
+                  className={`flex items-center gap-2 px-2 py-3 rounded-lg  cursor-pointer transition-all ease-in duration-200 ${selectedItemIndex === index
+                    ? "bg-[--theme-color]"
+                    : "bg-[--theme-card-bg]"
+                    }`}
                   key={index}
                   onClick={() => setSelectedItemIndex(index)}
                 >
                   {account?.apolloResponse?.photo_url ||
-                  account?.apolloResponse?.socials?.photo ? (
+                    account?.apolloResponse?.socials?.photo ? (
                     <img
                       width={32}
                       height={32}
@@ -202,7 +243,7 @@ const IdentityOverview = ({
                         account?.apolloResponse?._imgFailed ? "" : undefined
                       }
                       alt=""
-                      className="rounded-lg"
+                      className="rounded-full"
                       onError={(e) => {
                         (e.target as HTMLImageElement).onerror = null; // Prevents infinite callback loop
                         (e.target as HTMLImageElement).src =
@@ -217,17 +258,17 @@ const IdentityOverview = ({
                     <IoPersonCircleOutline className="w-[32px] h-[32px] text-[#A8A8A8]" />
                   )}
                   <div>
-                    <p className="text-[13px] font-semibold text-[#fff]">
+                    <p className="text-[16px] font-semibold text-[#fff]">
                       {account?.apolloResponse?.name || "Name not found"}
                     </p>
-                    <p className="text-[10px] font-normal text-[#dfdfdf]">
+                    <p className="text-[14px] font-semibold text-[#ffffffe5]">
                       {account?.apolloResponse?.email || account?.email}
                     </p>
                   </div>
                 </div>
               ))}
             </div>
-            <div className="col-span-2 p-3 bg-[#141414] rounded-md">
+            <div className="col-span-1 lg:col-span-3 p-3 bg-[--theme-bg] rounded-md">
               <div className="px-2 border-b border-[#2b2b2b] pb-3">
                 <div className="flex items-end  gap-2">
                   <h2 className="text-[18px] font-normal text-[#fff]">
@@ -266,12 +307,10 @@ const IdentityOverview = ({
                     <p className="text-[14px] font-normal text-[#dfdfdf]">
                       {breachesByEmailData[selectedItemIndex]?.apolloResponse
                         ?.formatted_address ||
-                        `${
-                          breachesByEmailData[selectedItemIndex]?.city ||
-                          "Not Found"
-                        }, ${
-                          breachesByEmailData[selectedItemIndex]?.country ||
-                          "Not Found"
+                        `${breachesByEmailData[selectedItemIndex]?.city ||
+                        "Not Found"
+                        }, ${breachesByEmailData[selectedItemIndex]?.country ||
+                        "Not Found"
                         }`}
                     </p>
                   </div>
@@ -318,8 +357,8 @@ const IdentityOverview = ({
                           breachesByEmailData[selectedItemIndex]?.apolloResponse
                             ?.organization?.website_url ||
                           "https://www.google.com/search?q=" +
-                            breachesByEmailData[selectedItemIndex]
-                              ?.apolloResponse?.organization?.name
+                          breachesByEmailData[selectedItemIndex]
+                            ?.apolloResponse?.organization?.name
                         }
                         target="_blank"
                         rel="noopener noreferrer"
@@ -363,7 +402,7 @@ const IdentityOverview = ({
                 </div>
               )}
               {/* breaches List */}
-              {breachesByEmailData[selectedItemIndex]?.breaches?.length > 0 && (
+              {/* {breachesByEmailData[selectedItemIndex]?.breaches?.length > 0 && (
                 <Accordion
                   type="single"
                   collapsible
@@ -430,10 +469,141 @@ const IdentityOverview = ({
                     </AccordionContent>
                   </AccordionItem>
                 </Accordion>
+              )} */}
+              {breachesByEmailData[selectedItemIndex]?.breaches?.length > 0 && (
+                <Accordion
+                  type="single"
+                  collapsible
+                  className="w-full bg-[#ffffff00] py-[10px] px-[16px] rounded-xl border border-[#ffffff00] mt-2"
+                  defaultValue="item-1"
+                >
+                  <AccordionItem
+                    value="item-1"
+                    className="border-b-0 items-baseline"
+                    defaultChecked={true}
+                  >
+                    <AccordionTrigger className="p-0 pb-2 m-0 no-underline hover:no-underline focus:no-underline">
+                      <p className="text-[18px] font-normal text-[#CCCCCC] ">
+                        <span className="text-[48px] font-medium text-[#E78300] mr-2">
+                          {
+                            breachesByEmailData[selectedItemIndex]?.breaches
+                              ?.length
+                          }
+                        </span>
+                        Total Breach Sources
+                        <span className="text-[12px] font-normal  mx-2 ml-4">
+                          <span className="text-[#3aec58] font-bold text-xl">
+                            {
+                              breachesByEmailData[selectedItemIndex]?.breaches?.filter((breach: any) => breach.resolved).length
+                            }
+                          </span>
+                          <span className="text-[#9e9e9e] font-bold text-sm ml-1">Resolved</span>
+
+                        </span>
+                        <span className="text-[12px] font-normal  mx-2">
+                          <span className="text-[#e96e3d] font-bold text-xl">
+                            {
+                              breachesByEmailData[selectedItemIndex]?.breaches?.filter((breach: any) => !breach.resolved).length
+                            }
+                          </span>
+                          <span className="text-[#9e9e9e] font-bold text-sm ml-1">Not Resolved</span>
+                        </span>
+                      </p>
+                    </AccordionTrigger>
+                    <AccordionContent className="flex flex-col gap-4 text-balance">
+                      <Table
+                        className="w-full dashboard-table"
+                        containerClassName="max-h-[300px] overflow-y-auto mt-2 scrollbar-thin"
+                      >
+                        <TableHeader>
+                          <TableRow>
+                            <TableHead>Breach Source</TableHead>
+                            <TableHead>Breach Date</TableHead>
+                            <TableHead>Password</TableHead>
+                            <TableHead>Leak Type</TableHead>
+                            <TableHead className="w-[180px] text-center">Status</TableHead>
+                          </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                          {breachesByEmailData[
+                            selectedItemIndex
+                          ]?.breaches?.map((breach: any, index: number) => (
+                            <TableRow key={index}>
+                              <TableCell
+                                className="cursor-pointer hover:underline"
+                                onClick={() => handleBreachDataClick(breach)}
+                              >
+                                <span className="flex items-center gap-2">
+                                  {breach.source}
+
+                                  {breach.source_category === "ACCOUNT_LOGIN_SITE" && breach.password && breach.password.length >
+                                    0 ? <GoPasskeyFill className="w-3 h-3 text-[#cfcfcf]" /> : <FaFolderClosed className="w-3 h-3 text-[#cfcfcf]" />}
+                                </span>
+                              </TableCell>
+                              <TableCell>{breach.breach_date}</TableCell>
+                              <TableCell>{breach.password ? <ShowPassword password={breach.password} /> : "Unknown"}</TableCell>
+                              <TableCell>{breach.source_category}</TableCell>
+                              <TableCell className="w-[180px]">
+                                {/* <span className="flex items-center gap-2">
+                                  {breach.resolved ? (
+                                    <CircleCheck className="w-4 h-4 text-[#1cb85d]" />
+                                  ) : (
+                                    <Circle className="w-4 h-4 " />
+                                  )}
+
+                                  {breach.resolved ? "Resolved" : "Test"}
+                                </span> */}
+                                {/* breachData.password &&
+            breachData.password.length > 0 &&
+            breachData.source_category === "ACCOUNT_LOGIN_SITE" */}
+
+
+                                <Select key={`${selectedItemIndex}-${index}`}
+                                  defaultValue={breach.resolved_status === 0 ? `unresolved` : breach.resolved_status === 1 ? `resolved` : `risk_accepted`}
+                                  value={breach.resolved_status === 0 ? `unresolved` : breach.resolved_status === 1 ? `resolved` : `risk_accepted`}
+                                  onValueChange={(value) => handleToggleBreachResolved(breach, value)}>
+                                  <SelectTrigger className="w-[180px] border-none" >
+                                    <SelectValue placeholder="Select Status" />
+                                  </SelectTrigger>
+                                  <SelectContent>
+
+                                    <SelectItem value={`resolved`} >
+                                      <span className="flex items-center gap-2">
+                                        <CircleCheck className="w-4 h-4 " />
+                                        {/* {breach.source_category === "ACCOUNT_LOGIN_SITE" && breach.password && breach.password.length > 0 ? "Resolved" : "Risk Accepted"} */}
+                                        Resolved
+                                      </span>
+                                    </SelectItem>
+                                    <SelectItem value={`unresolved`}>
+                                      <span className="flex items-center gap-2">
+                                        <CircleX className="w-4 h-4 " />
+                                        Unresolved
+                                      </span>
+                                    </SelectItem>
+
+                                    <SelectItem value={`risk_accepted`}>
+                                      <span className="flex items-center gap-2">
+                                        <Circle className="w-4 h-4 " />
+                                        Risk Accepted
+                                      </span>
+                                    </SelectItem>
+                                  </SelectContent>
+                                </Select>
+                              </TableCell>
+                              {/* <TableCell>
+                                {breach.resolved_status === 1 ? "Resolved" : breach.resolved_status === 0 ? "Not Resolved" : "Risk Accepted"}
+                              </TableCell> */}
+                            </TableRow>
+                          ))}
+                        </TableBody>
+                      </Table>
+                    </AccordionContent>
+                  </AccordionItem>
+                </Accordion>
               )}
             </div>
           </div>
-        </div>
+        </>
       )}
       <Dialog open={breachDataOpen} onOpenChange={setBreachDataOpen}>
         {breachData && (

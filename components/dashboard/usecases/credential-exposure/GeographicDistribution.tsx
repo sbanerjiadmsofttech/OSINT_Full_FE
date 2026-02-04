@@ -40,27 +40,21 @@ const GeographicDistribution = ({
     },
   }));
   return (
-    <Card className="col-span-2">
-      <CardHeader>
-        <CardTitle className="text-2xl font-semibold">
-          Geographic Distribution
-        </CardTitle>
-        <p className="text-sm text-muted-foreground">
-          Exposure intensity by country
-        </p>
-      </CardHeader>
-      <CardContent>
+    <>
+      <h2 className="dashboard-section-title mt-5">Geographic Distribution</h2>
+      <p className="dashboard-section-description mb-2">
+        Exposure intensity by country
+      </p>
+
+      <div>
         {/* Map Visualization */}
-        <div className="grid grid-cols-3 gap-4 w-full">
-          <div className="col-span-2 mb-6 p-4 bg-transparent rounded-lg border-2 border-dashed border-slate-200/10">
-            <div className="text-center text-sm text-muted-foreground mb-4">
-              🗺️ Global Exposure Heat Map
-            </div>
+        <div className="grid grid-cols-4 gap-4 w-full mt-4 mb-6">
+          <div className="col-span-2 p-2 bg-[var(--theme-card-bg)] rounded-lg border border-[var(--table-border)]">
             <WorldMapAcceternity
               dots={dots}
               showLines={false}
               // highlightColor="#ffffff" // Bright indigo for better visibility
-              containerClassName="col-span-3"
+              containerClassName="col-span-4"
             />
             <div className="flex justify-center gap-4 mt-4 text-xs">
               <div className="flex items-center gap-1">
@@ -77,76 +71,75 @@ const GeographicDistribution = ({
               </div>
             </div>
           </div>
+          <Table
+            className="w-full dashboard-table"
+            containerClassName="max-h-[370px] min-h-[370px] w-full overflow-y-auto col-span-2 rounded-lg border border-[var(--table-border)] scrollbar-thin"
+          >
+            <TableHeader>
+              <TableRow>
+                <TableHead>Country</TableHead>
+                <TableHead>Exposure Count</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {geographicData.map((country, index) => (
+                <TableRow key={index}>
+                  <TableCell>{country.country}</TableCell>
+                  <TableCell>{country.accounts.length}</TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
         </div>
 
         {/* Country List */}
-        <div className="space-y-3 max-h-[600px] overflow-y-auto pr-2">
+        <div className=" bg-[var(--theme-card-bg)] rounded-lg border border-[var(--table-border)]">
           {geographicData.length > 0 ? (
             geographicData.map((country, index) => (
               <>
                 {country.country === "MASKED_DATA" ? (
-                  <div
-                    className="w-full bg-[#FFFFFF08] py-[10px] px-[20px] rounded-xl border border-[#FFFFFF1A] masked"
-                    key={index}
-                  >
-                    <div className="flex flex-col gap-4 w-full">
-                      <div className="flex items-center justify-between text-sm">
-                        <div className="flex items-center gap-2  ">
-                          <MapPin className="h-4 w-4 text-muted-foreground font-semibold" />
-                          <span className="font-semibold">
-                            {country.country}
-                          </span>
-                        </div>
-                        <span
-                          className="font-normal ml-auto mr-2 text-[--Neutral300]"
-                          style={{}}
-                        >
-                          {country.accounts.length} exposures
-                        </span>
-                        {/* <span
-                        className={`font-medium px-4 ml-2 ${
-                          country.riskLevel === "high"
-                            ? "border-[--Error600] bg-transparent border px-2 py-1 pt-1 rounded-full capitalize"
-                            : country.riskLevel === "medium"
-                            ? "border-[--Blue800] bg-[#97BBF80D] border px-1 py-2 pt-1  rounded-full capitalize  "
-                            : "border-gray-500/40 bg-gray-700/10 border px-2 py-1 pt-1  rounded-full capitalize"
-                        }`}
+                  <div className="flex flex-col gap-4 w-full bg-[#ffffff00] py-[10px] px-[20px] masked">
+                    <div className="flex items-center justify-between text-sm">
+                      <div className="flex items-center gap-2  ">
+                        <MapPin className="h-4 w-4 text-muted-foreground font-semibold" />
+                        <span className="font-semibold">{country.country}</span>
+                      </div>
+                      <span
+                        className="font-normal ml-auto mr-2 text-[--Neutral300]"
+                        style={{}}
                       >
-                        {country.riskLevel}
-                      </span> */}
-                        <RiskBadge
-                          variant={
-                            country.riskLevel === "critical"
-                              ? "destructive"
-                              : country.riskLevel === "medium"
+                        {country.accounts.length} exposures
+                      </span>
+                      <RiskBadge
+                        variant={
+                          country.riskLevel === "critical"
+                            ? "destructive"
+                            : country.riskLevel === "medium"
                               ? "secondary"
                               : country.riskLevel === "high"
-                              ? "destructive"
-                              : "outline"
-                          }
-                          className="text-xs rounded-full px-3 mr-3"
-                        >
-                          {capitalizeFirstLetter(country.riskLevel)}
-                        </RiskBadge>
-                      </div>
-                      <Progress
-                        gradient={
-                          "linear-gradient(to right, #FFFFFF, #B2AEAE,#898383)"
+                                ? "destructive"
+                                : "outline"
                         }
-                        value={
-                          (country.accounts.length /
-                            geographicData[0].accounts.length) *
-                          100
-                        }
-                        className="h-2 w-full "
-                      />
+                        className="text-xs rounded-full px-3 mr-3"
+                      >
+                        {capitalizeFirstLetter(country.riskLevel)}
+                      </RiskBadge>
                     </div>
+                    <Progress
+                      gradient={"var(--theme-gradient)"}
+                      value={
+                        (country.accounts.length /
+                          geographicData[0].accounts.length) *
+                        100
+                      }
+                      className="h-2 w-full "
+                    />
                   </div>
                 ) : (
                   <Accordion
                     type="single"
                     collapsible
-                    className="w-full bg-[#FFFFFF08] py-[10px] px-[20px] rounded-xl border border-[#FFFFFF1A]"
+                    className="w-full bg-[#ffffff00] py-[10px] px-[20px]"
                     defaultValue=""
                     key={index}
                   >
@@ -185,10 +178,10 @@ const GeographicDistribution = ({
                                 country.riskLevel === "critical"
                                   ? "destructive"
                                   : country.riskLevel === "medium"
-                                  ? "secondary"
-                                  : country.riskLevel === "high"
-                                  ? "destructive"
-                                  : "outline"
+                                    ? "secondary"
+                                    : country.riskLevel === "high"
+                                      ? "destructive"
+                                      : "outline"
                               }
                               className="text-xs rounded-full px-3 mr-3"
                             >
@@ -196,9 +189,7 @@ const GeographicDistribution = ({
                             </RiskBadge>
                           </div>
                           <Progress
-                            gradient={
-                              "linear-gradient(to right, #FFFFFF, #B2AEAE,#898383)"
-                            }
+                            gradient={"var(--theme-gradient)"}
                             value={
                               (country.accounts.length /
                                 geographicData[0].accounts.length) *
@@ -211,7 +202,7 @@ const GeographicDistribution = ({
                       <AccordionContent className="flex flex-col gap-4 text-balance">
                         <Table
                           className="w-full custom-table"
-                          containerClassName="max-h-[200px] overflow-y-auto"
+                          containerClassName="max-h-[200px] overflow-y-auto scrollbar-thin"
                         >
                           <TableHeader>
                             <TableRow className="border-[#FFFFFF1A]">
@@ -228,16 +219,15 @@ const GeographicDistribution = ({
                             {country.accounts.map((account: any) => (
                               <TableRow
                                 key={index}
-                                className={`border-[#FFFFFF1A] ${
-                                  account["Email"] === "MASKED_DATA"
+                                className={`border-[#FFFFFF1A] ${account["Email"] === "MASKED_DATA"
                                     ? "masked"
                                     : ""
-                                }`}
+                                  }`}
                               >
                                 <TableCell>{account["Email"]}</TableCell>
                                 <TableCell className="text-left">
                                   {account["Password"] &&
-                                  account["Password"] !== "" ? (
+                                    account["Password"] !== "" ? (
                                     <ShowPassword
                                       password={account["Password"]}
                                     />
@@ -261,24 +251,23 @@ const GeographicDistribution = ({
 
                                   <RiskBadge
                                     variant={
-                                      account?.[
-                                        "Criticality"
-                                      ]?.toLowerCase() === "critical"
+                                      account["Criticality"].toLowerCase() ===
+                                        "critical"
                                         ? "destructive"
-                                        : account?.[
+                                        : account[
+                                          "Criticality"
+                                        ].toLowerCase() === "medium"
+                                          ? "secondary"
+                                          : account[
                                             "Criticality"
-                                          ]?.toLowerCase() === "medium"
-                                        ? "secondary"
-                                        : account?.[
-                                            "Criticality"
-                                          ]?.toLowerCase() === "high"
-                                        ? "destructive"
-                                        : "outline"
+                                          ].toLowerCase() === "high"
+                                            ? "destructive"
+                                            : "outline"
                                     }
                                     className="text-xs rounded-full px-3"
                                   >
                                     {capitalizeFirstLetter(
-                                      account?.["Criticality"]
+                                      account["Criticality"]
                                     )}
                                   </RiskBadge>
                                 </TableCell>
@@ -296,8 +285,8 @@ const GeographicDistribution = ({
             <></>
           )}
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </>
   );
 };
 

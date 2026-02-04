@@ -177,7 +177,7 @@ const SignUp = () => {
     <main className="login-bg">
       <form
         onSubmit={onSignUp}
-        className="login-form grid grid-cols-2 relative"
+        className="login-form grid grid-cols-2 relative no-visible-scrollbar"
       >
         <Link href="/">
           <Image

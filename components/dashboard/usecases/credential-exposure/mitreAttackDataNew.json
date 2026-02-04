@@ -1,0 +1,1409 @@
+{
+    "initialAccess": [
+        {
+            "tactic": "Initial Access",
+            "technique": {
+                "id": "T1078",
+                "name": "Valid Accounts",
+                "description": "Unauthorized access gained through exposed or compromised account credentials."
+            },
+            "associatedExposures": {
+                "count": 85,
+                "severity": "Critical",
+                "label": "Exposure Events"
+            },
+            "affectedIdentities": [
+                {
+                    "identity": "jan.zarzycki@sclowy.com",
+                    "details": "Password exposed in Adobe breach",
+                    "dateDetected": "2013-10-04",
+                    "severity": "High"
+                },
+                {
+                    "identity": "jan.zarzycki@sclowy.com",
+                    "details": "Password exposed in LinkedIn breach",
+                    "dateDetected": "2012-05-05",
+                    "severity": "High"
+                },
+                {
+                    "identity": "jan.zarzycki@sclowy.com",
+                    "details": "Password exposed in AntiPublic breach",
+                    "dateDetected": "2016-12-16",
+                    "severity": "High"
+                },
+                {
+                    "identity": "jan.zarzycki@sclowy.com",
+                    "details": "Password exposed in ExploitIn breach",
+                    "dateDetected": "2016-10-13",
+                    "severity": "High"
+                },
+                {
+                    "identity": "jan.zarzycki@sclowy.com",
+                    "details": "Password exposed in Apollo breach",
+                    "dateDetected": "2018-07-23",
+                    "severity": "High"
+                },
+                {
+                    "identity": "jan.zarzycki@sclowy.com",
+                    "details": "Password exposed in Collection1 breach",
+                    "dateDetected": "2019-01-07",
+                    "severity": "High"
+                },
+                {
+                    "identity": "jan.zarzycki@sclowy.com",
+                    "details": "Password exposed in VerificationsIO breach",
+                    "dateDetected": "2019-02-25",
+                    "severity": "High"
+                },
+                {
+                    "identity": "jan.zarzycki@sclowy.com",
+                    "details": "Password exposed in PDL breach",
+                    "dateDetected": "2019-10-16",
+                    "severity": "High"
+                },
+                {
+                    "identity": "jan.zarzycki@sclowy.com",
+                    "details": "Password exposed in LinkedInScrape breach",
+                    "dateDetected": "2021-04-08",
+                    "severity": "High"
+                },
+                {
+                    "identity": "jan.zarzycki@sclowy.com",
+                    "details": "Password exposed in Luxottica breach",
+                    "dateDetected": "2021-03-16",
+                    "severity": "High"
+                },
+                {
+                    "identity": "jan.zarzycki@sclowy.com",
+                    "details": "Password exposed in NeimanMarcus breach",
+                    "dateDetected": "2024-04-14",
+                    "severity": "High"
+                },
+                {
+                    "identity": "jan.zarzycki@sclowy.com",
+                    "details": "Password exposed in DemandScience breach",
+                    "dateDetected": "2024-02-28",
+                    "severity": "High"
+                },
+                {
+                    "identity": "jan.zarzycki@sclowy.com",
+                    "details": "Password exposed in SynthientCredentialStuffingThreatData breach",
+                    "dateDetected": "2025-04-11",
+                    "severity": "High"
+                },
+                {
+                    "identity": "dorothy.sze@sclowy.com",
+                    "details": "Password exposed in LinkedIn breach",
+                    "dateDetected": "2012-05-05",
+                    "severity": "High"
+                },
+                {
+                    "identity": "dorothy.sze@sclowy.com",
+                    "details": "Password exposed in OnlinerSpambot breach",
+                    "dateDetected": "2017-08-28",
+                    "severity": "High"
+                },
+                {
+                    "identity": "dorothy.sze@sclowy.com",
+                    "details": "Password exposed in 2844Breaches breach",
+                    "dateDetected": "2018-02-19",
+                    "severity": "High"
+                },
+                {
+                    "identity": "dorothy.sze@sclowy.com",
+                    "details": "Password exposed in TrikSpamBotnet breach",
+                    "dateDetected": "2018-06-12",
+                    "severity": "High"
+                },
+                {
+                    "identity": "dorothy.sze@sclowy.com",
+                    "details": "Password exposed in YouveBeenScraped breach",
+                    "dateDetected": "2018-10-05",
+                    "severity": "High"
+                },
+                {
+                    "identity": "dorothy.sze@sclowy.com",
+                    "details": "Password exposed in Collection1 breach",
+                    "dateDetected": "2019-01-07",
+                    "severity": "High"
+                },
+                {
+                    "identity": "dorothy.sze@sclowy.com",
+                    "details": "Password exposed in VerificationsIO breach",
+                    "dateDetected": "2019-02-25",
+                    "severity": "High"
+                },
+                {
+                    "identity": "dorothy.sze@sclowy.com",
+                    "details": "Password exposed in PDL breach",
+                    "dateDetected": "2019-10-16",
+                    "severity": "High"
+                },
+                {
+                    "identity": "dorothy.sze@sclowy.com",
+                    "details": "Password exposed in Cit0day breach",
+                    "dateDetected": "2020-11-04",
+                    "severity": "High"
+                },
+                {
+                    "identity": "dorothy.sze@sclowy.com",
+                    "details": "Password exposed in Eatigo breach",
+                    "dateDetected": "2018-10-16",
+                    "severity": "High"
+                },
+                {
+                    "identity": "dorothy.sze@sclowy.com",
+                    "details": "Password exposed in LinkedInScrape breach",
+                    "dateDetected": "2021-04-08",
+                    "severity": "High"
+                },
+                {
+                    "identity": "dorothy.sze@sclowy.com",
+                    "details": "Password exposed in QuestionPro breach",
+                    "dateDetected": "2022-05-21",
+                    "severity": "High"
+                },
+                {
+                    "identity": "dorothy.sze@sclowy.com",
+                    "details": "Password exposed in AlienStealerLogs breach",
+                    "dateDetected": "2025-02-15",
+                    "severity": "High"
+                },
+                {
+                    "identity": "dorothy.sze@sclowy.com",
+                    "details": "Password exposed in SynthientCredentialStuffingThreatData breach",
+                    "dateDetected": "2025-04-11",
+                    "severity": "High"
+                },
+                {
+                    "identity": "david.beckett@sclowy.com",
+                    "details": "Password exposed in Collection1 breach",
+                    "dateDetected": "2019-01-07",
+                    "severity": "High"
+                },
+                {
+                    "identity": "david.beckett@sclowy.com",
+                    "details": "Password exposed in db8151dd breach",
+                    "dateDetected": "2020-02-20",
+                    "severity": "High"
+                },
+                {
+                    "identity": "david.beckett@sclowy.com",
+                    "details": "Password exposed in Cit0day breach",
+                    "dateDetected": "2020-11-04",
+                    "severity": "High"
+                },
+                {
+                    "identity": "david.beckett@sclowy.com",
+                    "details": "Password exposed in CapialEconomics breach",
+                    "dateDetected": "2020-12-12",
+                    "severity": "High"
+                },
+                {
+                    "identity": "david.beckett@sclowy.com",
+                    "details": "Password exposed in SynthientCredentialStuffingThreatData breach",
+                    "dateDetected": "2025-04-11",
+                    "severity": "High"
+                },
+                {
+                    "identity": "jamie.tadelis@sclowy.com",
+                    "details": "Password exposed in LinkedIn breach",
+                    "dateDetected": "2012-05-05",
+                    "severity": "High"
+                },
+                {
+                    "identity": "jamie.tadelis@sclowy.com",
+                    "details": "Password exposed in AntiPublic breach",
+                    "dateDetected": "2016-12-16",
+                    "severity": "High"
+                },
+                {
+                    "identity": "jamie.tadelis@sclowy.com",
+                    "details": "Password exposed in TrikSpamBotnet breach",
+                    "dateDetected": "2018-06-12",
+                    "severity": "High"
+                },
+                {
+                    "identity": "jamie.tadelis@sclowy.com",
+                    "details": "Password exposed in Apollo breach",
+                    "dateDetected": "2018-07-23",
+                    "severity": "High"
+                },
+                {
+                    "identity": "jamie.tadelis@sclowy.com",
+                    "details": "Password exposed in MyFitnessPal breach",
+                    "dateDetected": "2018-02-01",
+                    "severity": "High"
+                },
+                {
+                    "identity": "jamie.tadelis@sclowy.com",
+                    "details": "Password exposed in Evite breach",
+                    "dateDetected": "2013-08-11",
+                    "severity": "High"
+                },
+                {
+                    "identity": "jamie.tadelis@sclowy.com",
+                    "details": "Password exposed in db8151dd breach",
+                    "dateDetected": "2020-02-20",
+                    "severity": "High"
+                },
+                {
+                    "identity": "jamie.tadelis@sclowy.com",
+                    "details": "Password exposed in LinkedInScrape breach",
+                    "dateDetected": "2021-04-08",
+                    "severity": "High"
+                },
+                {
+                    "identity": "jamie.tadelis@sclowy.com",
+                    "details": "Password exposed in DemandScience breach",
+                    "dateDetected": "2024-02-28",
+                    "severity": "High"
+                },
+                {
+                    "identity": "jamie.tadelis@sclowy.com",
+                    "details": "Password exposed in SynthientCredentialStuffingThreatData breach",
+                    "dateDetected": "2025-04-11",
+                    "severity": "High"
+                },
+                {
+                    "identity": "austin.cam@sclowy.com",
+                    "details": "Password exposed in Apollo breach",
+                    "dateDetected": "2018-07-23",
+                    "severity": "High"
+                },
+                {
+                    "identity": "austin.cam@sclowy.com",
+                    "details": "Password exposed in PDL breach",
+                    "dateDetected": "2019-10-16",
+                    "severity": "High"
+                },
+                {
+                    "identity": "austin.cam@sclowy.com",
+                    "details": "Password exposed in Cit0day breach",
+                    "dateDetected": "2020-11-04",
+                    "severity": "High"
+                },
+                {
+                    "identity": "austin.cam@sclowy.com",
+                    "details": "Password exposed in LinkedInScrape breach",
+                    "dateDetected": "2021-04-08",
+                    "severity": "High"
+                },
+                {
+                    "identity": "austin.cam@sclowy.com",
+                    "details": "Password exposed in SynthientCredentialStuffingThreatData breach",
+                    "dateDetected": "2025-04-11",
+                    "severity": "High"
+                },
+                {
+                    "identity": "stanley.sun@sclowy.com",
+                    "details": "Password exposed in YouveBeenScraped breach",
+                    "dateDetected": "2018-10-05",
+                    "severity": "High"
+                },
+                {
+                    "identity": "stanley.sun@sclowy.com",
+                    "details": "Password exposed in VerificationsIO breach",
+                    "dateDetected": "2019-02-25",
+                    "severity": "High"
+                },
+                {
+                    "identity": "stanley.sun@sclowy.com",
+                    "details": "Password exposed in PDL breach",
+                    "dateDetected": "2019-10-16",
+                    "severity": "High"
+                },
+                {
+                    "identity": "peter.tolhurst@sclowy.com",
+                    "details": "Password exposed in Adobe breach",
+                    "dateDetected": "2013-10-04",
+                    "severity": "High"
+                },
+                {
+                    "identity": "peter.tolhurst@sclowy.com",
+                    "details": "Password exposed in ExploitIn breach",
+                    "dateDetected": "2016-10-13",
+                    "severity": "High"
+                },
+                {
+                    "identity": "peter.tolhurst@sclowy.com",
+                    "details": "Password exposed in OnlinerSpambot breach",
+                    "dateDetected": "2017-08-28",
+                    "severity": "High"
+                },
+                {
+                    "identity": "peter.tolhurst@sclowy.com",
+                    "details": "Password exposed in 2844Breaches breach",
+                    "dateDetected": "2018-02-19",
+                    "severity": "High"
+                },
+                {
+                    "identity": "peter.tolhurst@sclowy.com",
+                    "details": "Password exposed in Apollo breach",
+                    "dateDetected": "2018-07-23",
+                    "severity": "High"
+                },
+                {
+                    "identity": "peter.tolhurst@sclowy.com",
+                    "details": "Password exposed in YouveBeenScraped breach",
+                    "dateDetected": "2018-10-05",
+                    "severity": "High"
+                },
+                {
+                    "identity": "peter.tolhurst@sclowy.com",
+                    "details": "Password exposed in Collection1 breach",
+                    "dateDetected": "2019-01-07",
+                    "severity": "High"
+                },
+                {
+                    "identity": "peter.tolhurst@sclowy.com",
+                    "details": "Password exposed in VerificationsIO breach",
+                    "dateDetected": "2019-02-25",
+                    "severity": "High"
+                },
+                {
+                    "identity": "peter.tolhurst@sclowy.com",
+                    "details": "Password exposed in PDL breach",
+                    "dateDetected": "2019-10-16",
+                    "severity": "High"
+                },
+                {
+                    "identity": "peter.tolhurst@sclowy.com",
+                    "details": "Password exposed in Cit0day breach",
+                    "dateDetected": "2020-11-04",
+                    "severity": "High"
+                },
+                {
+                    "identity": "peter.tolhurst@sclowy.com",
+                    "details": "Password exposed in LinkedInScrape breach",
+                    "dateDetected": "2021-04-08",
+                    "severity": "High"
+                },
+                {
+                    "identity": "peter.tolhurst@sclowy.com",
+                    "details": "Password exposed in CapialEconomics breach",
+                    "dateDetected": "2020-12-12",
+                    "severity": "High"
+                },
+                {
+                    "identity": "peter.tolhurst@sclowy.com",
+                    "details": "Password exposed in NotSOCRadar breach",
+                    "dateDetected": "2024-08-03",
+                    "severity": "High"
+                },
+                {
+                    "identity": "peter.tolhurst@sclowy.com",
+                    "details": "Password exposed in SynthientCredentialStuffingThreatData breach",
+                    "dateDetected": "2025-04-11",
+                    "severity": "High"
+                },
+                {
+                    "identity": "michel.lowy@sclowy.com",
+                    "details": "Password exposed in Stratfor breach",
+                    "dateDetected": "2011-12-24",
+                    "severity": "High"
+                },
+                {
+                    "identity": "michel.lowy@sclowy.com",
+                    "details": "Password exposed in Apollo breach",
+                    "dateDetected": "2018-07-23",
+                    "severity": "High"
+                },
+                {
+                    "identity": "michel.lowy@sclowy.com",
+                    "details": "Password exposed in ShareThis breach",
+                    "dateDetected": "2018-07-09",
+                    "severity": "High"
+                },
+                {
+                    "identity": "michel.lowy@sclowy.com",
+                    "details": "Password exposed in PDL breach",
+                    "dateDetected": "2019-10-16",
+                    "severity": "High"
+                },
+                {
+                    "identity": "michel.lowy@sclowy.com",
+                    "details": "Password exposed in db8151dd breach",
+                    "dateDetected": "2020-02-20",
+                    "severity": "High"
+                },
+                {
+                    "identity": "michel.lowy@sclowy.com",
+                    "details": "Password exposed in MGM2022Update breach",
+                    "dateDetected": "2019-07-25",
+                    "severity": "High"
+                },
+                {
+                    "identity": "michel.lowy@sclowy.com",
+                    "details": "Password exposed in DemandScience breach",
+                    "dateDetected": "2024-02-28",
+                    "severity": "High"
+                },
+                {
+                    "identity": "tami.ooka@sclowy.com",
+                    "details": "Password exposed in LinkedIn breach",
+                    "dateDetected": "2012-05-05",
+                    "severity": "High"
+                },
+                {
+                    "identity": "tami.ooka@sclowy.com",
+                    "details": "Password exposed in Apollo breach",
+                    "dateDetected": "2018-07-23",
+                    "severity": "High"
+                },
+                {
+                    "identity": "tami.ooka@sclowy.com",
+                    "details": "Password exposed in Evite breach",
+                    "dateDetected": "2013-08-11",
+                    "severity": "High"
+                },
+                {
+                    "identity": "tami.ooka@sclowy.com",
+                    "details": "Password exposed in PDL breach",
+                    "dateDetected": "2019-10-16",
+                    "severity": "High"
+                },
+                {
+                    "identity": "fred.kam@sclowy.com",
+                    "details": "Password exposed in SynthientCredentialStuffingThreatData breach",
+                    "dateDetected": "2025-04-11",
+                    "severity": "High"
+                },
+                {
+                    "identity": "katherine.pang@sclowy.com",
+                    "details": "Password exposed in PDL breach",
+                    "dateDetected": "2019-10-16",
+                    "severity": "High"
+                },
+                {
+                    "identity": "katherine.pang@sclowy.com",
+                    "details": "Password exposed in SynthientCredentialStuffingThreatData breach",
+                    "dateDetected": "2025-04-11",
+                    "severity": "High"
+                },
+                {
+                    "identity": "alex.liu@sclowy.com",
+                    "details": "Password exposed in PDL breach",
+                    "dateDetected": "2019-10-16",
+                    "severity": "High"
+                },
+                {
+                    "identity": "alex.liu@sclowy.com",
+                    "details": "Password exposed in LinkedInScrape breach",
+                    "dateDetected": "2021-04-08",
+                    "severity": "High"
+                },
+                {
+                    "identity": "alex.liu@sclowy.com",
+                    "details": "Password exposed in SynthientCredentialStuffingThreatData breach",
+                    "dateDetected": "2025-04-11",
+                    "severity": "High"
+                },
+                {
+                    "identity": "jp.kobarg@sclowy.com",
+                    "details": "Password exposed in Stratfor breach",
+                    "dateDetected": "2011-12-24",
+                    "severity": "High"
+                },
+                {
+                    "identity": "jp.kobarg@sclowy.com",
+                    "details": "Password exposed in VerificationsIO breach",
+                    "dateDetected": "2019-02-25",
+                    "severity": "High"
+                },
+                {
+                    "identity": "jp.kobarg@sclowy.com",
+                    "details": "Password exposed in NotSOCRadar breach",
+                    "dateDetected": "2024-08-03",
+                    "severity": "High"
+                },
+                {
+                    "identity": "jp.kobarg@sclowy.com",
+                    "details": "Password exposed in SynthientCredentialStuffingThreatData breach",
+                    "dateDetected": "2025-04-11",
+                    "severity": "High"
+                }
+            ],
+            "exposureDetails": {
+                "exposureSource": [
+                    "2844Breaches",
+                    "Adobe",
+                    "AlienStealerLogs",
+                    "AllianzLife",
+                    "AntiPublic",
+                    "Apollo",
+                    "BVD",
+                    "BlueSnapRegpack",
+                    "CapialEconomics",
+                    "Cit0day",
+                    "Collection1",
+                    "DemandScience",
+                    "Eatigo",
+                    "Evite",
+                    "Exactis",
+                    "ExploitIn",
+                    "LinkedIn",
+                    "LinkedInScrape",
+                    "LinkedInScrape2023",
+                    "Luxottica",
+                    "MGM2022Update",
+                    "MyFitnessPal",
+                    "NeimanMarcus",
+                    "Nitro",
+                    "NotSOCRadar",
+                    "OnlinerSpambot",
+                    "PDL",
+                    "QuestionPro",
+                    "SevenRooms",
+                    "ShareThis",
+                    "Stratfor",
+                    "SynthientCredentialStuffingThreatData",
+                    "TrikSpamBotnet",
+                    "Unknown",
+                    "VerificationsIO",
+                    "YouveBeenScraped",
+                    "db8151dd"
+                ],
+                "passwordType": "Weak / Reused",
+                "potentialImpact": "Unauthorized login, account compromise",
+                "recommendedMitigation": "Enforce MFA, reset credentials, and rotate secrets"
+            }
+        }
+    ],
+    "credentialAccess": [
+        {
+            "tactic": "Credential Access",
+            "technique": {
+                "id": "T1555",
+                "name": "Credentials from Password Stores",
+                "description": "Adversaries may obtain passwords from password stores or collections exposed in breaches."
+            },
+            "associatedExposures": {
+                "count": 85,
+                "severity": "Critical",
+                "label": "Exposure Events"
+            },
+            "affectedIdentities": [
+                {
+                    "identity": "jan.zarzycki@sclowy.com",
+                    "details": "Password exposed in Adobe breach",
+                    "dateDetected": "2013-10-04",
+                    "severity": "High"
+                },
+                {
+                    "identity": "jan.zarzycki@sclowy.com",
+                    "details": "Password exposed in LinkedIn breach",
+                    "dateDetected": "2012-05-05",
+                    "severity": "High"
+                },
+                {
+                    "identity": "jan.zarzycki@sclowy.com",
+                    "details": "Password exposed in AntiPublic breach",
+                    "dateDetected": "2016-12-16",
+                    "severity": "High"
+                },
+                {
+                    "identity": "jan.zarzycki@sclowy.com",
+                    "details": "Password exposed in ExploitIn breach",
+                    "dateDetected": "2016-10-13",
+                    "severity": "High"
+                },
+                {
+                    "identity": "jan.zarzycki@sclowy.com",
+                    "details": "Password exposed in Apollo breach",
+                    "dateDetected": "2018-07-23",
+                    "severity": "High"
+                },
+                {
+                    "identity": "jan.zarzycki@sclowy.com",
+                    "details": "Password exposed in Collection1 breach",
+                    "dateDetected": "2019-01-07",
+                    "severity": "High"
+                },
+                {
+                    "identity": "jan.zarzycki@sclowy.com",
+                    "details": "Password exposed in VerificationsIO breach",
+                    "dateDetected": "2019-02-25",
+                    "severity": "High"
+                },
+                {
+                    "identity": "jan.zarzycki@sclowy.com",
+                    "details": "Password exposed in PDL breach",
+                    "dateDetected": "2019-10-16",
+                    "severity": "High"
+                },
+                {
+                    "identity": "jan.zarzycki@sclowy.com",
+                    "details": "Password exposed in LinkedInScrape breach",
+                    "dateDetected": "2021-04-08",
+                    "severity": "High"
+                },
+                {
+                    "identity": "jan.zarzycki@sclowy.com",
+                    "details": "Password exposed in Luxottica breach",
+                    "dateDetected": "2021-03-16",
+                    "severity": "High"
+                },
+                {
+                    "identity": "jan.zarzycki@sclowy.com",
+                    "details": "Password exposed in NeimanMarcus breach",
+                    "dateDetected": "2024-04-14",
+                    "severity": "High"
+                },
+                {
+                    "identity": "jan.zarzycki@sclowy.com",
+                    "details": "Password exposed in DemandScience breach",
+                    "dateDetected": "2024-02-28",
+                    "severity": "High"
+                },
+                {
+                    "identity": "jan.zarzycki@sclowy.com",
+                    "details": "Password exposed in SynthientCredentialStuffingThreatData breach",
+                    "dateDetected": "2025-04-11",
+                    "severity": "High"
+                },
+                {
+                    "identity": "dorothy.sze@sclowy.com",
+                    "details": "Password exposed in LinkedIn breach",
+                    "dateDetected": "2012-05-05",
+                    "severity": "High"
+                },
+                {
+                    "identity": "dorothy.sze@sclowy.com",
+                    "details": "Password exposed in OnlinerSpambot breach",
+                    "dateDetected": "2017-08-28",
+                    "severity": "High"
+                },
+                {
+                    "identity": "dorothy.sze@sclowy.com",
+                    "details": "Password exposed in 2844Breaches breach",
+                    "dateDetected": "2018-02-19",
+                    "severity": "High"
+                },
+                {
+                    "identity": "dorothy.sze@sclowy.com",
+                    "details": "Password exposed in TrikSpamBotnet breach",
+                    "dateDetected": "2018-06-12",
+                    "severity": "High"
+                },
+                {
+                    "identity": "dorothy.sze@sclowy.com",
+                    "details": "Password exposed in YouveBeenScraped breach",
+                    "dateDetected": "2018-10-05",
+                    "severity": "High"
+                },
+                {
+                    "identity": "dorothy.sze@sclowy.com",
+                    "details": "Password exposed in Collection1 breach",
+                    "dateDetected": "2019-01-07",
+                    "severity": "High"
+                },
+                {
+                    "identity": "dorothy.sze@sclowy.com",
+                    "details": "Password exposed in VerificationsIO breach",
+                    "dateDetected": "2019-02-25",
+                    "severity": "High"
+                },
+                {
+                    "identity": "dorothy.sze@sclowy.com",
+                    "details": "Password exposed in PDL breach",
+                    "dateDetected": "2019-10-16",
+                    "severity": "High"
+                },
+                {
+                    "identity": "dorothy.sze@sclowy.com",
+                    "details": "Password exposed in Cit0day breach",
+                    "dateDetected": "2020-11-04",
+                    "severity": "High"
+                },
+                {
+                    "identity": "dorothy.sze@sclowy.com",
+                    "details": "Password exposed in Eatigo breach",
+                    "dateDetected": "2018-10-16",
+                    "severity": "High"
+                },
+                {
+                    "identity": "dorothy.sze@sclowy.com",
+                    "details": "Password exposed in LinkedInScrape breach",
+                    "dateDetected": "2021-04-08",
+                    "severity": "High"
+                },
+                {
+                    "identity": "dorothy.sze@sclowy.com",
+                    "details": "Password exposed in QuestionPro breach",
+                    "dateDetected": "2022-05-21",
+                    "severity": "High"
+                },
+                {
+                    "identity": "dorothy.sze@sclowy.com",
+                    "details": "Password exposed in AlienStealerLogs breach",
+                    "dateDetected": "2025-02-15",
+                    "severity": "High"
+                },
+                {
+                    "identity": "dorothy.sze@sclowy.com",
+                    "details": "Password exposed in SynthientCredentialStuffingThreatData breach",
+                    "dateDetected": "2025-04-11",
+                    "severity": "High"
+                },
+                {
+                    "identity": "david.beckett@sclowy.com",
+                    "details": "Password exposed in Collection1 breach",
+                    "dateDetected": "2019-01-07",
+                    "severity": "High"
+                },
+                {
+                    "identity": "david.beckett@sclowy.com",
+                    "details": "Password exposed in db8151dd breach",
+                    "dateDetected": "2020-02-20",
+                    "severity": "High"
+                },
+                {
+                    "identity": "david.beckett@sclowy.com",
+                    "details": "Password exposed in Cit0day breach",
+                    "dateDetected": "2020-11-04",
+                    "severity": "High"
+                },
+                {
+                    "identity": "david.beckett@sclowy.com",
+                    "details": "Password exposed in CapialEconomics breach",
+                    "dateDetected": "2020-12-12",
+                    "severity": "High"
+                },
+                {
+                    "identity": "david.beckett@sclowy.com",
+                    "details": "Password exposed in SynthientCredentialStuffingThreatData breach",
+                    "dateDetected": "2025-04-11",
+                    "severity": "High"
+                },
+                {
+                    "identity": "jamie.tadelis@sclowy.com",
+                    "details": "Password exposed in LinkedIn breach",
+                    "dateDetected": "2012-05-05",
+                    "severity": "High"
+                },
+                {
+                    "identity": "jamie.tadelis@sclowy.com",
+                    "details": "Password exposed in AntiPublic breach",
+                    "dateDetected": "2016-12-16",
+                    "severity": "High"
+                },
+                {
+                    "identity": "jamie.tadelis@sclowy.com",
+                    "details": "Password exposed in TrikSpamBotnet breach",
+                    "dateDetected": "2018-06-12",
+                    "severity": "High"
+                },
+                {
+                    "identity": "jamie.tadelis@sclowy.com",
+                    "details": "Password exposed in Apollo breach",
+                    "dateDetected": "2018-07-23",
+                    "severity": "High"
+                },
+                {
+                    "identity": "jamie.tadelis@sclowy.com",
+                    "details": "Password exposed in MyFitnessPal breach",
+                    "dateDetected": "2018-02-01",
+                    "severity": "High"
+                },
+                {
+                    "identity": "jamie.tadelis@sclowy.com",
+                    "details": "Password exposed in Evite breach",
+                    "dateDetected": "2013-08-11",
+                    "severity": "High"
+                },
+                {
+                    "identity": "jamie.tadelis@sclowy.com",
+                    "details": "Password exposed in db8151dd breach",
+                    "dateDetected": "2020-02-20",
+                    "severity": "High"
+                },
+                {
+                    "identity": "jamie.tadelis@sclowy.com",
+                    "details": "Password exposed in LinkedInScrape breach",
+                    "dateDetected": "2021-04-08",
+                    "severity": "High"
+                },
+                {
+                    "identity": "jamie.tadelis@sclowy.com",
+                    "details": "Password exposed in DemandScience breach",
+                    "dateDetected": "2024-02-28",
+                    "severity": "High"
+                },
+                {
+                    "identity": "jamie.tadelis@sclowy.com",
+                    "details": "Password exposed in SynthientCredentialStuffingThreatData breach",
+                    "dateDetected": "2025-04-11",
+                    "severity": "High"
+                },
+                {
+                    "identity": "austin.cam@sclowy.com",
+                    "details": "Password exposed in Apollo breach",
+                    "dateDetected": "2018-07-23",
+                    "severity": "High"
+                },
+                {
+                    "identity": "austin.cam@sclowy.com",
+                    "details": "Password exposed in PDL breach",
+                    "dateDetected": "2019-10-16",
+                    "severity": "High"
+                },
+                {
+                    "identity": "austin.cam@sclowy.com",
+                    "details": "Password exposed in Cit0day breach",
+                    "dateDetected": "2020-11-04",
+                    "severity": "High"
+                },
+                {
+                    "identity": "austin.cam@sclowy.com",
+                    "details": "Password exposed in LinkedInScrape breach",
+                    "dateDetected": "2021-04-08",
+                    "severity": "High"
+                },
+                {
+                    "identity": "austin.cam@sclowy.com",
+                    "details": "Password exposed in SynthientCredentialStuffingThreatData breach",
+                    "dateDetected": "2025-04-11",
+                    "severity": "High"
+                },
+                {
+                    "identity": "stanley.sun@sclowy.com",
+                    "details": "Password exposed in YouveBeenScraped breach",
+                    "dateDetected": "2018-10-05",
+                    "severity": "High"
+                },
+                {
+                    "identity": "stanley.sun@sclowy.com",
+                    "details": "Password exposed in VerificationsIO breach",
+                    "dateDetected": "2019-02-25",
+                    "severity": "High"
+                },
+                {
+                    "identity": "stanley.sun@sclowy.com",
+                    "details": "Password exposed in PDL breach",
+                    "dateDetected": "2019-10-16",
+                    "severity": "High"
+                },
+                {
+                    "identity": "peter.tolhurst@sclowy.com",
+                    "details": "Password exposed in Adobe breach",
+                    "dateDetected": "2013-10-04",
+                    "severity": "High"
+                },
+                {
+                    "identity": "peter.tolhurst@sclowy.com",
+                    "details": "Password exposed in ExploitIn breach",
+                    "dateDetected": "2016-10-13",
+                    "severity": "High"
+                },
+                {
+                    "identity": "peter.tolhurst@sclowy.com",
+                    "details": "Password exposed in OnlinerSpambot breach",
+                    "dateDetected": "2017-08-28",
+                    "severity": "High"
+                },
+                {
+                    "identity": "peter.tolhurst@sclowy.com",
+                    "details": "Password exposed in 2844Breaches breach",
+                    "dateDetected": "2018-02-19",
+                    "severity": "High"
+                },
+                {
+                    "identity": "peter.tolhurst@sclowy.com",
+                    "details": "Password exposed in Apollo breach",
+                    "dateDetected": "2018-07-23",
+                    "severity": "High"
+                },
+                {
+                    "identity": "peter.tolhurst@sclowy.com",
+                    "details": "Password exposed in YouveBeenScraped breach",
+                    "dateDetected": "2018-10-05",
+                    "severity": "High"
+                },
+                {
+                    "identity": "peter.tolhurst@sclowy.com",
+                    "details": "Password exposed in Collection1 breach",
+                    "dateDetected": "2019-01-07",
+                    "severity": "High"
+                },
+                {
+                    "identity": "peter.tolhurst@sclowy.com",
+                    "details": "Password exposed in VerificationsIO breach",
+                    "dateDetected": "2019-02-25",
+                    "severity": "High"
+                },
+                {
+                    "identity": "peter.tolhurst@sclowy.com",
+                    "details": "Password exposed in PDL breach",
+                    "dateDetected": "2019-10-16",
+                    "severity": "High"
+                },
+                {
+                    "identity": "peter.tolhurst@sclowy.com",
+                    "details": "Password exposed in Cit0day breach",
+                    "dateDetected": "2020-11-04",
+                    "severity": "High"
+                },
+                {
+                    "identity": "peter.tolhurst@sclowy.com",
+                    "details": "Password exposed in LinkedInScrape breach",
+                    "dateDetected": "2021-04-08",
+                    "severity": "High"
+                },
+                {
+                    "identity": "peter.tolhurst@sclowy.com",
+                    "details": "Password exposed in CapialEconomics breach",
+                    "dateDetected": "2020-12-12",
+                    "severity": "High"
+                },
+                {
+                    "identity": "peter.tolhurst@sclowy.com",
+                    "details": "Password exposed in NotSOCRadar breach",
+                    "dateDetected": "2024-08-03",
+                    "severity": "High"
+                },
+                {
+                    "identity": "peter.tolhurst@sclowy.com",
+                    "details": "Password exposed in SynthientCredentialStuffingThreatData breach",
+                    "dateDetected": "2025-04-11",
+                    "severity": "High"
+                },
+                {
+                    "identity": "michel.lowy@sclowy.com",
+                    "details": "Password exposed in Stratfor breach",
+                    "dateDetected": "2011-12-24",
+                    "severity": "High"
+                },
+                {
+                    "identity": "michel.lowy@sclowy.com",
+                    "details": "Password exposed in Apollo breach",
+                    "dateDetected": "2018-07-23",
+                    "severity": "High"
+                },
+                {
+                    "identity": "michel.lowy@sclowy.com",
+                    "details": "Password exposed in ShareThis breach",
+                    "dateDetected": "2018-07-09",
+                    "severity": "High"
+                },
+                {
+                    "identity": "michel.lowy@sclowy.com",
+                    "details": "Password exposed in PDL breach",
+                    "dateDetected": "2019-10-16",
+                    "severity": "High"
+                },
+                {
+                    "identity": "michel.lowy@sclowy.com",
+                    "details": "Password exposed in db8151dd breach",
+                    "dateDetected": "2020-02-20",
+                    "severity": "High"
+                },
+                {
+                    "identity": "michel.lowy@sclowy.com",
+                    "details": "Password exposed in MGM2022Update breach",
+                    "dateDetected": "2019-07-25",
+                    "severity": "High"
+                },
+                {
+                    "identity": "michel.lowy@sclowy.com",
+                    "details": "Password exposed in DemandScience breach",
+                    "dateDetected": "2024-02-28",
+                    "severity": "High"
+                },
+                {
+                    "identity": "tami.ooka@sclowy.com",
+                    "details": "Password exposed in LinkedIn breach",
+                    "dateDetected": "2012-05-05",
+                    "severity": "High"
+                },
+                {
+                    "identity": "tami.ooka@sclowy.com",
+                    "details": "Password exposed in Apollo breach",
+                    "dateDetected": "2018-07-23",
+                    "severity": "High"
+                },
+                {
+                    "identity": "tami.ooka@sclowy.com",
+                    "details": "Password exposed in Evite breach",
+                    "dateDetected": "2013-08-11",
+                    "severity": "High"
+                },
+                {
+                    "identity": "tami.ooka@sclowy.com",
+                    "details": "Password exposed in PDL breach",
+                    "dateDetected": "2019-10-16",
+                    "severity": "High"
+                },
+                {
+                    "identity": "fred.kam@sclowy.com",
+                    "details": "Password exposed in SynthientCredentialStuffingThreatData breach",
+                    "dateDetected": "2025-04-11",
+                    "severity": "High"
+                },
+                {
+                    "identity": "katherine.pang@sclowy.com",
+                    "details": "Password exposed in PDL breach",
+                    "dateDetected": "2019-10-16",
+                    "severity": "High"
+                },
+                {
+                    "identity": "katherine.pang@sclowy.com",
+                    "details": "Password exposed in SynthientCredentialStuffingThreatData breach",
+                    "dateDetected": "2025-04-11",
+                    "severity": "High"
+                },
+                {
+                    "identity": "alex.liu@sclowy.com",
+                    "details": "Password exposed in PDL breach",
+                    "dateDetected": "2019-10-16",
+                    "severity": "High"
+                },
+                {
+                    "identity": "alex.liu@sclowy.com",
+                    "details": "Password exposed in LinkedInScrape breach",
+                    "dateDetected": "2021-04-08",
+                    "severity": "High"
+                },
+                {
+                    "identity": "alex.liu@sclowy.com",
+                    "details": "Password exposed in SynthientCredentialStuffingThreatData breach",
+                    "dateDetected": "2025-04-11",
+                    "severity": "High"
+                },
+                {
+                    "identity": "jp.kobarg@sclowy.com",
+                    "details": "Password exposed in Stratfor breach",
+                    "dateDetected": "2011-12-24",
+                    "severity": "High"
+                },
+                {
+                    "identity": "jp.kobarg@sclowy.com",
+                    "details": "Password exposed in VerificationsIO breach",
+                    "dateDetected": "2019-02-25",
+                    "severity": "High"
+                },
+                {
+                    "identity": "jp.kobarg@sclowy.com",
+                    "details": "Password exposed in NotSOCRadar breach",
+                    "dateDetected": "2024-08-03",
+                    "severity": "High"
+                },
+                {
+                    "identity": "jp.kobarg@sclowy.com",
+                    "details": "Password exposed in SynthientCredentialStuffingThreatData breach",
+                    "dateDetected": "2025-04-11",
+                    "severity": "High"
+                }
+            ],
+            "exposureDetails": {
+                "exposureSource": [
+                    "2844Breaches",
+                    "Adobe",
+                    "AlienStealerLogs",
+                    "AllianzLife",
+                    "AntiPublic",
+                    "Apollo",
+                    "BVD",
+                    "BlueSnapRegpack",
+                    "CapialEconomics",
+                    "Cit0day",
+                    "Collection1",
+                    "DemandScience",
+                    "Eatigo",
+                    "Evite",
+                    "Exactis",
+                    "ExploitIn",
+                    "LinkedIn",
+                    "LinkedInScrape",
+                    "LinkedInScrape2023",
+                    "Luxottica",
+                    "MGM2022Update",
+                    "MyFitnessPal",
+                    "NeimanMarcus",
+                    "Nitro",
+                    "NotSOCRadar",
+                    "OnlinerSpambot",
+                    "PDL",
+                    "QuestionPro",
+                    "SevenRooms",
+                    "ShareThis",
+                    "Stratfor",
+                    "SynthientCredentialStuffingThreatData",
+                    "TrikSpamBotnet",
+                    "Unknown",
+                    "VerificationsIO",
+                    "YouveBeenScraped",
+                    "db8151dd"
+                ],
+                "passwordType": "Stored / collected passwords",
+                "potentialImpact": "Credential stuffing, lateral movement",
+                "recommendedMitigation": "Harden credential storage, monitor for credential dumps, and require unique passwords"
+            }
+        }
+    ],
+    "collection": [
+        {
+            "tactic": "Collection",
+            "technique": {
+                "id": "T1005",
+                "name": "Data from Local System",
+                "description": "Exposed personal or system data that can be leveraged for further compromise or targeting."
+            },
+            "associatedExposures": {
+                "count": 34,
+                "severity": "Critical",
+                "label": "Exposure Events"
+            },
+            "affectedIdentities": [
+                {
+                    "identity": "sclowy.com@lookiero.com",
+                    "details": "Email exposed in Unknown breach",
+                    "dateDetected": "",
+                    "severity": "Low"
+                },
+                {
+                    "identity": "jan.zarzycki@sclowy.com",
+                    "details": "Password exposed in Unknown breach",
+                    "dateDetected": "",
+                    "severity": "High"
+                },
+                {
+                    "identity": "jerrard.zive@sclowy.com",
+                    "details": "Email exposed in Unknown breach",
+                    "dateDetected": "",
+                    "severity": "Low"
+                },
+                {
+                    "identity": "lin.zhou@sclowy.com",
+                    "details": "Email exposed in Unknown breach",
+                    "dateDetected": "",
+                    "severity": "Low"
+                },
+                {
+                    "identity": "theron.alldis@sclowy.com",
+                    "details": "Email exposed in Unknown breach",
+                    "dateDetected": "",
+                    "severity": "Low"
+                },
+                {
+                    "identity": "fabrice.quinet@sclowy.com",
+                    "details": "Email exposed in Unknown breach",
+                    "dateDetected": "",
+                    "severity": "Low"
+                },
+                {
+                    "identity": "patricia.beveridge@sclowy.com",
+                    "details": "Email exposed in Unknown breach",
+                    "dateDetected": "",
+                    "severity": "Low"
+                },
+                {
+                    "identity": "info@sclowy.com",
+                    "details": "Email exposed in Unknown breach",
+                    "dateDetected": "",
+                    "severity": "Low"
+                },
+                {
+                    "identity": "ramona.racz@sclowy.com",
+                    "details": "Email exposed in Unknown breach",
+                    "dateDetected": "",
+                    "severity": "Low"
+                },
+                {
+                    "identity": "soocheon.lee@sclowy.com",
+                    "details": "Email exposed in Unknown breach",
+                    "dateDetected": "",
+                    "severity": "Low"
+                },
+                {
+                    "identity": "ho.kang@sclowy.com",
+                    "details": "Email exposed in Unknown breach",
+                    "dateDetected": "",
+                    "severity": "Low"
+                },
+                {
+                    "identity": "anthony.ng@sclowy.com",
+                    "details": "Email exposed in Unknown breach",
+                    "dateDetected": "",
+                    "severity": "Low"
+                },
+                {
+                    "identity": "christopher.ellerker@sclowy.com",
+                    "details": "Email exposed in Unknown breach",
+                    "dateDetected": "",
+                    "severity": "Low"
+                },
+                {
+                    "identity": "austin.cam@sclowy.com",
+                    "details": "Password exposed in Unknown breach",
+                    "dateDetected": "",
+                    "severity": "High"
+                },
+                {
+                    "identity": "michel.lowy@sclowy.com",
+                    "details": "Password exposed in Unknown breach",
+                    "dateDetected": "",
+                    "severity": "High"
+                },
+                {
+                    "identity": "illy.anugerah@sclowy.com",
+                    "details": "Email exposed in Unknown breach",
+                    "dateDetected": "",
+                    "severity": "Low"
+                },
+                {
+                    "identity": "emma.squires@sclowy.com",
+                    "details": "Email exposed in Unknown breach",
+                    "dateDetected": "",
+                    "severity": "Low"
+                },
+                {
+                    "identity": "tami.ooka@sclowy.com",
+                    "details": "Password exposed in Unknown breach",
+                    "dateDetected": "",
+                    "severity": "High"
+                },
+                {
+                    "identity": "jody.mariani@sclowy.com",
+                    "details": "Email exposed in Unknown breach",
+                    "dateDetected": "",
+                    "severity": "Low"
+                },
+                {
+                    "identity": "vinny.lee@sclowy.com",
+                    "details": "Email exposed in Unknown breach",
+                    "dateDetected": "",
+                    "severity": "Low"
+                },
+                {
+                    "identity": "en.madsen@sclowy.com",
+                    "details": "Email exposed in Unknown breach",
+                    "dateDetected": "",
+                    "severity": "Low"
+                },
+                {
+                    "identity": "richard.denuit@sclowy.com",
+                    "details": "Email exposed in Unknown breach",
+                    "dateDetected": "",
+                    "severity": "Low"
+                },
+                {
+                    "identity": "kokonn.yong@sclowy.com",
+                    "details": "Email exposed in Unknown breach",
+                    "dateDetected": "",
+                    "severity": "Low"
+                },
+                {
+                    "identity": "peter.tolhurst@sclowy.com",
+                    "details": "Password exposed in Unknown breach",
+                    "dateDetected": "",
+                    "severity": "High"
+                },
+                {
+                    "identity": "jamie.tadelis@sclowy.com",
+                    "details": "Password exposed in Unknown breach",
+                    "dateDetected": "",
+                    "severity": "High"
+                },
+                {
+                    "identity": "danielle.findley@sclowy.com",
+                    "details": "Email exposed in Unknown breach",
+                    "dateDetected": "",
+                    "severity": "Low"
+                },
+                {
+                    "identity": "ada.yu@sclowy.com",
+                    "details": "Email exposed in Unknown breach",
+                    "dateDetected": "",
+                    "severity": "Low"
+                },
+                {
+                    "identity": "raghav.bhandari@sclowy.com",
+                    "details": "Email exposed in Unknown breach",
+                    "dateDetected": "",
+                    "severity": "Low"
+                },
+                {
+                    "identity": "victoria.hart@sclowy.com",
+                    "details": "Email exposed in Unknown breach",
+                    "dateDetected": "",
+                    "severity": "Low"
+                },
+                {
+                    "identity": "kanas.luk@sclowy.com",
+                    "details": "Email exposed in Unknown breach",
+                    "dateDetected": "",
+                    "severity": "Low"
+                },
+                {
+                    "identity": "giovanni.galvani@sclowy.com",
+                    "details": "Email exposed in Unknown breach",
+                    "dateDetected": "",
+                    "severity": "Low"
+                },
+                {
+                    "identity": "vivian.lui@sclowy.com",
+                    "details": "Email exposed in Unknown breach",
+                    "dateDetected": "",
+                    "severity": "Low"
+                },
+                {
+                    "identity": "kirk.ruddy@sclowy.com",
+                    "details": "Email exposed in Unknown breach",
+                    "dateDetected": "",
+                    "severity": "Low"
+                },
+                {
+                    "identity": "yron.fung@sclowy.com",
+                    "details": "Email exposed in Unknown breach",
+                    "dateDetected": "",
+                    "severity": "Low"
+                }
+            ],
+            "exposureDetails": {
+                "exposureSource": [
+                    "2844Breaches",
+                    "Adobe",
+                    "AlienStealerLogs",
+                    "AllianzLife",
+                    "AntiPublic",
+                    "Apollo",
+                    "BVD",
+                    "BlueSnapRegpack",
+                    "CapialEconomics",
+                    "Cit0day",
+                    "Collection1",
+                    "DemandScience",
+                    "Eatigo",
+                    "Evite",
+                    "Exactis",
+                    "ExploitIn",
+                    "LinkedIn",
+                    "LinkedInScrape",
+                    "LinkedInScrape2023",
+                    "Luxottica",
+                    "MGM2022Update",
+                    "MyFitnessPal",
+                    "NeimanMarcus",
+                    "Nitro",
+                    "NotSOCRadar",
+                    "OnlinerSpambot",
+                    "PDL",
+                    "QuestionPro",
+                    "SevenRooms",
+                    "ShareThis",
+                    "Stratfor",
+                    "SynthientCredentialStuffingThreatData",
+                    "TrikSpamBotnet",
+                    "Unknown",
+                    "VerificationsIO",
+                    "YouveBeenScraped",
+                    "db8151dd"
+                ],
+                "passwordType": "PII / contextual data",
+                "potentialImpact": "Targeted attacks, identity theft",
+                "recommendedMitigation": "Reduce data exposure, monitor for misuse, and tighten access controls around sensitive data"
+            }
+        }
+    ]
+}

@@ -2,7 +2,12 @@
 import localFont from "next/font/local";
 import "./globals.css";
 import Providers from "../components/providers";
-import { Montserrat, Plus_Jakarta_Sans, Poppins } from "next/font/google";
+import {
+  Montserrat,
+  Plus_Jakarta_Sans,
+  Poppins,
+  Manrope,
+} from "next/font/google";
 // import { Toaster } from "@/components/ui/sonner";
 import toast, { Toaster } from "react-hot-toast";
 // import { TooltipProvider } from "@/components/ui/tooltip";
@@ -39,6 +44,14 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   display: "swap", // Controls font-display behavior
 });
 
+const manrope = Manrope({
+  subsets: ["latin"], // Customize as needed
+  weight: ["200", "300", "400", "500", "600", "700", "800"], // Specify font weights
+  style: ["normal"], // Specify styles
+  display: "swap", // Controls font-display behavior
+  variable: "--font-manrope",
+});
+
 export const metadata = {
   title: "K2K Discovery",
   description: "An Infosec K2K app",
@@ -63,9 +76,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistMono.className} ${poppins.className} ${montserrat.className} ${plusJakartaSans.className}  antialiased`}
+        className={`${geistMono.className} ${poppins.className} ${montserrat.className} ${plusJakartaSans.className} ${manrope.className}  antialiased`}
       >
         <Providers>{children}</Providers>
         {/* <Toaster

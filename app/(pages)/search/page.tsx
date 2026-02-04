@@ -255,7 +255,7 @@ const SearchPage = () => {
   // const [usecase, setUsecase] = useState<string>("");
   const [selectedUsecases, setSelectedUsecases] = useState<string[]>([]);
   const [inputType, setInputType] = useState<string>("domain");
-  const [searchQuery, setSearchQuery] = useState<string>("");
+  const [searchQuery, setSearchQuery] = useState<string>("sclowy.com");
   const [useCasesList, setUseCasesList] = useState<any[]>([]);
   const [scanHistory, setScanHistory] = useState<any[]>([]);
   const { data: session } = useSession({ required: true });
@@ -411,8 +411,11 @@ const SearchPage = () => {
   const handleInputTypeChange = (value: string) => {
     console.log("selectedUsecases", selectedUsecases);
     setInputType(value);
-    setSearchQuery("");
+    if (value === "domain") {
+      setSearchQuery("sclowy.com");
+    }
     if (value === "email") {
+      setSearchQuery("jan.zarzycki@sclowy.com");
       setSelectedUsecases(["credential_exposure"]);
     }
     // const usecases = selectedUsecases.filter((usecase) => {
@@ -478,9 +481,8 @@ const SearchPage = () => {
               </div>
               {useCasesList.map((usecase) => (
                 <div
-                  className={`card ${
-                    usecase.status === "ACTIVE" ? "" : "inactive"
-                  } ${selectedUsecases.includes(usecase.id) ? "selected" : ""}`}
+                  className={`card ${usecase.status === "ACTIVE" ? "" : "inactive"
+                    } ${selectedUsecases.includes(usecase.id) ? "selected" : ""}`}
                   key={usecase.id}
                   // disabled={usecase.id === "credential_exposure" && inputType !== "email"}
                   onClick={() => {
@@ -518,18 +520,18 @@ const SearchPage = () => {
                         id={usecase.id}
                         className="w-5 h-5 border-white data-[state=checked]:border-slate-100 data-[state=checked]:bg-slate-100 data-[state=checked]:text-black dark:data-[state=checked]:border-slate-100 dark:data-[state=checked]:bg-slate-100"
                         checked={selectedUsecases.includes(usecase.id)}
-                        // onCheckedChange={(checked) => {
-                        //   if (checked) {
-                        //     setSelectedUsecases([
-                        //       ...selectedUsecases,
-                        //       usecase.id,
-                        //     ]);
-                        //   } else {
-                        //     setSelectedUsecases(
-                        //       selectedUsecases.filter((id) => id !== usecase.id)
-                        //     );
-                        //   }
-                        // }}
+                      // onCheckedChange={(checked) => {
+                      //   if (checked) {
+                      //     setSelectedUsecases([
+                      //       ...selectedUsecases,
+                      //       usecase.id,
+                      //     ]);
+                      //   } else {
+                      //     setSelectedUsecases(
+                      //       selectedUsecases.filter((id) => id !== usecase.id)
+                      //     );
+                      //   }
+                      // }}
                       />
                     </div>
                     <div className="flex justify-center items-center w-[40px] h-[40px] bg-[#FFFFFF1A] rounded-full">
@@ -603,16 +605,15 @@ const SearchPage = () => {
                   </Select>
                   <input
                     type="text"
-                    placeholder={`Enter ${
-                      inputType === "domain"
-                        ? "Domain in format example.com"
-                        : inputType === "username"
+                    placeholder={`Enter ${inputType === "domain"
+                      ? "Domain in format example.com"
+                      : inputType === "username"
                         ? "Username in format example"
                         : "Email in format example@example.com"
-                    }`}
+                      }`}
                     className="search-input"
                     value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
+                    // onChange={(e) => setSearchQuery(e.target.value)}
                     disabled={isLoading}
                     onKeyDown={(e) => {
                       if (e.key === "Enter") {
@@ -675,16 +676,16 @@ const SearchPage = () => {
                         <TableCell className="w-[200px]">
                           {history?.completed_at
                             ? new Date(history.completed_at).toLocaleString(
-                                undefined,
-                                {
-                                  year: "numeric",
-                                  month: "short",
-                                  day: "numeric",
-                                  hour: "2-digit",
-                                  minute: "2-digit",
-                                  second: "2-digit",
-                                }
-                              )
+                              undefined,
+                              {
+                                year: "numeric",
+                                month: "short",
+                                day: "numeric",
+                                hour: "2-digit",
+                                minute: "2-digit",
+                                second: "2-digit",
+                              }
+                            )
                             : "-"}
                         </TableCell>
                         <TableCell className="max-w-[350px]">
@@ -729,12 +730,9 @@ const SearchPage = () => {
                               className="text-blue-400 hover:underline"
                               onClick={() => {
                                 router.push(
-                                  `/dashboard?sessionId=${
-                                    history.sessionId
-                                  }&inputType=${
-                                    history.inputType
-                                  }&searchQuery=${
-                                    history.searchQuery
+                                  `/dashboard?sessionId=${history.sessionId
+                                  }&inputType=${history.inputType
+                                  }&searchQuery=${history.searchQuery
                                   }&useCases=${history.usecases
                                     .map((usecase: any) => usecase.usecaseId)
                                     .join(",")}`

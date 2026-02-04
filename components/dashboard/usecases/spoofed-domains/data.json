@@ -1,0 +1,196 @@
+{
+    "sentimentAnalysis": {
+        "sentimentScore": 0.12,
+        "riskLevel": "warning",
+        "risks": [
+            {
+                "level": "CRITICAL",
+                "tag": "LAWSUIT",
+                "source": "SC Lowy Primary Investment to face SDMU in PKPU lawsuit"
+            },
+            {
+                "level": "CRITICAL",
+                "tag": "BREACH",
+                "source": "Michael Thornell Experience - K&L Gates"
+            },
+            {
+                "level": "CRITICAL",
+                "tag": "LAWSUIT",
+                "source": "SC Lowy launches third APAC private credit fund"
+            },
+            {
+                "level": "CRITICAL",
+                "tag": "SCAM",
+                "source": "[PDF] Jamie Tadelis - FINRA"
+            },
+            {
+                "level": "CRITICAL",
+                "tag": "SCAM",
+                "source": "SC LOWY SINGAPORE PTE. LTD. (202211686E) | Scam.SG"
+            },
+            {
+                "level": "CRITICAL",
+                "tag": "BREACH",
+                "source": "Charles S. Kelley | People - Mayer Brown"
+            },
+            {
+                "level": "CRITICAL",
+                "tag": "BREACH",
+                "source": "Emerging Market Private Credit Steps Up - Global Finance Magazine"
+            },
+            {
+                "level": "WARNING",
+                "tag": "COMPLAINT",
+                "source": "Awesomely, LLC | BBB Complaints | Better Business Bureau"
+            }
+        ],
+        "news": [
+            {
+                "title": "SC Lowy Primary Investment to face SDMU in PKPU lawsuit",
+                "snippet": "SC Lowy Primary Investment Ltd, Hong Kong, files a lawsuit requesting a Suspension of Debt Payment Obligation status against PT Sidomulto ...",
+                "link": "https://www.idnfinancials.com/archive/news/44080/SC-Lowy-Primary-Investment-to-face-SDMU-in-PKPU-lawsuit"
+            },
+            {
+                "title": "Michael Thornell Experience - K&L Gates",
+                "snippet": "Acting for an insurer in proceedings in the Supreme Court, concerning claims for breach ... Mehajer v SC Lowy Primary Investments Pty Ltd [2022] NSWSC 689.",
+                "link": "https://www.klgates.com/Experience/bio/76750"
+            },
+            {
+                "title": "US-based Oaktree and Hong Kong-based SC Lowy submitted bids ...",
+                "snippet": "US-based Oaktree and Hong Kong-based SC Lowy submitted bids for DHFL on October 17.",
+                "link": "https://www.facebook.com/deccanherald/posts/us-based-oaktree-and-hong-kong-based-sc-lowy-submitted-bids-for-dhfl-on-october-/10160462688688128/"
+            },
+            {
+                "title": "SC Lowy Sounds Out Lenders' Interest in Selling Healthscope Loan ...",
+                "snippet": "Thanks to Bloomberg News Bloomberg for bringing attention to the long period of low-interest rates, which has led to an incorrectly priced opportunity cost ...",
+                "link": "https://www.linkedin.com/posts/don-gilbert-2942081a_sc-lowy-sounds-out-lenders-interest-in-selling-activity-7188709345495322627-WmpL"
+            },
+            {
+                "title": "SC Lowy launches third APAC private credit fund",
+                "snippet": "SC Lowy has launched a new fund specialising in direct primary ... lawsuit over alleged disclosure failures · Oaktree brings asset-backed ...",
+                "link": "https://alternativecreditinvestor.com/2025/02/26/sc-lowy-launches-third-apac-private-credit-fund/"
+            },
+            {
+                "title": "[PDF] Jamie Tadelis - FINRA",
+                "snippet": "Imposters might link to sites like BrokerCheck from phishing or similar scam websites, or through social media, trying to steal your personal information or ...",
+                "link": "https://files.brokercheck.finra.org/individual/individual_6761924.pdf"
+            },
+            {
+                "title": "SC LOWY SINGAPORE PTE. LTD. (202211686E) | Scam.SG",
+                "snippet": "Discover TrustScore, corporate information, reviews and other insights of SC LOWY SINGAPORE PTE. LTD. (202211686E) in Singapore.",
+                "link": "https://www.scam.sg/companies/202211686E/sc-lowy-singapore-pte-ltd"
+            },
+            {
+                "title": "Charles S. Kelley | People - Mayer Brown",
+                "snippet": "Charles' experience includes class actions and cases involving complex claims regarding federal and state statutes, securities, breach of contract/warranty, ...",
+                "link": "https://www.mayerbrown.com/en/people/k/kelley-charles-s"
+            },
+            {
+                "title": "Emerging Market Private Credit Steps Up - Global Finance Magazine",
+                "snippet": "SC Lowy jumped into the breach in July, organizing $250 million in “short-term bridge financing” for “a completed luxury development” in ...",
+                "link": "https://gfmag.com/banking/emerging-market-private-credit-steps-up/"
+            },
+            {
+                "title": "SC LOWY PI (SG) VCC (T22VC0139F) - RecordOwl",
+                "snippet": "Find key decision-makers, contacts, emails, headcount, share capital, recent funding, IPO status and other insights of SC LOWY PI (SG) VCC.",
+                "link": "https://recordowl.com/company/sc-lowy-pi-sg-vcc"
+            },
+            {
+                "title": "SC Lowy: Home",
+                "snippet": "Focused on private credit, we support companies with growth and bridge financing, backed by deep expertise in special situations and opportunistic investing.",
+                "link": "https://sclowy.com/"
+            },
+            {
+                "title": "SC Lowy completes $270 million real estate financing in Seoul",
+                "snippet": "SC Lowy is a privately held $3.3 billion asset manager with a 15-year track record of investing across the full credit spectrum, focused on opportunistic ...",
+                "link": "https://sclowy.com/news/sc-lowy-completes-270-million-real-estate-financing-in-seoul/"
+            },
+            {
+                "title": "Read Customer Service Reviews of scinvesting.com - Trustpilot",
+                "snippet": "Rating  1.8  (14) Poor. TrustScore 2 out of 5. 14 reviews. 5-star. 4-star. 3-star. 2-star. 1-star. How is the TrustScore calculated? How this company uses Trustpilot.",
+                "link": "https://www.trustpilot.com/review/scinvesting.com"
+            },
+            {
+                "title": "Our engagement - SC Lowy",
+                "snippet": "We incorporate ESG considerations into our investment analysis and decision-making, which aligns our overall ESG program with the underlying concepts ...",
+                "link": "https://sclowy.com/our-engagement/"
+            },
+            {
+                "title": "#aimsummitdubai #sclowy #alternativeinvestments | David Beckett",
+                "snippet": "David Beckett, Founding Partner of SC LOWY, he head's up the firm's origination team globally, plus leading the strategy for the London office from 2014.",
+                "link": "https://www.linkedin.com/posts/david-beckett-892849_aimsummitdubai-sclowy-alternativeinvestments-activity-7117135471456985088-NvT6"
+            },
+            {
+                "title": "Loan Note: SC Lowy's 'pivot' to private credit; Hong Kong investors ...",
+                "snippet": "SC Lowy says the fund delivered “exceptional cumulative returns exceeding 200 percent and generating total profits of $993 million”. But it ...",
+                "link": "https://www.privatedebtinvestor.com/loan-note-sc-lowys-pivot-to-private-credit-hong-kong-investors-embrace-private-markets/"
+            },
+            {
+                "title": "A summer “under distress” as a fixed-income analyst in London",
+                "snippet": "Working as a distressed debt analyst has been one of the most rewarding yet challenging experiences of my career. Pair that with a gorgeous ...",
+                "link": "https://business.cornell.edu/hub/2018/11/16/summer-fixed-income-analyst-london/"
+            },
+            {
+                "title": "List of Mutual Funds - Cayman Islands Monetary Authority",
+                "snippet": "... SC Lowy Primary Investments (Offshore) Fund, Ltd. Administered. 3-May ... Consumer Credit Fund, LP. Limited Investor. 23-Jul-20. 1654774.",
+                "link": "https://www.cima.ky/upimages/commonfiles/QuarterlyListofallMutualFundsregisteredandlicensedwiththeCaymanIslandsMonetaryAuthority-30June2022_1657639974.pdf"
+            },
+            {
+                "title": "Distressed Debt Firm SC Lowy Finds China Credit 'Uninvestable'",
+                "snippet": "Credit investor SC Lowy Financial HK Ltd. has “very little exposure to China” and finds “the credit space uninvestable there,” according to the firm's chief ...",
+                "link": "https://www.bloomberg.com/news/articles/2023-12-07/distressed-debt-firm-sc-lowy-finds-china-credit-uninvestable"
+            },
+            {
+                "title": "Awesomely, LLC | BBB Complaints | Better Business Bureau",
+                "snippet": "This company advertises on FACEBOOK as a way to make money. They charged me $97 plus $297 and it is a sREMOVED. There is no way to make money with this company.",
+                "link": "https://www.bbb.org/us/sc/isle-of-palms/profile/continuing-education/awesomely-llc-0663-34098995/complaints"
+            },
+            {
+                "title": "Gaucho chain to slash waiters' share of service charge and ... - Reddit",
+                "snippet": "Seems like an incredible stretch of \"provided customer service\" to say that head office staff who are entirely non customer facing in the ...",
+                "link": "https://www.reddit.com/r/unitedkingdom/comments/1oal806/gaucho_chain_to_slash_waiters_share_of_service/"
+            },
+            {
+                "title": "Analysis: China's house of cards: Evergrande threatens wider real ...",
+                "snippet": "\"If as expected Evergrande is defaulting on its debt and goes through a restructuring, I don't see why it would be contained,\" Michel Lowy of banking and asset ...",
+                "link": "https://www.reddit.com/r/China/comments/po4sk1/analysis_chinas_house_of_cards_evergrande/"
+            },
+            {
+                "title": "China Evergrande's auditor PwC quits over 2021 audit-related matters",
+                "snippet": "Having one of the big four running off definitely doesn't bore well for foreign and domestic debtors. I find it pretty crazy that no English ...",
+                "link": "https://www.reddit.com/r/HongKong/comments/10e8qko/china_evergrandes_auditor_pwc_quits_over_2021/"
+            },
+            {
+                "title": "Put together a review of the top funds, link gives the PDF, pictures ...",
+                "snippet": "Of course their returns are going to be better than a balanced fund that is 60% growth (in my opinion is closer to 'balanced'). CFS was just an ...",
+                "link": "https://www.reddit.com/r/AusFinance/comments/ticm15/put_together_a_review_of_the_top_funds_link_gives/"
+            },
+            {
+                "title": "[ZIM trade] Deutsche Bank Set to Reap $1 Billion on Trader's Freight ...",
+                "snippet": "Deutsche Bank and Spehn declined to comment on the trade. Spehn started building a position in Zim shortly after joining the bank from SC Lowy.",
+                "link": "https://www.reddit.com/r/Vitards/comments/o0f9ni/zim_trade_deutsche_bank_set_to_reap_1_billion_on/"
+            },
+            {
+                "title": "In Asia, financial firms wake up to Brexit risks, begin contingency ...",
+                "snippet": "Michel Lowy, CEO of Hong Kong-headquartered fixed income specialist SC Lowy, which has operated in London since 2012, said an \"Out\" vote was a concern due to ...",
+                "link": "https://www.reddit.com/r/ukpolitics/comments/4fy48b/in_asia_financial_firms_wake_up_to_brexit_risks/"
+            },
+            {
+                "title": "Made a trip through Peru and had the perfect companion with me ...",
+                "snippet": "Made a trip through Peru and had the perfect companion with me. My JTU (Joint transportation Unit), which i design with a friend back home✌   ...",
+                "link": "https://www.reddit.com/r/trees/comments/sclowy/made_a_trip_through_peru_and_had_the_perfect/"
+            },
+            {
+                "title": "Gaucho chain chce snížit podíl spropitného číšníků a zvýšit platy v ...",
+                "snippet": "Můžete sdružovat spropitné a poplatky za služby v restaurant a pak je rozdělit mezi všechny pracovníky v restauraci, ale sdružovat je přes tu ...",
+                "link": "https://www.reddit.com/r/unitedkingdom/comments/1oal806/gaucho_chain_to_slash_waiters_share_of_service/?tl=cs"
+            },
+            {
+                "title": "What does it take to get declared a vexatious litigator (or similar)? : r ...",
+                "snippet": "This came up when I was in a chat about a certain ex politician and their eagerness to pull the 'sue you' trigger seemingly all the time.",
+                "link": "https://www.reddit.com/r/auslaw/comments/wfuchm/what_does_it_take_to_get_declared_a_vexatious/"
+            }
+        ],
+        "actionableInsight": "WARNING: Sentiment is okay, but specific risk keywords (Fraud/Scam) were detected. Investigate specific sources."
+    }
+}

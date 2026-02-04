@@ -126,7 +126,7 @@ export default function SignIn() {
 
   return (
     <main className="login-bg">
-      <form onSubmit={submitLoginDetails} className="login-form relative">
+      <form onSubmit={submitLoginDetails} className="login-form relative no-visible-scrollbar">
         <Link href="/">
           <Image
             src="/icon/logo-dark.svg"

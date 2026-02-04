@@ -103,11 +103,11 @@ const BreachExposureTimeline = ({
   };
 
   return (
-    <div className="p-[24px]">
-      <h2 className="text-[24px] font-semibold text-[#fff]">
-        <span>Breach Exposure Timeline</span>
+    <div className="p-[24px] dashboard-card">
+      <h2 className="text-[24px] font-normal text-[#fff]">
+        <span>Exposure Activity Over Time</span>
       </h2>
-      <p className="text-[16px] font-normal text-[#A8A8A8] mt-2">
+      <p className="text-[12px] font-normal text-[#A8A8A8] mt-1">
         Visualize the timeline of breach exposures over the years.
       </p>
       <ChartContainer config={chartConfig} className="w-[100%] h-[300px]">
@@ -117,31 +117,32 @@ const BreachExposureTimeline = ({
           margin={{
             left: 10,
             right: 10,
-            top: 30,
-            bottom: 30,
+            top: 20,
+            bottom: 10,
           }}
           className="text-white cursor-pointer"
           onClick={handleClick}
         >
           <CartesianGrid vertical={true} horizontal={true} stroke="#a8a8a827" />
           <XAxis
-            label={{
-              value:
-                "Click on a year to view detailed data." +
-                (userType === 0 ? " (available for premium users only)" : ""),
-              fill: "#ffffff88",
-              fontSize: 12,
-              fontWeight: "semibold",
-              angle: 0,
-              position: "bottom",
-              offset: 20,
-            }}
+            // label={{
+            //   value:
+            //     "Click on a year to view detailed data." +
+            //     (userType === 0 ? " (available for premium users only)" : ""),
+            //   fill: "#ffffff88",
+            //   fontSize: 12,
+            //   fontWeight: "semibold",
+            //   angle: 0,
+            //   position: "bottom",
+            //   offset: 20,
+            // }}
             name="Year"
             dataKey="year"
             tickLine={false}
             axisLine={false}
             tickMargin={15}
             tickFormatter={(value) => value}
+            fontSize={12}
             tick={{ fill: "#ffffff", fontSize: 12, fontWeight: "bold" }}
           />
           <YAxis
@@ -178,8 +179,8 @@ const BreachExposureTimeline = ({
           />
           <defs>
             <linearGradient id="fillValue" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#428bff" stopOpacity={0.7} />
-              <stop offset="95%" stopColor="#428bff" stopOpacity={0.1} />
+              <stop offset="5%" stopColor="#7748FF" stopOpacity={1} />
+              <stop offset="95%" stopColor="#222222CC" stopOpacity={1} />
             </linearGradient>
           </defs>
           <Area
@@ -187,8 +188,9 @@ const BreachExposureTimeline = ({
             type="natural"
             fill="url(#fillValue)"
             fillOpacity={1}
-            stroke="rgba(66, 139, 255, 0.4)"
-            strokeWidth={2}
+            stroke="#7748FF"
+            strokeWidth={1}
+            strokeOpacity={0.8}
             stackId="a"
           />
 
