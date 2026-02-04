@@ -21,7 +21,7 @@ const DetectedRisks = ({ data, userType }: { data: any, userType: number }) => {
       setSelectedFilter(tags[0] || null);
     }
   }, [data]);
-  console.log(filters);
+  // console.log(filters);
   return (
     <>
       <div className="col-span-2 lg:col-span-1 bg-[--theme-card-bg] rounded-[16px] border border-[--table-border] p-3 px-4 min-h-[400px]">
