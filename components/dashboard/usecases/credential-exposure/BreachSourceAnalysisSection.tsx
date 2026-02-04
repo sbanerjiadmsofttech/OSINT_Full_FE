@@ -58,7 +58,7 @@ const BreachSourceAnalysisSection = ({
               <TableCell>{source?.accountCount || 0}</TableCell>
               <TableCell>{source?.year || "Unknown"}</TableCell>
               <TableCell className="text-right">
-                <span className=" text-[#FF2B55] px-4 py-2 text-[12px]">
+                <span className={`${source?.riskLevel === "critical" ? "text-[#FF2B55]" : source?.riskLevel === "high" ? "text-[#FFA500]" : source?.riskLevel === "medium" ? "text-[#FFA500]" : source?.riskLevel === "low" ? "text-[#9e9e9e]" : "text-[#9e9e9e]"} px-4 py-2 text-[12px]`}>
                   {source?.riskLevel || "Unknown"}
                 </span>
               </TableCell>

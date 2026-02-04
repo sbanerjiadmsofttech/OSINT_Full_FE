@@ -43,7 +43,9 @@ const ExposedAccountsSection = ({ data }: { data: any[] }) => {
               <TableCell>{account["Breach Name"] || "Unknown"}</TableCell>
               <TableCell>{account["Breachdate"] || "Unknown"}</TableCell>
               <TableCell className="text-right">
-                {account["Criticality"] || "Unknown"}
+                <span className={`${account["Criticality"] === "critical" ? "text-[#FF2B55]" : account["Criticality"] === "high" ? "text-[#FFA500]" : account["Criticality"] === "medium" ? "text-[#FFA500]" : account["Criticality"] === "low" ? "text-[#9e9e9e]" : "text-[#9e9e9e]"} px-4 py-2 text-[12px]`}>
+                  {account["Criticality"] || "Unknown"}
+                </span>
               </TableCell>
             </TableRow>
           ))}
