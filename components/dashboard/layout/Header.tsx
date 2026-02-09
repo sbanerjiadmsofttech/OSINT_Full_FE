@@ -8,6 +8,9 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { TbHomeSearch } from "react-icons/tb";
 import UpgradeToPremiumBtn from "@/components/customComponents/UpgradeToPremiumBtn";
 import { useDashboard } from "../DashboardProvider";
+import { useTheme } from "next-themes";
+import { Bell, ChevronLeft, Home, HomeIcon, House } from "lucide-react";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 
 const Header = ({ view }: { view: string | null }) => {
   const { data: session } = useSession({ required: true });
@@ -15,6 +18,7 @@ const Header = ({ view }: { view: string | null }) => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const activePage = searchParams.get("activePage") || "";
+  const { theme, setTheme, resolvedTheme } = useTheme();
   const handleLogout = async () => {
     await signOut({ callbackUrl: "/login" });
   };
@@ -23,31 +27,49 @@ const Header = ({ view }: { view: string | null }) => {
     return null;
   }
   // console.log("userType", data.userType);
-
+  console.log("theme", theme);
+  console.log("resolvedTheme", resolvedTheme);
+  console.log("--------------------------------");
   return (
-    <header className="header flex justify-between items-center">
-      {/* <button
-        className="text-base text-white border border-[#ffffff23] rounded-lg p-2 px-3 ml-24 flex items-center"
-        onClick={() => router.push("/search")}
-      >
-        <TbHomeSearch className="w-4 h-4 mr-2" />
-        Home
-      </button> */}
-      <h1></h1>
+    <header className="header flex justify-between items-center z-10 ">
+      <div className="flex items-center gap-3 mx-4">
+        <button>
+          <ChevronLeft className="w-4 h-4" />
+        </button>
+        <div className="flex items-center gap-2 text-sm text-[--theme-text-secondary]">
+          <button onClick={() => router.push("/search")} className="text-[--theme-text]">
+            <Home className="w-4 h-4" />
+          </button>
+          /<button onClick={() => router.push("/dashboard")} className="text-[--theme-text]">Dashboard</button>{" "}
+          /
+          <button className="text-[--theme-text]">
+            {activePage === "credential_exposure"
+              ? "Credential Exposure"
+              : activePage === "spoofed_domains"
+                ? "Brand Reputation"
+                : activePage === "infrastructure"
+                  ? "Infrastructure"
+                  : ""}
+          </button>
+        </div>
+      </div>
       <div className="flex items-center gap-4 px-5">
         {/* <button>Dark Mode</button> */}
         {data.userType === 0 ? (
           <UpgradeToPremiumBtn className="text-[14px]" />
         ) : null}
-        <button className="text-xl text-[#A3A3A3] rounded-full p-2 border border-[#424242] bg-[#1D1F20]">
-          <IoMdMoon />
+
+        <button
+        // onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+        >
+          <ThemeToggle className=" border-none" />
         </button>
-        {/* <button className="text-xl text-[#A3A3A3] rounded-full p-2 border border-[#424242] bg-[#1D1F20]">
-          <FaBell />
-        </button> */}
+        <button className="">
+          <Bell className="w-4 h-4" />
+        </button>
         {session && session.user?.name && (
           <>
-            <span className="text-lg pointer-events-none">
+            <span className="text-sm pointer-events-none">
               {session.user?.name}
             </span>
             <button

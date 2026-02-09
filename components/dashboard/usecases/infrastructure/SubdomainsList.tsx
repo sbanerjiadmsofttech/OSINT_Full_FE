@@ -23,14 +23,14 @@ const SubdomainsList = ({
     handleSelectDomain(domain);
   };
   return (
-    <div className="p-[24px]">
-      <h2 className="text-[24px] font-semibold text-[#fff]">Subdomains List</h2>
-      <p className="text-[16px] font-normal text-[#A8A8A8] mt-2">
+    <>
+      <h2 className="dashboard-section-title mt-5">Subdomains List</h2>
+      <p className="dashboard-section-description mb-2">
         List of subdomains found in the infrastructure
       </p>
       <Table
-        className="w-full custom-table"
-        containerClassName="max-h-[350px] overflow-y-auto mt-3"
+        className="w-full dashboard-table"
+        containerClassName="max-h-[350px] overflow-y-auto mt-3 bg-[--table-body-bg]"
       >
         <TableHeader>
           <TableRow>
@@ -46,19 +46,18 @@ const SubdomainsList = ({
         <TableBody>
           {data.map((item: any, index: number) => (
             <TableRow
-              className={`cursor-pointer ${
-                item.domain === "MASKED_DATA" ? "masked" : ""
-              }`}
+              className={`cursor-pointer ${item.domain === "MASKED_DATA" ? "masked" : ""
+                }`}
               key={index}
             >
               <TableCell className="w-[250px]">
                 <span
-                  className="flex items-center gap-2  "
+                  className="flex items-center gap-2 text-[--theme-text] hover:text-[--theme-color] cursor-pointer ease-in-out duration-200"
                   onClick={() => handleSelectDomainClick(item)}
                 >
                   {item.domain}
 
-                  <MdOutlineInfo className="text-[20px]  hover:text-[#77a9ff] cursor-pointer" />
+                  {/* <MdOutlineInfo className="text-[20px]  hover:text-[#77a9ff] cursor-pointer" /> */}
                 </span>
               </TableCell>
               <TableCell className="w-[100px]">{item.ip || "---"}</TableCell>
@@ -80,7 +79,7 @@ const SubdomainsList = ({
           ))}
         </TableBody>
       </Table>
-    </div>
+    </>
   );
 };
 

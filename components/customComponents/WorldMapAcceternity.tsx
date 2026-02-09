@@ -235,13 +235,13 @@ export const WorldMapAcceternity = ({
 
   return (
     <div
-      className={`w-full aspect-[2/1] bg-transparent rounded-lg border border-gray-400/20 relative font-sans overflow-hidden ${containerClassName}`}
+      className={`w-full aspect-[2/1] relative font-sans overflow-hidden ${containerClassName}`}
     >
       {/* Base world map layer */}
       <div className="absolute inset-0">
         <Image
           // src={`data:image/svg+xml;utf8,${encodeURIComponent(baseMap)}`}
-          src="/img/world-map-dark.svg"
+          src="/img/world-map-dark-purple.svg"
           className="w-full pointer-events-none select-none"
           alt="world map"
           height="400"
