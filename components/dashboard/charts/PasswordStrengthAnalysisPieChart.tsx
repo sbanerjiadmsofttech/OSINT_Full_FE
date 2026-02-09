@@ -133,7 +133,7 @@ export function PasswordStrengthAnalysisPieChart({ data }: { data: any }) {
             >
               {item.value}
             </span>
-            <span className="text-sm mb-[1px] leading-none">
+            <span className="text-sm mb-[1px] leading-none text-[--theme-text-secondary]">
               {item.severity}
             </span>
           </div>
