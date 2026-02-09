@@ -40,7 +40,7 @@ import {
 } from "@/components/ui/table";
 import { AnimatedCircularProgressBar } from "@/components/ui/animated-circular-progress-bar";
 import { useSearchParams } from "next/navigation";
-import { Download, Eye } from "lucide-react";
+import { Download, Eye, ShieldCheck, ShieldX } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import DetectedRisks from "./DetectedRisks";
 import RelatedNews from "./RelatedNews";
@@ -464,6 +464,24 @@ const SpoofedDomains = () => {
                     }}
                   />
                 </div>
+                <div className="my-2 p-4 px-5 bg-[--theme-card-bg] rounded-lg border border-[--table-border]">
+                  <div className="flex items-center gap-2">
+                    {
+                      selectedDomain?.classification_confidence === "critical" ?
+                        <ShieldCheck className="w-4 h-4 text-[--low]" /> :
+                        selectedDomain?.classification_confidence === "high" ?
+                          <ShieldCheck className="w-4 h-4 text-[--medium]" /> :
+                          selectedDomain?.classification_confidence === "medium" ?
+                            <ShieldX className="w-4 h-4 text-[--high]" /> :
+                            <ShieldX className="w-4 h-4 text-[--critical]" />
+                    }
+                    <h4 className="text-[16px] font-semibold">Website Classification</h4>
+                    <p className="text-[14px] font-semibold text-[--low] bg-[--low-bg] rounded-md px-2 py-1">{selectedDomain?.website_classification}</p>
+                    <p className="text-[14px] font-normal text-[--theme-text-secondary] bg-[--theme-card-bg] rounded-md px-2 py-1">Confidence: {selectedDomain?.classification_confidence}</p>
+                  </div>
+                  <p className="text-[14px] font-normal text-[--theme-text-secondary] mt-1 ml-2">{selectedDomain?.classification_reasoning}</p>
+                </div>
+
                 {/* <hr className="my-3 border-0  border-t border-[#474747a6]" /> */}
 
                 <div className="grid grid-cols-1 md:grid-cols-2  lg:grid-cols-3  gap-4">

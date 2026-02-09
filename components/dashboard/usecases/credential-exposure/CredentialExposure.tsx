@@ -10,6 +10,7 @@ import {
   Clock,
   Download,
   Eye,
+  Globe,
   Loader2,
   Search,
   X,
@@ -158,14 +159,20 @@ const CredentialExposure = () => {
               <div className="flex items-center gap-4">
                 <div className="flex-1">
                   <h1 className="usecase-heading flex justify-between items-center gap-2 ">
-                    <span>Credential Exposure & Identity Leaks</span>
-                    <div className="flex items-center gap-2 bg-[--theme-card-bg] rounded-full px-10 py-2 min-w-[150px] justify-center">
-                      <span className="text-[35px] font-bold text-[--Neutral400]">{dashboard?.riskScore?.overallScore}</span>
-                      <span className="text-[16px] font-normal text-[--Neutral400] mt-2">/100</span>
+                    <span className="">Credential Exposure & Identity Leaks</span>
+
+                    <div
+                      className={`flex items-center gap-1 rounded-full px-10 py-4 min-w-[150px] justify-center usecase-score-card`}
+                      style={{ "--overall-score": dashboard?.riskScore?.overallScore?.toFixed(0) || 0 } as React.CSSProperties}
+                    >
+                      <span className="text-[32px] font-medium text-[--high]">{dashboard?.riskScore?.overallScore?.toFixed(0) || 0}</span>
+                      <span className="text-[12px] font-medium text-[--theme-text] mt-3">/100</span>
+                      <span className="flex items-center gap-1 text-[14px] font-medium bg-[--theme-color] text-white rounded-full px-[20px] py-[5px] ml-3">
+                        <Globe className="w-4 h-4" /><span className="mt-[2px]">{searchQuery}</span></span>
                     </div>
                   </h1>
 
-                  <p className="usecase-description flex items-center gap-2">
+                  <p className="usecase-description flex items-center gap-2 ">
                     Identify and mitigate risks related to leaked credentials
                     and exposed user accounts.
                     <button

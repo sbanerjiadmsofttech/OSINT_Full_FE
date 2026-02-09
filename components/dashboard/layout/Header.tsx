@@ -31,25 +31,25 @@ const Header = ({ view }: { view: string | null }) => {
   console.log("resolvedTheme", resolvedTheme);
   console.log("--------------------------------");
   return (
-    <header className="header flex justify-between items-center z-10">
+    <header className="header flex justify-between items-center z-10 ">
       <div className="flex items-center gap-3 mx-4">
         <button>
           <ChevronLeft className="w-4 h-4" />
         </button>
-        <div className="flex items-center gap-2 text-sm">
-          <button onClick={() => router.push("/search")}>
+        <div className="flex items-center gap-2 text-sm text-[--theme-text-secondary]">
+          <button onClick={() => router.push("/search")} className="text-[--theme-text]">
             <Home className="w-4 h-4" />
           </button>
-          /<button onClick={() => router.push("/dashboard")}>Dashboard</button>{" "}
+          /<button onClick={() => router.push("/dashboard")} className="text-[--theme-text]">Dashboard</button>{" "}
           /
-          <button>
+          <button className="text-[--theme-text]">
             {activePage === "credential_exposure"
               ? "Credential Exposure"
               : activePage === "spoofed_domains"
-              ? "Brand Reputation"
-              : activePage === "infrastructure"
-              ? "Infrastructure"
-              : ""}
+                ? "Brand Reputation"
+                : activePage === "infrastructure"
+                  ? "Infrastructure"
+                  : ""}
           </button>
         </div>
       </div>

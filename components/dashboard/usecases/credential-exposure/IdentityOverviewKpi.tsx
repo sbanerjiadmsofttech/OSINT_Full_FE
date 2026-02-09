@@ -511,7 +511,7 @@ const IdentityOverviewKpi = ({
                         <span className="text-[12px] font-normal  mx-2 ml-4">
                           <span className="text-[#3aec58] font-bold text-xl">
                             {
-                              breachesByEmailData[selectedItemIndex]?.breaches?.filter((breach: any) => breach.resolved).length
+                              breachesByEmailData[selectedItemIndex]?.breaches?.filter((breach: any) => breach.resolved_status === 1).length
                             }
                           </span>
                           <span className="text-[#9e9e9e] font-bold text-sm ml-1">Resolved</span>
@@ -520,7 +520,7 @@ const IdentityOverviewKpi = ({
                         <span className="text-[12px] font-normal  mx-2">
                           <span className="text-[#e96e3d] font-bold text-xl">
                             {
-                              breachesByEmailData[selectedItemIndex]?.breaches?.filter((breach: any) => !breach.resolved).length
+                              breachesByEmailData[selectedItemIndex]?.breaches?.filter((breach: any) => breach.resolved_status === 0).length
                             }
                           </span>
                           <span className="text-[#9e9e9e] font-bold text-sm ml-1">Not Resolved</span>

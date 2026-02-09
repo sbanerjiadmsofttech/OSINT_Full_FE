@@ -203,7 +203,7 @@ const BreachDetailsModalContent = ({
           <label htmlFor="" className="text-[12px] font-thin text-gray-400">
             Security Recommendation
           </label>
-          <p className="text-[12px] font-thin text-gray-200">
+          <p className="text-[14px] font-normal text-[--theme-text]">
             {!breachData.password || breachData.password.length === 0
               ? "Your password was not found in this breach, but your personal data (email, name, etc.) was exposed. You are now at higher risk for targeted phishing attacks. Be vigilant with suspicious emails and ensure Multi-Factor Authentication (MFA) is enabled."
               : breachData.source_category === "DATA_AGGREGATOR"
@@ -283,23 +283,23 @@ const BreachDetailsModalContent = ({
         <label htmlFor="" className="text-[12px] font-thin text-gray-300">
           Leaked Data
         </label>
-        <p className="text-[12px] font-thin  flex items-center mt-1">
-          <span className="w-[200px] text-gray-400">Email</span>
+        <p className="text-[14px] font-thin  flex items-center mt-1">
+          <span className="w-[200px] text-gray-300">Email</span>
           <span className="text-white">{breachData.email}</span>
         </p>
-        <p className="text-[12px] font-thin  flex items-center mt-1">
-          <span className="w-[200px] text-gray-400">Password</span>
+        <p className="text-[14px] font-thin  flex items-center mt-1">
+          <span className="w-[200px] text-gray-300">Password</span>
           <span className="text-white">{breachData.password}</span>
         </p>
-        <p className="text-[12px] font-thin  flex items-center mt-4">
-          <span className="w-[200px] text-gray-400">Breach Date</span>
+        <p className="text-[14px] font-thin  flex items-center mt-4">
+          <span className="w-[200px] text-gray-300">Breach Date</span>
           <span>{breachData.breach_date || "Unknown"}</span>
         </p>
-        <h4 className="text-sm font-normal text-gray-200 mt-4">
+        <h4 className="text-md font-normal text-[--theme-text] mt-4">
           Breach Description
         </h4>
         <p
-          className="text-[12px] font-thin text-gray-400 mt-1 breach-details-description"
+          className="text-[14px] font-normal text-[--theme-text-secondary] mt-1 breach-details-description"
           dangerouslySetInnerHTML={{
             __html: breachData.description || "Unknown",
           }}
