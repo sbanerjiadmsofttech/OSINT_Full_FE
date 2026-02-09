@@ -299,7 +299,7 @@ const BreachDetailsModalContent = ({
           Breach Description
         </h4>
         <p
-          className="text-[14px] font-normal text-[--theme-text-secondary] mt-1 breach-details-description"
+          className="text-[16px] font-normal text-[--theme-text-secondary] mt-1 breach-details-description"
           dangerouslySetInnerHTML={{
             __html: breachData.description || "Unknown",
           }}
