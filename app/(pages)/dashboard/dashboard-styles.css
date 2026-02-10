@@ -129,11 +129,14 @@
   background-color: transparent;
   transition: all 0.2s ease;
   margin-top: 10px;
+  color: var(--theme-text);
+
 }
 .dashboard .sidebar .content .list .link.active {
   /* border: 1px solid rgba(106, 159, 238, 0.233); */
   /* background-color: rgba(106, 159, 238, 0.089); */
   background-color: var(--theme-color);
+  color: #ffffff;
 }
 .dashboard .sidebar .content .list .link .icon {
   font-size: 20px;

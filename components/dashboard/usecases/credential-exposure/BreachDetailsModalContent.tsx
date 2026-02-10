@@ -175,10 +175,10 @@ const BreachDetailsModalContent = ({
     return (
       <div className="relative px-3">
         <button
-          className="absolute top-0 left-0 rounded-full bg-gray-800/30 p-2 border border-gray-400/30"
+          className="absolute top-0 left-0 rounded-full bg-[--theme-card-bg] p-2 border border-[--theme-text-label]"
           onClick={() => setBreach(null)}
         >
-          <ArrowLeft className="h-4 w-4 text-gray-100" />
+          <ArrowLeft className="h-4 w-4 text-[--theme-text]" />
         </button>
         <div className="flex items-center gap-2 px-12">
           <div>
@@ -193,14 +193,14 @@ const BreachDetailsModalContent = ({
             )}
           </div>
           <div>
-            <p className="text-[12px] font-thin text-gray-400">Breach</p>
-            <h4 className="text-lg font-bold text-gray-100">
+            <p className="text-[14px] font-thin text-[--theme-text-secondary]">Breach</p>
+            <h4 className="text-lg font-bold text-[--theme-text]">
               {breachData.breach_name}
             </h4>
           </div>
         </div>
         <div className="mt-4">
-          <label htmlFor="" className="text-[12px] font-thin text-gray-400">
+          <label htmlFor="" className="text-[14px] font-normal text-[--theme-text-secondary]">
             Security Recommendation
           </label>
           <p className="text-[14px] font-normal text-[--theme-text]">
@@ -214,7 +214,7 @@ const BreachDetailsModalContent = ({
           </p>
         </div>
         <div className="flex flex-col my-2 gap-1">
-          <label htmlFor="" className="text-[12px] font-thin text-gray-400">
+          <label htmlFor="" className="text-[14px] font-normal text-[--theme-text-secondary]">
             Action
           </label>
           {/* <button>Change Password on Website</button> */}
@@ -227,12 +227,12 @@ const BreachDetailsModalContent = ({
               onValueChange={(value) => toggleBreachResolved(breachData, value)}
             >
               <SelectTrigger
-                className={`w-[180px] border border-[--Neutral600] rounded-full text-white/90 ${breachData.resolved_status === 1 ? "text-green-500" : breachData.resolved_status === 0 ? "text-amber-500" : "text-amber-500"
+                className={`w-[180px] border border-[--table-border] rounded-full text-[--theme-text] ${breachData.resolved_status === 1 ? "text-green-500" : breachData.resolved_status === 0 ? "text-[--theme-text-secondary]" : "text-[--theme-text-secondary]"
                   }`}
               >
                 <SelectValue placeholder="Select Status" />
               </SelectTrigger>
-              <SelectContent className="bg-[--Neutral900] text-[--Neutral400] rounded-2xl border-Gray600">
+              <SelectContent className="bg-[--theme-card-bg] text-[--theme-text-secondary] rounded-2xl border-[--table-border]">
                 <SelectGroup>
                   <SelectItem value="resolved" className="text-green-500">
                     <span className="flex items-center gap-2">
@@ -240,15 +240,15 @@ const BreachDetailsModalContent = ({
                       Resolved
                     </span>
                   </SelectItem>
-                  <SelectItem value="unresolved" className="text-slate-300">
+                  <SelectItem value="unresolved" className="text-[--theme-text-secondary]">
                     <span className="flex items-center gap-2">
                       <Clock className="h-4 w-4 text-yellow-500" />
                       Unresolved
                     </span>
                   </SelectItem>
-                  <SelectItem value="risk_accepted" className="text-slate-300">
+                  <SelectItem value="risk_accepted" className="text-[--theme-text-secondary]">
                     <span className="flex items-center gap-2">
-                      <Clock className="h-4 w-4 text-slate-200" />
+                      <Clock className="h-4 w-4 text-[--theme-text-secondary]" />
                       Risk Accepted
                     </span>
                   </SelectItem>
@@ -277,23 +277,23 @@ const BreachDetailsModalContent = ({
           //   </span>
           // )} */}
         </div>
-        <h4 className="text-sm font-normal text-gray-200 mt-4">
+        <h4 className="text-[16px] font-normal text-[--theme-text-secondary] mt-4">
           Breach Information
         </h4>
-        <label htmlFor="" className="text-[12px] font-thin text-gray-300">
+        <label htmlFor="" className="text-[14px] font-normal text-[--theme-text-secondary]">
           Leaked Data
         </label>
-        <p className="text-[14px] font-thin  flex items-center mt-1">
-          <span className="w-[200px] text-gray-300">Email</span>
-          <span className="text-white">{breachData.email}</span>
+        <p className="text-[14px]  flex items-center mt-1">
+          <span className="w-[200px] font-normal text-[--theme-text-secondary]">Email</span>
+          <span className="text-[--theme-text] front-bold">{breachData.email}</span>
         </p>
-        <p className="text-[14px] font-thin  flex items-center mt-1">
-          <span className="w-[200px] text-gray-300">Password</span>
-          <span className="text-white">{breachData.password}</span>
+        <p className="text-[14px]  flex items-center mt-1">
+          <span className="w-[200px] font-normal text-[--theme-text-secondary]">Password</span>
+          <span className="text-[--theme-text] front-bold">{breachData.password}</span>
         </p>
-        <p className="text-[14px] font-thin  flex items-center mt-4">
-          <span className="w-[200px] text-gray-300">Breach Date</span>
-          <span>{breachData.breach_date || "Unknown"}</span>
+        <p className="text-[14px]  flex items-center mt-4">
+          <span className="w-[200px] font-normal text-[--theme-text-secondary]">Breach Date</span>
+          <span className="text-[--theme-text] front-bold">{breachData.breach_date || "Unknown"}</span>
         </p>
         <h4 className="text-md font-normal text-[--theme-text] mt-4">
           Breach Description

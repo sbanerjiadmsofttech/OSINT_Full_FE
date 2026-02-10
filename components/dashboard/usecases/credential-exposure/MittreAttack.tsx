@@ -150,12 +150,12 @@ const MittreAttack = ({
                     transition={{ type: "spring", bounce: 0.3, duration: 0.6 }}
                     className={cn(
                       "absolute inset-0  rounded-lg ",
-                      "bg-[var(--theme-color)]"
+                      "bg-[var(--theme-color)] text-[--theme-text]"
                     )}
                   />
                 )}
 
-                <span className="relative block text-black dark:text-white">
+                <span className={`relative block ${activeTab[0].tactic === tab ? "text-[#ffffff]" : "text-[--theme-text]"}`}>
                   {tab}
                 </span>
               </button>
