@@ -104,10 +104,10 @@ const BreachExposureTimeline = ({
 
   return (
     <div className="p-[24px] dashboard-card">
-      <h2 className="text-[24px] font-normal text-[#fff]">
+      <h2 className="text-[24px] font-normal text-[--theme-text]">
         <span>Exposure Activity Over Time</span>
       </h2>
-      <p className="text-[12px] font-normal text-[#A8A8A8] mt-1">
+      <p className="text-[12px] font-normal text-[--theme-text-secondary] mt-1">
         Visualize the timeline of breach exposures over the years.
       </p>
       <ChartContainer config={chartConfig} className="w-[100%] h-[300px]">
@@ -117,10 +117,10 @@ const BreachExposureTimeline = ({
           margin={{
             left: 10,
             right: 10,
-            top: 20,
+            top: 40,
             bottom: 10,
           }}
-          className="text-white cursor-pointer"
+          className="text-[--theme-text] cursor-pointer"
           onClick={handleClick}
         >
           <CartesianGrid vertical={true} horizontal={true} stroke="#a8a8a827" />
@@ -143,12 +143,12 @@ const BreachExposureTimeline = ({
             tickMargin={15}
             tickFormatter={(value) => value}
             fontSize={12}
-            tick={{ fill: "#ffffff", fontSize: 12, fontWeight: "bold" }}
+            tick={{ fill: "var(--theme-text)", fontSize: 12, fontWeight: "bold" }}
           />
           <YAxis
             label={{
               value: "Breach Count",
-              fill: "#ffffff",
+              fill: "var(--theme-text)",
               fontSize: 12,
               fontWeight: "semibold",
               angle: -90,
@@ -160,7 +160,7 @@ const BreachExposureTimeline = ({
             axisLine={true}
             tickMargin={15}
             tickFormatter={(value) => value}
-            tick={{ fill: "#ffffff", fontSize: 10, fontWeight: "bold" }}
+            tick={{ fill: "var(--theme-text)", fontSize: 10, fontWeight: "bold" }}
           />
           <ChartTooltip
             cursor={true}
@@ -179,8 +179,8 @@ const BreachExposureTimeline = ({
           />
           <defs>
             <linearGradient id="fillValue" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#7748FF" stopOpacity={1} />
-              <stop offset="95%" stopColor="#222222CC" stopOpacity={1} />
+              <stop offset="5%" stopColor="var(--chart-color1)" stopOpacity={1} />
+              <stop offset="95%" stopColor="var(--chart-color2)" stopOpacity={1} />
             </linearGradient>
           </defs>
           <Area
