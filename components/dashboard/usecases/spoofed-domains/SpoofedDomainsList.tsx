@@ -41,6 +41,7 @@ const SpoofedDomainsList = ({
             <TableHead className="w-[120px]">Risk Score</TableHead>
             <TableHead className="w-[120px]">Risk Level</TableHead>
             <TableHead className="w-[100px]">Status</TableHead>
+            <TableHead className="w-[100px]">Classification</TableHead>
             <TableHead className="">Registrar</TableHead>
             <TableHead className="w-[100px]">MX Records</TableHead>
             {/* <TableHead className="w-[100px]">More info</TableHead> */}
@@ -49,9 +50,9 @@ const SpoofedDomainsList = ({
         <TableBody>
           {data.map((item: any, index: number) => (
             <TableRow
-              className={`cursor-pointer ${
-                item.domain === "MASKED_DATA" ? "masked" : ""
-              }`}
+              className={`cursor-pointer ${item.domain === "MASKED_DATA" ? "masked" : ""
+                }`}
+              key={index}
             >
               <TableCell className="w-[150px]">
                 <span
@@ -71,6 +72,7 @@ const SpoofedDomainsList = ({
               <TableCell className="w-[120px]">{item.risk_score}</TableCell>
               <TableCell className="w-[120px]">{item.risk_level}</TableCell>
               <TableCell className="w-[100px]">{item.status}</TableCell>
+              <TableCell className="">{item.website_classification}</TableCell>
               <TableCell className="">{item.registrar}</TableCell>
               <TableCell className="w-[100px]">
                 {item.dns_mx?.join(", ")}

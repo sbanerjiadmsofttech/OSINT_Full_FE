@@ -44,7 +44,7 @@ const BreachSourceAnalysisSection = ({
             >
               <TableCell>
                 <span
-                  className="text-[#ffffff] cursor-pointer hover:text-[var(--theme-color)] hover:underline"
+                  className="text-[--theme-text] font-bold cursor-pointer hover:text-[var(--theme-color)] hover:underline"
                   onClick={() =>
                     handleBreachSourcesAnalysisClick({
                       source: source.source,

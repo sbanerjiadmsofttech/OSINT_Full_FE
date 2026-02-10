@@ -245,8 +245,8 @@ const WebsiteSecurityVerdict = ({
                     {item["Result"]}
                   </span>
                 ) : (
-                  <span className="text-[12px] text-[#cfcfcf] flex items-start gap-2">
-                    <SlQuestion className="w-4 h-4 text-[#cfcfcf] " />
+                  <span className="text-[12px] text-[--theme-text-secondary] flex items-start gap-2">
+                    <SlQuestion className="w-4 h-4 text-[--theme-text-secondary] " />
                     {item["Result"]}
                   </span>
                 )}

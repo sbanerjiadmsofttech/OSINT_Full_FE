@@ -65,12 +65,12 @@ const CustomTooltip = ({
       <>
         <div className="custom-tooltip flex flex-col gap-2">
           <div className="flex flex-col gap-2">
-            <p className="text-sm font-medium capitalize">
+            <p className="text-sm font-medium capitalize text-[--theme-text]">
               {payload[0].payload.technique}
             </p>
             <p className="text-sm flex items-center gap-2">
-              <span className="text-[#afc1ff]">{payload[0].payload.count}</span>
-              <span className="text-[#b7c8ff]"> Domains</span>
+              <span className="text-[var(--theme-color)]">{payload[0].payload.count}</span>
+              <span className="text-[var(--theme-text)]"> Domains</span>
             </p>
             {/* <p className="text-sm">
               {payload[0].technique} {payload[0].count}
@@ -167,14 +167,14 @@ export function SpoofingTechniquesBarChart({ data }: { data: any }) {
           tickLine={false}
           tickMargin={10}
           axisLine={false}
-          tick={{ fill: "#ffffff", fontSize: 12, fontWeight: "bold" }}
+          tick={{ fill: "var(--theme-text)", fontSize: 12, fontWeight: "bold" }}
         // tickFormatter={(value) =>
         //   chartConfig[value as keyof typeof chartConfig]?.label
         // }
         />
-        <XAxis dataKey="count" type="number" tick={{ fill: "#ffffff", fontSize: 12, fontWeight: "bold" }} axisLine={false}
+        <XAxis dataKey="count" type="number" tick={{ fill: "var(--theme-text)", fontSize: 12, fontWeight: "bold" }} axisLine={false}
           tickMargin={5}
-          tickLine={false}
+          tickLine={true}
         />
         <ChartTooltip
           cursor={false}

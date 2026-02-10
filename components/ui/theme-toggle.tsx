@@ -1,37 +1,48 @@
-"use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { useTheme } from "next-themes";
+
+
+
 
 interface ThemeToggleProps {
   className?: string;
-  theme?: "light" | "dark";
+  theme: string | null | undefined;
+  setTheme: (theme: string) => void;
 }
 
-export function ThemeToggle({ className }: ThemeToggleProps) {
-  const { theme, setTheme, resolvedTheme } = useTheme();
+export function ThemeToggle({ className, theme, setTheme }: ThemeToggleProps) {
+  // Avoid SSR/client markup mismatch by waiting until mount
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!mounted) {
+    return null;
+  }
 
   const toggleTheme = () => {
     setTheme(theme === "dark" ? "light" : "dark");
   };
 
+  const variant = theme === "dark" ? "dark" : "light";
+
   return (
     <div
-      className={`custom-switch ${className} ${theme === "dark" ? "dark" : ""}`}
+      className={cn("custom-switch", className, variant)}
       onClick={toggleTheme}
     >
-      <div
-        className="switch-sliding-bg"
-        style={{ left: theme === "dark" ? "5px" : "43px" }}
-      ></div>
-      <div className="switch-icon">
-        <Sun className="w-5 h-5 " strokeWidth={1.9} />
-      </div>
-      <div className="switch-icon">
+      <div className={`switch-sliding-bg ${variant === "dark" ? "dark" : ""}`} />
+      <div className={`switch-icon ${variant === "dark" ? "dark" : ""}`}>
         <Moon className="w-5 h-5" strokeWidth={1.9} />
+      </div>
+      <div className={`switch-icon  ${variant === "dark" ? "dark" : ""}`}>
+        <Sun className="w-5 h-5 text-white" strokeWidth={1.9} />
       </div>
     </div>
   );
 }
+

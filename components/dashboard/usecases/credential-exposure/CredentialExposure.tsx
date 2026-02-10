@@ -404,8 +404,8 @@ const CredentialExposure = () => {
             </>
           )}
 
-          <Drawer open={listDataOpen} onOpenChange={setListDataOpen}>
-            <DrawerContent className="max-h-[80vh] animate-in slide-in-from-right duration-300 custom-drawer">
+          <Drawer open={listDataOpen} onOpenChange={setListDataOpen} >
+            <DrawerContent className="max-h-[80vh] animate-in slide-in-from-right duration-300 custom-drawer" >
               <DrawerHeader>
                 <DrawerTitle className="flex items-start justify-between text-2xl font-normal">
                   {listData?.source ? (
@@ -432,20 +432,20 @@ const CredentialExposure = () => {
                   <input
                     type="text"
                     placeholder="Search"
-                    className="w-full bg-[var(--table-header-bg)]  rounded-sm p-1.5 px-4 pl-10 text-[14px] font-normal text-[var(--table-header-text)] placeholder:text-[#ffffff7a]"
+                    className="w-full bg-[var(--theme-card-bg)] border border-[--table-border] rounded-sm p-1.5 px-4 pl-10 text-[14px] font-normal text-[var(--table-header-text)] placeholder:text-[--theme-text-secondary]"
                   />
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[#ffffff7a] h-4 w-4" />
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[--theme-text-secondary] h-4 w-4" />
                 </div>
                 <Select>
-                  <SelectTrigger className="w-[200px] bg-[var(--table-header-bg)] ">
-                    <SelectValue placeholder="Select Column" />
+                  <SelectTrigger className="w-[200px] bg-[var(--table-header-bg)] text-[--theme-text] ">
+                    <SelectValue placeholder="Select Column" className="text-[--theme-text-secondary]" />
                   </SelectTrigger>
-                  <SelectContent className="bg-[var(--table-header-bg)] text-[var(--table-header-text)]">
-                    <SelectItem value="email" className="hover:bg-[#fff]">
+                  <SelectContent className="bg-[var(--table-body-bg)] text-[--theme-text-secondary] border-[--table-border]">
+                    <SelectItem value="email" className="hover:bg-[--theme-card-bg] text-[--theme-text]">
                       Email
                     </SelectItem>
-                    <SelectItem value="password">Password</SelectItem>
-                    <SelectItem value="breachDate">Breach Date</SelectItem>
+                    <SelectItem value="password" className="hover:bg-[--theme-card-bg] text-[--theme-text]">Password</SelectItem>
+                    <SelectItem value="breachDate" className="hover:bg-[--theme-card-bg] text-[--theme-text]">Breach Date</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -454,7 +454,7 @@ const CredentialExposure = () => {
                 <div className="p-[24px] min-h-[40svh]">
                   {listData?.source ? (
                     <Table
-                      className="w-full custom-table"
+                      className="w-full dashboard-table"
                       containerClassName="max-h-[300px] overflow-y-auto"
                     >
                       <TableHeader>

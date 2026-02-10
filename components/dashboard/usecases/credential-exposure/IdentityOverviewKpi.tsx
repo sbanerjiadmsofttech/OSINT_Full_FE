@@ -228,24 +228,24 @@ const IdentityOverviewKpi = ({
         </div>
       ) : (
         <>
-          <h2 className="text-2xl font-bold text-[#fff] mt-5 mb-2">
+          <h2 className="text-2xl font-bold text-[--theme-text] mt-5 mb-2">
             Overview
             <span className="text-xl font-bold text-[#72ec59] ml-5">
               {totalResolved}
             </span>
-            <span className="text-sm font-normal text-[#9e9e9e] ml-1">Resolved</span>
+            <span className="text-sm font-normal text-[--theme-text-secondary] ml-1">Resolved</span>
             <span className="text-xl font-normal text-[#d4bf44] ml-3">
               {totalNotResolved}
             </span>
-            <span className="text-sm font-normal text-[#9e9e9e] ml-1">Not Resolved</span>
+            <span className="text-sm font-normal text-[--theme-text-secondary] ml-1">Not Resolved</span>
           </h2>
           <div className="p-[6px] dashboard-card grid grid-cols-1 lg:grid-cols-4 gap-2 bg-[--theme-card-bg] rounded-lg">
             <div className="col-span-1 flex flex-col gap-2 bg-[--theme-bg] p-2 rounded-md overflow-auto max-h-[660px] scrollbar-thin">
               {breachesByEmailData?.map((account: any, index: number) => (
                 <div
                   className={`flex items-center gap-2 px-2 py-3 rounded-lg  cursor-pointer transition-all ease-in duration-200 ${selectedItemIndex === index
-                    ? "bg-[--theme-color]"
-                    : "bg-[--theme-card-bg]"
+                    ? "bg-[--theme-color] text-[#ffffff]"
+                    : "bg-[--theme-card-bg] text-[--theme-text]"
                     }`}
                   key={index}
                   onClick={() => setSelectedItemIndex(index)}
@@ -272,13 +272,13 @@ const IdentityOverviewKpi = ({
                       style={{ objectFit: "cover" }}
                     />
                   ) : (
-                    <IoPersonCircleOutline className="w-[32px] h-[32px] text-[#A8A8A8]" />
+                    <IoPersonCircleOutline className="w-[32px] h-[32px] text-[--theme-text-secondary]" />
                   )}
                   <div className="w-full overflow-hidden">
-                    <p className="text-[14px] font-semibold text-[#fff] overflow-hidden text-ellipsis whitespace-nowrap">
+                    <p className="text-[14px] font-semibold  overflow-hidden text-ellipsis whitespace-nowrap">
                       {account?.apolloResponse?.name || "Name not found"}
                     </p>
-                    <p className="text-[12px] font-semibold text-[#ffffffe5] overflow-hidden text-ellipsis whitespace-nowrap">
+                    <p className="text-[12px] font-semibold  overflow-hidden text-ellipsis whitespace-nowrap">
                       {account?.apolloResponse?.email || account?.email}
                     </p>
                   </div>
@@ -288,19 +288,19 @@ const IdentityOverviewKpi = ({
             <div className="col-span-1 lg:col-span-3 p-3 bg-[--theme-bg] rounded-md">
               <div className="px-2 border-b border-[#2b2b2b] pb-3">
                 <div className="flex items-end  gap-2">
-                  <h2 className="text-[18px] font-normal text-[#fff]">
+                  <h2 className="text-[18px] font-normal text-[--theme-text]">
                     {breachesByEmailData[selectedItemIndex]?.apolloResponse
                       ?.name || "Name not found"}
                   </h2>
                   <span>·</span>
-                  <span className="text-[12px] italic mb-[2px] font-normal text-[#dfdfdf]">
+                  <span className="text-[12px] italic mb-[2px] font-normal text-[--theme-text-secondary]">
                     (
                     {breachesByEmailData[selectedItemIndex]?.apolloResponse
                       ?.email || breachesByEmailData[selectedItemIndex]?.email}
                     )
                   </span>
                 </div>
-                <p className="text-[12px] font-normal text-[#dfdfdfd5] mt-1 break-words text-wrap">
+                <p className="text-[12px] font-normal text-[--theme-text-secondary] mt-1 break-words text-wrap">
                   {breachesByEmailData[selectedItemIndex]?.apolloResponse
                     ?.headline || "Details not found"}
                 </p>
@@ -309,19 +309,19 @@ const IdentityOverviewKpi = ({
               {breachesByEmailData[selectedItemIndex]?.apolloResponse.name && (
                 <div className="p-2 grid grid-cols-2 lg:grid-cols-3 gap-2">
                   <div className="flex flex-col gap-1 p-2 py-3">
-                    <label className="text-[12px] font-normal text-[#A8A8A8]">
+                    <label className="text-[12px] font-normal text-[--theme-text-secondary]">
                       title
                     </label>
-                    <p className="text-[14px] font-normal text-[#dfdfdf]">
+                    <p className="text-[14px] font-normal text-[--theme-text]">
                       {breachesByEmailData[selectedItemIndex]?.apolloResponse
                         ?.title || "Not Found"}
                     </p>
                   </div>
                   <div className="flex flex-col gap-1 p-2 py-3">
-                    <label className="text-[12px] font-normal text-[#A8A8A8]">
+                    <label className="text-[12px] font-normal text-[--theme-text-secondary]">
                       Location
                     </label>
-                    <p className="text-[14px] font-normal text-[#dfdfdf]">
+                    <p className="text-[14px] font-normal text-[--theme-text]">
                       {breachesByEmailData[selectedItemIndex]?.apolloResponse
                         ?.formatted_address ||
                         `${breachesByEmailData[selectedItemIndex]?.city ||
@@ -334,7 +334,7 @@ const IdentityOverviewKpi = ({
                   <div className="flex flex-col gap-1 p-2 py-3">
                     <label
                       htmlFor=""
-                      className="text-[10px] font-normal text-[#A8A8A8]"
+                      className="text-[10px] font-normal text-[--theme-text-secondary]"
                     >
                       Profile
                     </label>
@@ -355,7 +355,7 @@ const IdentityOverviewKpi = ({
                         </span>
                       </Link>
                     ) : (
-                      <p className="text-[14px] font-normal text-[#dfdfdf]">
+                      <p className="text-[14px] font-normal text-[--theme-text]">
                         Not Found
                       </p>
                     )}
@@ -363,7 +363,7 @@ const IdentityOverviewKpi = ({
                   <div className="flex flex-col gap-1 p-2 py-3">
                     <label
                       htmlFor=""
-                      className="text-[10px] font-normal text-[#A8A8A8]"
+                      className="text-[10px] font-normal text-[--theme-text-secondary]"
                     >
                       Organization
                     </label>
@@ -390,26 +390,26 @@ const IdentityOverviewKpi = ({
                         </span>
                       </Link>
                     ) : (
-                      <p className="text-[14px] font-normal text-[#dfdfdf]">
+                      <p className="text-[14px] font-normal text-[--theme-text]">
                         Not Found
                       </p>
                     )}
                   </div>
 
                   <div className="flex flex-col gap-1 p-2 py-3">
-                    <label className="text-[12px] font-normal text-[#A8A8A8]">
+                    <label className="text-[12px] font-normal text-[--theme-text-secondary]">
                       Organization Phone
                     </label>
-                    <p className="text-[14px] font-normal text-[#dfdfdf]">
+                    <p className="text-[14px] font-normal text-[--theme-text]">
                       {breachesByEmailData[selectedItemIndex]?.apolloResponse
                         ?.organization?.phone || "Not Found"}
                     </p>
                   </div>
                   <div className="flex flex-col gap-1 p-2 py-3">
-                    <label className="text-[12px] font-normal text-[#A8A8A8]">
+                    <label className="text-[12px] font-normal text-[--theme-text-secondary]">
                       Personal Emails
                     </label>
-                    <p className="text-[14px] font-normal text-[#dfdfdf]">
+                    <p className="text-[14px] font-normal text-[--theme-text]">
                       {breachesByEmailData[
                         selectedItemIndex
                       ]?.apolloResponse?.personal_emails?.join(", ") ||
@@ -500,7 +500,7 @@ const IdentityOverviewKpi = ({
                     defaultChecked={true}
                   >
                     <AccordionTrigger className="p-0 pb-2 m-0 no-underline hover:no-underline focus:no-underline">
-                      <p className="text-[18px] font-normal text-[#CCCCCC] ">
+                      <p className="text-[18px] font-normal text-[--theme-text-secondary] ">
                         <span className="text-[48px] font-medium text-[#E78300] mr-2">
                           {
                             breachesByEmailData[selectedItemIndex]?.breaches

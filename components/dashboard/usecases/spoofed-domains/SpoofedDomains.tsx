@@ -278,7 +278,7 @@ const SpoofedDomains = () => {
               (<div className={`col-span-2 lg:col-span-2 flex items-center gap-3 bg-[--theme-card-bg] rounded-[16px] border border-[--table-border] p-3 px-4 ${dashboard?.sentimentAnalysis?.riskLevel === "critical" ? "bg-[--critical-bg]" : dashboard?.sentimentAnalysis?.riskLevel === "warning" ? "bg-[--high-bg]" : dashboard?.sentimentAnalysis?.riskLevel === "medium" ? "bg-[--medium-bg]" : "bg-[--low-bg]"}`}>
                 <RiErrorWarningFill className={`text-[40px] font-semibold ${dashboard?.sentimentAnalysis?.riskLevel === "critical" ? "text-[--critical]" : dashboard?.sentimentAnalysis?.riskLevel === "warning" ? "text-[--high]" : dashboard?.sentimentAnalysis?.riskLevel === "medium" ? "text-[--medium]" : "text-[--low]"}`} />
                 <div>
-                  <h2 className="text-[16px] font-semibold text-[--theme-text-primary]">
+                  <h2 className="text-[16px] font-semibold text-[--theme-text]">
                     Actionable Insights ({dashboard?.sentimentAnalysis?.riskLevel})
                   </h2>
                   <p className="text-[14px] font-normal text-[--theme-text-secondary] ">

@@ -73,7 +73,7 @@ const GeographicDistribution = ({
           </div>
           <Table
             className="w-full dashboard-table"
-            containerClassName="max-h-[370px] min-h-[370px] w-full overflow-y-auto col-span-2 rounded-lg border border-[var(--table-border)] scrollbar-thin"
+            containerClassName="max-h-[370px] min-h-[370px] w-full overflow-y-auto col-span-2 rounded-lg border border-[var(--table-border)] scrollbar-thin bg-[--table-body-bg]"
           >
             <TableHeader>
               <TableRow>
@@ -140,24 +140,25 @@ const GeographicDistribution = ({
                     type="single"
                     collapsible
                     className="w-full bg-[#ffffff00] py-[10px] px-[20px]"
+                    style={{ borderBottom: index === geographicData.length - 1 ? "none" : "1px solid var(--table-border)" }}
                     defaultValue=""
                     key={index}
                   >
                     <AccordionItem
                       value="item-1"
-                      className="border-b-0 items-baseline"
+                      className=" items-baseline border-none"
                     >
-                      <AccordionTrigger className="p-0 m-0 no-underline hover:no-underline focus:no-underline">
+                      <AccordionTrigger className="p-0 py-2 m-0 no-underline hover:no-underline focus:no-underline border-none">
                         <div className="flex flex-col gap-4 w-full">
                           <div className="flex items-center justify-between text-sm">
                             <div className="flex items-center gap-2  ">
-                              <MapPin className="h-4 w-4 text-muted-foreground font-semibold" />
-                              <span className="font-semibold">
+                              <MapPin className="h-4 w-4 text-[--theme-text] font-semibold" />
+                              <span className="font-semibold text-[--theme-text]">
                                 {country.country}
                               </span>
                             </div>
                             <span
-                              className="font-normal ml-auto mr-2 text-[--Neutral300]"
+                              className="font-normal ml-auto mr-2 text-[--theme-text-secondary]"
                               style={{}}
                             >
                               {country.accounts.length} exposures
@@ -188,7 +189,7 @@ const GeographicDistribution = ({
                               {capitalizeFirstLetter(country.riskLevel)}
                             </RiskBadge>
                           </div>
-                          <Progress
+                          {/* <Progress
                             gradient={"var(--theme-gradient)"}
                             value={
                               (country.accounts.length /
@@ -196,16 +197,16 @@ const GeographicDistribution = ({
                               100
                             }
                             className="h-2 w-full "
-                          />
+                          /> */}
                         </div>
                       </AccordionTrigger>
-                      <AccordionContent className="flex flex-col gap-4 text-balance">
+                      <AccordionContent className="flex flex-col gap-4 text-balance mt-1">
                         <Table
-                          className="w-full custom-table"
+                          className=" dashboard-table"
                           containerClassName="max-h-[200px] overflow-y-auto scrollbar-thin"
                         >
                           <TableHeader>
-                            <TableRow className="border-[#FFFFFF1A]">
+                            <TableRow className="">
                               <TableHead>Email</TableHead>
                               <TableHead className="text-left">
                                 Password
@@ -215,13 +216,13 @@ const GeographicDistribution = ({
                               </TableHead>
                             </TableRow>
                           </TableHeader>
-                          <TableBody className="max-h-[200px] overflow-y-auto">
+                          <TableBody className="">
                             {country.accounts.map((account: any) => (
                               <TableRow
                                 key={index}
                                 className={`border-[#FFFFFF1A] ${account["Email"] === "MASKED_DATA"
-                                    ? "masked"
-                                    : ""
+                                  ? "masked"
+                                  : ""
                                   }`}
                               >
                                 <TableCell>{account["Email"]}</TableCell>

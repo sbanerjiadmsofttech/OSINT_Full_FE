@@ -150,12 +150,12 @@ const MittreAttack = ({
                     transition={{ type: "spring", bounce: 0.3, duration: 0.6 }}
                     className={cn(
                       "absolute inset-0  rounded-lg ",
-                      "bg-[var(--theme-color)]"
+                      "bg-[var(--theme-color)] text-[--theme-text]"
                     )}
                   />
                 )}
 
-                <span className="relative block text-black dark:text-white">
+                <span className={`relative block ${activeTab[0].tactic === tab ? "text-[#ffffff]" : "text-[--theme-text]"}`}>
                   {tab}
                 </span>
               </button>
@@ -171,14 +171,14 @@ const MittreAttack = ({
                 key={techIndex}
               >
                 <AccordionItem value="item-1" className="border-b-0">
-                  <AccordionTrigger className="border-b-0 px-2 leading-6">
+                  <AccordionTrigger className="border-b-0 px-2 leading-6 text-[--theme-text] font-bold">
                     {technique?.technique?.id}:{technique?.technique?.name}
                   </AccordionTrigger>
                   <AccordionContent className="border-t border-[--table-border] pb-0 mb-0 overflow-hidden">
                     <div className="bg-[var(--theme-bg)] rounded-lg p-4">
                       <div className="flex justify-between items-center gap-2">
                         <div>
-                          <h3 className="text-[28px] font-semibold">
+                          <h3 className="text-[28px] font-semibold text-[--theme-text]">
                             {technique?.technique?.id}: {technique?.technique?.name}
                           </h3>
                           <p className="text-[12px] font-normal text-[var(--theme-text-secondary)] mt-3">
@@ -205,7 +205,7 @@ const MittreAttack = ({
                         </div>
                       </div>
                       <div className="mt-4">
-                        <h3 className="text-[20px] font-semibold">
+                        <h3 className="text-[20px] font-semibold text-[--theme-text]">
                           Affected Identities
                         </h3>
                         <Table

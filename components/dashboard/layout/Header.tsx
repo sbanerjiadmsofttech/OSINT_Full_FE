@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React, { Suspense } from "react";
 import { IoMdMoon } from "react-icons/io";
 import { FaBell } from "react-icons/fa";
 import { signOut, useSession } from "next-auth/react";
@@ -27,17 +27,17 @@ const Header = ({ view }: { view: string | null }) => {
     return null;
   }
   // console.log("userType", data.userType);
-  console.log("theme", theme);
-  console.log("resolvedTheme", resolvedTheme);
-  console.log("--------------------------------");
+  // console.log("theme", theme);
+  // console.log("resolvedTheme", resolvedTheme);
+  // console.log("--------------------------------");
   return (
     <header className="header flex justify-between items-center z-10 ">
       <div className="flex items-center gap-3 mx-4">
-        <button>
+        <button className="text-[--theme-text-secondary]">
           <ChevronLeft className="w-4 h-4" />
         </button>
         <div className="flex items-center gap-2 text-sm text-[--theme-text-secondary]">
-          <button onClick={() => router.push("/search")} className="text-[--theme-text]">
+          <button onClick={() => router.push("/search")} className="text-[--theme-text-secondary]">
             <Home className="w-4 h-4" />
           </button>
           /<button onClick={() => router.push("/dashboard")} className="text-[--theme-text]">Dashboard</button>{" "}
@@ -59,21 +59,22 @@ const Header = ({ view }: { view: string | null }) => {
           <UpgradeToPremiumBtn className="text-[14px]" />
         ) : null}
 
-        <button
+        {/* <button
         // onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-        >
-          <ThemeToggle className=" border-none" />
-        </button>
-        <button className="">
+        > */}
+
+        <ThemeToggle className=" border-none" theme={theme} setTheme={setTheme} />
+        {/* </button> */}
+        <button className="text-[--theme-text]">
           <Bell className="w-4 h-4" />
         </button>
         {session && session.user?.name && (
           <>
-            <span className="text-sm pointer-events-none">
+            <span className="text-sm pointer-events-none text-[--theme-text]">
               {session.user?.name}
             </span>
             <button
-              className="text-lg mr-3"
+              className="text-lg mr-3 text-[--theme-text]"
               onClick={handleLogout}
               title="Logout"
             >

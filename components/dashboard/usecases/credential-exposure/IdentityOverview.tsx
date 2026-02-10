@@ -614,7 +614,7 @@ const IdentityOverview = ({
               </DialogTitle>
               <p className="text-2xl font-bold pt-1">
                 {breachesByEmailData[selectedItemIndex]?.breaches?.length}{" "}
-                <span className="text-[12px] font-normal text-[#bbbbbb]">
+                <span className="text-[14px] font-normal text-[--theme-text-secondary]">
                   Total Breaches Found
                 </span>
               </p>
