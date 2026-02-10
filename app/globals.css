@@ -18,6 +18,8 @@
   --table-body-bg: #f0f0f0;
   --table-body-text: #131313;
   --table-border: #d4d4d4;
+  --modal-bg: #f0f0f0;
+  --modal-border: #b4b4b4;
   --scrollbar-color: #7748ff;
   --critical-bg: #e700001a;
   --high-bg: #e7830034;
@@ -27,6 +29,10 @@
   --high: #cc7400;
   --medium: #817611;
   --low: #53fa67;
+  --scrollbar-color: #7648ff6b;
+
+  --chart-color1: #7748FF;
+  --chart-color2: #d792ff23;
 }
 
 /* @media (prefers-color-scheme: dark) {
@@ -69,6 +75,8 @@
   --low: #4aaf56;
   --low-bg: #4aaf561a;
   --scrollbar-color: #7648ff6b;
+  --chart-color1: #7748FF;
+  --chart-color2: #222222CC;
   /* --critical: #ff4141;
     --warning: #f2a900;
     --success: #008000;

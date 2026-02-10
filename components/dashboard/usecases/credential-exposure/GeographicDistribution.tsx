@@ -151,8 +151,8 @@ const GeographicDistribution = ({
                         <div className="flex flex-col gap-4 w-full">
                           <div className="flex items-center justify-between text-sm">
                             <div className="flex items-center gap-2  ">
-                              <MapPin className="h-4 w-4 text-muted-foreground font-semibold" />
-                              <span className="font-semibold">
+                              <MapPin className="h-4 w-4 text-[--theme-text] font-semibold" />
+                              <span className="font-semibold text-[--theme-text]">
                                 {country.country}
                               </span>
                             </div>
@@ -220,8 +220,8 @@ const GeographicDistribution = ({
                               <TableRow
                                 key={index}
                                 className={`border-[#FFFFFF1A] ${account["Email"] === "MASKED_DATA"
-                                    ? "masked"
-                                    : ""
+                                  ? "masked"
+                                  : ""
                                   }`}
                               >
                                 <TableCell>{account["Email"]}</TableCell>

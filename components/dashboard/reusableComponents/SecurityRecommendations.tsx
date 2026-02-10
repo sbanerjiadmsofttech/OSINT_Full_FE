@@ -239,7 +239,7 @@ const SecurityRecommendations = ({
           <div className="flex flex-col gap-6">
             <div className="flex flex-col gap-2">
               <div className="flex items-center justify-between gap-8 ">
-                <h4 className="font-medium text-xl  flex items-center gap-2">
+                <h4 className="font-medium text-xl  flex items-center gap-2 text-[--theme-text]">
                   Considerations
                 </h4>
                 <div className="flex items-end flex-col gap-2 w-[300px] mb-2">
@@ -276,10 +276,10 @@ const SecurityRecommendations = ({
                     key={index}
                     className={`p-6 py-5 flex-1 flex flex-col gap-2 justify-between rounded-lg  border border-[var(--table-border)] bg-[var(--theme-card-bg)]`}
                   >
-                    <h5 className="font-normal text-[16px] leading-6">
+                    <h5 className="font-normal text-[16px] leading-6 text-[--theme-text]">
                       {rec.name}
                     </h5>
-                    <p className="text-[12px] font-normal text-[--Neutral400]">
+                    <p className="text-[12px] font-normal text-[--theme-text-secondary]">
                       {rec.description}
                     </p>
                     <div className="flex items-center justify-between gap-2 mt-auto">
@@ -301,7 +301,7 @@ const SecurityRecommendations = ({
                         value={rec?.status?.toLowerCase() || "planned"}
                         onValueChange={(value) =>
                           changeRecommendationStatus(
-                            "shortTermInitiatives",
+                            "considerations",
                             index,
                             value,
                             rec?.recommendationId
@@ -309,20 +309,20 @@ const SecurityRecommendations = ({
                         }
                       >
                         <SelectTrigger
-                          className={`w-[180px] border border-[var(--table-border)] rounded-full text-white/90 ${rec?.status?.toLowerCase() === "started"
-                              ? "text-amber-500 bg-amber-500/10"
-                              : rec?.status?.toLowerCase() === "completed"
-                                ? "text-green-500 bg-green-500/10"
-                                : "bg-[#3D74FF]/10"
+                          className={`w-[180px] border border-[var(--table-border)] rounded-full text-[--theme-text] ${rec?.status?.toLowerCase() === "started"
+                            ? "text-amber-500 bg-amber-500/10"
+                            : rec?.status?.toLowerCase() === "completed"
+                              ? "text-green-500 bg-green-500/10"
+                              : "bg-[#3D74FF]/10"
                             }`}
                         >
                           <SelectValue placeholder="Select Status" />
                         </SelectTrigger>
-                        <SelectContent className="bg-[--Neutral900] text-[--Neutral400] rounded-2xl border-Gray600">
+                        <SelectContent className="bg-[--theme-bg] text-[--theme-text-secondary] rounded-2xl border-[--table-border]">
                           <SelectGroup>
                             <SelectItem
                               value="planned"
-                              className="text-white/90"
+                              className="text-[--theme-text]"
                             >
                               <span className="flex items-center gap-2">
                                 <Clock className="w-4 h-4" />
@@ -394,10 +394,10 @@ const SecurityRecommendations = ({
                     key={index}
                     className={`p-6 py-5 flex-1 flex flex-col gap-2 justify-between rounded-lg  border border-[var(--table-border)] bg-[var(--theme-card-bg)]`}
                   >
-                    <h5 className="font-normal text-[16px] leading-6">
+                    <h5 className="font-normal text-[16px] leading-6 text-[--theme-text]">
                       {rec.name}
                     </h5>
-                    <p className="text-[12px] font-normal text-[--Neutral400]">
+                    <p className="text-[12px] font-normal text-[--theme-text-secondary]">
                       {rec.description}
                     </p>
                     <div className="flex items-center justify-between gap-2 mt-auto">
@@ -427,20 +427,20 @@ const SecurityRecommendations = ({
                         }
                       >
                         <SelectTrigger
-                          className={`w-[180px] border border-[var(--table-border)] rounded-full text-white/90 ${rec?.status?.toLowerCase() === "started"
-                              ? "text-amber-500 bg-amber-500/10"
-                              : rec?.status?.toLowerCase() === "completed"
-                                ? "text-green-500 bg-green-500/10"
-                                : "bg-[#3D74FF]/10"
+                          className={`w-[180px] border border-[var(--table-border)] rounded-full text-[--theme-text] ${rec?.status?.toLowerCase() === "started"
+                            ? "text-amber-500 bg-amber-500/10"
+                            : rec?.status?.toLowerCase() === "completed"
+                              ? "text-green-500 bg-green-500/10"
+                              : "bg-[#3D74FF]/10"
                             }`}
                         >
                           <SelectValue placeholder="Select Status" />
                         </SelectTrigger>
-                        <SelectContent className="bg-[--Neutral900] text-[--Neutral400] rounded-2xl border-Gray600">
+                        <SelectContent className="bg-[--theme-bg] text-[--theme-text-secondary] rounded-2xl border-[--table-border]">
                           <SelectGroup>
                             <SelectItem
                               value="planned"
-                              className="text-white/90"
+                              className="text-[--theme-text]"
                             >
                               <span className="flex items-center gap-2">
                                 <Clock className="w-4 h-4" />
@@ -510,10 +510,10 @@ const SecurityRecommendations = ({
                     key={index}
                     className={`p-6 py-5 flex-1 flex flex-col gap-2 justify-between rounded-lg  border border-[var(--table-border)] bg-[var(--theme-card-bg)]`}
                   >
-                    <h5 className="font-normal text-[16px] leading-6">
+                    <h5 className="font-normal text-[16px] leading-6 text-[--theme-text]">
                       {rec.name}
                     </h5>
-                    <p className="text-[12px] font-normal text-[--Neutral400]">
+                    <p className="text-[12px] font-normal text-[--theme-text-secondary]">
                       {rec.description}
                     </p>
                     <div className="flex items-center justify-between gap-2 mt-auto">
@@ -535,7 +535,7 @@ const SecurityRecommendations = ({
                         value={rec?.status?.toLowerCase() || "planned"}
                         onValueChange={(value) =>
                           changeRecommendationStatus(
-                            "shortTermInitiatives",
+                            "short-term-initiatives",
                             index,
                             value,
                             rec?.recommendationId
@@ -543,20 +543,20 @@ const SecurityRecommendations = ({
                         }
                       >
                         <SelectTrigger
-                          className={`w-[180px] border border-[var(--table-border)] rounded-full text-white/90 ${rec?.status?.toLowerCase() === "started"
-                              ? "text-amber-500 bg-amber-500/10"
-                              : rec?.status?.toLowerCase() === "completed"
-                                ? "text-green-500 bg-green-500/10"
-                                : "bg-[#3D74FF]/10"
+                          className={`w-[180px] border border-[var(--table-border)] rounded-full text-[--theme-text] ${rec?.status?.toLowerCase() === "started"
+                            ? "text-amber-500 bg-amber-500/10"
+                            : rec?.status?.toLowerCase() === "completed"
+                              ? "text-green-500 bg-green-500/10"
+                              : "bg-[#3D74FF]/10"
                             }`}
                         >
                           <SelectValue placeholder="Select Status" />
                         </SelectTrigger>
-                        <SelectContent className="bg-[--Neutral900] text-[--Neutral400] rounded-2xl border-Gray600">
+                        <SelectContent className="bg-[--theme-bg] text-[--theme-text-secondary] rounded-2xl border-[--table-border]">
                           <SelectGroup>
                             <SelectItem
                               value="planned"
-                              className="text-white/90"
+                              className="text-[--theme-text]"
                             >
                               <span className="flex items-center gap-2">
                                 <Clock className="w-4 h-4" />
@@ -608,7 +608,7 @@ const SecurityRecommendations = ({
           <div className="flex flex-col gap-6">
             <div className="flex flex-col gap-2">
               <div className="flex items-center justify-between gap-8 ">
-                <h4 className="font-medium text-xl  flex items-center gap-2">
+                <h4 className="font-medium text-xl  flex items-center gap-2 text-[--theme-text]">
                   Considerations
                 </h4>
                 <div className="flex items-end flex-col gap-2 w-[300px] mb-2">
@@ -645,10 +645,10 @@ const SecurityRecommendations = ({
                     key={index}
                     className={`p-6 py-5 flex-1 flex flex-col gap-2 justify-between rounded-lg  border border-[var(--table-border)] bg-[var(--theme-card-bg)]`}
                   >
-                    <h5 className="font-normal text-[20px] leading-6">
+                    <h5 className="font-normal text-[20px] leading-6 text-[--theme-text]">
                       {rec.name}
                     </h5>
-                    <p className="text-[12px] font-normal text-[--Neutral400]">
+                    <p className="text-[12px] font-normal text-[--theme-text-secondary]">
                       {rec.description}
                     </p>
                     <div className="flex items-center justify-between gap-2 mt-auto">
@@ -656,7 +656,7 @@ const SecurityRecommendations = ({
                         value={rec?.status?.toLowerCase() || "planned"}
                         onValueChange={(value) =>
                           changeRecommendationStatus(
-                            "shortTermInitiatives",
+                            "considerations",
                             index,
                             value,
                             rec?.recommendationId
@@ -664,20 +664,20 @@ const SecurityRecommendations = ({
                         }
                       >
                         <SelectTrigger
-                          className={`w-[180px] border border-[var(--table-border)] rounded-full text-white/90 ${rec?.status?.toLowerCase() === "started"
-                              ? "text-amber-500 bg-amber-500/10"
-                              : rec?.status?.toLowerCase() === "completed"
-                                ? "text-green-500 bg-green-500/10"
-                                : "bg-[#3D74FF]/10"
+                          className={`w-[180px] border border-[var(--table-border)] rounded-full text-[--theme-text] ${rec?.status?.toLowerCase() === "started"
+                            ? "text-amber-500 bg-amber-500/10"
+                            : rec?.status?.toLowerCase() === "completed"
+                              ? "text-green-500 bg-green-500/10"
+                              : "bg-[#3D74FF]/10"
                             }`}
                         >
                           <SelectValue placeholder="Select Status" />
                         </SelectTrigger>
-                        <SelectContent className="bg-[--Neutral900] text-[--Neutral400] rounded-2xl border-Gray600">
+                        <SelectContent className="bg-[--theme-bg] text-[--theme-text-secondary] rounded-2xl border-[--table-border]">
                           <SelectGroup>
                             <SelectItem
                               value="planned"
-                              className="text-white/90"
+                              className="text-[--theme-text]"
                             >
                               <span className="flex items-center gap-2">
                                 <Clock className="w-4 h-4" />
@@ -712,7 +712,7 @@ const SecurityRecommendations = ({
             </div>
             <div>
               <div className="flex items-center justify-between gap-8 mb-2">
-                <h4 className="font-medium text-xl ">
+                <h4 className="font-medium text-xl text-[--theme-text]">
                   Short-term Initiatives{" "}
                 </h4>
                 <div className="flex items-end flex-col gap-2 w-[300px] mb-2">
@@ -749,10 +749,10 @@ const SecurityRecommendations = ({
                     key={index}
                     className={`p-6 py-5 flex-1 flex flex-col gap-2 justify-between rounded-lg  border border-[var(--table-border)] bg-[var(--theme-card-bg)]`}
                   >
-                    <h5 className="font-normal text-[20px] leading-6">
+                    <h5 className="font-normal text-[20px] leading-6 text-[--theme-text]">
                       {rec.name}
                     </h5>
-                    <p className="text-[12px] font-normal text-[--Neutral400]">
+                    <p className="text-[12px] font-normal text-[--theme-text-secondary]">
                       {rec.description}
                     </p>
                     <div className="flex items-center justify-between gap-2 mt-auto">
@@ -782,20 +782,20 @@ const SecurityRecommendations = ({
                         }
                       >
                         <SelectTrigger
-                          className={`w-[180px] border border-[var(--table-border)] rounded-full text-white/90 ${rec?.status?.toLowerCase() === "started"
-                              ? "text-amber-500 bg-amber-500/10"
-                              : rec?.status?.toLowerCase() === "completed"
-                                ? "text-green-500 bg-green-500/10"
-                                : "bg-[#3D74FF]/10"
+                          className={`w-[180px] border border-[var(--table-border)] rounded-full text-[--theme-text] ${rec?.status?.toLowerCase() === "started"
+                            ? "text-amber-500 bg-amber-500/10"
+                            : rec?.status?.toLowerCase() === "completed"
+                              ? "text-green-500 bg-green-500/10"
+                              : "bg-[#3D74FF]/10"
                             }`}
                         >
                           <SelectValue placeholder="Select Status" />
                         </SelectTrigger>
-                        <SelectContent className="bg-[--Neutral900] text-[--Neutral400] rounded-2xl border-Gray600">
+                        <SelectContent className="bg-[--theme-bg] text-[--theme-text-secondary] rounded-2xl border-[--table-border]">
                           <SelectGroup>
                             <SelectItem
                               value="planned"
-                              className="text-white/90"
+                              className="text-[--theme-text]"
                             >
                               <span className="flex items-center gap-2">
                                 <Clock className="w-4 h-4" />
@@ -830,7 +830,7 @@ const SecurityRecommendations = ({
             </div>
             <div>
               <div className="flex items-center justify-between gap-8 mb-2">
-                <h4 className="font-medium text-xl  ">Strategic Initiatives</h4>
+                <h4 className="font-medium text-xl text-[--theme-text]">Strategic Initiatives</h4>
                 <div className="flex items-end flex-col gap-2 w-[300px] mb-2">
                   <span className="text-sm text-[--theme-color]">
                     {allStrategicInitiatives.length > 0
@@ -865,10 +865,10 @@ const SecurityRecommendations = ({
                     key={index}
                     className={`p-6 py-5 flex-1 flex flex-col gap-2 justify-between rounded-lg  border border-[var(--table-border)] bg-[var(--theme-card-bg)]`}
                   >
-                    <h5 className="font-normal text-[20px] leading-6">
+                    <h5 className="font-normal text-[20px] leading-6 text-[--theme-text]">
                       {rec.name}
                     </h5>
-                    <p className="text-[12px] font-normal text-[--Neutral400]">
+                    <p className="text-[12px] font-normal text-[--theme-text-secondary]">
                       {rec.description}
                     </p>
                     <div className="flex items-center justify-between gap-2 mt-auto">
@@ -890,7 +890,7 @@ const SecurityRecommendations = ({
                         value={rec?.status?.toLowerCase() || "planned"}
                         onValueChange={(value) =>
                           changeRecommendationStatus(
-                            "shortTermInitiatives",
+                            "strategic-initiatives",
                             index,
                             value,
                             rec?.recommendationId
@@ -898,20 +898,20 @@ const SecurityRecommendations = ({
                         }
                       >
                         <SelectTrigger
-                          className={`w-[180px] border border-[var(--table-border)] rounded-full text-white/90 ${rec?.status?.toLowerCase() === "started"
-                              ? "text-amber-500 bg-amber-500/10"
-                              : rec?.status?.toLowerCase() === "completed"
-                                ? "text-green-500 bg-green-500/10"
-                                : "bg-[#3D74FF]/10"
+                          className={`w-[180px] border border-[var(--table-border)] rounded-full text-[--theme-text] ${rec?.status?.toLowerCase() === "started"
+                            ? "text-amber-500 bg-amber-500/10"
+                            : rec?.status?.toLowerCase() === "completed"
+                              ? "text-green-500 bg-green-500/10"
+                              : "bg-[#3D74FF]/10"
                             }`}
                         >
                           <SelectValue placeholder="Select Status" />
                         </SelectTrigger>
-                        <SelectContent className="bg-[--Neutral900] text-[--Neutral400] rounded-2xl border-Gray600">
+                        <SelectContent className="bg-[--theme-bg] text-[--theme-text-secondary] rounded-2xl border-[--table-border]">
                           <SelectGroup>
                             <SelectItem
                               value="planned"
-                              className="text-white/90"
+                              className="text-[--theme-text]"
                             >
                               <span className="flex items-center gap-2">
                                 <Clock className="w-4 h-4" />
