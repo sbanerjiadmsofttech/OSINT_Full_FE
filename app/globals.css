@@ -9,6 +9,8 @@
   --theme-gradient: linear-gradient(to right, #a18fff, #7748ff, #4c39ac);
   --theme-text: #1a1a1a;
   --theme-text-secondary: #525252;
+  --theme-text-label: #646464d2;
+
   --theme-bg: #ffffff;
   --theme-sidebar-bg: #ededed;
   --theme-card-bg: #f2f4f8;
@@ -20,6 +22,7 @@
   --table-border: #d4d4d4;
   --modal-bg: #f0f0f0;
   --modal-border: #b4b4b4;
+  --modal-overlay-bg: #bdbdbd80;
   --scrollbar-color: #7748ff;
   --critical-bg: #e700001a;
   --high-bg: #e7830034;
@@ -66,6 +69,8 @@
   --table-border: #333333;
   --modal-bg: #111111;
   --modal-border: #333333;
+  --modal-overlay-bg: #00000080;
+
   --critical: #e70000;
   --high: #e78300;
   --critical-bg: #e700001a;
@@ -974,7 +979,7 @@ body {
 }
 
 .custom-tooltip {
-  background-color: #000000a6;
+  background-color: var(--theme-bg);
   backdrop-filter: blur(10px);
   border-radius: 6px;
   border: 1px solid rgba(202, 225, 255, 0.356);
@@ -997,13 +1002,13 @@ body {
 
 /* custom drawer {start} */
 .custom-drawer {
-  background-color: #1313139c;
+  background-color: var(--theme-card-bg);
   backdrop-filter: blur(10px);
   border: none;
   border-top: 1px solid rgba(202, 225, 255, 0.356);
   border-radius: 0px;
   padding: 20px;
-  color: white;
+  color: var(--theme-text);
 }
 /* custom drawer {end} */
 
@@ -1053,31 +1058,45 @@ body {
   /* height: 50px; */
   cursor: pointer;
 }
-.custom-switch .switch-sliding-bg {
-  position: absolute;
-  /* top: 0; */
-  left: 5px;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background-color: var(--theme-color);
-  transition: all 0.2s ease;
-  color: white;
-  z-index: 2;
-  z-index: 1;
+.custom-switch.light {
+  background-color: #e0d3e29d;
+
 }
+  .custom-switch .switch-sliding-bg {
+    position: absolute;
+    /* top: 0; */
+    left: 5px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: var(--theme-color);
+    transition: all 0.4s ease;
+    color: white;
+    /* z-index: 2; */
+    z-index: 1;
+  }
+.custom-switch.light .switch-sliding-bg {
+    left: 43px;
+  }
+/* .custom-switch .switch-sliding-bg.light {
+    --left: 43px;
+  } */
 .custom-switch .switch-icon {
   width: 32px;
   height: 32px;
   border-radius: 50%;
   /* background-color: #ffffff15; */
   transition: all 0.2s ease;
-  color: white;
+  color: black;
   z-index: 2;
   display: flex;
   justify-content: center;
   align-items: center;
 }
+.custom-switch .switch-icon.dark {
+  color:white
+}
+
 
 /* custom switch {end} */
 

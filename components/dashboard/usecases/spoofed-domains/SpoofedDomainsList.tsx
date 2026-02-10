@@ -52,6 +52,7 @@ const SpoofedDomainsList = ({
             <TableRow
               className={`cursor-pointer ${item.domain === "MASKED_DATA" ? "masked" : ""
                 }`}
+              key={index}
             >
               <TableCell className="w-[150px]">
                 <span
