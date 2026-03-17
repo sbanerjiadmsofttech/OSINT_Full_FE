@@ -528,7 +528,7 @@ const IdentityOverview = ({
                           {breachesByEmailData[
                             selectedItemIndex
                           ]?.breaches?.map((breach: any, index: number) => (
-                            <TableRow key={index}>
+                            <TableRow key={index} className={`${breach.source === "MASKED_DATA" ? "masked" : ""}`}>
                               <TableCell
                                 className="cursor-pointer hover:underline"
                                 onClick={() => handleBreachDataClick(breach)}

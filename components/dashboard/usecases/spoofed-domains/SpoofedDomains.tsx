@@ -40,7 +40,7 @@ import {
 } from "@/components/ui/table";
 import { AnimatedCircularProgressBar } from "@/components/ui/animated-circular-progress-bar";
 import { useSearchParams } from "next/navigation";
-import { Download, Eye, ShieldCheck, ShieldX } from "lucide-react";
+import { CircleAlert, CloudAlert, Download, Eye, Globe, MailWarning, ShieldAlert, ShieldCheck, ShieldX } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import DetectedRisks from "./DetectedRisks";
 import RelatedNews from "./RelatedNews";
@@ -110,9 +110,18 @@ const SpoofedDomains = () => {
             <div className="flex-1">
               <h1 className="usecase-heading flex justify-between items-center gap-2 ">
                 <span>Brand Reputation</span>
-                <div className="flex items-center gap-2 bg-[--theme-card-bg] rounded-full px-10 py-2 min-w-[150px] justify-center">
-                  <span className="text-[35px] font-bold text-[--Neutral400]">{dashboard?.riskScore?.overallScore}</span>
+                {/* <div className="flex items-center gap-2 bg-[--theme-card-bg] rounded-full px-10 py-2 min-w-[150px] justify-center">
+                  <span className="text-[35px] font-bold text-[--Neutral400]">{dashboard?.riskScore?.overallScore?.toFixed(1)}</span>
                   <span className="text-[16px] font-normal text-[--Neutral400] mt-2">/100</span>
+                </div> */}
+                <div
+                  className={`flex items-center gap-1 rounded-full px-10 py-4 min-w-[150px] justify-center usecase-score-card`}
+                  style={{ "--overall-score": dashboard?.riskScore?.overallScore?.toFixed(0) || 0 } as React.CSSProperties}
+                >
+                  <span className="text-[32px] font-medium text-[--high]">{dashboard?.riskScore?.overallScore?.toFixed(0) || 0}</span>
+                  <span className="text-[12px] font-medium text-[--theme-text] mt-3">/100</span>
+                  <span className="flex items-center gap-1 text-[14px] font-medium bg-[--theme-color] text-white rounded-full px-[20px] py-[5px] ml-3">
+                    <Globe className="w-4 h-4" /><span className="mt-[2px]">{searchQuery}</span></span>
                 </div>
               </h1>
 
@@ -139,17 +148,23 @@ const SpoofedDomains = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
             {dashboard?.kpiCards.map((kpi: any, kpiIndex: number) => (
               <div className="kpi-card" key={kpiIndex}>
-                <h5 className="value flex items-end gap-3">
+                <h5 className="value flex items-start justify-between gap-3">
                   {kpi.value}
                   {kpi.title === "Active Threats" ? (
-                    <span className="symbol">Spoofed Domains</span>
+                    <span className="symbol">
+                      <CircleAlert strokeWidth={1.5} absoluteStrokeWidth={true} size={32} className="text-[--theme-text]" />
+                    </span>
                   ) : kpi.title === "Active Domains" ? (
-                    <span className="symbol ">Active Domains</span>
+                    <span className="symbol ">
+                      <CloudAlert strokeWidth={1.5} absoluteStrokeWidth={true} size={32} className="text-[--theme-text]" />
+                    </span>
                   ) : kpi.title === "Email Capable" ? (
-                    <span className="symbol ">Email Capable</span>
+                    <span className="symbol ">
+                      <MailWarning strokeWidth={1.5} absoluteStrokeWidth={true} size={32} className="text-[--theme-text]" />
+                    </span>
                   ) : kpi.title === "Applicable Spoofing Techniques" ? (
                     <span className="symbol ">
-                      Applicable Spoofing Techniques
+                      <ShieldAlert strokeWidth={1.5} absoluteStrokeWidth={true} size={32} className="text-[--theme-text]" />
                     </span>
                   ) : (
                     <span className="symbol">Active Threats</span>
@@ -157,27 +172,30 @@ const SpoofedDomains = () => {
                 </h5>
                 <p className="title flex justify-between items-center gap-2">
                   {kpi.title}
-                  <button
-                    disabled={userType === 0}
-                    className="more-details"
-                    onClick={() =>
-                      handleKPIClick(
-                        kpi.title,
-                        kpi.sidepanel,
-                        kpi.id,
-                        kpi.description
-                      )
-                    }
-                    title={
-                      userType === 0
-                        ? "Show more details is available for premium users only"
-                        : ""
-                    }
-                  >
-                    <Eye className="w-4 h-4" /> View
-                  </button>
+                  {
+                    userType === 0 ? (null) : <button
+                      disabled={userType === 0}
+                      className="more-details"
+                      onClick={() =>
+                        handleKPIClick(
+                          kpi.title,
+                          kpi.sidepanel,
+                          kpi.id,
+                          kpi.description
+                        )
+                      }
+                      title={
+                        userType === 0
+                          ? "Show more details is available for premium users only"
+                          : ""
+                      }
+                    > <Eye className="w-4 h-4" /> View
+                    </button>
+                  }
+
+
                 </p>
-                <p className="description h-full">{kpi.description}</p>
+                {/* <p className="description h-full">{kpi.description}</p> */}
               </div>
             ))}
           </div>

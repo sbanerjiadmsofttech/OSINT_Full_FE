@@ -37,7 +37,7 @@ const DetectedRisks = ({ data, userType }: { data: any, userType: number }) => {
               <button key={index} className={`text-[10px] font-medium rounded-[16px] p-1 px-2 
               ${selectedFilter === filter ? "bg-[--theme-color] text-[#ffffff]" : "text-[--theme-text]"}`}
                 onClick={() => setSelectedFilter(filter)}>
-                {filter}
+                {filter === "MASKED_DATA" ? "Premium Only" : filter}
               </button>
             ))}
           </div>
@@ -51,7 +51,7 @@ const DetectedRisks = ({ data, userType }: { data: any, userType: number }) => {
             // if (level && risk.level !== level) {
             //   return null;
             // }
-            return <li key={index} className=" py-2 px-4 border-b border-[--table-border] last:border-b-0">
+            return <li key={index} className={`py-2 px-4 border-b border-[--table-border] last:border-b-0 ${risk?.title === "MASKED_DATA" ? "masked" : ""}`}>
               <div className="flex flex-col gap-1">
                 <p className="text-[16px] font-normal text-[--theme-text]">{risk?.title}</p>
                 <p className="text-[12px] font-normal text-[--theme-text-secondary]">{risk?.snippet}</p>
