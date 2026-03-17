@@ -14,7 +14,7 @@
   --theme-bg: #ffffff;
   --theme-sidebar-bg: #ededed;
   --theme-card-bg: #f2f4f8;
-  --action-btn-bg: #97BBF84D;
+  --action-btn-bg: #97bbf84d;
   --table-header-bg: #cacaca;
   --table-header-text: #1b1b1b;
   --table-body-bg: #f0f0f0;
@@ -27,14 +27,14 @@
   --critical-bg: #e700001a;
   --high-bg: #e7830034;
   --medium-bg: #ffe70c54;
-  --low-bg: #3ff3541a; 
+  --low-bg: #3ff3541a;
   --critical: #e70000;
   --high: #cc7400;
   --medium: #817611;
   --low: #53fa67;
   --scrollbar-color: #7648ff6b;
 
-  --chart-color1: #7748FF;
+  --chart-color1: #7748ff;
   --chart-color2: #d792ff23;
 }
 
@@ -80,8 +80,8 @@
   --low: #4aaf56;
   --low-bg: #4aaf561a;
   --scrollbar-color: #7648ff6b;
-  --chart-color1: #7748FF;
-  --chart-color2: #222222CC;
+  --chart-color1: #7748ff;
+  --chart-color2: #222222cc;
   /* --critical: #ff4141;
     --warning: #f2a900;
     --success: #008000;
@@ -805,6 +805,10 @@ body {
   font-size: 16px;
   font-weight: 600;
 }
+.search-page .main .content .search-input-bg .search-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
 
 .search-page .main .content .search-history {
   padding: 0 40px;
@@ -1060,24 +1064,23 @@ body {
 }
 .custom-switch.light {
   background-color: #e0d3e29d;
-
 }
-  .custom-switch .switch-sliding-bg {
-    position: absolute;
-    /* top: 0; */
-    left: 5px;
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    background-color: var(--theme-color);
-    transition: all 0.4s ease;
-    color: white;
-    /* z-index: 2; */
-    z-index: 1;
-  }
+.custom-switch .switch-sliding-bg {
+  position: absolute;
+  /* top: 0; */
+  left: 5px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: var(--theme-color);
+  transition: all 0.4s ease;
+  color: white;
+  /* z-index: 2; */
+  z-index: 1;
+}
 .custom-switch.light .switch-sliding-bg {
-    left: 43px;
-  }
+  left: 43px;
+}
 /* .custom-switch .switch-sliding-bg.light {
     --left: 43px;
   } */
@@ -1094,9 +1097,8 @@ body {
   align-items: center;
 }
 .custom-switch .switch-icon.dark {
-  color:white
+  color: white;
 }
-
 
 /* custom switch {end} */
 

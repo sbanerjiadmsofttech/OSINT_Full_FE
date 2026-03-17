@@ -46,6 +46,7 @@ import { Span } from "next/dist/trace";
 import { MdOutlineDelete } from "react-icons/md";
 import ClassicLoader from "@/components/loader";
 import UpgradeToPremiumBtn from "@/components/customComponents/UpgradeToPremiumBtn";
+import { CircleAlert } from "lucide-react";
 
 // const uniqueCategories = [
 //   {
@@ -261,6 +262,7 @@ const SearchPage = () => {
   const { data: session } = useSession({ required: true });
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [historyLoading, setHistoryLoading] = useState<boolean>(true);
+  const [freeLimitExceeded, setFreeLimitExceeded] = useState<boolean>(false);
   const router = useRouter();
   const handleLogout = async () => {
     await signOut({ callbackUrl: "/login" });
@@ -408,6 +410,13 @@ const SearchPage = () => {
     return () => clearInterval(intervalId);
   }, []);
 
+  useEffect(() => {
+    console.log(session?.user?.userType, scanHistory.length);
+    if (session && session.user?.userType === 0 && scanHistory.length > 3) {
+      setFreeLimitExceeded(true)
+    }
+  }, [session, scanHistory]);
+
   const handleInputTypeChange = (value: string) => {
     console.log("selectedUsecases", selectedUsecases);
     setInputType(value);
@@ -480,11 +489,11 @@ const SearchPage = () => {
                   to tailor your OSINT analysis
                 </h2>
               </div>
-              {useCasesList.map((usecase) => (
+              {useCasesList.map((usecase, index) => (
                 <div
                   className={`card ${usecase.status === "ACTIVE" ? "" : "inactive"
                     } ${selectedUsecases.includes(usecase.id) ? "selected" : ""}`}
-                  key={usecase.id}
+                  key={index}
                   // disabled={usecase.id === "credential_exposure" && inputType !== "email"}
                   onClick={() => {
                     if (
@@ -568,10 +577,10 @@ const SearchPage = () => {
                     <span className="text-[#ffffff94]">
                       Selected Use Cases:
                     </span>
-                    {useCasesList.map((useCase) =>
+                    {useCasesList.map((useCase, index) =>
                       selectedUsecases.includes(useCase.id) ? (
                         <span
-                          key={useCase.id}
+                          key={index}
                           className="bg-[#ffffff1a] rounded-full px-2 py-1 text-[12px] text-[#ffffff] mx-1"
                         >
                           {useCase.name}
@@ -615,7 +624,7 @@ const SearchPage = () => {
                     className="search-input"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    disabled={isLoading}
+                    disabled={isLoading || freeLimitExceeded}
                     onKeyDown={(e) => {
                       if (e.key === "Enter") {
                         e.preventDefault();
@@ -624,13 +633,19 @@ const SearchPage = () => {
                     }}
                   />
                   <button
-                    className="search-btn"
+                    className={`search-btn`}
                     onClick={startSearch}
-                    disabled={isLoading}
+                    disabled={isLoading || freeLimitExceeded}
                   >
                     Search
                   </button>
                 </div>
+                {freeLimitExceeded && (
+                  <div className=" text-sm flex gap-2 mt-2 pl-2 w-full text-left">
+                    <CircleAlert size={16} className="mt-[2px]" />
+                    You have reached the maximum number of searches.  <span className="text-[#7197ff] cursor-pointer" onClick={() => router.push("/pricing")}>Upgrade your plan</span> or buy credits to continue.
+                  </div>
+                )}
               </div>
             )}
             {historyLoading ? (

@@ -6,13 +6,17 @@ import { BsPersonFillExclamation } from "react-icons/bs";
 
 import {
   ChevronLeft,
+  CircleUserRound,
   CircleX,
   Clock,
   Download,
   Eye,
   Globe,
+  IdCard,
   Loader2,
   Search,
+  ShieldAlert,
+  SquareAsterisk,
   X,
 } from "lucide-react";
 import { RiErrorWarningFill } from "react-icons/ri";
@@ -195,46 +199,56 @@ const CredentialExposure = () => {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {dashboard?.kpiCards.map((kpi: any, kpiIndex: number) => (
                     <div className="kpi-card" key={kpiIndex}>
-                      <h5 className="value flex items-end gap-3">
+                      <h5 className="value flex items-start justify-between gap-3">
                         {kpi.value}
                         {kpi.title === "Total Exposures" ? (
-                          <span className="symbol">Total Exposures</span>
+                          <span className="symbol">
+                            <CircleUserRound strokeWidth={1.5} absoluteStrokeWidth={true} size={32} className="text-[--theme-text]" />
+                          </span>
                         ) : kpi.title === "Critical Risk" ? (
-                          <span className="symbol ">Critical Risk</span>
+                          <span className="symbol ">
+                            <SquareAsterisk strokeWidth={1.5} absoluteStrokeWidth={true} size={32} className="text-[--theme-text]" />
+                          </span>
                         ) : kpi.title === "Password Exposures" ? (
-                          <span className="symbol ">Password Exposures</span>
+                          <span className="symbol ">
+                            <ShieldAlert strokeWidth={1.5} absoluteStrokeWidth={true} size={32} className="text-[--theme-text]" />
+                          </span>
                         ) : kpi.title === "Breached Accounts" ? (
-                          <span className="symbol ">Breached Accounts</span>
+                          <span className="symbol "><IdCard strokeWidth={1.5} absoluteStrokeWidth={true} size={32} className="text-[--theme-text]" /></span>
                         ) : (
                           <span className="symbol">Total Exposures</span>
                         )}
                       </h5>
                       <p className="title flex justify-between items-center gap-2">
                         {kpi.title}
-                        <button
-                          disabled={userType === 0}
-                          className="more-details"
-                          onClick={() =>
-                            handleKPIClick(
-                              kpi.title,
-                              kpi.sidepanel,
-                              kpi.id,
-                              kpi.description
-                            )
-                          }
-                          title={
-                            userType === 0
-                              ? "Show more details is available for premium users only"
-                              : ""
-                          }
-                        >
-                          <Eye className="w-4 h-4" /> View
-                        </button>
+                        {
+                          userType === 0 ? (null) : (<button
+
+                            className="more-details"
+                            onClick={() =>
+                              handleKPIClick(
+                                kpi.title,
+                                kpi.sidepanel,
+                                kpi.id,
+                                kpi.description
+                              )
+                            }
+                            title={
+                              userType === 0
+                                ? "Show more details is available for premium users only"
+                                : ""
+                            }
+                          >
+                            <Eye className="w-4 h-4" /> View
+                          </button>)
+                        }
+
                       </p>
                       {/* <p className="description h-full">{kpi.description}</p> */}
                     </div>
                   ))}
                 </div>
+
                 <BreachExposureTimeline
                   data={dashboard?.breachTimeline?.data}
                   onValueClick={handleBreachExposureTimelineClick}

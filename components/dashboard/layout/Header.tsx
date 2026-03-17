@@ -12,6 +12,17 @@ import { useTheme } from "next-themes";
 import { Bell, ChevronLeft, Home, HomeIcon, House } from "lucide-react";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 
+import { Button } from "@/components/ui/button"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+
 const Header = ({ view }: { view: string | null }) => {
   const { data: session } = useSession({ required: true });
   const { data } = useDashboard();
@@ -70,8 +81,25 @@ const Header = ({ view }: { view: string | null }) => {
         </button>
         {session && session.user?.name && (
           <>
-            <span className="text-sm pointer-events-none text-[--theme-text]">
-              {session.user?.name}
+            <span className="text-sm  text-[--theme-text]">
+              {/* {session.user?.name} */}
+              <DropdownMenu >
+                <DropdownMenuTrigger asChild>
+                  <button className="text-sm text-[--theme-text]">{session.user?.name}</button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent className="w-[200px]">
+                  <DropdownMenuGroup>
+                    <DropdownMenuLabel className="text-[10px] text-[--theme-text-secondary]">MENU</DropdownMenuLabel>
+                    <DropdownMenuItem onClick={() => router.push("/dashboard/profile")}>Profile</DropdownMenuItem>
+                    {/* <DropdownMenuItem>Billing</DropdownMenuItem> */}
+                  </DropdownMenuGroup>
+                  <DropdownMenuSeparator />
+                  {/* <DropdownMenuGroup>
+                    <DropdownMenuItem>Team</DropdownMenuItem>
+                    <DropdownMenuItem>Subscription</DropdownMenuItem>
+                  </DropdownMenuGroup> */}
+                </DropdownMenuContent>
+              </DropdownMenu>
             </span>
             <button
               className="text-lg mr-3 text-[--theme-text]"
