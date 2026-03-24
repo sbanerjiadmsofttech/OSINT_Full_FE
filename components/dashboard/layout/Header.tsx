@@ -34,7 +34,7 @@ const Header = ({ view }: { view: string | null }) => {
     await signOut({ callbackUrl: "/login" });
   };
 
-  if (view !== "common" && !activePage) {
+  if (view !== "common" && view !== "account" && !activePage) {
     return null;
   }
   // console.log("userType", data.userType);
@@ -60,13 +60,15 @@ const Header = ({ view }: { view: string | null }) => {
                 ? "Brand Reputation"
                 : activePage === "infrastructure"
                   ? "Infrastructure"
-                  : ""}
+                  : activePage === "account"
+                    ? "Account"
+                    : ""}
           </button>
         </div>
       </div>
       <div className="flex items-center gap-4 px-5">
         {/* <button>Dark Mode</button> */}
-        {data.userType === 0 ? (
+        {session?.user?.userType === 1 ? (
           <UpgradeToPremiumBtn className="text-[14px]" />
         ) : null}
 
@@ -90,7 +92,7 @@ const Header = ({ view }: { view: string | null }) => {
                 <DropdownMenuContent className="w-[200px]">
                   <DropdownMenuGroup>
                     <DropdownMenuLabel className="text-[10px] text-[--theme-text-secondary]">MENU</DropdownMenuLabel>
-                    <DropdownMenuItem onClick={() => router.push("/dashboard/profile")}>Profile</DropdownMenuItem>
+                    <DropdownMenuItem onClick={() => router.push("/dashboard/profile?activePage=account")}>Profile</DropdownMenuItem>
                     {/* <DropdownMenuItem>Billing</DropdownMenuItem> */}
                   </DropdownMenuGroup>
                   <DropdownMenuSeparator />
