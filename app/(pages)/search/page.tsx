@@ -412,7 +412,7 @@ const SearchPage = () => {
 
   useEffect(() => {
     console.log(session?.user?.userType, scanHistory.length);
-    if (session && session.user?.userType === 0 && scanHistory.length > 3) {
+    if (session && session.user?.userType === 0 && scanHistory.length >= 3) {
       setFreeLimitExceeded(true)
     }
   }, [session, scanHistory]);
@@ -450,7 +450,9 @@ const SearchPage = () => {
           <h1></h1>
           <div className="flex items-center gap-4 px-5">
             {/* <button>Dark Mode</button> */}
-            {/* <UpgradeToPremiumBtn className="text-[14px]" /> */}
+            {session?.user?.userType === 1 && (
+              <UpgradeToPremiumBtn className="text-[14px]" />
+            )}
             <button className="text-xl text-[#A3A3A3] rounded-full p-2 border border-[#424242] bg-[#1D1F20]">
               <IoMdMoon />
             </button>

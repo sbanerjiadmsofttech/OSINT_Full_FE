@@ -7,6 +7,12 @@
   --foreground: #171717;
   --theme-color: #7748ff;
   --theme-gradient: linear-gradient(to right, #a18fff, #7748ff, #4c39ac);
+  --progress-gradient: linear-gradient(
+    to right,
+    #7748ff 0%,
+    #7a63c0 60%,
+    #4e4e4ee3 100%
+  );
   --theme-text: #1a1a1a;
   --theme-text-secondary: #525252;
   --theme-text-label: #646464d2;
@@ -55,6 +61,13 @@
   --theme-color: #7748ff;
   --theme-color-secondary: #4b2aaf;
   --theme-gradient: linear-gradient(to right, #7748ff, #4c39ac);
+  --progress-gradient: linear-gradient(
+    to right,
+    #7748ff 0%,
+    #b298ff 60%,
+    #f1e3ffe3 100%
+  );
+
   --theme-text: #ffffff;
   --theme-text-secondary: #ffffffb6;
   --theme-text-label: #ccccccd2;

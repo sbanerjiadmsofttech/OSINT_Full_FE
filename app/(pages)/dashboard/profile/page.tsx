@@ -20,27 +20,44 @@ import { useRouter } from "next/navigation";
 import { showToast } from "@/components/customComponents/toast";
 import ClassicLoader from "@/components/loader";
 import BorderAnimatedLoader from "@/components/loaders/BorderAnimatedLoader";
+import Header from "@/components/dashboard/layout/Header";
+import data from "./account.json";
+import { CircleUserRound, Eye, IdCard, PlusIcon, ShieldAlert, SquareAsterisk } from "lucide-react";
+import KpiCards from "@/components/account/KpiCards";
+import { UsageOverTimeChart } from "@/components/account/charts/AreaChart";
+import { UsageByUsecaseChart } from "@/components/account/charts/PieChart";
+import TopDomainsByConsumption from "./TopDomainsByConsumption";
+import TopUsecasesByCredits from "./TopUsecasesByCredits";
+import HistoricalComparison from "./HistoricalComparison";
+import DomainWiseConsumption from "./DomainWiseConsumption";
+
 
 const SearchHistoryPage = () => {
   const { data: session } = useSession({ required: true });
   const [scanHistory, setScanHistory] = useState<any[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
+  const [userType, setUserType] = useState<number>(0);
+  // const [accountData, setAccountData] = useState<any>(data.data);
+  const [accountData, setAccountData] = useState<any>(null);
+
   const router = useRouter();
 
-  const getScanHistory = async () => {
+  const getAccountData = async () => {
     try {
-      const response = await fetch("/api/getScanHistory");
-      const data = await response.json();
+      setLoading(true);
+      const response = await fetch("/api/getAccountDetails");
       if (response.ok) {
-        setScanHistory(data?.data || []);
+        const data = await response.json();
+        console.log("data", data);
+        setAccountData(data);
       } else {
-        showToast("Failed to get scan history", {
+        showToast("Failed to get account data", {
           type: "error",
           icon: <IoCloseCircleOutline className="text-2xl text-red-500" />,
         });
       }
     } catch (error) {
-      showToast("Error getting scan history", {
+      showToast("Error getting account data", {
         type: "error",
         icon: <IoCloseCircleOutline className="text-2xl text-red-500" />,
       });
@@ -49,38 +66,12 @@ const SearchHistoryPage = () => {
     }
   };
 
-  const deleteSearchHistory = async (sessionId: string) => {
-    try {
-      const response = await fetch("/api/deleteSearchHistory", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ sessionId }),
-      });
-      if (response.ok) {
-        getScanHistory();
-        showToast("Scan deleted successfully", {
-          type: "success",
-          icon: (
-            <IoCheckmarkCircleOutline className="text-2xl text-green-500" />
-          ),
-        });
-      } else {
-        showToast("Failed to delete scan", {
-          type: "error",
-          icon: <IoCloseCircleOutline className="text-2xl text-red-500" />,
-        });
-      }
-    } catch (error) {
-      showToast("Error deleting scan", {
-        type: "error",
-        icon: <IoCloseCircleOutline className="text-2xl text-red-500" />,
-      });
-    }
-  };
+
 
   useEffect(() => {
     if (session && session.user?.name) {
-      getScanHistory();
+      getAccountData();
+      setUserType(session?.user?.userType || 0);
     }
   }, [session?.user?.name]);
   return (
@@ -88,115 +79,33 @@ const SearchHistoryPage = () => {
       {loading ? (
         <BorderAnimatedLoader />
       ) : (
-        <div className="content">
-          <h1 className="text-2xl font-bold">Previous Scans</h1>
-          <Table className="w-full custom-table history mt-5">
-            <TableCaption>A list of your recent scans.</TableCaption>
-            <TableHeader>
-              <TableRow>
-                <TableHead className="w-[120px]">Search Query</TableHead>
-                <TableHead className="w-[120px]">Status</TableHead>
-                <TableHead className="">Completed At</TableHead>
-                <TableHead className="w-[350px] ">
-                  <p className="flex w-full justify-between items-center gap-2">
-                    <span>Use Cases</span>
-                    <span>Risk Score</span>
-                  </p>
-                </TableHead>
-                <TableHead className="w-[120px] text-center">Results</TableHead>
-                <TableHead className="w-[120px] text-center">Actions</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {scanHistory.map((history) => (
-                <TableRow key={history.sessionId} className="py-2">
-                  <TableCell className="font-medium text-white font-geist-mono">
-                    {history.searchQuery}
-                  </TableCell>
-                  <TableCell className="w-[120px]">
-                    {history.status === "COMPLETED" ? (
-                      <span className="text-green-500">Completed</span>
-                    ) : (
-                      <span className="text-yellow-500">Running</span>
-                    )}
-                  </TableCell>
-                  <TableCell className="w-[200px]">
-                    {history?.completed_at
-                      ? new Date(history.completed_at).toLocaleString(
-                        undefined,
-                        {
-                          year: "numeric",
-                          month: "short",
-                          day: "numeric",
-                          hour: "2-digit",
-                          minute: "2-digit",
-                          second: "2-digit",
-                        }
-                      )
-                      : "-"}
-                  </TableCell>
-                  <TableCell className="max-w-[350px]">
-                    {history.usecases.map((usecase: any) => (
-                      <>
-                        <div className="flex justify-between mb-1 items-center border border-[#cccccc3b] rounded-lg p-2">
-                          <p className="flex items-center gap-2">
-                            {usecase.status === "COMPLETED" ? (
-                              <IoCheckmarkCircleOutline
-                                size={16}
-                                className="text-green-500"
-                              />
-                            ) : (
-                              <TbLoader size={16} className="text-slate-300" />
-                            )}
-                            <span className="text-white/80 text-[10px]">
-                              {usecase.name}
-                            </span>
-                          </p>
-                          {usecase?.riskScore?.overallScore && (
-                            <p className="text-white/80 text-[10px]">
-                              {usecase?.riskScore?.overallScore}
-                            </p>
-                          )}
-                        </div>
-                      </>
-                    ))}
-                    {/* // .join(", ")} */}
-                  </TableCell>
-                  <TableCell className="text-right flex flex-col justify-center items-center gap-2">
-                    {history.status === "COMPLETED" ? (
-                      <button
-                        className="text-blue-400 hover:underline"
-                        onClick={() => {
-                          router.push(
-                            `/dashboard?sessionId=${history.sessionId
-                            }&inputType=domain&searchQuery=${history.searchQuery
-                            }&useCases=${history.usecases
-                              .map((usecase: any) => usecase.usecaseId)
-                              .join(",")}`
-                          );
-                        }}
-                      >
-                        View Results
-                      </button>
-                    ) : (
-                      <span className="text-slate-400 mx-1">Running</span>
-                    )}
-                  </TableCell>
-                  <TableCell className="w-[70px] ">
-                    <span
-                      onClick={() => {
-                        deleteSearchHistory(history.sessionId);
-                      }}
-                      className="cursor-pointer flex justify-center items-center w-full h-full"
-                    >
-                      <MdOutlineDelete size={20} className="text-red-500" />
-                    </span>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </div>
+        <>
+          {/* <Header view="account" /> */}
+          <div className="content profile-page">
+            <h1 className="text-2xl font-bold flex items-center gap-3">
+              <span className="">Account & Usage</span>
+
+              {accountData?.accountDetails?.userType === 0 ?
+                <span className="self-end text-sm text-[--theme-text] bg-blue-500 rounded-full px-3 py-1">Free </span>
+                : <span className="self-end text-sm text-[--theme-text] bg-green-500 rounded-full px-3 py-1">Pro</span>
+
+              }
+              <span className="text-sm font-normal mt-1 text-[--theme-text-secondary] hover:text-[--theme-text] cursor-pointer hover:underline">Change Plan</span>
+            </h1>
+            <KpiCards kpiCards={data.kpiCards} />
+            <div className="grid grid-cols-1 md:grid-cols-1 xl:grid-cols-2 gap-4">
+              <UsageOverTimeChart title="Usage Over Time" description="Showing credits usage over time" data={accountData?.usageOverTime} />
+              <UsageByUsecaseChart title="Usage By Usecase" description="Showing usage by usecase" data={accountData?.usageByUsecase} />
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-1 xl:grid-cols-2 gap-4 mt-4">
+              <TopDomainsByConsumption data={accountData?.topDomainsByConsumption} />
+              <TopUsecasesByCredits data={accountData?.topUsecasesByCredits} />
+            </div>
+
+            <HistoricalComparison data={accountData?.historicalComparison} />
+            <DomainWiseConsumption data={accountData?.domainConsumption} />
+
+          </div></>
       )}
     </>
   );

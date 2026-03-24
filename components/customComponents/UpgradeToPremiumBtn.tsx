@@ -14,7 +14,7 @@ const UpgradeToPremiumBtn = ({ className }: { className: string }) => {
       <TooltipTrigger asChild>
         <button className={cn("upgrade-to-premium-button", className)}>
           <FaCrown />
-          Upgrade to Premium
+          Upgrade to Pro
         </button>
       </TooltipTrigger>
       <TooltipContent

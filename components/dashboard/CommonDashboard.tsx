@@ -113,12 +113,12 @@ const CommonDashboard = () => {
               {overallScore >= 75
                 ? "A"
                 : overallScore >= 50
-                ? "B"
-                : overallScore >= 25
-                ? "C"
-                : overallScore >= 10
-                ? "D"
-                : "F"}
+                  ? "B"
+                  : overallScore >= 25
+                    ? "C"
+                    : overallScore >= 10
+                      ? "D"
+                      : "F"}
             </span>
             <p className="colors-progress">
               <span className=""></span>
@@ -127,17 +127,16 @@ const CommonDashboard = () => {
               <span className=""></span>
               <span className=""></span>
               <span
-                className={`p-0 m-0 flex items-center justify-end ${
-                  overallScore <= 10
+                className={`p-0 m-0 flex items-center justify-end ${overallScore <= 10
                     ? "col-span-5"
                     : overallScore <= 25
-                    ? "col-span-4"
-                    : overallScore <= 50
-                    ? "col-span-3"
-                    : overallScore <= 75
-                    ? "col-span-2"
-                    : "col-span-1"
-                }`}
+                      ? "col-span-4"
+                      : overallScore <= 50
+                        ? "col-span-3"
+                        : overallScore <= 75
+                          ? "col-span-2"
+                          : "col-span-1"
+                  }`}
               >
                 <IoMdArrowDropup className="text-lg text-[#bebebe] mr-[4px]" />
               </span>
