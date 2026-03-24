@@ -68,7 +68,7 @@ const Header = ({ view }: { view: string | null }) => {
       </div>
       <div className="flex items-center gap-4 px-5">
         {/* <button>Dark Mode</button> */}
-        {session?.user?.userType === 1 ? (
+        {session?.user?.userType === 0 ? (
           <UpgradeToPremiumBtn className="text-[14px]" />
         ) : null}
 
