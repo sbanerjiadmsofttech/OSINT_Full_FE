@@ -30,7 +30,7 @@ const DomainWiseConsumption = ({ data = [] }: { data: any[] }) => {
                             </AccordionTrigger>
                             <AccordionContent className="border-t border-[--table-border] p-2 pb-3">
                                 <div className='w-full flex flex-col gap-2'>
-                                    {item.usecases.map((usecase) => (
+                                    {item.usecases.map((usecase: any) => (
                                         <div key={usecase.usecase} className='py-1'>
                                             <div className='flex justify-between items-center w-full mb-2'>
                                                 <p className='text-xs font-medium text-[var(--theme-text-secondary)]'>{usecase.usecase}</p>
