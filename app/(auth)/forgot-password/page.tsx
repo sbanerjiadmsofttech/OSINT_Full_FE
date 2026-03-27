@@ -5,6 +5,8 @@ import React, { useState } from "react";
 import { IoIosArrowBack, IoMdKey, IoMdMail } from "react-icons/io";
 import { GrLinkNext } from "react-icons/gr";
 import { MdKey } from "react-icons/md";
+import { showToast } from "@/components/customComponents/toast";
+
 // import {
 //   InputOTP,
 //   InputOTPGroup,
@@ -17,6 +19,7 @@ import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { FiEye, FiEyeOff } from "react-icons/fi";
+import { IoCheckmarkCircleOutline, IoCloseCircleOutline } from "react-icons/io5";
 
 function Slot(props: SlotProps) {
   return (
@@ -30,28 +33,29 @@ function Slot(props: SlotProps) {
   );
 }
 
-const showToast = (
-  title: string,
-  description: string,
-  type: string,
-  action?: () => void
-) => {
-  toast(title, {
-    description: description,
-    duration: 4000,
-    action: {
-      label: "Close",
-      onClick: action ? () => toast.dismiss() : () => {},
-    },
-  });
-};
+// const showToast = (
+//   title: string,
+//   description: string,
+//   type: string,
+//   action?: () => void
+// ) => {
+//   toast(title, {
+//     description: description,
+//     duration: 4000,
+//     action: {
+//       label: "Close",
+//       onClick: action ? () => toast.dismiss() : () => { },
+//     },
+//   });
+// };
 
 const ForgotPassword = () => {
   const router = useRouter();
   const [email, setEmail] = useState("");
-
+  const [isLoading, setIsLoading] = useState(false);
   const sendResetEmail = async () => {
     try {
+      setIsLoading(true);
       const response = await fetch("/api/forgotPassword", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -63,19 +67,20 @@ const ForgotPassword = () => {
       }
       const data = await response.json();
       showToast(
-        "Reset email sent successfully!",
-        "We've sent you a reset email.",
-        "success",
-        () => {
-          // router.push("/reset-password");
-        }
+        "Reset email sent successfully!", {
+        type: "success",
+        icon: <IoCheckmarkCircleOutline className="text-2xl text-green-500" />,
+      }
       );
+      // router.push("/reset-password");
+
     } catch (error: unknown) {
-      showToast(
-        "Error sending reset email!",
-        error instanceof Error ? error.message : "Please try again.",
-        "error"
-      );
+      showToast("Failed to send reset email", {
+        type: "error",
+        icon: <IoCloseCircleOutline className="text-2xl text-red-500" />,
+      });
+    } finally {
+      setIsLoading(false);
     }
   };
 
