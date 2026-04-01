@@ -32,7 +32,7 @@ import HistoricalComparison from "./HistoricalComparison";
 import DomainWiseConsumption from "./DomainWiseConsumption";
 
 
-const SearchHistoryPage = () => {
+const ProfilePage = () => {
   const { data: session } = useSession({ required: true });
   const [scanHistory, setScanHistory] = useState<any[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
@@ -140,4 +140,4 @@ const SearchHistoryPage = () => {
   );
 };
 
-export default SearchHistoryPage;
+export default ProfilePage;

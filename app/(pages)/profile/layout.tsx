@@ -1,11 +1,11 @@
-import React from "react";
+// import React from "react";
 import "./profile-styles.css";
 import Sidebar from "@/components/profile/layout/Sidebar";
 
 import Header from "@/components/profile/layout/Header";
 // import DashboardProvider from "@/components/dashboard/DashboardProvider";
 
-export default function DashboardLayout({
+export default function ProfileLayout({
   children,
 }: {
   children: React.ReactNode;
