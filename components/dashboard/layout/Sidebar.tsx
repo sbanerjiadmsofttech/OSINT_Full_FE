@@ -46,22 +46,24 @@ const Sidebar = () => {
       <div className="content">
         <div className="header">
           {sidebarExpanded ? (
-            <Link href="/search">
+            <Link href="/search" >
               <Image
-                src={"/icon/logo-dark.svg"}
+                src={"/img/k2k-labs-logo-light.svg"}
                 alt="logo"
-                width={100}
+                width={80}
                 height={40}
                 priority
+                className="transition-all duration-300 h-[40px]"
               />
             </Link>
           ) : (
-            <Link href="/search">
+            <Link href="/search" >
               <Image
-                src={"/icon/logo-dark-small.svg"}
+                src={"/img/k2k-labs-logo-small.svg"}
                 alt="logo"
-                width={36}
-                height={36}
+                width={40}
+                height={45}
+                className="transition-all duration-300 h-[40px]"
               />
             </Link>
           )}

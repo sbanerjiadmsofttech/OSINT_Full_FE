@@ -181,7 +181,7 @@ const SignUp = () => {
       >
         <Link href="/">
           <Image
-            src="/icon/logo-dark.svg"
+            src="/img/k2k-labs-logo-light.svg"
             alt="Login Image"
             width={100}
             height={40}

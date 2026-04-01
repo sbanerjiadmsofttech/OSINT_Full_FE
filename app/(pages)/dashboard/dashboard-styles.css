@@ -5,18 +5,21 @@
   width: 100%;
   position: relative;
   background-color: var(--theme-bg);
-  padding: 24px;
+  /* padding: 24px; */
   padding-right: 10px;
   /* background-image: linear-gradient(200deg, #17479b25, #131313a9, #131313ef); */
 }
 .dashboard .sidebar {
   width: 74px;
-  height: 100%;
+  height: calc(100% - 32px);
   background-color: var(--theme-sidebar-bg);
   color: var(--theme-text);
   position: relative;
   left: 0;
   top: 0;
+  margin: 16px;
+  margin-right: 0;
+
   /* border-right: 1px solid #ffffff1a; */
   transition: 0.2s all ease-out;
   min-width: 74px;

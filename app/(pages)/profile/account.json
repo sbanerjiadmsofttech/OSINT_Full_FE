@@ -1,0 +1,420 @@
+{
+  "status": "success",
+  "accountDetails": {
+    "id": "cmhafldua0000h073kt2gv4x8",
+    "email": "prabhat@infoseck2k.com",
+    "name": "Prabhat",
+    "profilePicture": "https://lh3.googleusercontent.com/a/ACg8ocKC8vSQDLpuW7EGveU7ecmrnKIyoch_9_40DNlSLf-Xc74KiQ=s96-c",
+    "emailVerifiedAt": "2025-10-28T10:36:03.500Z",
+    "createdAt": "2025-10-28T10:36:03.538Z",
+    "updatedAt": "2026-03-17T19:53:55.198Z",
+    "verificationCode": null,
+    "verificationCodeExpiry": null,
+    "deletedAt": null,
+    "provider": "Google",
+    "providerId": "106105689115083322957",
+    "userType": 1,
+    "role": "admin",
+    "failedLoginCount": 0,
+    "failedLoginWindowStart": null,
+    "lockedUntil": null
+  },
+  "usageOverTime": [
+    {
+      "date": "2026-03-02",
+      "credits": 1100,
+      "cost": 70
+    },
+    {
+      "date": "2026-03-03",
+      "credits": 1400,
+      "cost": 90
+    },
+    {
+      "date": "2026-03-04",
+      "credits": 1250,
+      "cost": 82
+    },
+    {
+      "date": "2026-03-05",
+      "credits": 1600,
+      "cost": 110
+    },
+    {
+      "date": "2026-03-06",
+      "credits": 1200,
+      "cost": 78
+    },
+    {
+      "date": "2026-03-07",
+      "credits": 1550,
+      "cost": 120
+    },
+    {
+      "date": "2026-03-08",
+      "credits": 1300,
+      "cost": 95
+    },
+    {
+      "date": "2026-03-09",
+      "credits": 1540,
+      "cost": 134
+    },
+    {
+      "date": "2026-03-10",
+      "credits": 1700,
+      "cost": 145
+    },
+    {
+      "date": "2026-03-11",
+      "credits": 2000,
+      "cost": 180
+    },
+    {
+      "date": "2026-03-12",
+      "credits": 1850,
+      "cost": 175
+    },
+    {
+      "date": "2026-03-13",
+      "credits": 2150,
+      "cost": 198
+    },
+    {
+      "date": "2026-03-14",
+      "credits": 1900,
+      "cost": 170
+    },
+    {
+      "date": "2026-03-15",
+      "credits": 2200,
+      "cost": 200
+    },
+    {
+      "date": "2026-03-16",
+      "credits": 1950,
+      "cost": 175
+    },
+    {
+      "date": "2026-03-17",
+      "credits": 2050,
+      "cost": 195
+    },
+    {
+      "date": "2026-03-18",
+      "credits": 2150,
+      "cost": 200
+    }
+  ],
+  "usageByUsecase": [
+    {
+      "usecase": "Credential Exposure",
+      "value": 12420,
+      "percentage": 42.5,
+      "color": "#23e2c2"
+    },
+    {
+      "usecase": "Brand Intelligence",
+      "value": 9850,
+      "percentage": 33.7,
+      "color": "#7d85fa"
+    },
+    {
+      "usecase": "Infrastructure Overview",
+      "value": 6950,
+      "percentage": 23.8,
+      "color": "#ffa24a"
+    }
+  ],
+  "topDomainsByConsumption": [
+    {
+      "domain": "some-corp.com",
+      "searches": 142,
+      "credits": 4289,
+      "percentage": 42.5
+    },
+    {
+      "domain": "finservplus.net",
+      "searches": 1340,
+      "credits": 4289,
+      "percentage": 60.5
+    },
+    {
+      "domain": "medtech-health.co",
+      "searches": 1100,
+      "credits": 4289,
+      "percentage": 30.5
+    }
+  ],
+  "topUsecasesByCredits": [
+    {
+      "usecase": "Credential Exposure",
+      "credits": 8425,
+      "cost": 3921,
+      "currency": "USD",
+      "searches": 1000,
+      "percentage": 42.5
+    },
+    {
+      "usecase": "Brand Intelligence",
+      "credits": 8425,
+      "cost": 3921,
+      "currency": "USD",
+      "searches": 1000,
+      "percentage": 42.5
+    },
+    {
+      "usecase": "Infrastructure Overview",
+      "credits": 8425,
+      "cost": 3921,
+      "currency": "USD",
+      "searches": 1000,
+      "percentage": 42.5
+    }
+  ],
+  "historicalComparison": [
+    {
+      "month": "March 2026",
+      "isCurrent": true,
+      "credits": 3747,
+      "cost": 1747,
+      "searches": 890,
+      "creditsChange": null,
+      "costChange": null,
+      "searchesChange": null
+    },
+    {
+      "month": "February 2026",
+      "isCurrent": false,
+      "credits": 2940,
+      "cost": 1380,
+      "searches": 782,
+      "creditsChange": -807,
+      "costChange": -367,
+      "searchesChange": -108
+    },
+    {
+      "month": "January 2026",
+      "isCurrent": false,
+      "credits": 1420,
+      "cost": 1320,
+      "searches": 645,
+      "creditsChange": 1520,
+      "costChange": 60,
+      "searchesChange": 137
+    },
+    {
+      "month": "December 2025",
+      "isCurrent": false,
+      "credits": 1420,
+      "cost": 1320,
+      "searches": 645,
+      "creditsChange": -1520,
+      "costChange": -60,
+      "searchesChange": -137
+    },
+    {
+      "month": "November 2025",
+      "isCurrent": false,
+      "credits": 1420,
+      "cost": 1320,
+      "searches": 645,
+      "creditsChange": -1520,
+      "costChange": -60,
+      "searchesChange": -137
+    },
+    {
+      "month": "October 2025",
+      "isCurrent": false,
+      "credits": 1420,
+      "cost": 1320,
+      "searches": 645,
+      "creditsChange": -1520,
+      "costChange": -60,
+      "searchesChange": -137
+    },
+    {
+      "month": "September 2025",
+      "isCurrent": false,
+      "credits": 1420,
+      "cost": 1320,
+      "searches": 645,
+      "creditsChange": -1520,
+      "costChange": -60,
+      "searchesChange": -137
+    },
+    {
+      "month": "August 2025",
+      "isCurrent": false,
+      "credits": 1420,
+      "cost": 1320,
+      "searches": 645,
+      "creditsChange": -1520,
+      "costChange": -60,
+      "searchesChange": -137
+    },
+    {
+      "month": "July 2025",
+      "isCurrent": false,
+      "credits": 1420,
+      "cost": 1320,
+      "searches": 645,
+      "creditsChange": -1520,
+      "costChange": -60,
+      "searchesChange": -137
+    }
+  ],
+  "domainConsumption": [
+    {
+      "domain": "acme.temp.com",
+      "totalCredits": 4580,
+      "searches": 1000,
+      "usecases": [
+        {
+          "usecase": "Credential Exposure",
+          "credits": 1980,
+          "percentage": 43.2
+        },
+        {
+          "usecase": "Brand Intelligence",
+          "credits": 1430,
+          "percentage": 31.2
+        },
+        {
+          "usecase": "Infrastructure Overview",
+          "credits": 800,
+          "percentage": 17.6
+        }
+      ]
+    },
+    {
+      "domain": "ciobank.io",
+      "totalCredits": 3620,
+      "searches": 1000,
+      "usecases": [
+        {
+          "usecase": "Credential Exposure",
+          "credits": 1620,
+          "percentage": 43.2
+        },
+        {
+          "usecase": "Brand Intelligence",
+          "credits": 1200,
+          "percentage": 31.2
+        },
+        {
+          "usecase": "Infrastructure Overview",
+          "credits": 800,
+          "percentage": 17.6
+        }
+      ]
+    }
+  ],
+  "mostActiveDomains": [
+    {
+      "domain": "acme.temp.com",
+      "searches": 157
+    },
+    {
+      "domain": "ciobank.io",
+      "searches": 90
+    },
+    {
+      "domain": "banktrust.asia",
+      "searches": 70
+    }
+  ],
+  "costEfficiency": {
+    "averageCostPerSearch": 38.4,
+    "averageCostPerDomain": 1032.42,
+    "currency": "USD",
+    "mostCostEfficientUsecase": "Credential Discovery"
+  },
+  "recentActivity": [
+    {
+      "id": "IDN-2847",
+      "dateTime": "2026-03-10T10:10:00.000Z",
+      "usecase": "Credential Exposure",
+      "targetDomain": "core.temp.com",
+      "credits": 41,
+      "cost": 0.52,
+      "status": "Completed"
+    },
+    {
+      "id": "IDN-2846",
+      "dateTime": "2026-03-09T20:12:00.000Z",
+      "usecase": "Brand Intelligence",
+      "targetDomain": "globon .cz",
+      "credits": 32,
+      "cost": 0.41,
+      "status": "Completed"
+    },
+    {
+      "id": "IDN-2845",
+      "dateTime": "2026-03-09T19:31:00.000Z",
+      "usecase": "Infrastructure Overview",
+      "targetDomain": "testhost .dev",
+      "credits": 32,
+      "cost": 0.42,
+      "status": "Completed"
+    },
+    {
+      "id": "IDN-2844",
+      "dateTime": "2026-03-09T18:22:00.000Z",
+      "usecase": "Credential Exposure",
+      "targetDomain": "finsecdata .net",
+      "credits": 32,
+      "cost": 0.44,
+      "status": "Processing"
+    },
+    {
+      "id": "IDN-2843",
+      "dateTime": "2026-03-09T11:41:00.000Z",
+      "usecase": "Brand Intelligence",
+      "targetDomain": "enttech .health",
+      "credits": 33,
+      "cost": 0.39,
+      "status": "Completed"
+    },
+    {
+      "id": "IDN-2842",
+      "dateTime": "2026-03-08T14:19:00.000Z",
+      "usecase": "Infrastructure Overview",
+      "targetDomain": "osfintell .ai",
+      "credits": 33,
+      "cost": 0.39,
+      "status": "Completed"
+    }
+  ],
+  "totalCostUsd": 53.74878465,
+  "totalCredits": 5374.878465000001,
+  "kpiCards": {
+    "creditsSummary": {
+      "remaining": 1000,
+      "used": 4374.878465000001,
+      "purchased": 5374.878465000001
+    },
+    "costSummary": {
+      "remaining": 100,
+      "used": 43.74878465,
+      "purchased": 53.74878465
+    },
+    "averageCostPerSearch": {
+      "value": 0.00878465
+    },
+    "utilization": {
+      "value": 0.82
+    }
+  },
+  "dateRange": {
+    "type": "This Month",
+    "startDate": "2026-03-01T00:00:00.000Z",
+    "endDate": "2026-03-31T23:59:59.999Z"
+  },
+  "currentPlan": {
+    "name": "Pro Plan",
+    "credits": 10000,
+    "cost": 1000,
+    "currency": "USD"
+  }
+}
