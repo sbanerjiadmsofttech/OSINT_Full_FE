@@ -142,18 +142,26 @@ export function UsageOverTimeChart({ title, description, data = [] }: { title: s
 
 
 
-    const filteredData = data.filter((item) => {
-        const date = new Date(item.date)
-        const referenceDate = new Date("2026-03-21")
-        let daysToSubtract = 90
-        if (timeRange === "30d") {
-            daysToSubtract = 30
-        } else if (timeRange === "7d") {
-            daysToSubtract = 7
+    // const filteredData = data.filter((item) => {
+    //     const date = new Date(item.date)
+    //     const referenceDate = new Date("2026-03-21")
+    //     let daysToSubtract = 90
+    //     if (timeRange === "30d") {
+    //         daysToSubtract = 30
+    //     } else if (timeRange === "7d") {
+    //         daysToSubtract = 7
+    //     }
+    //     const startDate = new Date(referenceDate)
+    //     startDate.setDate(startDate.getDate() - daysToSubtract)
+    //     return date >= startDate
+    // })
+
+    const convertedData = data.map((item) => {
+        return {
+            date: item.date,
+            credits: item.credits?.toFixed(0),
+            cost: item.cost?.toFixed(0),
         }
-        const startDate = new Date(referenceDate)
-        startDate.setDate(startDate.getDate() - daysToSubtract)
-        return date >= startDate
     })
 
     return (
@@ -161,7 +169,7 @@ export function UsageOverTimeChart({ title, description, data = [] }: { title: s
             <div className="bg-[--theme-card-bg] rounded-lg p-4">
                 <h2 className="dashboard-card-title">{title}</h2>
 
-                <Select value={timeRange} onValueChange={setTimeRange}>
+                {/* <Select value={timeRange} onValueChange={setTimeRange}>
                     <SelectTrigger
                         className="hidden w-[160px] rounded-lg sm:ml-auto sm:flex"
                         aria-label="Select a value"
@@ -179,14 +187,21 @@ export function UsageOverTimeChart({ title, description, data = [] }: { title: s
                             Last 7 days
                         </SelectItem>
                     </SelectContent>
-                </Select>
+                </Select> */}
             </div>
             <div className="">
                 <ChartContainer
                     config={chartConfig}
                     className="aspect-auto h-[250px] w-full"
                 >
-                    <AreaChart data={filteredData}>
+                    <AreaChart data={convertedData}
+                        margin={{
+                            left: 20,
+                            right: 20,
+                            top: 20,
+                            bottom: 10,
+                        }}
+                    >
                         <defs>
                             <linearGradient id="fillGradient1" x1="0" y1="0" x2="0" y2="1">
                                 <stop
@@ -216,7 +231,7 @@ export function UsageOverTimeChart({ title, description, data = [] }: { title: s
                         <CartesianGrid vertical={false} />
                         <XAxis
                             dataKey="date"
-                            tickLine={false}
+                            tickLine={true}
                             axisLine={false}
                             tickMargin={8}
                             minTickGap={32}
@@ -232,6 +247,8 @@ export function UsageOverTimeChart({ title, description, data = [] }: { title: s
                             cursor={false}
                             content={
                                 <ChartTooltipContent
+                                    className="text-[--theme-text] bg-[--theme-card-bg] border border-[--table-border] rounded-lg p-2 shadow-xl"
+
                                     labelFormatter={(value) => {
                                         return new Date(value).toLocaleDateString("en-US", {
                                             month: "short",
@@ -248,12 +265,13 @@ export function UsageOverTimeChart({ title, description, data = [] }: { title: s
                             fill="url(#fillGradient1)"
                             stroke="#0384fc"
                             stackId="a"
+
                         />
                         <Area
                             dataKey="cost"
                             type="natural"
-                            fill="url(#fillGradient2)"
-                            stroke="#fcba03"
+                            // fill="url(#fillGradient2)"
+                            stroke="#fcba0300"
                             stackId="a"
                         />
                         <ChartLegend content={<ChartLegendContent />} />

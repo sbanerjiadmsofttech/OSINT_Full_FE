@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import React, { useState } from "react";
-import { signIn } from "next-auth/react";
+import React, { useEffect, useState } from "react";
+import { signOut, useSession, signIn } from "next-auth/react";
+
 import { useRouter } from "next/navigation";
 import { showToast } from "@/components/customComponents/toast";
 import {
@@ -12,12 +13,15 @@ import {
 } from "react-icons/io5";
 
 export default function SignIn() {
+  const { data: session, status } = useSession();
+
   const [emailId, setEmailId] = useState("");
   const [password, setPassword] = useState("");
   const router = useRouter();
   // const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
+  const callbackUrl = "/search";
 
   const handleGoogleSignIn = async () => {
     setIsLoading(true);
@@ -124,12 +128,27 @@ export default function SignIn() {
     }
   };
 
+  useEffect(() => {
+    if (status !== "authenticated" || !session?.user?.email) return;
+
+
+
+    if (status === "authenticated") {
+      router.replace(callbackUrl);
+      return;
+    }
+
+    // Silent sign out: clear session without redirecting/reloading.
+    void signOut({ redirect: false });
+    // setError("You have been signed out.");
+  }, [status, session, callbackUrl, router]);
+
   return (
     <main className="login-bg">
       <form onSubmit={submitLoginDetails} className="login-form relative no-visible-scrollbar">
         <Link href="/">
           <Image
-            src="/icon/logo-dark.svg"
+            src="/img/k2k-labs-logo-light.svg"
             alt="Login Image"
             width={100}
             height={40}

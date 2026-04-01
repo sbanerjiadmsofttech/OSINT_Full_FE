@@ -18,7 +18,7 @@ export default function LandingPage() {
               <div className="flex items-center z-10">
                 {/* <h1 className="text-3xl font-bold text-white">K2K Discovery</h1> */}
                 <Image
-                  src="/icon/logo-dark.svg"
+                  src="/img/k2k-labs-logo-light.svg"
                   alt="logo"
                   width={130}
                   height={60}

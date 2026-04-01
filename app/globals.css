@@ -359,7 +359,7 @@ body {
   cursor: pointer;
 }
 .login-bg .login-form .forgot-password a {
-  color: #97bbf8;
+  color: var(--theme-color);
 }
 .login-bg .login-form .error-message {
   font-size: 12px;
@@ -369,18 +369,24 @@ body {
   margin-top: 10px;
 }
 .login-bg .login-form .submit-btn {
-  background-color: #97bbf8;
-  color: #000;
-  border: none;
+  background-color: rgba(136, 136, 136, 0.082);
+  color: var(--theme-color);
+  border: 2px solid var(--theme-color);
   border-radius: 40px;
   padding: 12px 24px;
   font-size: 16px;
   font-weight: 700;
   cursor: pointer;
   margin-top: 50px;
+  transform: translateY(0px);
 }
 .login-bg .login-form .submit-btn:hover {
-  background-color: #80a3d8;
+  background-color: var(--theme-color);
+  color: rgba(255, 255, 255, 0.877);
+  border: 2px solid var(--theme-color);
+
+  /* box-shadow: 0 0 10px 0 rgba(133, 24, 235, 0.781); */
+  /* transform: translateY(-1px); */
   transition: all 0.3s ease;
 }
 .login-bg .login-form .divider-line {
@@ -428,7 +434,7 @@ body {
   padding-top: 20px;
 }
 .login-bg .login-form .signup-link a {
-  color: #97bbf8;
+  color: var(--theme-color);
   cursor: pointer;
 }
 
@@ -581,7 +587,7 @@ body {
   flex-grow: 1;
   display: flex;
   flex-direction: column;
-  background-image: url("/backgrounds/search-bg-dark.png");
+  /* background-image: url("/backgrounds/search-bg-dark.png"); */
   background-size: cover;
 
   /* background-image: url("/backgrounds/search-progress-bg.png");
@@ -810,7 +816,7 @@ body {
   box-shadow: 0 0 5px 0 rgba(151, 187, 248, 0.26);
 }
 .search-page .main .content .search-input-bg .search-btn {
-  background-color: #97bbf8;
+  background-color: var(--theme-color);
   color: #000;
   border: none;
   border-radius: 40px;

@@ -45,7 +45,36 @@ const SearchHistoryPage = () => {
   const getAccountData = async () => {
     try {
       setLoading(true);
-      const response = await fetch("/api/getAccountDetails");
+      const filters = {
+        dateRange: {
+          // Calculate from: last 15 days from today, to: next 15 days from today
+          from: (() => {
+            const today = new Date();
+            const past = new Date(today);
+            past.setDate(today.getDate() - 15);
+            // return past.toISOString().split("T")[0];
+            return past.toISOString();
+
+          })(),
+          to: (() => {
+            const today = new Date();
+            const future = new Date(today);
+            future.setDate(today.getDate() + 15);
+            // return future.toISOString().split("T")[0];
+            return future.toISOString();
+          })(),
+        }
+      }
+      const options = {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          filters: filters,
+        }),
+      };
+      const response = await fetch("/api/getAccountDetails", options);
       if (response.ok) {
         const data = await response.json();
         console.log("data", data);

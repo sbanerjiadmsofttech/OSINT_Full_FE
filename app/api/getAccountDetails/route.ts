@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
-export async function GET(request: Request) {
+export async function POST(request: Request) {
+  const payload = await request.json();
   try {
     const cookieHeader = request.headers.get("cookie") || "";
     const accessToken = (() => {
@@ -8,13 +9,14 @@ export async function GET(request: Request) {
       return match ? decodeURIComponent(match[1]) : undefined;
     })();
     const resultResponse = await fetch(process.env.ACCOUNT_API + "/me", {
-      method: "GET",
+      method: "POST",
       headers: {
         "Content-Type": "application/json",
         Cookie: accessToken
           ? `accessToken=${encodeURIComponent(accessToken)}`
           : "",
       },
+      body: JSON.stringify(payload),
     });
     const data = await resultResponse.json();
 

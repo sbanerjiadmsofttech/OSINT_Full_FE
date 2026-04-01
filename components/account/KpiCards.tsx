@@ -147,7 +147,9 @@ const KpiCards = ({ kpiCards }: { kpiCards: any }) => {
 
                 </div> */}
                 <div className='w-full mt-2'>
-                    <p className="text-[14px] text-[--theme-text-secondary] font-medium flex justify-between"><span className='text-[--theme-color]'>{kpiCards?.creditsSummary?.used?.toFixed(0)} Used </span>Out of {kpiCards?.creditsSummary?.purchased?.toFixed(0)}</p>
+                    <p className="text-[14px] text-[--theme-text-secondary] font-medium flex justify-between">
+                        <span className='text-[--theme-color]'>{convertToSelectedCurrency(kpiCards?.costSummary?.used)?.toFixed(0)} {currencies.find((c: any) => c.code === selectedCurrency)?.symbol} Used
+                        </span>Out of {convertToSelectedCurrency(kpiCards?.costSummary?.purchased)?.toFixed(0)} {currencies.find((c: any) => c.code === selectedCurrency)?.symbol}</p>
                     <Progress value={kpiCards?.costSummary?.used / kpiCards?.costSummary?.purchased * 100} className='h-2 w-full' gradient='var(--progress-gradient)' />
                 </div>
             </div>
