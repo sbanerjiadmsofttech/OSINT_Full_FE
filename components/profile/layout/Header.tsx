@@ -1,18 +1,14 @@
 "use client";
-import React, { Suspense } from "react";
-import { IoMdMoon } from "react-icons/io";
-import { FaBell } from "react-icons/fa";
+import React from "react";
 import { signOut, useSession } from "next-auth/react";
 import { LuLogOut } from "react-icons/lu";
 import { useRouter, useSearchParams } from "next/navigation";
-import { TbHomeSearch } from "react-icons/tb";
 import UpgradeToPremiumBtn from "@/components/customComponents/UpgradeToPremiumBtn";
 // import { useDashboard } from "../DashboardProvider";
 import { useTheme } from "next-themes";
-import { Bell, ChevronLeft, Home, HomeIcon, House } from "lucide-react";
+import { Bell, ChevronLeft, Home } from "lucide-react";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 
-import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -27,9 +23,7 @@ const Header = ({ view }: { view: string | null }) => {
   const { data: session } = useSession({ required: true });
   // const { data } = useDashboard();
   const router = useRouter();
-  const searchParams = useSearchParams();
-  const activePage = searchParams.get("activePage") || "";
-  const { theme, setTheme, resolvedTheme } = useTheme();
+  const { theme, setTheme } = useTheme();
   const handleLogout = async () => {
     await signOut({ callbackUrl: "/login" });
   };
@@ -51,7 +45,7 @@ const Header = ({ view }: { view: string | null }) => {
           </button>
           /<button onClick={() => router.push("/profile")} className="text-[--theme-text]">Profile</button>{" "}
           /
-          <button className="text-[--theme-text]">
+          {/* <button className="text-[--theme-text]">
             {activePage === "credential_exposure"
               ? "Credential Exposure"
               : activePage === "spoofed_domains"
@@ -61,7 +55,7 @@ const Header = ({ view }: { view: string | null }) => {
                   : activePage === "account"
                     ? "Account"
                     : ""}
-          </button>
+          </button> */}
         </div>
       </div>
       <div className="flex items-center gap-4 px-5">
