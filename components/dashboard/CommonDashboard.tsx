@@ -52,7 +52,7 @@ const CommonDashboard = () => {
     ) {
       setDashboard(data);
       // console.log("data", data);
-      setDomainLogo(data?.company_logo_url);
+      // setDomainLogo(data?.company_logo_url);
       setUserType(data?.userType);
       if (data?.spoofed_domains?.riskScore?.overallScore) {
         setOverallScore(data?.spoofed_domains?.riskScore?.overallScore);
@@ -75,9 +75,9 @@ const CommonDashboard = () => {
     }
   }, [dashboard, loading]);
 
-  // useEffect(() => {
-  //   setDomainLogo(getFaviconUrl(searchQuery || ""));
-  // }, [searchQuery]);
+  useEffect(() => {
+    setDomainLogo(getFaviconUrl(searchQuery || ""));
+  }, [searchQuery]);
   return (
     <div className="content common-dashboard" style={{
       backgroundImage: "url('/backgrounds/search-progress-bg-2.png')",
