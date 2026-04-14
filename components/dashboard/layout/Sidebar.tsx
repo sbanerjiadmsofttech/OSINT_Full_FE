@@ -15,9 +15,11 @@ import {
 import { TiArrowSortedUp, TiArrowSortedDown } from "react-icons/ti";
 import { BarChart2, BrickWallShield, ChartNoAxesCombined, Codesandbox, CodeSquare, Gauge, History, Menu, X } from "lucide-react";
 import { FiCodesandbox } from "react-icons/fi";
+import { useTheme } from "next-themes";
 
 const Sidebar = () => {
   const { data: session } = useSession({ required: true });
+  const { resolvedTheme } = useTheme();
   const router = useRouter();
   const [sidebarExpanded, setSidebarExpanded] = useState(false);
   const pathname = usePathname();
@@ -46,15 +48,17 @@ const Sidebar = () => {
       <div className="content">
         <div className="header">
           {sidebarExpanded ? (
-            <Link href="/search" >
-              <Image
-                src={"/img/k2k-labs-logo-light.svg"}
-                alt="logo"
-                width={80}
-                height={40}
-                priority
-                className="transition-all duration-300 h-[40px]"
-              />
+
+            <Link href="/search">
+              {typeof window !== "undefined" && (
+                <Image
+                  src={resolvedTheme === "dark" ? "/img/k2k-labs-logo-light.svg" : "/img/k2k-labs-logo-dark.svg"}
+                  alt="logo"
+                  width={100}
+                  height={40}
+                  priority
+                />
+              )}
             </Link>
           ) : (
             <Link href="/search" >

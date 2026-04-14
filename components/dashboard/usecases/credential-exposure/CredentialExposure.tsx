@@ -57,6 +57,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { PDFDocument } from "pdf-lib";
 
 import GeographicDistribution from "@/components/dashboard/usecases/credential-exposure/GeographicDistribution";
 // import dashboardData from "./data.json";
@@ -67,7 +68,7 @@ import ExposedAccountsTable from "@/components/dashboard/usecases/credential-exp
 import BreachExposureTimeline from "@/components/dashboard/charts/BreachExposureTimeline";
 import SecurityRecommendations from "@/components/dashboard/reusableComponents/SecurityRecommendations";
 import { AnimatedCircularProgressBar } from "@/components/ui/animated-circular-progress-bar";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { PasswordStrengthAnalysisPieChart } from "../../charts/PasswordStrengthAnalysisPieChart";
 import IdentityOverview from "./IdentityOverview";
@@ -86,6 +87,7 @@ import {
 import ShowPassword from "@/components/customComponents/ShowPassword";
 import RiskIndicators from "./RiskIndicators";
 
+
 const CredentialExposure = () => {
   const { sessionId, data, updateData } = useDashboard();
   const [dashboard, setDashboard] = useState<any>(null);
@@ -95,6 +97,8 @@ const CredentialExposure = () => {
   const searchParams = useSearchParams();
   const searchQuery = searchParams.get("searchQuery");
   const inputType = searchParams.get("inputType") || "";
+  const useCases = searchParams.get("useCases") || "";
+  const router = useRouter();
   // const [drawerOpen, setDrawerOpen] = useState(false);
   // const [selectedRecommendation, setSelectedRecommendation] =
   //   useState<any>(null);
@@ -103,6 +107,9 @@ const CredentialExposure = () => {
   const [breachData, setBreachData] = useState<any>(null);
   const [breachDataOpen, setBreachDataOpen] = useState(false);
   const [userType, setUserType] = useState<number>(0);
+
+  const [isDownloading, setIsDownloading] = useState(false);
+
 
   const handleKPIClick = (
     kpiTitle: string,
@@ -131,6 +138,78 @@ const CredentialExposure = () => {
   const handleBreachDataClick = (data: any = {}) => {
     setBreachData(data);
     setBreachDataOpen(true);
+  };
+
+  const downloadPDF = async () => {
+    setIsDownloading(true);
+    router.push(`/report?sessionId=${sessionId}&searchQuery=${searchQuery}&inputType=${inputType}&useCases=${useCases}`);
+    // const res = await fetch("/api/generate-pdf-report", {
+    //   method: "POST",
+    //   headers: {
+    //     "Content-Type": "application/json",
+    //   },
+    //   body: JSON.stringify({ sessionId, search: searchQuery }),
+    // });
+    // if (res.ok) {
+    //   const data = await res.json();
+    //   console.log(data);
+    //   if (data.status && data.pdfBase64) {
+    //     const pdfData = data.pdfBase64;
+    //     // Step 1: Decode base64 to Uint8Array
+    //     const byteArray = Uint8Array.from(atob(pdfData), (char) =>
+    //       char.charCodeAt(0),
+    //     );
+
+    //     // Step 2: Load the PDF with pdf-lib
+    //     const pdfDoc = await PDFDocument.load(byteArray);
+    //     const totalPages = pdfDoc.getPageCount();
+
+    //     // if (totalPages <= 1) {
+    //     //   alert("PDF must have more than 1 page to remove the last one.");
+    //     //   return;
+    //     // }
+
+    //     // Step 3: Create new PDF and copy all but the last page
+    //     const newPdf = await PDFDocument.create();
+    //     const pagesToKeep = await newPdf.copyPages(pdfDoc, [
+    //       ...Array.from({ length: totalPages - 1 }, (_, i) => i),
+    //     ]);
+    //     pagesToKeep.forEach((page) => newPdf.addPage(page));
+
+    //     // Step 4: Serialize to Uint8Array
+    //     const modifiedPdfBytes = await newPdf.save();
+
+    //     // Step 5: Create blob and trigger download
+    //     const blob = new Blob([new Uint8Array(modifiedPdfBytes)], { type: "application/pdf" });
+    //     const url = URL.createObjectURL(blob);
+
+    //     const link = document.createElement("a");
+    //     link.href = url;
+    //     link.download =
+    //       "report-" +
+    //       searchQuery +
+    //       "-" +
+    //       new Date().toLocaleString("en-US", {
+    //         year: "numeric",
+    //         month: "short",
+    //         day: "numeric",
+    //         hour: "2-digit",
+    //         minute: "2-digit",
+    //         second: "2-digit",
+    //       }) +
+    //       ".pdf";
+    //     link.click();
+
+    //     URL.revokeObjectURL(url);
+    //     setIsDownloading(false);
+    //   } else {
+    //     console.error("Failed to generate PDF");
+    //     setIsDownloading(false);
+    //   }
+    // } else {
+    //   console.error("Failed to generate PDF");
+    //   setIsDownloading(false);
+    // }
   };
 
   useEffect(() => {
@@ -187,9 +266,10 @@ const CredentialExposure = () => {
                           ? "Download report is available for premium users only"
                           : ""
                       }
+                      onClick={downloadPDF}
                     >
                       <Download className="w-5 h-5 bg-white rounded-full p-1 text-[--theme-color]" />
-                      Download Report (Coming Soon)
+                      {isDownloading ? "Downloading..." : "Download Report"}
                     </button>
                   </p>
                 </div>

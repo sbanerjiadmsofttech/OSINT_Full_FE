@@ -36,14 +36,15 @@ const Header = ({ view }: { view: string | null }) => {
   return (
     <header className="header flex justify-between items-center z-10 ">
       <div className="flex items-center gap-3 mx-4">
-        <button className="text-[--theme-text-secondary]">
+        <button className="text-[--theme-text-secondary]"
+          onClick={() => router.back()}>
           <ChevronLeft className="w-4 h-4" />
         </button>
         <div className="flex items-center gap-2 text-sm text-[--theme-text-secondary]">
           <button onClick={() => router.push("/search")} className="text-[--theme-text-secondary]">
             <Home className="w-4 h-4" />
           </button>
-          /<button onClick={() => router.push("/profile")} className="text-[--theme-text]">Profile</button>{" "}
+          /<button onClick={() => router.push("/search")} className="text-[--theme-text]">Search</button>{" "}
           /
           {/* <button className="text-[--theme-text]">
             {activePage === "credential_exposure"

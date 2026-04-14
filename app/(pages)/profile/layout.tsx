@@ -13,7 +13,7 @@ export default function ProfileLayout({
   return (
     <div className="dashboard">
       <Sidebar />
-      <main className="main p-5">
+      <main className="main">
         {/* <DashboardProvider> */}
         <Header view={"profile"} />
         {children}

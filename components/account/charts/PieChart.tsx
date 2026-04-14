@@ -65,7 +65,7 @@ export function UsageByUsecaseChart({ title, description, data = [] }: { title: 
     return (
         <div className="bg-[--theme-card-bg] rounded-lg p-4">
             <div className="bg-[--theme-card-bg] rounded-lg p-4">
-                <h2 className="dashboard-card-title">{title}</h2>
+                <h2 className="dashboard-card-title text-[--theme-text]">{title}</h2>
 
                 {/* <Select value={timeRange} onValueChange={setTimeRange}>
                 <SelectTrigger
