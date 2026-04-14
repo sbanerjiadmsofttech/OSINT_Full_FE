@@ -88,7 +88,7 @@ const Results = () => {
   const [report, setReport] = useState(null);
   const searchParams = useSearchParams();
   const sessionId = searchParams.get("sessionId");
-  const titleDomain = searchParams.get("search");
+  const titleDomain = searchParams.get("searchQuery");
   const [tabValue, setTabValue] = useState("dashboard");
 
   const fetchReport = async () => {
@@ -124,13 +124,13 @@ const Results = () => {
       <div className="flex flex-col min-h-screen pb-16 pdf-page">
         <header className="flex flex-col justify-center items-center break-after-page min-h-[600px] gap-4">
           <Image
-            src="/infosec_logos/infoseck2k-dark.svg"
+            src="/img/k2k-labs-logo-dark.svg"
             alt="logo"
             width={200}
             height={100}
             className=""
           />
-          <h1 className="text-2xl font-bold text-center">
+          <h1 className="text-2xl font-bold text-center text-black/90">
             OSINT Summary Report :{" "}
             <span className="text-blue-500">{titleDomain}</span>
           </h1>
@@ -143,6 +143,25 @@ const Results = () => {
             })}
           </p>
         </header>
+
+        {/* <header
+          style={{
+            display: "flex",
+            justifyContent: "flex-start",
+            alignItems: "center",
+          }}
+        >
+          <img
+            src="https://osint-dev-new.vercel.app/img/k2k-labs-logo-dark.svg"
+            alt="logo"
+            width={100}
+            height={60}
+            className=""
+          />
+        </header> */}
+        <section className="grid grid-cols-6 gap-4">
+          Test Header and Footer
+        </section>
         {/* {dashboard ? (
           <>
             <section className="grid grid-cols-6 gap-4 ">
