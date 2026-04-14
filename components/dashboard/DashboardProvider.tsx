@@ -15,7 +15,8 @@ type UsecaseKey =
   | "credential_exposure"
   | "spoofed_domains"
   | "infrastructure"
-  | "userType";
+  | "userType"
+  | "company_logo_url";
 
 type DataObject = {
   [key in UsecaseKey]: any; // You can replace 'any' with a more specific type if known
@@ -27,7 +28,8 @@ type DashboardContextType = {
   updateData: (
     usecase: UsecaseKey,
     newData: any,
-    userType: string | null
+    userType: string | null,
+    company_logo_url: string | null
   ) => void;
 };
 
@@ -36,12 +38,13 @@ const defaultData: DataObject = {
   spoofed_domains: null,
   infrastructure: null,
   userType: null,
+  company_logo_url: "",
 };
 
 const DashboardContext = createContext<DashboardContextType>({
   sessionId: null,
   data: defaultData,
-  updateData: () => {},
+  updateData: () => { },
 });
 
 export const useDashboard = () => useContext(DashboardContext);
@@ -61,7 +64,8 @@ const DashboardProvider: React.FC<DashboardProviderProps> = ({ children }) => {
   const updateData = (
     usecase: UsecaseKey,
     newData: any,
-    userType: string | null
+    userType: string | null,
+    company_logo_url: string | null
   ) => {
     setData((prevData) => ({
       ...prevData,
@@ -70,6 +74,7 @@ const DashboardProvider: React.FC<DashboardProviderProps> = ({ children }) => {
         ...newData,
       },
       userType: userType,
+      company_logo_url: company_logo_url,
     }));
   };
 
@@ -91,7 +96,7 @@ const DashboardProvider: React.FC<DashboardProviderProps> = ({ children }) => {
       } else {
         throw new Error(
           data?.error ||
-            "Failed to fetch dashboard data for usecase: " + usecaseId
+          "Failed to fetch dashboard data for usecase: " + usecaseId
         );
       }
     } catch (error) {
@@ -107,19 +112,19 @@ const DashboardProvider: React.FC<DashboardProviderProps> = ({ children }) => {
   const getCredentialExposureData = async () => {
     const data = await getDashboardData("credential_exposure");
     if (data) {
-      updateData("credential_exposure", data?.data, data?.userType);
+      updateData("credential_exposure", data?.data, data?.userType, data?.company_logo_url);
     }
   };
   const getSpoofedDomainsData = async () => {
     const data = await getDashboardData("spoofed_domains");
     if (data) {
-      updateData("spoofed_domains", data?.data, data?.userType);
+      updateData("spoofed_domains", data?.data, data?.userType, data?.company_logo_url);
     }
   };
   const getInfrastructureData = async () => {
     const data = await getDashboardData("infrastructure");
     if (data) {
-      updateData("infrastructure", data?.data, data?.userType);
+      updateData("infrastructure", data?.data, data?.userType, data?.company_logo_url);
     }
   };
 

@@ -156,18 +156,18 @@ export function UsageOverTimeChart({ title, description, data = [] }: { title: s
     //     return date >= startDate
     // })
 
-    const convertedData = data.map((item) => {
+    const convertedData = data.map((item, index) => {
         return {
             date: item.date,
             credits: item.credits?.toFixed(0),
-            cost: item.cost?.toFixed(0),
+            cost: (item.cost * (index * 5))?.toFixed(0),
         }
     })
 
     return (
         <div className="bg-[--theme-card-bg] rounded-lg p-4">
             <div className="bg-[--theme-card-bg] rounded-lg p-4">
-                <h2 className="dashboard-card-title">{title}</h2>
+                <h2 className="dashboard-card-title text-[--theme-text]">{title}</h2>
 
                 {/* <Select value={timeRange} onValueChange={setTimeRange}>
                     <SelectTrigger
@@ -270,8 +270,8 @@ export function UsageOverTimeChart({ title, description, data = [] }: { title: s
                         <Area
                             dataKey="cost"
                             type="natural"
-                            // fill="url(#fillGradient2)"
-                            stroke="#fcba0300"
+                            fill="url(#fillGradient2)"
+                            stroke="#fcba03"
                             stackId="a"
                         />
                         <ChartLegend content={<ChartLegendContent />} />

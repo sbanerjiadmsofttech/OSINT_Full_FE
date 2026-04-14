@@ -21,6 +21,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { showToast } from "@/components/customComponents/toast";
 import { IoAlertCircleOutline } from "react-icons/io5";
+import { useTheme } from "next-themes";
+import Header from "@/components/scanning/layout/Header";
+import { Progress } from "@/components/ui/progress";
+import { Loader2 } from "lucide-react";
 
 const icons = [
   "ai",
@@ -68,6 +72,16 @@ const steps = [
   },
 ];
 
+const getColorByProgress = (progress: number) => {
+  if (progress < 33) {
+    return "text-blue-500";
+  } else if (progress < 66) {
+    return "text-yellow-500";
+  } else {
+    return "text-green-500";
+  }
+};
+
 const statusIndicators = {
   COMPLETED: "COMPLETED",
   RUNNING: "RUNNING",
@@ -76,6 +90,7 @@ const statusIndicators = {
 
 const ScanningPage = () => {
   const { data: session } = useSession({ required: true });
+  const { theme, setTheme, resolvedTheme } = useTheme();
 
   const [scanProgress, setScanProgress] = useState<any>({});
   const router = useRouter();
@@ -88,6 +103,7 @@ const ScanningPage = () => {
   const inputType = searchParams.get("inputType") || "";
   const searchQuery = searchParams.get("searchQuery") || "";
   const useCases = searchParams.get("useCases") || "";
+  const [overallProgress, setOverallProgress] = useState<number>(0);
 
   const getScanStatus = async (id: string) => {
     const response = await fetch(`/api/getScanStatus`, {
@@ -97,6 +113,11 @@ const ScanningPage = () => {
     const data = await response.json();
     if (response.ok) {
       setScanProgress(data);
+      let percentage = 0;
+      data?.steps?.forEach((step: any) => {
+        percentage += step.progress ? step.progress : 0;
+      });
+      setOverallProgress(Math.round(percentage / data?.steps?.length));
       // console.log(data);
     }
   };
@@ -145,15 +166,28 @@ const ScanningPage = () => {
   return (
     <div className="scanning-page">
       <main className="main relative">
-        <header className="header flex justify-between items-center">
+        {/* <header className="header flex justify-between items-center">
           <Link href="/search" target="_self">
-            <Image
-              src="/icon/logo-dark.svg"
-              alt="logo"
-              width={130}
-              height={100}
-              className=" ml-20"
-            />
+            {
+              resolvedTheme === "dark" ? (
+                <Image
+                  src="/img/k2k-labs-logo-light.svg"
+                  alt="logo"
+                  width={100}
+                  height={60}
+                  className=" ml-20"
+                />
+              ) : (
+                <Image
+                  src="/img/k2k-labs-logo-dark.svg"
+                  alt="logo"
+                  width={100}
+                  height={60}
+                  className=" ml-20"
+                />
+              )
+            }
+
           </Link>
           <div className="flex items-center gap-4 px-5">
             <button>Dark Mode</button>
@@ -178,32 +212,34 @@ const ScanningPage = () => {
               </>
             )}
           </div>
-        </header>
+        </header> */}
+        <Header view={"scanning"} />
         <div className="content">
           <div className="w-full py-5 flex flex-col items-center">
             {/* <CircleAnimationsGrid className="w-[300px] h-[300px] mx-auto" /> */}
             <IconCloud images={images} width={300} height={300} />
             {scanProgress?.status !== statusIndicators.COMPLETED ? (
               <>
-                <h1 className="text-2xl font-semibold text-white">
+                <h1 className="text-2xl font-semibold text-[--theme-text]">
                   Scanning in Progress...
                 </h1>
-                <p className="text-sm text-gray-300 my-2 mb-4">
+                <p className="text-sm text-[--theme-text-secondary] my-2 mb-4">
                   Please wait while we collect data. this may take few minutes
                   to hours.
                 </p>
+
               </>
             ) : (
               <>
-                <h1 className="text-2xl font-semibold text-white">
+                <h1 className="text-2xl font-semibold text-[--theme-text]">
                   Scanning Completed
                 </h1>
-                <p className="text-sm text-gray-300 my-2 mb-4">
+                <p className="text-sm text-[--theme-text-secondary] my-2 mb-4">
                   Your scan is complete. You can now view the results.
                 </p>
               </>
             )}
-            <div className="scanning-steps">
+            {/* <div className="scanning-steps">
               {scanProgress?.steps?.map((step: any, stepIndex: number) => (
                 <div className="step" key={stepIndex}>
                   {step.status === statusIndicators.COMPLETED ? (
@@ -218,7 +254,6 @@ const ScanningPage = () => {
                       />
                     </div>
                   )}
-                  {/* <span>{stepIndex + 1}</span> */}
                   <div className="step-content">
                     {step.status === statusIndicators.COMPLETED ? (
                       <>
@@ -253,76 +288,62 @@ const ScanningPage = () => {
                   </div>
                 </div>
               ))}
-              {/* <div className="step">
-                <div className="step-number">
-                  <span>2</span>
+              
+            </div> */}
+            <div className="scanning-steps-2 min-w-[400px]">
+              <div className="w-full mb-4">
+                <div className="flex items-center justify-between mb-2 text-[--theme-text]">
+                  <p>Overall Progress</p>
+                  <p>{overallProgress}%</p>
                 </div>
-                <div className="step-content">
-                  <TextShimmer
-                    duration={1.2}
-                    className="[--base-color:theme(colors.gray.500)] [--base-gradient-color:theme(colors.white)] dark:[--base-color:theme(colors.white)] dark:[--base-gradient-color:theme(colors.white)]"
-                    textClassName="step-title"
-                  >
-                    Step One
-                  </TextShimmer>
-                  <TextShimmer
-                    duration={1.3}
-                    className="[--base-color:theme(colors.gray.500)] [--base-gradient-color:theme(colors.white)] dark:[--base-color:theme(colors.white)] dark:[--base-gradient-color:theme(colors.white)]"
-                    textClassName="step-description"
-                  >
-                    Desc for step one
-                  </TextShimmer>
-                </div>
+                <Progress
+                  value={overallProgress}
+                  className="w-full h-2"
+                  gradient="var(--progress-gradient-2)"
+                />
               </div>
-              <div className="step">
-                <div className="step-number">
-                  <span>2</span>
+              {scanProgress?.steps?.map((step: any, stepIndex: number) => (
+                <div className="step" key={stepIndex}>
+                  <div className="flex gap-3 w-full">
+
+                    {step.status === statusIndicators.COMPLETED ? (
+                      <IoMdCheckmarkCircle className="check-icon" />
+                    ) : (
+                      <div className="check-icon flex items-center justify-center">
+                        <Loader2 className="check-icon animate-spin w-10 h-10" />
+                      </div>
+                    )}
+                    <div className="step-content">
+                      <h2 className="text-sm font-normal text-[--theme-text]">
+                        {step?.name || ""}
+                      </h2>
+                      <p className="text-[12px] font-thin text-[--theme-text-secondary] flex items-center justify-between">
+                        {step?.description || ""}
+                        <span className={`text-sm my-2 mb-2 font-semibold ${getColorByProgress(step.progress ? step.progress : 0)}`}>{step.progress ? step.progress : 0}%</span>
+
+                      </p>
+
+
+                    </div>
+                    {/* <p className={`text-sm my-2 mb-2 ${getColorByProgress(step.progress ? step.progress : 0)}`}>{step.progress ? step.progress : 0}%</p> */}
+                  </div>
+                  <div className="pl-12">
+
+                    <Progress
+                      value={step.progress ? step.progress : 0}
+                      className="w-full h-1"
+                      gradient="var(--progress-gradient-3)"
+                    />
+                  </div>
                 </div>
-                <div className="step-content">
-                  <TextShimmer
-                    duration={1.2}
-                    className="[--base-color:theme(colors.gray.500)] [--base-gradient-color:theme(colors.white)] dark:[--base-color:theme(colors.white)] dark:[--base-gradient-color:theme(colors.white)]"
-                    textClassName="step-title"
-                  >
-                    Step One
-                  </TextShimmer>
-                  <TextShimmer
-                    duration={1.3}
-                    className="[--base-color:theme(colors.gray.500)] [--base-gradient-color:theme(colors.white)] dark:[--base-color:theme(colors.white)] dark:[--base-gradient-color:theme(colors.white)]"
-                    textClassName="step-description"
-                  >
-                    Desc for step one
-                  </TextShimmer>
-                </div>
-              </div>
-              <div className="step">
-                <div className="step-number">
-                  <span>2</span>
-                </div>
-                <div className="step-content">
-                  <TextShimmer
-                    duration={1.2}
-                    className="[--base-color:theme(colors.gray.500)] [--base-gradient-color:theme(colors.white)] dark:[--base-color:theme(colors.white)] dark:[--base-gradient-color:theme(colors.white)]"
-                    textClassName="step-title"
-                  >
-                    Step One
-                  </TextShimmer>
-                  <TextShimmer
-                    duration={1.3}
-                    className="[--base-color:theme(colors.gray.500)] [--base-gradient-color:theme(colors.white)] dark:[--base-color:theme(colors.white)] dark:[--base-gradient-color:theme(colors.white)]"
-                    textClassName="step-description"
-                  >
-                    Desc for step one this is a long description for the step
-                    one this is a long description for the step one this is a
-                    long description for the step one this is a long description
-                    for the step one this is a long
-                  </TextShimmer>
-                </div>
-              </div> */}
+              ))}
+
             </div>
             <div className="flex justify-center items-center w-full">
               {scanProgress?.status === statusIndicators.COMPLETED && (
-                <button className="results-btn" onClick={navigateToDashboard}>
+                <button className="results-btn"
+                  onClick={navigateToDashboard}
+                >
                   Opening Dashboard...
                 </button>
               )}

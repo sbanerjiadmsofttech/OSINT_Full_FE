@@ -28,6 +28,19 @@ const CommonDashboard = () => {
   const searchQuery = searchParams.get("searchQuery");
   const inputType = searchParams.get("inputType") || "";
   const [overallScore, setOverallScore] = useState<number>(0);
+  const [domainLogo, setDomainLogo] = useState<string>("/icon/globe-search.svg");
+
+  const getFaviconUrl = (query: string) => {
+    if (!query?.trim()) return "/icon/globe-search.svg";
+
+    try {
+      const normalizedUrl = /^https?:\/\//i.test(query) ? query : `https://${query}`;
+      const hostname = new URL(normalizedUrl).hostname;
+      return `https://www.google.com/s2/favicons?domain=${hostname}&sz=64`;
+    } catch {
+      return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(query)}&sz=64`;
+    }
+  };
 
   useEffect(() => {
     // console.log("data", data);
@@ -38,6 +51,8 @@ const CommonDashboard = () => {
       sessionId
     ) {
       setDashboard(data);
+      // console.log("data", data);
+      setDomainLogo(data?.company_logo_url);
       setUserType(data?.userType);
       if (data?.spoofed_domains?.riskScore?.overallScore) {
         setOverallScore(data?.spoofed_domains?.riskScore?.overallScore);
@@ -59,8 +74,17 @@ const CommonDashboard = () => {
       setLoading(false);
     }
   }, [dashboard, loading]);
+
+  // useEffect(() => {
+  //   setDomainLogo(getFaviconUrl(searchQuery || ""));
+  // }, [searchQuery]);
   return (
-    <div className="content common-dashboard">
+    <div className="content common-dashboard" style={{
+      backgroundImage: "url('/backgrounds/search-progress-bg-2.png')",
+      backgroundSize: "90% 145%",
+      backgroundPosition: "center -50px",
+      backgroundRepeat: "no-repeat",
+    }}>
       <Header view="common" />
 
       <div className="flex-grow">
@@ -128,21 +152,21 @@ const CommonDashboard = () => {
               <span className=""></span>
               <span
                 className={`p-0 m-0 flex items-center justify-end ${overallScore <= 10
-                    ? "col-span-5"
-                    : overallScore <= 25
-                      ? "col-span-4"
-                      : overallScore <= 50
-                        ? "col-span-3"
-                        : overallScore <= 75
-                          ? "col-span-2"
-                          : "col-span-1"
+                  ? "col-span-5"
+                  : overallScore <= 25
+                    ? "col-span-4"
+                    : overallScore <= 50
+                      ? "col-span-3"
+                      : overallScore <= 75
+                        ? "col-span-2"
+                        : "col-span-1"
                   }`}
               >
                 <IoMdArrowDropup className="text-lg text-[#bebebe] mr-[4px]" />
               </span>
             </p>
           </div>
-          <p className="text-[14px] font-normal text-[#A3A3A3] mt-2 flex items-center gap-3">
+          <p className="text-[14px] font-normal text-[--theme-text-secondary] mt-2 flex items-center gap-3">
             Security Score <AiOutlineQuestionCircle className="text-lg" />
           </p>
         </div>
@@ -174,7 +198,7 @@ const CommonDashboard = () => {
               <h4 className="text-white text-2xl font-bold">
                 {dashboard?.spoofed_domains?.kpiCards[3]?.value}
               </h4>
-              <p className="text-white/60 text-[11px]">Spoofing Techniques</p>
+              <p className="text-white/60 text-[11px]">Applicable Spoofing Techniques</p>
               <span className="icon">
                 <ShieldAlert />
               </span>
@@ -212,13 +236,29 @@ const CommonDashboard = () => {
               <IdCard />
             </span>
           </div> */}
+          <div className="bubble bubble-7 w-[8svw] h-[8svw]">
+            <Image
+              src={domainLogo}
+              alt="domain-logo"
+              width={45}
+              height={45}
+              unoptimized
+              onError={(e) => {
+                if (domainLogo !== "/icon/globe-search.svg") {
+                  setDomainLogo("/icon/globe-search.svg");
+                }
+              }}
+            />
+
+            <p className="text-white/60 text-xs">{searchQuery}</p>
+          </div>
         </div>
         {/* <div className=" absolute top-[800px] left-[calc(50%-25px)] transform -translate-x-1/2 bg-black/70 text-white p-3 rounded-lg flex items-center justify-center gap-2">
             <FaRegCircleCheck className="text-green-400 text-xl" />
             <p className="text-sm font-medium">Starting reconnaissance...</p>
           </div> */}
       </div>
-    </div>
+    </div >
   );
 };
 

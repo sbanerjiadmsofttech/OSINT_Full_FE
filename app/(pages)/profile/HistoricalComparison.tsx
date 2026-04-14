@@ -9,14 +9,14 @@ const HistoricalComparison = ({ data = [] }: { data: any[] }) => {
     return (
         <div className="bg-[--theme-card-bg] rounded-lg p-4 mt-4">
             <div className="bg-[--theme-card-bg] rounded-lg p-4">
-                <h2 className="dashboard-card-title">Historical Comparision</h2>
+                <h2 className="dashboard-card-title text-[--theme-text]">Historical Comparision</h2>
             </div>
             <ul className='max-h-[300px] overflow-y-auto scrollbar-thin px-3'>
                 {historicalComparison.map((item) => (
                     <li
                         key={item.month}
                         className={`rounded-lg mb-2 ${item.isCurrent
-                            ? "bg-[#0a15115b] border border-[#12402C] shadow-lg"
+                            ? "bg-[--theme-card-bg] border border-[--theme-color] shadow-lg"
                             : "bg-transparent"
                             }`}
                     >
@@ -25,7 +25,7 @@ const HistoricalComparison = ({ data = [] }: { data: any[] }) => {
                             <div className="flex items-center gap-2 mb-2 md:mb-0">
                                 <p className="text-sm font-semibold text-[var(--theme-text)]">{item.month}</p>
                                 {item.isCurrent && (
-                                    <span className="bg-[#12402C] text-green-400 text-xs font-semibold px-2 py-0.5 rounded ml-2">
+                                    <span className="bg-[--action-btn-bg] text-[--theme-text] text-xs font-semibold px-2 py-0.5 rounded ml-2">
                                         Current
                                     </span>
                                 )}
@@ -35,7 +35,7 @@ const HistoricalComparison = ({ data = [] }: { data: any[] }) => {
                                 {/* CREDITS */}
                                 <div>
                                     <div className="text-[11px] text-[var(--theme-text-secondary)] mb-0.5 uppercase tracking-wide">CREDITS</div>
-                                    <div className="text-lg font-semibold text-white">{item.credits?.toLocaleString()}</div>
+                                    <div className="text-lg font-semibold text-[--theme-text]">{item.credits?.toLocaleString()}</div>
                                     {/* Change indicator */}
                                     {typeof item.creditsChange === 'number' && <>
                                         {
@@ -75,7 +75,7 @@ const HistoricalComparison = ({ data = [] }: { data: any[] }) => {
                                 {/* SIGNALS */}
                                 <div>
                                     <div className="text-[11px] text-[var(--theme-text-secondary)] mb-0.5 uppercase tracking-wide">SIGNALS</div>
-                                    <div className="text-lg font-semibold text-white">{item.searches?.toLocaleString()}</div>
+                                    <div className="text-lg font-semibold text-[--theme-text]">{item.searches?.toLocaleString()}</div>
                                     {/* Change indicator */}
                                     {typeof item.searchesChange === 'number' && <>
                                         {

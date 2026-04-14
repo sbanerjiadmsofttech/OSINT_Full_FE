@@ -15,9 +15,11 @@ import {
 import { TiArrowSortedUp, TiArrowSortedDown } from "react-icons/ti";
 import { BarChart2, BrickWallShield, ChartNoAxesCombined, Codesandbox, CodeSquare, Gauge, History, Menu, X } from "lucide-react";
 import { FiCodesandbox } from "react-icons/fi";
+import { useTheme } from "next-themes";
 
 const Sidebar = () => {
   const { data: session } = useSession({ required: true });
+  const { resolvedTheme } = useTheme();
   const router = useRouter();
   const [sidebarExpanded, setSidebarExpanded] = useState(false);
   const pathname = usePathname();
@@ -33,7 +35,7 @@ const Sidebar = () => {
   const setActivePage = (page: string) => {
     const params = new URLSearchParams(Array.from(searchParams.entries()));
     params.set("activePage", page);
-    router.push(`/dashboard?${params.toString()}`);
+    router.push(`/profile?${params.toString()}`);
   };
 
   useEffect(() => {
@@ -46,15 +48,16 @@ const Sidebar = () => {
       <div className="content">
         <div className="header">
           {sidebarExpanded ? (
-            <Link href="/search" >
-              <Image
-                src={"/img/k2k-labs-logo-light.svg"}
-                alt="logo"
-                width={80}
-                height={40}
-                priority
-                className="transition-all duration-300 h-[40px]"
-              />
+            <Link href="/">
+              {typeof window !== "undefined" && (
+                <Image
+                  src={resolvedTheme === "dark" ? "/img/k2k-labs-logo-light.svg" : "/img/k2k-labs-logo-dark.svg"}
+                  alt="logo"
+                  width={100}
+                  height={40}
+                  priority
+                />
+              )}
             </Link>
           ) : (
             <Link href="/search" >
@@ -87,15 +90,15 @@ const Sidebar = () => {
           </div>
           <div
             onClick={() => {
-              setActivePage("");
+              setActivePage("account");
             }}
-            className={`link ${activePage === "" ? "active" : ""}`}
+            className={`link ${activePage === "account" ? "active" : ""}`}
           >
             <Gauge className=" icon" />{" "}
-            <span className="text flex-1">Overview</span>
+            <span className="text flex-1">Account</span>
             {/* <RiArrowDropDownLine /> */}
           </div>
-          {useCases.includes("credential_exposure") && (
+          {/* {useCases.includes("credential_exposure") && (
 
             <div
               onClick={() => {
@@ -128,7 +131,7 @@ const Sidebar = () => {
               <BrickWallShield strokeWidth={1.5} className=" icon" />{" "}
               <span className="text flex-1">Infrastructure</span>
             </div>
-          )}
+          )} */}
           {/* <div className="sub-menu">
             {useCases.includes("credential_exposure") && (
               <div
@@ -164,15 +167,14 @@ const Sidebar = () => {
               </div>
             )}
           </div> */}
-          <Link
+          {/* <Link
             href={`/dashboard/search-history?sessionId=${sessionId}&inputType=${inputType}&searchQuery=${searchQuery}&useCases=${useCases}&activePage=search-history`}
             className={`link ${pathname === "/dashboard/search-history" ? "active" : ""
               }`}
           >
             <History className=" icon" />
             <span className="text flex-1">History</span>
-            {/* <RiArrowDropDownLine /> */}
-          </Link>
+          </Link> */}
         </div>
       </div>
     </aside>
