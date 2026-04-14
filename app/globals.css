@@ -872,6 +872,7 @@ body {
   /* border: 1px solid #29292925; */
   background-color: white;
   margin-inline: auto;
+  color: black;
 }
 
 .pdf-page.intro {
