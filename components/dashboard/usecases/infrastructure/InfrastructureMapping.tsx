@@ -48,6 +48,7 @@ import { Button } from "@/components/ui/button";
 import { Download, Eye, FileCode, Globe, TvMinimal, X } from "lucide-react";
 import CloudProviderDistribution from "./CloudProviderDistribution";
 import { PDFDocument } from "pdf-lib";
+import DomainSecurityVerdict from "./DomainSecurityVerdict";
 
 const InfrastructureMapping = () => {
   const [loading, setLoading] = useState(false);
@@ -379,6 +380,8 @@ const InfrastructureMapping = () => {
               </div>
             ))}
           </div>
+
+          <DomainSecurityVerdict data={dashboard?.domainSecurityVerdict || {}} userType={userType} />
 
           {/* Website Security Verdict */}
           <WebsiteSecurityVerdict
