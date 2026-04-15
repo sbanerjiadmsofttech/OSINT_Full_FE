@@ -462,6 +462,8 @@
   border-radius: 20px;
   padding: 20px;
   margin: 20px;
+  position: relative;
+  z-index: 99;
 }
 
 .common-dashboard .grading .letter {
