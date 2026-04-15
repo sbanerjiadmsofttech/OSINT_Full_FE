@@ -143,12 +143,12 @@ const CredentialExposure = () => {
   const downloadPDF = async () => {
     setIsDownloading(true);
     // router.push(`/report?sessionId=${sessionId}&searchQuery=${searchQuery}&inputType=${inputType}&useCases=${useCases}`);
-    const res = await fetch("/api/generate-pdf-report", {
+    const res = await fetch("/api/generateDashboardPdf", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ sessionId, searchQuery, inputType, useCases }),
+      body: JSON.stringify({ sessionId, usecases: ["credential_exposure"] }),
     });
     if (res.ok) {
       const data = await res.json();
@@ -260,7 +260,7 @@ const CredentialExposure = () => {
                     and exposed user accounts.
                     <button
                       disabled={userType === 0}
-                      className="text-[10px] bg-[--theme-color] text-white  rounded-full flex items-center gap-1 p-1 pr-2"
+                      className={`text-[10px] bg-[--theme-color] text-white  rounded-full flex items-center gap-1 p-1 pr-2 ${userType === 0 ? "opacity-50 cursor-not-allowed" : ""}`}
                       title={
                         userType === 0
                           ? "Download report is available for premium users only"

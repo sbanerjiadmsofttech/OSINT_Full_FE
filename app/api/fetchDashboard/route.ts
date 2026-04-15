@@ -19,7 +19,7 @@ export async function POST(request: Request) {
             : "",
         },
         body: JSON.stringify(payload),
-      }
+      },
     );
     const data = await resultResponse.json();
 
@@ -29,7 +29,7 @@ export async function POST(request: Request) {
           error:
             data?.error || "Failed to fetch dashboard data via external API",
         },
-        { status: resultResponse.status }
+        { status: resultResponse.status },
       );
     }
 
@@ -42,7 +42,7 @@ export async function POST(request: Request) {
       {
         error: error instanceof Error ? error.message : "Internal server error",
       },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

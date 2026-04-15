@@ -6,9 +6,9 @@ export async function POST(req) {
     const reportUrl = `${req.nextUrl.origin}/report?sessionId=${requestBody.sessionId}&searchQuery=${requestBody.searchQuery}&inputType=${requestBody.inputType}&useCases=${requestBody.useCases}`;
     const isDev = process.env.NODE_ENV === "development";
 
-    requestBody.reportUrl = isDev
-      ? `https://osint-dev-new.vercel.app/report?sessionId=${requestBody.sessionId}&searchQuery=${requestBody.searchQuery}&inputType=${requestBody.inputType}&useCases=${requestBody.useCases}`
-      : reportUrl;
+    // requestBody.reportUrl = isDev
+    //   ? `https://osint-dev-new.vercel.app/report?sessionId=${requestBody.sessionId}&searchQuery=${requestBody.searchQuery}&inputType=${requestBody.inputType}&useCases=${requestBody.useCases}`
+    //   : reportUrl;
 
     // Fetch API call
     const apiUrl = process.env.REPORT_API;
@@ -17,9 +17,15 @@ export async function POST(req) {
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify(requestBody),
+      body: JSON.stringify({
+        sessionId: requestBody.sessionId,
+        usecases: requestBody.useCases,
+      }),
     };
-    const fetchResponse = await fetch(apiUrl + "/generatePdf", options);
+    const fetchResponse = await fetch(
+      apiUrl + "/generateDashboardPdf",
+      options,
+    );
 
     const data = await fetchResponse.json();
     // console.log(data);
