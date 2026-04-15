@@ -8,6 +8,7 @@ import Header from "./layout/Header";
 import { useDashboard } from "./DashboardProvider";
 import { useSearchParams } from "next/navigation";
 import {
+  Download,
   Globe,
   Globe2,
   IdCard,
@@ -18,6 +19,7 @@ import {
 } from "lucide-react";
 import Countdown from "../countdown";
 import { Spinner } from "../ui/spinner";
+import { PDFDocument } from "pdf-lib";
 
 const CommonDashboard = () => {
   const { sessionId, data, updateData } = useDashboard();
@@ -25,11 +27,12 @@ const CommonDashboard = () => {
   const [loading, setLoading] = useState<boolean>(true);
   const [userType, setUserType] = useState<number>(0);
   const searchParams = useSearchParams();
+  const useCases = searchParams.get("useCases") || "";
   const searchQuery = searchParams.get("searchQuery");
   const inputType = searchParams.get("inputType") || "";
   const [overallScore, setOverallScore] = useState<number>(0);
   const [domainLogo, setDomainLogo] = useState<string>("/icon/globe-search.svg");
-
+  const [isDownloading, setIsDownloading] = useState(false);
   const getFaviconUrl = (query: string) => {
     if (!query?.trim()) return "/icon/globe-search.svg";
 
@@ -39,6 +42,78 @@ const CommonDashboard = () => {
       return `https://www.google.com/s2/favicons?domain=${hostname}&sz=64`;
     } catch {
       return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(query)}&sz=64`;
+    }
+  };
+
+  const downloadPDF = async () => {
+    setIsDownloading(true);
+    // router.push(`/report?sessionId=${sessionId}&searchQuery=${searchQuery}&inputType=${inputType}&useCases=${useCases}`);
+    const res = await fetch("/api/generateDashboardPdf", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ sessionId, usecases: useCases.split(",") }),
+    });
+    if (res.ok) {
+      const data = await res.json();
+      console.log(data);
+      if (data.status && data.pdfBase64) {
+        const pdfData = data.pdfBase64;
+        // Step 1: Decode base64 to Uint8Array
+        const byteArray = Uint8Array.from(atob(pdfData), (char) =>
+          char.charCodeAt(0),
+        );
+
+        // Step 2: Load the PDF with pdf-lib
+        const pdfDoc = await PDFDocument.load(byteArray);
+        const totalPages = pdfDoc.getPageCount();
+
+        // if (totalPages <= 1) {
+        //   alert("PDF must have more than 1 page to remove the last one.");
+        //   return;
+        // }
+
+        // Step 3: Create new PDF and copy all but the last page
+        const newPdf = await PDFDocument.create();
+        const pagesToKeep = await newPdf.copyPages(pdfDoc, [
+          ...Array.from({ length: totalPages - 1 }, (_, i) => i),
+        ]);
+        pagesToKeep.forEach((page) => newPdf.addPage(page));
+
+        // Step 4: Serialize to Uint8Array
+        const modifiedPdfBytes = await newPdf.save();
+
+        // Step 5: Create blob and trigger download
+        const blob = new Blob([new Uint8Array(modifiedPdfBytes)], { type: "application/pdf" });
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+        link.href = url;
+        link.download =
+          "report-" +
+          searchQuery +
+          "-" +
+          new Date().toLocaleString("en-US", {
+            year: "numeric",
+            month: "short",
+            day: "numeric",
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+          }) +
+          ".pdf";
+        link.click();
+
+        URL.revokeObjectURL(url);
+        setIsDownloading(false);
+      } else {
+        console.error("Failed to generate PDF");
+        setIsDownloading(false);
+      }
+    } else {
+      console.error("Failed to generate PDF");
+      setIsDownloading(false);
     }
   };
 
@@ -169,6 +244,20 @@ const CommonDashboard = () => {
           <p className="text-[14px] font-normal text-[--theme-text-secondary] mt-2 flex items-center gap-3">
             Security Score <AiOutlineQuestionCircle className="text-lg" />
           </p>
+          <button
+            disabled={userType === 0}
+            className={`text-[12px] bg-[--theme-color] text-white  rounded-full flex items-center gap-1 p-1 pr-2 mt-3
+               ${userType === 0 ? "opacity-50 cursor-not-allowed" : ""}`}
+            title={
+              userType === 0
+                ? "Download report is available for premium users only"
+                : ""
+            }
+            onClick={downloadPDF}
+          >
+            <Download className="w-5 h-5 bg-white rounded-full p-1 text-[--theme-color]" />
+            {isDownloading ? "Downloading..." : "Download Report"}
+          </button>
         </div>
         <div className="overlay-bubbles">
           {dashboard?.infrastructure?.subdomains?.length > 0 && (
