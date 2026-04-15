@@ -229,6 +229,9 @@ const SignUp = () => {
               <FiEyeOff onClick={() => setPasswordToggle(!passwordToggle)} />
             )}
           </div>
+          <p className="text-[10px] text-[--theme-text-secondary] mt-1 px-2">
+            Password must be at least 8 characters long and contain at least two uppercase letters,
+            two lowercase letters, and two numbers and two special characters.</p>
         </div>
         <div className="input-container">
           <label htmlFor="password">Confirm Password</label>
