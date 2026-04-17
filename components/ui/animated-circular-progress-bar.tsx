@@ -8,6 +8,7 @@ interface AnimatedCircularProgressBarProps {
   gaugeSecondaryColor: string;
   className?: string;
   severity?: string;
+  grade?: string | null;
 }
 
 export function AnimatedCircularProgressBar({
@@ -18,6 +19,7 @@ export function AnimatedCircularProgressBar({
   gaugeSecondaryColor,
   className,
   severity,
+  grade = null
 }: AnimatedCircularProgressBarProps) {
   const circumference = 2 * Math.PI * 45;
   const percentPx = circumference / 100;
@@ -27,18 +29,18 @@ export function AnimatedCircularProgressBar({
     severity === "critical"
       ? "#d10e00"
       : severity === "high"
-      ? "#e07f09"
-      : severity === "medium"
-      ? "#deb00b"
-      : "#2ebf5a";
+        ? "#e07f09"
+        : severity === "medium"
+          ? "#deb00b"
+          : "#2ebf5a";
   const secondaryColor =
     severity === "critical"
       ? "rgba(209, 14, 0, 0.2)"
       : severity === "high"
-      ? "rgba(224, 127, 9, 0.2)"
-      : severity === "medium"
-      ? "rgba(221, 176, 11, 0.2)"
-      : "rgba(46, 191, 90, 0.2)";
+        ? "rgba(224, 127, 9, 0.2)"
+        : severity === "medium"
+          ? "rgba(221, 176, 11, 0.2)"
+          : "rgba(46, 191, 90, 0.2)";
 
   return (
     <div
@@ -120,11 +122,18 @@ export function AnimatedCircularProgressBar({
         data-current-value={currentPercent}
         className="animate-in fade-in absolute inset-0 m-auto size-fit delay-[var(--delay)] duration-[var(--transition-length)] ease-linear text-center text-xs text-white"
       >
-        <span className={` font-bold`} style={{ color: primaryColor }}>
-          {currentPercent}
-        </span>{" "}
-        / <span style={{ color: "#ffffff66" }}>{max}</span>
+        <span className="flex flex-col items-center justify-center">
+          <span className="text-2xl font-bold" style={{ color: primaryColor }}>{grade}</span>
+          <span>
+            <span className={` font-bold`} style={{ color: primaryColor }}>
+              {currentPercent}
+            </span>{" "}
+            / <span style={{ color: "#ffffff66" }}>{max}</span>
+          </span>
+        </span>
       </span>
+
+
     </div>
   );
 }
