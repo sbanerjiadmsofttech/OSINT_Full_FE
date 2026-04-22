@@ -87,7 +87,7 @@ const Header = ({ view }: { view: string | null }) => {
               {/* {session.user?.name} */}
               <DropdownMenu >
                 <DropdownMenuTrigger asChild>
-                  <button className="text-sm text-[--theme-text]">{session.user?.name}</button>
+                  <button className="text-sm text-[--theme-text]">John Doe</button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent className="w-[200px]">
                   <DropdownMenuGroup>

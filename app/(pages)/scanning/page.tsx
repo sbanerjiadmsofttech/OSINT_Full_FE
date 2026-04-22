@@ -133,7 +133,7 @@ const ScanningPage = () => {
     console.log(scanProgress.status);
 
     if (scanProgress?.status === "COMPLETED") {
-      navigateToDashboard();
+      // navigateToDashboard();
     }
     if (scanProgress?.status === "FAILED") {
       router.replace("/search");
@@ -300,6 +300,7 @@ const ScanningPage = () => {
                   value={overallProgress}
                   className="w-full h-2"
                   gradient="var(--progress-gradient-2)"
+
                 />
               </div>
               {scanProgress?.steps?.map((step: any, stepIndex: number) => (
@@ -332,7 +333,7 @@ const ScanningPage = () => {
                     <Progress
                       value={step.progress ? step.progress : 0}
                       className="w-full h-1"
-                      gradient="var(--progress-gradient-3)"
+                      gradient={resolvedTheme === "dark" ? `var(--progress-gradient-3)` : `var(--progress-gradient-3)`}
                     />
                   </div>
                 </div>

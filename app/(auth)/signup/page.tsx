@@ -175,11 +175,12 @@ const SignUp = () => {
 
   return (
     <main className="login-bg">
+
       <form
         onSubmit={onSignUp}
         className="login-form grid grid-cols-2 relative no-visible-scrollbar"
       >
-        <Link href="/">
+        <Link href="/" className="absolute top-5 left-5">
           <Image
             src="/img/k2k-labs-logo-light.svg"
             alt="Login Image"

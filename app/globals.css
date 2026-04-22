@@ -14,17 +14,17 @@
     #7a63c0 60%,
     #4e4e4ee3 100%
   );
-  --progress-gradient-2: linear-gradient(
+  /* --progress-gradient-2: linear-gradient(
     to right,
     #89e421 0%,
     #11e952 60%,
     #539dffe3 100%
-  );
+  ); */
   --progress-gradient-3: linear-gradient(
     to right,
-    #a0a0a0 0%,
-    #688b79 60%,
-    #28a77ce3 100%
+    #c5c5c5 0%,
+    #aaaaaa 40%,
+    #9e9e9e 100%
   );
   --theme-text: #1a1a1a;
   --theme-text-secondary: #525252;
@@ -83,15 +83,21 @@
   );
   --progress-gradient-2: linear-gradient(
     to right,
-    #89e421 0%,
-    #11e952 60%,
-    #539dffe3 100%
+    #9d21e4 0%,
+    #6f11e9 60%,
+    #394cf8e3 100%
   );
+  /* --progress-gradient-3: linear-gradient(
+    to right,
+    #9d21e4 0%,
+    #6f11e9 60%,
+    #394cf8e3 100%
+  ); */
   --progress-gradient-3: linear-gradient(
     to right,
-    #777777 0%,
-    #688b79 60%,
-    #1b7054e3 100%
+    #7e7e7e 0%,
+    #7e7e7e 40%,
+    #7e7e7e 100%
   );
   --theme-text: #ffffff;
   --theme-text-secondary: #ffffffb6;

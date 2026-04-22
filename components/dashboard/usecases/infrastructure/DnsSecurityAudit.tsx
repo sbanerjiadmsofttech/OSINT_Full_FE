@@ -8,6 +8,7 @@ import { DnsSecuritySectionsOverview } from './DnsSeciritySectionsOverview';
 import QuickFindings from './QuickFindings';
 import SecirityFindings from './SecirityFindings';
 import DnsChecks from './DnsChecks';
+import DnsSummary from './DnsSummary';
 
 
 const mockData = {
@@ -926,6 +927,7 @@ const mockData = {
             }
         }
     ]
+
 }
 
 let tabList = [
@@ -940,6 +942,10 @@ let tabList = [
     {
         title: "All Checks",
         value: "all-checks"
+    },
+    {
+        title: "Summary",
+        value: "summary"
     }
 ];
 
@@ -958,8 +964,11 @@ const sectionIcons = {
 }
 
 const DnsSecurityAudit = ({ data, userType }: { data: any, userType: number }) => {
+    const sections = data?.sections || []
     const [activeTab, setActiveTab] = useState(tabList[0]?.value || "");
     const [tabs, setTabs] = useState<typeof tabList>(tabList);
+
+
 
     const moveSelectedTabToTop = (idx: number) => {
         const newTabs = [...tabs];
@@ -1083,6 +1092,9 @@ const DnsSecurityAudit = ({ data, userType }: { data: any, userType: number }) =
                             )}
                             {activeTab === "all-checks" && (
                                 <DnsChecks allChecks={data?.sections || []} />
+                            )}
+                            {activeTab === "summary" && (
+                                <DnsSummary data={data || {}} />
                             )}
                         </div>
                     </div>
