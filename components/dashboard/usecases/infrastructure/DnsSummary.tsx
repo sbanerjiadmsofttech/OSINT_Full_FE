@@ -5,23 +5,23 @@ const DnsSummary = ({ data }: {
     data: any
 
 }) => {
-    const sections = data?.sections || []
+    const sections: any[] = data?.sections || []
 
     // Extract specific sections for detailed displays
-    const spfSection = sections.find(s => s.section === "SPF")!
-    const dkimSection = sections.find(s => s.section === "DKIM")!
-    const dmarcSection = sections.find(s => s.section === "DMARC")!
-    const nsSection = sections.find(s => s.section === "Nameserver Security")!
-    const emailSection = sections.find(s => s.section === "Advanced Email Security")!
+    const spfSection = sections.find((s: any) => s.section === "SPF")!
+    const dkimSection = sections.find((s: any) => s.section === "DKIM")!
+    const dmarcSection = sections.find((s: any) => s.section === "DMARC")!
+    const nsSection = sections.find((s: any) => s.section === "Nameserver Security")!
+    const emailSection = sections.find((s: any) => s.section === "Advanced Email Security")!
 
     // Extract MX records from email section
-    const mxCheck = emailSection.checks.find(c => c.id === "EM-003")
+    const mxCheck = emailSection.checks.find((c: any) => c.id === "EM-003")
     const mxRecords = mxCheck?.data?.records as { priority: number; host: string }[] | undefined
 
     // Extract nameserver data
-    const nsCountCheck = nsSection.checks.find(c => c.id === "NS-001")
+    const nsCountCheck = nsSection.checks.find((c: any) => c.id === "NS-001")
     const nsHosts = nsCountCheck?.data?.hosts as string[] | undefined
-    const nsDiversityCheck = nsSection.checks.find(c => c.id === "NS-002")
+    const nsDiversityCheck = nsSection.checks.find((c: any) => c.id === "NS-002")
     const nsIpMap = nsDiversityCheck?.data?.ipMap as Record<string, string> | undefined
     return (
         <div className='p-4'>
@@ -63,13 +63,13 @@ const DnsSummary = ({ data }: {
                         </div>
                     </div>
                     <div className="divide-y divide-[--table-border]">
-                        {mxRecords?.map((record: { priority: number; host: string }) => (
+                        {mxRecords?.map((record: any) => (
                             <div className="flex justify-between items-center px-4 py-2 ">
                                 <div className="flex items-center gap-2">
-                                    <span className="bg-[--action-btn-bg] rounded text-xs font-mono px-2 py-0.5 border border-[--table-border]">{record.priority}</span>
-                                    <span className="font-mono text-[--theme-text-secondary]">{record.host}</span>
+                                    <span className="bg-[--action-btn-bg] rounded text-xs font-mono px-2 py-0.5 border border-[--table-border]">{record?.priority}</span>
+                                    <span className="font-mono text-[--theme-text-secondary]">{record?.host}</span>
                                 </div>
-                                <span className="ml-2 text-[10px] font-semibold rounded py-0.5 px-2 bg-[--input-bg] text-[--high]">{record.isPrimary ? "Primary" : "Secondary"}</span>
+                                <span className="ml-2 text-[10px] font-semibold rounded py-0.5 px-2 bg-[--input-bg] text-[--high]">{record?.isPrimary ? "Primary" : "Secondary"}</span>
                             </div>
                         ))}
                     </div>
