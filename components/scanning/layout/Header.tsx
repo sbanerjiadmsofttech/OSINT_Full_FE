@@ -54,7 +54,7 @@ const Header = ({ view }: { view: string | null }) => {
                         width={100}
                         height={40}
                         priority
-                        onClick={() => router.push("/")}
+                        onClick={() => router.push("/search")}
                         className="cursor-pointer"
                     />
                 )}
@@ -65,11 +65,12 @@ const Header = ({ view }: { view: string | null }) => {
                 <button className="text-[--theme-text-secondary]">
                     <ChevronLeft className="w-4 h-4" />
                 </button>
-                <div className="flex items-center gap-2 text-sm text-[--theme-text-secondary] ml-2">
-                    <button onClick={() => router.push("/search")} className="text-[--theme-text-secondary]">
+                <div className="flex items-center gap-2 text-sm text-[--theme-text-secondary]">
+                    {/* <button onClick={() => router.push("/search")} className="text-[--theme-text-secondary]">
                         <Home className="w-4 h-4" />
-                    </button>
-                    /<button onClick={() => router.push("/search")} className="text-[--theme-text]">Search</button>{" "}
+                    </button> */}
+                    {/* / */}
+                    <button onClick={() => router.push("/search")} className="text-[--theme-text]">Search</button>{" "}
                     {/* /
                     <button className="text-[--theme-text]">
                         {activePage === "credential_exposure"

@@ -337,15 +337,36 @@ const SearchHistory = ({
                   </TableCell>
                   <TableCell className="w-[10%] ">
                     <p className="flex items-center gap-2 justify-center">
+                      {history.status !== "COMPLETED" ?
+                        <button className="text-[var(--theme-text)] hover:underline flex items-center disabled:opacity-50 disabled:cursor-not-allowed"
+                          onClick={() => {
+                            router.push(`/scanning?sessionId=${history.sessionId}&inputType=${history.inputType}&searchQuery=${history.searchQuery}&useCases=${history.usecases.map((usecase: any) => usecase.usecaseId).join(",")}`);
+                          }}>
+
+                          <TbLoader size={20} className="mr-1 text-[var(--theme-color)]" />
+                          Running
+                        </button> :
+                        <button className="text-[var(--theme-text)] hover:underline flex items-center disabled:opacity-50 disabled:cursor-not-allowed"
+                          onClick={() => {
+                            router.push(`/dashboard?sessionId=${history.sessionId}&inputType=${history.inputType}&searchQuery=${history.searchQuery}&useCases=${history.usecases.map((usecase: any) => usecase.usecaseId).join(",")}`);
+                          }}>
+
+                          <FaEye size={20} className="mr-1 text-[var(--theme-color)]" />
+                          View
+                        </button>
+
+
+                      }
+                      {/* {history.status !== "COMPLETED" ? <TbLoader size={20} className="mr-1 text-[var(--theme-color)]" /> : <FaEye size={20} className="mr-1 text-[var(--theme-color)]" />}
 
                       <button className="text-[var(--theme-text)] hover:underline flex items-center disabled:opacity-50 disabled:cursor-not-allowed"
                         disabled={history.status !== "COMPLETED"}
                         onClick={() => {
                           router.push(`/dashboard?sessionId=${history.sessionId}&inputType=${history.inputType}&searchQuery=${history.searchQuery}&useCases=${history.usecases.map((usecase: any) => usecase.usecaseId).join(",")}`);
                         }}>
-                        {history.status !== "COMPLETED" ? <TbLoader size={20} className="mr-1 text-[var(--theme-color)]" /> : <FaEye size={20} className="mr-1 text-[var(--theme-color)]" />}
+
                         {history.status !== "COMPLETED" ? "Running" : "View"}
-                      </button>
+                      </button> */}
                       <button className="text-[var(--critical)] hover:underline flex items-center" onClick={() => {
                         deleteSearchHistory(history.sessionId);
                       }}><MdOutlineDelete size={24} className="ml-4 " /> </button>
