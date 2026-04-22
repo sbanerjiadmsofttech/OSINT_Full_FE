@@ -40,7 +40,7 @@ const SecirityFindings = ({ findings }: { findings: any[] }) => {
                         className="mt-2 h-[400px] overflow-y-auto scrollbar-thin"
                     >
                         {findings
-                            .filter((finding) => finding.status === "FAIL")
+                            .filter((finding) => finding.status === "PASS")
                             .map((finding, index) => (
                                 <AccordionItem
                                     value={index.toString()}
@@ -50,7 +50,7 @@ const SecirityFindings = ({ findings }: { findings: any[] }) => {
                                     <AccordionTrigger className="hover:no-underline ">
                                         <div className="flex flex-col w-full gap-2">
                                             {/* Issue id and remove/close button */}
-                                            <div className='flex items-center gap-2'>
+                                            <div className='flex items-center gap-1'>
 
                                                 <code className="bg-[--action-btn-bg] bg-opacity-10 text-[--high] px-1.5 py-0.5 rounded text-sm font-semibold tracking-wide mr-2">
                                                     {finding.id}
@@ -62,7 +62,7 @@ const SecirityFindings = ({ findings }: { findings: any[] }) => {
                                             <p className="text-[--theme-text] text-sm font-semibold mt-[2px] ">
                                                 {finding.name}
                                             </p>
-
+                                            <p className="text-[--theme-text-secondary] text-[12px] font-normal">{finding?.description}</p>
                                         </div>
                                     </AccordionTrigger>
                                     <AccordionContent className=" rounded-b-lg pt-3 relative">
@@ -71,9 +71,25 @@ const SecirityFindings = ({ findings }: { findings: any[] }) => {
                                             <div className="text-[13px] mb-2 font-medium text-[--theme-text-secondary]">
                                                 Details: <span className="text-[--theme-text] font-normal">{finding.detail}</span>
                                             </div>
-                                            <p className="mb-0.5 text-[--theme-text] text-[13px]">
+
+                                            {
+                                                finding.dataRows?.length > 0 && <div>
+                                                    {
+                                                        finding.dataRows?.map((data: any) => (
+                                                            <>
+                                                                <p className="text-[--theme-text-secondary] text-[13px]">{data?.title}: <span className="text-[--theme-text] font-normal">{data?.value}</span></p>
+                                                            </>
+                                                        ))
+                                                    }
+                                                </div>
+                                            }
+                                            <p className="mb-0.5 text-[--theme-text-secondary] text-[13px]">
                                                 Remediation: <span className="text-[--theme-text] font-normal">{finding.remediation}</span>
                                             </p>
+                                            <p className="mb-0.5 text-[--theme-text-secondary] text-[13px]">
+                                                Expected: <span className="text-[--theme-text] font-normal">{finding.expected}</span>
+                                            </p>
+
                                         </div>
                                     </AccordionContent>
                                 </AccordionItem>
@@ -91,7 +107,7 @@ const SecirityFindings = ({ findings }: { findings: any[] }) => {
                         className="mt-2 h-[400px] overflow-y-auto scrollbar-thin"
                     >
                         {findings
-                            .filter((finding) => finding.status === "WARN")
+                            .filter((finding) => finding.status === "PASS")
                             .map((finding, index) => (
                                 <AccordionItem
                                     value={index.toString()}
@@ -101,7 +117,7 @@ const SecirityFindings = ({ findings }: { findings: any[] }) => {
                                     <AccordionTrigger className="hover:no-underline ">
                                         <div className="flex flex-col w-full gap-2">
                                             {/* Issue id and remove/close button */}
-                                            <div className='flex items-center gap-2'>
+                                            <div className='flex items-center gap-1'>
 
                                                 <code className="bg-[--action-btn-bg] bg-opacity-10 text-[--medium] px-1.5 py-0.5 rounded text-sm font-semibold tracking-wide mr-2">
                                                     {finding.id}
@@ -113,7 +129,7 @@ const SecirityFindings = ({ findings }: { findings: any[] }) => {
                                             <p className="text-[--theme-text] text-sm font-semibold mt-[2px] ">
                                                 {finding.name}
                                             </p>
-
+                                            <p className="text-[--theme-text-secondary] text-[12px] font-normal">{finding?.description}</p>
                                         </div>
                                     </AccordionTrigger>
                                     <AccordionContent className=" rounded-b-lg pt-3 relative">
@@ -122,9 +138,25 @@ const SecirityFindings = ({ findings }: { findings: any[] }) => {
                                             <div className="text-[13px] mb-2 font-medium text-[--theme-text-secondary]">
                                                 Details: <span className="text-[--theme-text] font-normal">{finding.detail}</span>
                                             </div>
-                                            <p className="mb-0.5 text-[--theme-text] text-[13px]">
+
+                                            {
+                                                finding.dataRows?.length > 0 && <div>
+                                                    {
+                                                        finding.dataRows?.map((data: any) => (
+                                                            <>
+                                                                <p className="text-[--theme-text-secondary] text-[13px]">{data?.title}: <span className="text-[--theme-text] font-normal">{data?.value}</span></p>
+                                                            </>
+                                                        ))
+                                                    }
+                                                </div>
+                                            }
+                                            <p className="mb-0.5 text-[--theme-text-secondary] text-[13px]">
                                                 Remediation: <span className="text-[--theme-text] font-normal">{finding.remediation}</span>
                                             </p>
+                                            <p className="mb-0.5 text-[--theme-text-secondary] text-[13px]">
+                                                Expected: <span className="text-[--theme-text] font-normal">{finding.expected}</span>
+                                            </p>
+
                                         </div>
                                     </AccordionContent>
                                 </AccordionItem>
@@ -151,7 +183,7 @@ const SecirityFindings = ({ findings }: { findings: any[] }) => {
                                     <AccordionTrigger className="hover:no-underline ">
                                         <div className="flex flex-col w-full gap-2">
                                             {/* Issue id and remove/close button */}
-                                            <div className='flex items-center gap-2'>
+                                            <div className='flex items-center gap-1'>
 
                                                 <code className="bg-[--action-btn-bg] bg-opacity-10 text-[--low] px-1.5 py-0.5 rounded text-sm font-semibold tracking-wide mr-2">
                                                     {finding.id}
@@ -163,7 +195,7 @@ const SecirityFindings = ({ findings }: { findings: any[] }) => {
                                             <p className="text-[--theme-text] text-sm font-semibold mt-[2px] ">
                                                 {finding.name}
                                             </p>
-
+                                            <p className="text-[--theme-text-secondary] text-[12px] font-normal">{finding?.description}</p>
                                         </div>
                                     </AccordionTrigger>
                                     <AccordionContent className=" rounded-b-lg pt-3 relative">
@@ -172,9 +204,25 @@ const SecirityFindings = ({ findings }: { findings: any[] }) => {
                                             <div className="text-[13px] mb-2 font-medium text-[--theme-text-secondary]">
                                                 Details: <span className="text-[--theme-text] font-normal">{finding.detail}</span>
                                             </div>
-                                            <p className="mb-0.5 text-[--theme-text] text-[13px]">
+
+                                            {
+                                                finding.dataRows?.length > 0 && <div>
+                                                    {
+                                                        finding.dataRows?.map((data: any) => (
+                                                            <>
+                                                                <p className="text-[--theme-text-secondary] text-[13px]">{data?.title}: <span className="text-[--theme-text] font-normal">{data?.value}</span></p>
+                                                            </>
+                                                        ))
+                                                    }
+                                                </div>
+                                            }
+                                            <p className="mb-0.5 text-[--theme-text-secondary] text-[13px]">
                                                 Remediation: <span className="text-[--theme-text] font-normal">{finding.remediation}</span>
                                             </p>
+                                            <p className="mb-0.5 text-[--theme-text-secondary] text-[13px]">
+                                                Expected: <span className="text-[--theme-text] font-normal">{finding.expected}</span>
+                                            </p>
+
                                         </div>
                                     </AccordionContent>
                                 </AccordionItem>
