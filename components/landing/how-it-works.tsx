@@ -1,10 +1,10 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { 
-  Search, 
-  Database, 
-  Brain, 
+import {
+  Search,
+  Database,
+  Brain,
   BarChart3,
   KeyRound,
   Globe,
@@ -135,11 +135,11 @@ export function HowItWorks() {
           viewport={{ once: true }}
           className="relative bg-[#18181b] rounded-2xl border border-[#333333] p-8 md:p-12"
         >
-          <div className="grid md:grid-cols-3 gap-8 items-center">
+          <div className="grid md:grid-cols-3 gap-8 ">
             {/* Raw Data Types */}
             <div className="space-y-3">
               <h4 className="text-sm font-medium text-[#ffffffb6] mb-4 text-center md:text-left">
-                Raw Information
+                Raw Source Data
               </h4>
               <div className="flex flex-wrap gap-2 justify-center md:justify-start">
                 {rawDataTypes.map((item, i) => (
@@ -169,7 +169,7 @@ export function HowItWorks() {
               >
                 {/* Glow */}
                 <div className="absolute inset-0 bg-[#7748ff]/30 rounded-full blur-2xl" />
-                
+
                 {/* Animated Ring */}
                 <div className="relative w-36 h-36">
                   {/* Rotating border */}
@@ -184,7 +184,7 @@ export function HowItWorks() {
                   >
                     <div className="w-full h-full rounded-full bg-[#18181b]" />
                   </motion.div>
-                  
+
                   {/* Inner content */}
                   <div className="absolute inset-2 rounded-full bg-[#7748ff]/10 flex flex-col items-center justify-center">
                     <Brain className="w-10 h-10 text-[#7748ff] mb-1" />
@@ -203,7 +203,7 @@ export function HowItWorks() {
                   animate={{ opacity: [0.3, 1, 0.3] }}
                   transition={{ duration: 1.5, repeat: Infinity, delay: 0.5 }}
                 />
-                
+
                 {/* Connector dots */}
                 <motion.div
                   className="absolute top-1/2 -translate-y-1/2 -left-2 w-2 h-2 bg-[#7748ff] rounded-full"

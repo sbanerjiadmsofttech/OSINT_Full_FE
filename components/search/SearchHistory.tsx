@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/table";
 import ClassicLoader from "@/components/loader";
 import { IoCheckmarkCircleOutline } from "react-icons/io5";
-import { TbLoader } from "react-icons/tb";
+import { TbLoader, TbShieldCog } from "react-icons/tb";
 import { MdOutlineDelete } from "react-icons/md";
 import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
@@ -21,6 +21,8 @@ import { FaArrowRight, FaEye, FaServer, FaUser, FaUserLock } from "react-icons/f
 import { IoIosArrowForward } from "react-icons/io";
 import { BsPersonFillExclamation } from "react-icons/bs";
 import { FiGlobe } from "react-icons/fi";
+import { LuIdCard } from "react-icons/lu";
+import { Globe } from "lucide-react";
 
 function getScoreColor(score: number) {
   if (score >= 80) return "text-emerald-400"
@@ -318,9 +320,9 @@ const SearchHistory = ({
                           className={`text-sm text-[var(--theme-text-secondary)] flex items-center gap-2 bg-[var(--table-header-bg)] rounded-sm p-1 px-3 border-0 border-l-4 ${usecase.usecaseId === "spoofed_domains" ? "border-l-[#dd8b47]" : usecase.usecaseId === "infrastructure" ? "border-l-[#5e68f0]" : "border-l-[#7737df]"}`}>
                           {
                             usecase.usecaseId === "spoofed_domains" ?
-                              <FiGlobe size={16} className="mr-1 text-[#dd8b47]" /> : usecase.usecaseId === "infrastructure" ?
-                                <FaServer size={16} className="mr-1 text-[#5e68f0]" /> :
-                                <BsPersonFillExclamation size={16} className="mr-1 text-[#7737df]" />
+                              <Globe size={16} className="mr-1 text-[#dd8b47]" /> : usecase.usecaseId === "infrastructure" ?
+                                <TbShieldCog size={16} className="mr-1 text-[#5e68f0]" /> :
+                                <LuIdCard size={16} className="mr-1 text-[#7737df]" />
                           }
                           {/* <FaUserLock size={16} className="mr-1 text-[#dd8b47]" /> */}
                           {usecase.name}

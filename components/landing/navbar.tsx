@@ -5,6 +5,8 @@ import { motion } from "framer-motion";
 import { Menu, X, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
+import { openBookDemoForm } from "@/components/landing/book-demo-modal";
 
 const navLinks = [
   { label: "Platform", href: "#platform" },
@@ -40,13 +42,15 @@ export function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 lg:h-20">
           {/* Logo */}
-          <a href="#" className="flex items-center gap-2 group">
-            <div className="relative">
-              <div className="absolute inset-0 bg-[#7748ff] blur-lg opacity-50 group-hover:opacity-75 transition-opacity" />
-              <Shield className="w-8 h-8 text-[#7748ff] relative" />
-            </div>
-            <span className="text-xl font-bold text-white">K2K Discovery</span>
-          </a>
+          <Image
+            src={"/img/k2k-labs-logo-light.svg"}
+            alt="logo"
+            width={100}
+            height={40}
+            priority
+            onClick={() => router.push("/")}
+            className="cursor-pointer"
+          />
 
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center gap-8">
@@ -66,6 +70,7 @@ export function Navbar() {
             <Button
               variant="ghost"
               className="text-[#ffffffb6] hover:text-white hover:bg-white/5"
+              onClick={openBookDemoForm}
             >
               Book a Demo
             </Button>
@@ -106,6 +111,7 @@ export function Navbar() {
                 <Button
                   variant="ghost"
                   className="text-[#ffffffb6] hover:text-white hover:bg-white/5 justify-start"
+                  onClick={openBookDemoForm}
                 >
                   Book a Demo
                 </Button>

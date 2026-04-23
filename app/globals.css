@@ -14,12 +14,12 @@
     #7a63c0 60%,
     #4e4e4ee3 100%
   );
-  /* --progress-gradient-2: linear-gradient(
+  --progress-gradient-2: linear-gradient(
     to right,
     #89e421 0%,
     #11e952 60%,
     #539dffe3 100%
-  ); */
+  );
   --progress-gradient-3: linear-gradient(
     to right,
     #c5c5c5 0%,
@@ -258,8 +258,8 @@
 }
 
 .scrollbar-thin::-webkit-scrollbar {
-  width: 5px !important;
-  height: 5px !important;
+  width: 3px !important;
+  height: 3px !important;
   /* border: 1px solid #e72424; */
 }
 

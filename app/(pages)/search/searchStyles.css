@@ -287,7 +287,7 @@
 }
 .search-page .main .content .search-input-bg .search-btn {
   background-color: var(--theme-color);
-  color: #000;
+  color: var(--theme-text);
   border: none;
   border-radius: 40px;
   padding: 13px 33px;
@@ -297,6 +297,111 @@
 .search-page .main .content .search-input-bg .search-btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+.search-page .main .content .search-input-bg .search-suggestions {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 8px);
+  background-color: var(--theme-card-bg);
+  border: 1px solid var(--table-border);
+  border-radius: 18px;
+  overflow: hidden;
+  z-index: 30;
+  max-height: 320px;
+  overflow-y: auto;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+}
+
+.search-page
+  .main
+  .content
+  .search-input-bg
+  .search-suggestions
+  .suggestion-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  text-align: left;
+  background-color: transparent;
+  border: none;
+  border-bottom: 1px solid var(--table-border);
+  color: var(--theme-text);
+  transition: background-color 0.15s ease;
+}
+
+.search-page
+  .main
+  .content
+  .search-input-bg
+  .search-suggestions
+  .suggestion-item:last-child {
+  border-bottom: none;
+}
+
+.search-page
+  .main
+  .content
+  .search-input-bg
+  .search-suggestions
+  .suggestion-item:hover,
+.search-page
+  .main
+  .content
+  .search-input-bg
+  .search-suggestions
+  .suggestion-item.active {
+  background-color: var(--action-btn-bg);
+  cursor: pointer;
+}
+
+.search-page
+  .main
+  .content
+  .search-input-bg
+  .search-suggestions
+  .suggestion-favicon {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.search-page
+  .main
+  .content
+  .search-input-bg
+  .search-suggestions
+  .suggestion-content {
+  display: flex;
+  /* flex-direction: column; */
+  align-items: center;
+  min-width: 0;
+}
+
+.search-page
+  .main
+  .content
+  .search-input-bg
+  .search-suggestions
+  .suggestion-domain {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--theme-text);
+}
+
+.search-page
+  .main
+  .content
+  .search-input-bg
+  .search-suggestions
+  .suggestion-meta {
+  font-size: 11px;
+  margin-top: 2px;
+  color: var(--theme-text-secondary);
 }
 
 .search-page .main .content .search-history {

@@ -84,24 +84,20 @@ const Header = ({ view }: { view: string | null }) => {
         {session && session.user?.name && (
           <>
             <span className="text-sm  text-[--theme-text]">
-              {/* {session.user?.name} */}
-              <DropdownMenu >
+              {session.user?.name}
+              {/* <DropdownMenu >
                 <DropdownMenuTrigger asChild>
-                  <button className="text-sm text-[--theme-text]">John Doe</button>
+                  <button className="text-sm text-[--theme-text]">{session.user?.name}</button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent className="w-[200px]">
                   <DropdownMenuGroup>
                     <DropdownMenuLabel className="text-[10px] text-[--theme-text-secondary]">MENU</DropdownMenuLabel>
                     <DropdownMenuItem onClick={() => router.push("/profile")}>Profile</DropdownMenuItem>
-                    {/* <DropdownMenuItem>Billing</DropdownMenuItem> */}
                   </DropdownMenuGroup>
                   <DropdownMenuSeparator />
-                  {/* <DropdownMenuGroup>
-                    <DropdownMenuItem>Team</DropdownMenuItem>
-                    <DropdownMenuItem>Subscription</DropdownMenuItem>
-                  </DropdownMenuGroup> */}
+
                 </DropdownMenuContent>
-              </DropdownMenu>
+              </DropdownMenu> */}
             </span>
             <button
               className="text-lg mr-3 text-[--theme-text]"

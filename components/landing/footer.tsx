@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { openBookDemoForm } from "@/components/landing/book-demo-modal";
 
 const productLinks = [
   { label: "Platform Overview", href: "#platform" },
@@ -59,7 +60,10 @@ export function Footer() {
             <p className="text-sm text-[#ffffffb6] mb-6 max-w-xs leading-relaxed">
               External intelligence for domains, brands, and attack surfaces. Surface exposures. Prioritize risk. Act with confidence.
             </p>
-            <Button className="bg-[#7748ff] hover:bg-[#6339e0] text-white">
+            <Button
+              className="bg-[#7748ff] hover:bg-[#6339e0] text-white"
+              onClick={openBookDemoForm}
+            >
               Book a Demo
             </Button>
           </div>

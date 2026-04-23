@@ -133,7 +133,7 @@ const ScanningPage = () => {
     console.log(scanProgress.status);
 
     if (scanProgress?.status === "COMPLETED") {
-      // navigateToDashboard();
+      navigateToDashboard();
     }
     if (scanProgress?.status === "FAILED") {
       router.replace("/search");

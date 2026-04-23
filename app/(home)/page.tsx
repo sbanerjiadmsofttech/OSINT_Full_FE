@@ -153,6 +153,7 @@ import { OutputsSection } from "@/components/landing/outputs-section";
 import { CTASection } from "@/components/landing/cta-section";
 import { FAQSection } from "@/components/landing/faq-section";
 import { Footer } from "@/components/landing/footer";
+import { BookDemoModal } from "@/components/landing/book-demo-modal";
 
 export default function LandingPage() {
   return (
@@ -169,7 +170,8 @@ export default function LandingPage() {
       <OutputsSection />
       <CTASection />
       <FAQSection />
-      <Footer />
+      {/* <Footer /> */}
+      <BookDemoModal />
     </main>
   );
 }

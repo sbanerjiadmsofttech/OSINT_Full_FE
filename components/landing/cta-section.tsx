@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 
 import { Button } from "@/components/ui/button";
+import { openBookDemoForm } from "@/components/landing/book-demo-modal";
 
 export function CTASection() {
   return (
@@ -56,6 +57,7 @@ export function CTASection() {
               size="lg"
               variant="outline"
               className="border-[#333333] text-white hover:bg-white/5 hover:border-[#7748ff]/50"
+              onClick={openBookDemoForm}
             >
               Book a Demo
             </Button>

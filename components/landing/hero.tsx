@@ -19,7 +19,7 @@ const sourceBadges = [
 ];
 
 const findings = [
-  { type: "critical", text: "admin@acme.com exposed in 3 breaches", time: "2m ago" },
+  { type: "critical", text: "admin@example.com exposed in 3 breaches", time: "2m ago" },
   { type: "high", text: "acme-login.com spoofed domain active", time: "5m ago" },
   { type: "medium", text: "Port 22 exposed on 3.14.159.26", time: "8m ago" },
   { type: "low", text: "SSL certificate expires in 14 days", time: "12m ago" },
@@ -108,25 +108,6 @@ export function Hero() {
               </Button>
             </motion.div>
 
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.6 }}
-              className="flex flex-wrap items-center gap-4 text-sm text-[#ffffffb6]"
-            >
-              <span className="flex items-center gap-2">
-                <div className="w-1.5 h-1.5 rounded-full bg-[#4aaf56]" />
-                Free + paid intelligence sources
-              </span>
-              <span className="flex items-center gap-2">
-                <div className="w-1.5 h-1.5 rounded-full bg-[#7748ff]" />
-                Analyst-ready dashboards
-              </span>
-              <span className="flex items-center gap-2">
-                <div className="w-1.5 h-1.5 rounded-full bg-[#a18fff]" />
-                Executive-ready reports
-              </span>
-            </motion.div>
           </motion.div>
 
           {/* Right Column - Animated Dashboard Preview */}
@@ -150,7 +131,7 @@ export function Hero() {
                 </div>
                 <div className="flex items-center gap-2 px-3 py-1.5 bg-[#222222] rounded-lg border border-[#333333]">
                   <Search className="w-3.5 h-3.5 text-[#ffffffb6]" />
-                  <span className="text-sm text-white">acme.com</span>
+                  <span className="text-sm text-white">example.com</span>
                 </div>
                 <div className="text-xs text-[#ffffffb6]">Live Analysis</div>
               </div>
