@@ -316,7 +316,6 @@ const SearchPage = () => {
         suggestions.add(domain);
       }
     });
-
     return Array.from(suggestions).slice(0, 8);
   }, [debouncedSearchQuery, historyDomainSuggestions, inputType]);
 
@@ -570,10 +569,8 @@ const SearchPage = () => {
   useEffect(() => {
     if (!showSuggestions) {
       setActiveSuggestionIndex(-1);
-    } else if (domainSuggestions.length === 0) {
-      setShowSuggestions(false);
     }
-  }, [domainSuggestions.length, showSuggestions]);
+  }, [showSuggestions]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -640,53 +637,8 @@ const SearchPage = () => {
 
   return (
     <div className="search-page">
-      {/* <Link href="/">
-        <Image
-          src="/img/k2k-labs-logo-light.svg"
-          alt="Login Image"
-          width={100}
-          height={40}
-          className="logo-k2k"
-        />
-      </Link> */}
-      <div className="main relative">
-        {/* <header className="header flex justify-between items-center">
-          <h1></h1>
-          <div className="flex items-center gap-4 px-5">
-            {session?.user?.userType === 0 && (
-              <UpgradeToPremiumBtn className="text-[14px]" />
-            )}
-            <button className="text-xl text-[#A3A3A3] rounded-full p-2 border border-[#424242] bg-[#1D1F20]">
-              <IoMdMoon />
-            </button>
 
-            {session && session.user?.name && (
-              <>
-                <span className="text-sm  text-[--theme-text]">
-                  <DropdownMenu >
-                    <DropdownMenuTrigger asChild>
-                      <button className="text-sm text-[--theme-text]">{session.user?.name}</button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent className="w-[200px]">
-                      <DropdownMenuGroup>
-                        <DropdownMenuLabel className="text-[10px] text-[--theme-text-secondary]">MENU</DropdownMenuLabel>
-                        <DropdownMenuItem onClick={() => router.push("/profile")}>Profile</DropdownMenuItem>
-                      </DropdownMenuGroup>
-                      <DropdownMenuSeparator />
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                </span>
-                <button
-                  className="text-lg mr-3 text-[--theme-text]"
-                  onClick={handleLogout}
-                  title="Logout"
-                >
-                  <LuLogOut />
-                </button>
-              </>
-            )}
-          </div>
-        </header> */}
+      <div className="main relative">
         <Header view="search" />
         <div className="content flex-grow p-8">
           <div className="search-card-bg p-[40px]">
@@ -761,13 +713,6 @@ const SearchPage = () => {
                       />
                     </div> */}
                     <div className="flex justify-center items-center w-[40px] h-[40px] bg-[--action-btn-bg] rounded-full ">
-                      {/* <Image
-                        src={usecase.icon}
-                        alt="identity"
-                        width={20}
-                        height={20}
-                        className="mb-1 fill-current"
-                      /> */}
                       {
                         usecase.id === "identity" ?
                           <IdCard className="w-5 h-5 text-[var(--theme-text)]" />
@@ -845,9 +790,10 @@ const SearchPage = () => {
                       className="search-input w-full"
                       value={searchQuery}
                       onChange={(e) => {
-                        setSearchQuery(e.target.value);
+                        const nextValue = e.target.value;
+                        setSearchQuery(nextValue);
                         if (inputType === "domain") {
-                          setShowSuggestions(true);
+                          setShowSuggestions(nextValue.trim().length > 0);
                         }
                       }}
                       onFocus={() => {
