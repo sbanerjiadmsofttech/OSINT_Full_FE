@@ -1,9 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { 
-  Database, 
-  ArrowRight, 
+import {
+  Database,
+  ArrowRight,
   Zap,
   Key,
   Globe,
@@ -122,7 +122,7 @@ const rawDataTypes = [
 ];
 
 const transformationSteps = [
-  { icon: Database, label: "Raw Collection", desc: "Multi-source data ingestion" },
+  { icon: Database, label: "Raw Data Collection", desc: "Multi-source data ingestion" },
   { icon: Zap, label: "Normalization", desc: "Schema standardization" },
   { icon: Server, label: "Correlation", desc: "Cross-source linking" },
   { icon: Shield, label: "Intelligence", desc: "Actionable insights" },
