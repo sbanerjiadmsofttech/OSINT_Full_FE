@@ -158,6 +158,9 @@
   overflow: hidden;
   width: 0%;
 }
+.dashboard .sidebar .content .list .link.active .text {
+  color: #ffffff;
+}
 .dashboard .sidebar.expanded .content .list .link .text {
   font-size: 14px;
   font-weight: 500;

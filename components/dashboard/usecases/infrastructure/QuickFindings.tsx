@@ -22,7 +22,7 @@ const QuickFindings = ({ findings, selectTab }: { findings: any[], selectTab: (t
                             <span className={`text-xs ${finding.status === "FAIL" ? "text-[var(--high)]" : "text-[var(--medium)]"}`}>
                                 {finding.status}
                             </span>
-                            <p className="font-medium">{finding.name}</p>
+                            <p className="font-medium text-[--theme-text]">{finding.name}</p>
                         </div>
                     </div>
                 ))}
@@ -30,7 +30,7 @@ const QuickFindings = ({ findings, selectTab }: { findings: any[], selectTab: (t
                     className={`flex items-center gap-2 px-3 text-[--theme-text-label] rounded-lg text-sm hover:text-[--theme-text] cursor-pointer`}
                     onClick={handleSelectAllFindings}
                 >
-                    <p className="text-xs ">View all findings</p>
+                    <p className="text-xs text-[--theme-text-secondary]">View all findings</p>
                     <ArrowRight className="w-4 h-4" />
                 </div>
             </div>

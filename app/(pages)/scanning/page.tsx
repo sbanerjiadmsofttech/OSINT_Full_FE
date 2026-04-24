@@ -316,7 +316,7 @@ const ScanningPage = () => {
                     )}
                     <div className="step-content">
                       <h2 className="text-sm font-normal text-[--theme-text]">
-                        {step?.name || ""}
+                        Task {stepIndex + 1} : {step?.name || ""}
                       </h2>
                       <p className="text-[12px] font-thin text-[--theme-text-secondary] flex items-center justify-between">
                         {step?.description || ""}

@@ -89,7 +89,7 @@ const SearchHistoryPage = () => {
         <BorderAnimatedLoader />
       ) : (
         <div className="content">
-          <h1 className="text-2xl font-bold">Previous Scans</h1>
+          <h1 className="text-2xl font-bold text-[--theme-text]">Previous Scans</h1>
           <Table className="w-full custom-table history mt-5">
             <TableCaption>A list of your recent scans.</TableCaption>
             <TableHeader>
@@ -110,7 +110,7 @@ const SearchHistoryPage = () => {
             <TableBody>
               {scanHistory.map((history) => (
                 <TableRow key={history.sessionId} className="py-2">
-                  <TableCell className="font-medium text-white font-geist-mono">
+                  <TableCell className="font-medium text-[--theme-text] font-geist-mono">
                     {history.searchQuery}
                   </TableCell>
                   <TableCell className="w-[120px]">
@@ -120,19 +120,19 @@ const SearchHistoryPage = () => {
                       <span className="text-yellow-500">Running</span>
                     )}
                   </TableCell>
-                  <TableCell className="w-[200px]">
+                  <TableCell className="w-[200px] text-[--theme-text-secondary]">
                     {history?.completed_at
                       ? new Date(history.completed_at).toLocaleString(
-                          undefined,
-                          {
-                            year: "numeric",
-                            month: "short",
-                            day: "numeric",
-                            hour: "2-digit",
-                            minute: "2-digit",
-                            second: "2-digit",
-                          }
-                        )
+                        undefined,
+                        {
+                          year: "numeric",
+                          month: "short",
+                          day: "numeric",
+                          hour: "2-digit",
+                          minute: "2-digit",
+                          second: "2-digit",
+                        }
+                      )
                       : "-"}
                   </TableCell>
                   <TableCell className="max-w-[350px]">
@@ -146,17 +146,17 @@ const SearchHistoryPage = () => {
                                 className="text-green-500"
                               />
                             ) : (
-                              <TbLoader size={16} className="text-slate-300" />
+                              <TbLoader size={16} className="text-[--theme-text-secondary]" />
                             )}
-                            <span className="text-white/80 text-[10px]">
+                            <span className="text-[--theme-text-secondary] text-[10px]">
                               {usecase.name}
                             </span>
                           </p>
-                          {usecase?.riskScore?.overallScore && (
-                            <p className="text-white/80 text-[10px]">
-                              {usecase?.riskScore?.overallScore}
-                            </p>
-                          )}
+                          {/* {usecase?.riskScore?.overallScore && ( */}
+                          <p className="text-[--theme-text-secondary] text-[10px]">
+                            {usecase?.riskScore?.overallScore?.toFixed(0)}
+                          </p>
+                          {/* )} */}
                         </div>
                       </>
                     ))}
@@ -165,13 +165,11 @@ const SearchHistoryPage = () => {
                   <TableCell className="text-right flex flex-col justify-center items-center gap-2">
                     {history.status === "COMPLETED" ? (
                       <button
-                        className="text-blue-400 hover:underline"
+                        className="text-[--theme-color] hover:underline"
                         onClick={() => {
                           router.push(
-                            `/dashboard?sessionId=${
-                              history.sessionId
-                            }&inputType=domain&searchQuery=${
-                              history.searchQuery
+                            `/dashboard?sessionId=${history.sessionId
+                            }&inputType=domain&searchQuery=${history.searchQuery
                             }&useCases=${history.usecases
                               .map((usecase: any) => usecase.usecaseId)
                               .join(",")}`
@@ -181,7 +179,7 @@ const SearchHistoryPage = () => {
                         View Results
                       </button>
                     ) : (
-                      <span className="text-slate-400 mx-1">Running</span>
+                      <span className="text-[--theme-text-secondary] mx-1">Running</span>
                     )}
                   </TableCell>
                   <TableCell className="w-[70px] ">

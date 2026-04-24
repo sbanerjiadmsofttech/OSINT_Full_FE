@@ -50,7 +50,7 @@
   --critical: #e70000;
   --high: #cc7400;
   --medium: #817611;
-  --low: #53fa67;
+  --low: #38ca49;
   --scrollbar-color: #7648ff6b;
 
   --chart-color1: #7748ff;
@@ -487,7 +487,7 @@ body {
 
 /* Verify Email Page [start] */
 .verify-email-bg {
-  background-color: #131313;
+  background-color: var(--theme-bg);
   min-height: 100svh;
   width: 100%;
   position: relative;
@@ -498,7 +498,7 @@ body {
   justify-content: space-between;
   align-items: center;
   padding: 4%;
-  color: #97bbf8;
+  color: var(--theme-color);
 }
 
 .verify-email-bg .verify-email-form {
@@ -517,7 +517,7 @@ body {
   text-align: center;
   font-size: 28px;
   font-weight: 600;
-  color: #6ab9f6;
+  color: var(--theme-color);
   width: 56px;
   height: 56px;
   display: flex;
@@ -530,9 +530,9 @@ body {
   transition: all 0.2s ease;
 }
 .verify-email-bg .verify-email-form .input-slot-otp.active {
-  border: 2px solid #7faeff5d;
-  box-shadow: 0 0 5px 0px #79a8fa6b;
-  caret-color: red;
+  border: 2px solid #bb7fff5d;
+  box-shadow: 0 0 5px 0px #b179fa6b;
+  caret-color: var(--theme-color);
 }
 
 /* Verify Email Page [end] */

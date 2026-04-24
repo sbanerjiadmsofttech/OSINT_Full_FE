@@ -4,19 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import React, { Suspense, useEffect, useState } from "react";
-import { FaBars, FaChartPie, FaCog, FaHistory } from "react-icons/fa";
-import { TbLayoutSidebarFilled, TbLayoutSidebar, TbShieldCog } from "react-icons/tb";
-import { RiArrowDropDownLine } from "react-icons/ri";
+import { TbShieldCog } from "react-icons/tb";
 import {
-  MdHistory,
-  MdOutlineArrowLeft,
-  MdOutlineArrowRight,
 } from "react-icons/md";
-import { TiArrowSortedUp, TiArrowSortedDown } from "react-icons/ti";
-import { BarChart2, BrickWallShield, ChartNoAxesCombined, Codesandbox, CodeSquare, Gauge, Globe, History, Menu, X } from "lucide-react";
-import { FiCodesandbox } from "react-icons/fi";
+import { Gauge, History, Menu, X } from "lucide-react";
 import { useTheme } from "next-themes";
-import { LuIdCard } from "react-icons/lu";
+import { LuGauge, LuGlobe, LuIdCard } from "react-icons/lu";
 
 const Sidebar = () => {
   const { data: session } = useSession({ required: true });
@@ -96,7 +89,7 @@ const Sidebar = () => {
             }}
             className={`link ${activePage === "" ? "active" : ""}`}
           >
-            <Gauge className=" icon" />{" "}
+            <LuGauge strokeWidth={2} className=" icon" />{" "}
             <span className="text flex-1">Overview</span>
             {/* <RiArrowDropDownLine /> */}
           </div>
@@ -108,7 +101,7 @@ const Sidebar = () => {
               }}
               className={`link ${activePage === "credential_exposure" ? "active" : ""}`}
             >
-              <LuIdCard strokeWidth={1.25} className=" icon" />
+              <LuIdCard strokeWidth={2} className=" icon" />
               <span className="text flex-1">Credential Exposure</span>
             </div>
           )}
@@ -119,7 +112,7 @@ const Sidebar = () => {
               }}
               className={`link ${activePage === "spoofed_domains" ? "active" : ""}`}
             >
-              <Globe strokeWidth={1.5} className=" icon" />{" "}
+              <LuGlobe strokeWidth={1.5} className=" icon" />{" "}
               <span className="text flex-1">Brand Reputation</span>
             </div>
           )}
@@ -130,7 +123,7 @@ const Sidebar = () => {
               }}
               className={`link ${activePage === "infrastructure" ? "active" : ""}`}
             >
-              <TbShieldCog strokeWidth={1.5} className=" icon" />{" "}
+              <TbShieldCog strokeWidth={2} className=" icon" />{" "}
               <span className="text flex-1">Infrastructure</span>
             </div>
           )}

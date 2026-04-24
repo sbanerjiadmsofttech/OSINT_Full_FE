@@ -63,12 +63,12 @@ export function DnsSecuritySectionsOverview({ sections, activeSection, onSection
                                 activeSection === section.section && "ring-2 ring-primary"
                             )}
                         >
-                            <h3 className="font-normal text-sm line-clamp-1 leading-tight flex items-center gap-2">
-                                <Icon size={20} className="text-foreground" />
+                            <h3 className="font-normal text-sm line-clamp-1 leading-tight flex items-center gap-2 text-[--theme-text]">
+                                <Icon size={20} className="" />
                                 {section.section}
                             </h3>
                             <div className="mt-2 flex items-center justify-between">
-                                <span className="text-md text-[--theme-text-label]">{passRate}%</span>
+                                <span className="text-md text-[--theme-text-secondary]">{passRate}%</span>
                                 <div className="flex items-center gap-2 text-xs">
                                     {section.fail > 0 && (
                                         <span className="text-[--high]">{section.fail} Failed</span>

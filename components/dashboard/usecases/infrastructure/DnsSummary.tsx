@@ -39,7 +39,7 @@ const DnsSummary = ({ data }: {
                         <div className="flex items-center gap-2">
                             <Server className='w-4 h-4 text-[--theme-text]' />
                             <span className="font-medium text-[--theme-text]">Nameservers</span>
-                            <span className="bg-[--theme-card-bg] text-xs text-[--theme-label] py-0.5 px-2 rounded">2</span>
+                            <span className="bg-[--action-btn-bg] text-xs text-[--theme-text-label] py-0.5 px-2 rounded">2</span>
                         </div>
                     </div>
                     <div className="divide-y divide-[--table-border]">
@@ -59,14 +59,14 @@ const DnsSummary = ({ data }: {
                         <div className="flex items-center gap-2">
                             <Mail className='w-4 h-4 text-[--theme-text]' />
                             <span className="font-medium text-[--theme-text]">MX Records</span>
-                            <span className="bg-[--theme-card-bg] text-xs text-[--theme-label] py-0.5 px-2 rounded">4</span>
+                            <span className="bg-[--action-btn-bg] text-xs text-[--theme-text-label] py-0.5 px-2 rounded">4</span>
                         </div>
                     </div>
                     <div className="divide-y divide-[--table-border]">
                         {mxRecords?.map((record: any) => (
                             <div className="flex justify-between items-center px-4 py-2 ">
                                 <div className="flex items-center gap-2">
-                                    <span className="bg-[--action-btn-bg] rounded text-xs font-mono px-2 py-0.5 border border-[--table-border]">{record?.priority}</span>
+                                    <span className="bg-[--action-btn-bg] text-[--theme-text-label] rounded text-xs font-mono px-2 py-0.5 border border-[--table-border]">{record?.priority}</span>
                                     <span className="font-mono text-[--theme-text-secondary]">{record?.host}</span>
                                 </div>
                                 <span className="ml-2 text-[10px] font-semibold rounded py-0.5 px-2 bg-[--input-bg] text-[--high]">{record?.isPrimary ? "Primary" : "Secondary"}</span>
