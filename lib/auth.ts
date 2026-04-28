@@ -57,10 +57,7 @@ declare module "next-auth/jwt" {
   }
 }
 
-const AUTH_API =
-  process.env.NODE_ENV === "development"
-    ? "http://localhost:4000"
-    : process.env.AUTH_API;
+const AUTH_API = process.env.AUTH_API;
 
 export const authOptions: NextAuthOptions = {
   providers: [
@@ -88,7 +85,7 @@ export const authOptions: NextAuthOptions = {
             const payloadBase64 = accessToken.split(".")[1];
             if (payloadBase64) {
               const payloadJson = Buffer.from(payloadBase64, "base64").toString(
-                "utf8"
+                "utf8",
               );
               const payload = JSON.parse(payloadJson);
               if (payload && typeof payload.exp === "number") {
@@ -155,7 +152,7 @@ export const authOptions: NextAuthOptions = {
           const data = await socialAuthResponse.json();
           if (!socialAuthResponse.ok) {
             throw new Error(
-              data?.error || "Failed to login user via external API"
+              data?.error || "Failed to login user via external API",
             );
           }
           const setCookie = socialAuthResponse.headers.get("set-cookie");
@@ -166,7 +163,7 @@ export const authOptions: NextAuthOptions = {
           if (backendExp) {
             // stash both ISO (for session.expires) and seconds (for middleware)
             (user as any).userCookieExpires = new Date(
-              (backendExp - 60) * 1000
+              (backendExp - 60) * 1000,
             ).toISOString(); // skew
             (user as any).backendExp = backendExp - 60;
           }
@@ -208,7 +205,7 @@ export const authOptions: NextAuthOptions = {
           // Instead of returning null (type-incompatible), mark as expired
           token.backendExp = Math.floor(Date.now() / 1000) - 1;
           token.userCookieExpires = new Date(
-            Date.now() - 60 * 1000
+            Date.now() - 60 * 1000,
           ).toISOString();
         }
       }

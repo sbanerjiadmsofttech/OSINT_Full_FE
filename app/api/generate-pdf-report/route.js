@@ -4,7 +4,6 @@ export async function POST(req) {
   try {
     const requestBody = await req.json();
     const reportUrl = `${req.nextUrl.origin}/report?sessionId=${requestBody.sessionId}&searchQuery=${requestBody.searchQuery}&inputType=${requestBody.inputType}&useCases=${requestBody.useCases}`;
-    const isDev = process.env.NODE_ENV === "development";
 
     // requestBody.reportUrl = isDev
     //   ? `https://osint-dev-new.vercel.app/report?sessionId=${requestBody.sessionId}&searchQuery=${requestBody.searchQuery}&inputType=${requestBody.inputType}&useCases=${requestBody.useCases}`
