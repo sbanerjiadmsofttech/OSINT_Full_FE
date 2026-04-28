@@ -46,28 +46,31 @@ const Header = ({ view }: { view: string | null }) => {
                   Prevent hydration mismatch: only show logo after mount in the client.
                   Use useState/useEffect to trigger re-render after hydration (client-side) and select correct logo.
                 */}
-                <Link href="/">
-                    {typeof window !== "undefined" && (
-                        <Image
-                            src={resolvedTheme === "dark" ? "/img/k2k-labs-logo-light.svg" : "/img/k2k-labs-logo-dark.svg"}
-                            alt="logo"
-                            width={100}
-                            height={40}
-                            priority
-                        />
-                    )}
-                </Link>
+                {/* <Link href="/"> */}
+                {typeof window !== "undefined" && (
+                    <Image
+                        src={resolvedTheme === "dark" ? "/img/k2k-labs-logo-light.svg" : "/img/k2k-labs-logo-dark.svg"}
+                        alt="logo"
+                        width={100}
+                        height={40}
+                        priority
+                        onClick={() => router.push("/search")}
+                        className="cursor-pointer"
+                    />
+                )}
+                {/* </Link> */}
 
 
 
                 <button className="text-[--theme-text-secondary]">
                     <ChevronLeft className="w-4 h-4" />
                 </button>
-                <div className="flex items-center gap-2 text-sm text-[--theme-text-secondary] ml-2">
-                    <button onClick={() => router.push("/search")} className="text-[--theme-text-secondary]">
+                <div className="flex items-center gap-2 text-sm text-[--theme-text-secondary]">
+                    {/* <button onClick={() => router.push("/search")} className="text-[--theme-text-secondary]">
                         <Home className="w-4 h-4" />
-                    </button>
-                    /<button onClick={() => router.push("/search")} className="text-[--theme-text]">Search</button>{" "}
+                    </button> */}
+                    {/* / */}
+                    <button onClick={() => router.push("/search")} className="text-[--theme-text]">Search</button>{" "}
                     {/* /
                     <button className="text-[--theme-text]">
                         {activePage === "credential_exposure"

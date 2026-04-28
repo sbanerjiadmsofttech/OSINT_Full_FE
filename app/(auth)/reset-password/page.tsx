@@ -117,9 +117,9 @@ const ResetPassword = () => {
         </Link>
         <Link href="/" className="">
           <Image
-            src="/icon/k2k-discovery-temp-logo.svg"
+            src="/img/k2k-labs-logo-light.svg"
             alt="logo"
-            width={170}
+            width={100}
             height={50}
           />
         </Link>
@@ -178,7 +178,7 @@ const ResetPassword = () => {
 
         <div className="flex w-[370px]  gap-2 mt-3">
           <button
-            className="w-full bg-[#97BBF8] mt-3 text-black font-semibold text-[15px] p-2 flex items-center justify-center rounded-full"
+            className="w-full bg-[var(--theme-color)] mt-3 text-[#ffffff] font-semibold text-[15px] p-2 flex items-center justify-center rounded-full"
             onClick={resetPassword}
           >
             Reset Password

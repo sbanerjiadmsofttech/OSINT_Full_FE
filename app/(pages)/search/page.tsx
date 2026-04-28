@@ -1,10 +1,10 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { FaBell, FaRegEnvelope, FaUser } from "react-icons/fa";
 import { IoMdMoon } from "react-icons/io";
 import Image from "next/image";
 import { signOut, useSession } from "next-auth/react";
-import { LuLogOut } from "react-icons/lu";
+import { LuIdCard, LuLogOut } from "react-icons/lu";
 import "./searchStyles.css";
 
 import {
@@ -35,11 +35,12 @@ import {
   IoGlobeOutline,
 } from "react-icons/io5";
 import Link from "next/link";
-import { TbLoader } from "react-icons/tb";
+import { TbLoader, TbShieldCog } from "react-icons/tb";
 import { Span } from "next/dist/trace";
 import { MdOutlineDelete } from "react-icons/md";
 import ClassicLoader from "@/components/loader";
 import UpgradeToPremiumBtn from "@/components/customComponents/UpgradeToPremiumBtn";
+import { IdCard } from "lucide-react";
 import { CircleAlert, Globe } from "lucide-react";
 import { DropdownMenu, DropdownMenuLabel, DropdownMenuContent, DropdownMenuGroup, DropdownMenuTrigger, DropdownMenuItem, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
 import Header from "@/components/search/layout/Header";
@@ -250,6 +251,14 @@ const useCasesList = [
   },
 ];
 
+// Updated regex to allow subdomains such as app.infoseck2k.com and similar patterns
+const DOMAIN_REGEX = /^(?!:\/\/)(?=.{1,253}$)(([a-zA-Z0-9-]{1,63}\.)+([a-zA-Z]{2,}))$/;
+const COMMON_TLDS = [".com", ".org", ".net", ".io", ".co", ".ai", ".dev", ".in"];
+const sanitizeDomainInput = (value: string) => value.trim().toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/.*$/, "");
+const isValidDomain = (value: string) => DOMAIN_REGEX.test(value);
+const isProbablyDomainCandidate = (value: string) => /^[a-z0-9-]+(\.[a-z0-9-]+)*$/i.test(value);
+type DomainLiveStatus = "checking" | "live" | "not_live" | "unknown";
+
 const SearchPage = () => {
   // const [category, setCategory] = useState<string>("");
   // const [usecase, setUsecase] = useState<string>("");
@@ -262,11 +271,54 @@ const SearchPage = () => {
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [historyLoading, setHistoryLoading] = useState<boolean>(true);
   const [freeLimitExceeded, setFreeLimitExceeded] = useState<boolean>(false);
+  const [showSuggestions, setShowSuggestions] = useState<boolean>(false);
+  const [activeSuggestionIndex, setActiveSuggestionIndex] = useState<number>(-1);
+  const [suggestionLiveStatus, setSuggestionLiveStatus] = useState<Record<string, DomainLiveStatus>>({});
+  const [debouncedSearchQuery, setDebouncedSearchQuery] = useState<string>("");
+  const suggestionContainerRef = useRef<HTMLDivElement>(null);
   const { theme, setTheme, resolvedTheme } = useTheme();
   const router = useRouter();
-  const handleLogout = async () => {
-    await signOut({ callbackUrl: "/login" });
-  };
+
+  const historyDomainSuggestions = useMemo(() => {
+    const extracted = new Set<string>();
+    scanHistory.forEach((item) => {
+      const possibleValues = [item?.searchQuery, item?.query, item?.domain, item?.target];
+      possibleValues.forEach((candidate) => {
+        if (typeof candidate === "string") {
+          const sanitized = sanitizeDomainInput(candidate);
+          if (isValidDomain(sanitized)) {
+            extracted.add(sanitized);
+          }
+        }
+      });
+    });
+    return Array.from(extracted);
+  }, [scanHistory]);
+
+  const domainSuggestions = useMemo(() => {
+    if (inputType !== "domain") return [];
+    const value = sanitizeDomainInput(debouncedSearchQuery);
+    if (!value || !isProbablyDomainCandidate(value)) return [];
+
+    const suggestions = new Set<string>();
+    const hasDot = value.includes(".");
+
+    if (hasDot && isValidDomain(value)) {
+      suggestions.add(value);
+    }
+
+    if (!hasDot) {
+      COMMON_TLDS.forEach((tld) => suggestions.add(`${value}${tld}`));
+    }
+
+    historyDomainSuggestions.forEach((domain) => {
+      if (domain.startsWith(value)) {
+        suggestions.add(domain);
+      }
+    });
+    return Array.from(suggestions).slice(0, 8);
+  }, [debouncedSearchQuery, historyDomainSuggestions, inputType]);
+
 
   const getScanHistory = async () => {
     try {
@@ -298,34 +350,96 @@ const SearchPage = () => {
     }
   };
 
-  const validateSearchQuery = () => {
+  const validateSearchQuery = (query: string) => {
+    let valid = true;
+    let message = "Invalid search query";
     if (inputType === "domain") {
-      const domainRegex = /^(?!:\/\/)([a-zA-Z0-9-]{1,63}\.)+[a-zA-Z]{2,}$/;
-      return domainRegex.test(searchQuery.trim());
+      // Only allow "domain.com" format (no subdomains, no protocols)
+      const value = formatDomain(query.trim());
+      // console.log("value", value);
+      // Reject if contains protocol or subdomains
+      // if (
+      //   value.startsWith("http://") ||
+      //   value.startsWith("https://") ||
+      //   value.toLowerCase().startsWith("www.")
+      // ) {
+      //   valid = false;
+      // }
+      if (!DOMAIN_REGEX.test(value)) {
+        valid = false;
+        message = "Please enter a valid domain in format example.com";
+      }
     } else if (inputType === "username") {
-      return searchQuery.trim().length > 0 && searchQuery.includes("@");
+      if (query.trim().length > 0 && query.includes("@")) {
+        valid = false;
+        message = "Invalid username format";
+      }
     } else if (inputType === "email") {
-      return searchQuery.trim().length > 0 && searchQuery.includes("@");
+      if (query.trim().length > 0 && query.includes("@")) {
+        valid = false;
+        message = "Invalid email format";
+      }
     }
-    return false;
+
+    return {
+      valid,
+      message,
+    };
   };
 
+  const formatDomain = (domain: string) => {
+    // Handles all kinds of URLs and extracts the domain name from them.
+    try {
+      // If already a bare domain (no protocol, slashes, etc.)
+      if (/^[a-zA-Z0-9.-]+$/.test(domain)) {
+        return domain.replace(/^www\./, "");
+      }
+
+      let urlString = domain.trim();
+
+      // Prefix protocol if none present for proper parsing
+      if (!/^([a-z][a-z0-9+\-.]*:)?\/\//i.test(urlString)) {
+        urlString = 'http://' + urlString;
+      }
+
+      let urlObj;
+      try {
+        urlObj = new URL(urlString);
+      } catch {
+        // fallback: try to extract domain-like substring for malformed input
+        const match = urlString.match(/([a-zA-Z0-9\-\.]+\.[a-zA-Z]{2,})/);
+        if (match) {
+          return match[1].replace(/^www\./, "");
+        }
+        return domain; // unable to extract, return as-is
+      }
+
+      let host = urlObj.hostname;
+      // Remove www.
+      return host.replace(/^www\./, "");
+    } catch {
+      return domain;
+    }
+  };
   const startSearch = async () => {
     try {
       setIsLoading(true);
-      if (!validateSearchQuery()) {
-        showToast("Invalid search query", {
-          type: "error",
-          icon: <IoCloseCircleOutline className="text-2xl text-red-500" />,
+      const formattedQuery = formatDomain(searchQuery);
+      const { valid, message } = validateSearchQuery(formattedQuery);
+      if (!valid) {
+        showToast(message, {
+          type: "custom",
+          jsx: <div className="flex justify-center items-center w-[250px]">{message}</div>,
+          icon: null,
         });
         return;
       }
       const payload = {
-        searchQuery: searchQuery,
+        searchQuery: formattedQuery,
         searchType: inputType,
         useCases: selectedUsecases,
       };
-      // console.log("payload", payload);
+      console.log("payload", payload);
       const response = await fetch("/api/startSearch", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -395,7 +509,6 @@ const SearchPage = () => {
   };
 
   useEffect(() => {
-    console.log(session);
     if (session && session.user?.name) {
       getScanHistory();
       getUseCases();
@@ -411,16 +524,16 @@ const SearchPage = () => {
   }, []);
 
   useEffect(() => {
-    console.log(session?.user?.userType, scanHistory.length);
     if (session && session.user?.userType === 0 && scanHistory.length >= 3) {
       setFreeLimitExceeded(true)
     }
   }, [session, scanHistory]);
 
   const handleInputTypeChange = (value: string) => {
-    console.log("selectedUsecases", selectedUsecases);
     setInputType(value);
     setSearchQuery("");
+    setShowSuggestions(false);
+    setActiveSuggestionIndex(-1);
     // if (value === "domain") {
     //   setSearchQuery("");
     // }
@@ -434,56 +547,98 @@ const SearchPage = () => {
     // setSelectedUsecases(usecases.map((usecase) => usecase.id));
   };
 
-  console.log("resolvedTheme", resolvedTheme);
+
+  const handleSuggestionSelect = (domain: string) => {
+    setSearchQuery(domain);
+    setShowSuggestions(false);
+    setActiveSuggestionIndex(-1);
+  };
+
+  useEffect(() => {
+    const onDocumentClick = (event: MouseEvent) => {
+      if (!suggestionContainerRef.current) return;
+      if (!suggestionContainerRef.current.contains(event.target as Node)) {
+        setShowSuggestions(false);
+      }
+    };
+
+    document.addEventListener("mousedown", onDocumentClick);
+    return () => document.removeEventListener("mousedown", onDocumentClick);
+  }, []);
+
+  useEffect(() => {
+    if (!showSuggestions) {
+      setActiveSuggestionIndex(-1);
+    }
+  }, [showSuggestions]);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearchQuery(searchQuery);
+    }, 1000);
+
+    return () => clearTimeout(timer);
+  }, [searchQuery]);
+
+  useEffect(() => {
+    if (!showSuggestions || inputType !== "domain" || domainSuggestions.length === 0) return;
+
+    let isCancelled = false;
+
+    const runChecks = async () => {
+      const unresolvedDomains = domainSuggestions.filter(
+        (domain) => suggestionLiveStatus[domain] === undefined
+      );
+
+      if (unresolvedDomains.length === 0) return;
+
+      setSuggestionLiveStatus((prev) => {
+        const next = { ...prev };
+        unresolvedDomains.forEach((domain) => {
+          next[domain] = "checking";
+        });
+        return next;
+      });
+
+      await Promise.all(
+        unresolvedDomains.map(async (domain) => {
+          try {
+            const response = await fetch("/api/checkDomainLive", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ domain }),
+            });
+            const data = await response.json();
+            if (isCancelled) return;
+
+            setSuggestionLiveStatus((prev) => ({
+              ...prev,
+              [domain]:
+                response.ok && typeof data?.isLive === "boolean"
+                  ? data.isLive
+                    ? "live"
+                    : "not_live"
+                  : "unknown",
+            }));
+          } catch {
+            if (isCancelled) return;
+            setSuggestionLiveStatus((prev) => ({ ...prev, [domain]: "unknown" }));
+          }
+        })
+      );
+    };
+
+    void runChecks();
+
+    return () => {
+      isCancelled = true;
+    };
+  }, [domainSuggestions, inputType, showSuggestions]);
+
   return (
     <div className="search-page">
-      {/* <Link href="/">
-        <Image
-          src="/img/k2k-labs-logo-light.svg"
-          alt="Login Image"
-          width={100}
-          height={40}
-          className="logo-k2k"
-        />
-      </Link> */}
-      <div className="main relative">
-        {/* <header className="header flex justify-between items-center">
-          <h1></h1>
-          <div className="flex items-center gap-4 px-5">
-            {session?.user?.userType === 0 && (
-              <UpgradeToPremiumBtn className="text-[14px]" />
-            )}
-            <button className="text-xl text-[#A3A3A3] rounded-full p-2 border border-[#424242] bg-[#1D1F20]">
-              <IoMdMoon />
-            </button>
 
-            {session && session.user?.name && (
-              <>
-                <span className="text-sm  text-[--theme-text]">
-                  <DropdownMenu >
-                    <DropdownMenuTrigger asChild>
-                      <button className="text-sm text-[--theme-text]">{session.user?.name}</button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent className="w-[200px]">
-                      <DropdownMenuGroup>
-                        <DropdownMenuLabel className="text-[10px] text-[--theme-text-secondary]">MENU</DropdownMenuLabel>
-                        <DropdownMenuItem onClick={() => router.push("/profile")}>Profile</DropdownMenuItem>
-                      </DropdownMenuGroup>
-                      <DropdownMenuSeparator />
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                </span>
-                <button
-                  className="text-lg mr-3 text-[--theme-text]"
-                  onClick={handleLogout}
-                  title="Logout"
-                >
-                  <LuLogOut />
-                </button>
-              </>
-            )}
-          </div>
-        </header> */}
+      <div className="main relative">
         <Header view="search" />
         <div className="content flex-grow p-8">
           <div className="search-card-bg p-[40px]">
@@ -494,9 +649,9 @@ const SearchPage = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 p-[40px] category-cards">
               <div className="col-span-1 md:col-span-2 lg:col-span-3">
-                <h2 className="text-[20px] font-semibold text-center text-[#ffffff8c]">
+                <h2 className="text-[20px] font-semibold text-center text-[var(--theme-text-secondary)]">
                   Select the most relevant{" "}
-                  <span className="text-[#ffffff] font-semibold">
+                  <span className="text-[var(--theme-text)] font-semibold">
                     Use Cases
                   </span>{" "}
                   to tailor your OSINT analysis
@@ -538,7 +693,7 @@ const SearchPage = () => {
                   }}
                 >
                   <div className="flex justify-between items-center gap-3">
-                    <div>
+                    {/* <div>
                       <Checkbox
                         id={usecase.id}
                         className="w-5 h-5 border-black data-[state=checked]:border-black data-[state=checked]:bg-black data-[state=checked]:text-white dark:border-white dark:data-[state=checked]:border-slate-100 dark:data-[state=checked]:bg-slate-100 dark:data-[state=checked]:text-black"
@@ -556,15 +711,17 @@ const SearchPage = () => {
                       //   }
                       // }}
                       />
-                    </div>
-                    <div className="flex justify-center items-center w-[40px] h-[40px] bg-[#FFFFFF1A] rounded-full ">
-                      <Image
-                        src={usecase.icon}
-                        alt="identity"
-                        width={20}
-                        height={20}
-                        className="mb-1 fill-current"
-                      />
+                    </div> */}
+                    <div className="flex justify-center items-center w-[40px] h-[40px] bg-[--action-btn-bg] rounded-full ">
+                      {
+                        usecase.id === "identity" ?
+                          <IdCard className="w-5 h-5 text-[var(--theme-text)]" />
+                          :
+                          usecase.id === "infrastructure" ? <TbShieldCog className="w-5 h-5 text-[var(--theme-text)]" />
+                            : usecase.id === "credential_exposure" ? <LuIdCard className="w-6 h-6 text-[var(--theme-text)]" />
+                              : usecase.id === "spoofed_domains" ? <Globe className="w-5 h-5 text-[var(--theme-text)]" />
+                                : null
+                      }
                     </div>
                     <h4>
                       <span>{usecase.name}</span>
@@ -621,25 +778,90 @@ const SearchPage = () => {
                       </SelectItem>
                     </SelectContent>
                   </Select>
-                  <input
-                    type="text"
-                    placeholder={`Enter ${inputType === "domain"
-                      ? "Domain in format example.com"
-                      : inputType === "username"
-                        ? "Username in format example"
-                        : "Email in format example@example.com"
-                      }`}
-                    className="search-input"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    disabled={isLoading || freeLimitExceeded}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter") {
-                        e.preventDefault();
-                        startSearch();
-                      }
-                    }}
-                  />
+                  <div className="flex-1 relative" ref={suggestionContainerRef}>
+                    <input
+                      type="text"
+                      placeholder={`Enter ${inputType === "domain"
+                        ? "Domain in format example.com"
+                        : inputType === "username"
+                          ? "Username in format example"
+                          : "Email in format example@example.com"
+                        }`}
+                      className="search-input w-full"
+                      value={searchQuery}
+                      onChange={(e) => {
+                        const nextValue = e.target.value;
+                        setSearchQuery(nextValue);
+                        if (inputType === "domain") {
+                          setShowSuggestions(nextValue.trim().length > 0);
+                        }
+                      }}
+                      onFocus={() => {
+                        if (inputType === "domain" && domainSuggestions.length > 0) {
+                          setShowSuggestions(true);
+                        }
+                      }}
+                      disabled={isLoading || freeLimitExceeded}
+                      onKeyDown={(e) => {
+                        if (showSuggestions && domainSuggestions.length > 0) {
+                          if (e.key === "ArrowDown") {
+                            e.preventDefault();
+                            setActiveSuggestionIndex((prev) => (prev + 1) % domainSuggestions.length);
+                            return;
+                          }
+                          if (e.key === "ArrowUp") {
+                            e.preventDefault();
+                            setActiveSuggestionIndex((prev) => (prev <= 0 ? domainSuggestions.length - 1 : prev - 1));
+                            return;
+                          }
+                          if (e.key === "Escape") {
+                            e.preventDefault();
+                            setShowSuggestions(false);
+                            return;
+                          }
+                          if (e.key === "Enter" && activeSuggestionIndex >= 0) {
+                            e.preventDefault();
+                            handleSuggestionSelect(domainSuggestions[activeSuggestionIndex]);
+                            return;
+                          }
+                        }
+                        if (e.key === "Enter") {
+                          e.preventDefault();
+                          startSearch();
+                        }
+                      }}
+                    />
+                    {showSuggestions && domainSuggestions.length > 0 && (
+                      <div className="search-suggestions scrollbar-thin">
+                        {domainSuggestions.map((suggestion, index) => (
+                          <button
+                            type="button"
+                            key={suggestion}
+                            className={`suggestion-item ${index === activeSuggestionIndex ? "active" : ""}`}
+                            onClick={() => handleSuggestionSelect(suggestion)}
+                          >
+                            <img
+                              src={`https://www.google.com/s2/favicons?domain=${suggestion}&sz=64`}
+                              alt=""
+                              className="suggestion-favicon"
+                              loading="lazy"
+                            />
+                            <div className="suggestion-content">
+                              <span className="suggestion-domain mr-3">{suggestion}</span>
+                              {suggestionLiveStatus[suggestion] === "checking" && <span className="suggestion-meta">Checking live status...</span>}
+                              {suggestionLiveStatus[suggestion] === "live" && <span className="suggestion-meta text-[var(--theme-color)] font-medium flex items-center gap-1">
+                                <span className="block w-2 h-2 bg-[#00FF00] rounded-full animate-pulse"></span> Live</span>}
+                              {suggestionLiveStatus[suggestion] === "not_live" && <span className="suggestion-meta">Not reachable</span>}
+                              {(suggestionLiveStatus[suggestion] === "unknown" ||
+                                suggestionLiveStatus[suggestion] === undefined) &&
+                                <span className="suggestion-meta">Status unavailable</span>}
+                            </div>
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
                   <button
                     className={`search-btn`}
                     onClick={startSearch}

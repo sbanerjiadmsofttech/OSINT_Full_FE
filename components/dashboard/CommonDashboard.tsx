@@ -20,9 +20,11 @@ import {
 import Countdown from "../countdown";
 import { Spinner } from "../ui/spinner";
 import { PDFDocument } from "pdf-lib";
+import { useTheme } from "next-themes";
 
 const CommonDashboard = () => {
   const { sessionId, data, updateData } = useDashboard();
+  const { theme, setTheme, resolvedTheme } = useTheme();
   const [dashboard, setDashboard] = useState<any>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [userType, setUserType] = useState<number>(0);
@@ -155,7 +157,7 @@ const CommonDashboard = () => {
   }, [searchQuery]);
   return (
     <div className="content common-dashboard" style={{
-      backgroundImage: "url('/backgrounds/search-progress-bg-2.png')",
+      backgroundImage: resolvedTheme == "dark" ? "url('/backgrounds/search-progress-bg-2.png')" : "url('/backgrounds/search-progress-bg-light-2.png')",
       backgroundSize: "90% 145%",
       backgroundPosition: "center -50px",
       backgroundRepeat: "no-repeat",
@@ -165,7 +167,7 @@ const CommonDashboard = () => {
       <div className="flex-grow">
         <div className="w-[558px] h-[513px] absolute top-[-60px] left-[calc(50%-0px)] transform -translate-x-1/2">
           <Image
-            src="/backgrounds/vector-1.png"
+            src={resolvedTheme == "dark" ? "/backgrounds/vector-1.png" : "/backgrounds/vector-light-1.png"}
             alt="Scanning bg"
             fill
             className="object-cover"
@@ -190,7 +192,7 @@ const CommonDashboard = () => {
                 </div>
               ) : (
                 <Countdown
-                  className="text-4xl font-bold"
+                  className="text-4xl font-bold text-[var(--theme-text)]"
                   style={{ fontFamily: "var(--font-plus-jakarta-sans)" }}
                   value={overallScore}
                 />
@@ -202,7 +204,7 @@ const CommonDashboard = () => {
                   value={dashboard?.spoofed_domains?.riskScore?.overallScore}
                 />
               )} */}
-              <p className="text-white/50 text-sm font-medium">Risk Score</p>
+              <p className="text-[var(--theme-text-secondary)] text-sm font-medium">Risk Score</p>
             </div>
           </div>
         </div>
@@ -261,44 +263,44 @@ const CommonDashboard = () => {
         </div>
         <div className="overlay-bubbles">
           {dashboard?.infrastructure?.subdomains?.length > 0 && (
-            <div className="bubble bubble-1  w-[9svw] h-[9svw]">
-              <h4 className="text-white text-2xl font-bold">
+            <div className={`bubble bubble-1 w-[9svw] h-[9svw] ${resolvedTheme == "dark" ? "" : "light"}`}>
+              <h4 className="text-[var(--theme-text)] text-3xl font-bold">
                 {dashboard?.infrastructure?.subdomains?.length}
               </h4>
-              <p className="text-white/60 text-xs">Subdomains</p>
+              <p className="text-white/70 text-xs">Subdomains</p>
               <span className="icon">
                 <Globe />
               </span>
             </div>
           )}
           {dashboard?.spoofed_domains?.spoofedDomains?.data?.length > 0 && (
-            <div className="bubble bubble-2 w-[13svw] h-[13svw]">
-              <h4 className="text-white text-2xl font-bold">
+            <div className={`bubble bubble-2 w-[13svw] h-[13svw] ${resolvedTheme == "dark" ? "" : "light"}`}>
+              <h4 className="text-[var(--theme-text)] text-3xl font-bold">
                 {dashboard?.spoofed_domains?.spoofedDomains?.data?.length}
               </h4>
-              <p className="text-white/60 text-xs">Spoofed Domains</p>
+              <p className="text-white/70 text-sm">Spoofed Domains</p>
               <span className="icon">
                 <VenetianMaskIcon />
               </span>
             </div>
           )}
           {dashboard?.spoofed_domains?.kpiCards[3]?.value > 0 && (
-            <div className="bubble bubble-3 w-[10svw] h-[10svw]">
-              <h4 className="text-white text-2xl font-bold">
+            <div className={`bubble bubble-3 w-[10svw] h-[10svw] ${resolvedTheme == "dark" ? "" : "light"}`}>
+              <h4 className="text-[var(--theme-text)] text-3xl font-bold">
                 {dashboard?.spoofed_domains?.kpiCards[3]?.value}
               </h4>
-              <p className="text-white/60 text-[11px]">Applicable Spoofing Techniques</p>
+              <p className="text-white/70 text-xs">Applicable Spoofing Techniques</p>
               <span className="icon">
                 <ShieldAlert />
               </span>
             </div>
           )}
           {dashboard?.credential_exposure?.kpiCards[3]?.value > 0 && (
-            <div className="bubble bubble-4 w-[10svw] h-[10svw]">
-              <h4 className="text-white text-2xl font-bold">
+            <div className={`bubble bubble-4 w-[10svw] h-[10svw] ${resolvedTheme == "dark" ? "" : "light"}`}>
+              <h4 className="text-[var(--theme-text)] text-3xl font-bold">
                 {dashboard?.credential_exposure?.kpiCards[3]?.value}
               </h4>
-              <p className="text-white/60 text-sm">
+              <p className="text-white/70 text-xs">
                 Leaked <br /> Passwords
               </p>
               <span className="icon">
@@ -307,11 +309,11 @@ const CommonDashboard = () => {
             </div>
           )}
           {dashboard?.credential_exposure?.kpiCards[0]?.value > 0 && (
-            <div className="bubble bubble-5 w-[13svw] h-[13svw]">
-              <h4 className="text-white text-2xl font-bold">
+            <div className={`bubble bubble-5 w-[13svw] h-[13svw] ${resolvedTheme == "dark" ? "" : "light"}`}>
+              <h4 className="text-[var(--theme-text)] text-3xl font-bold">
                 {dashboard?.credential_exposure?.kpiCards[0]?.value}
               </h4>
-              <p className="text-white/60 text-xs">Breached Accounts</p>
+              <p className="text-white/70 text-xs">Breached Accounts</p>
               <span className="icon">
                 <IdCard />
               </span>
@@ -325,7 +327,7 @@ const CommonDashboard = () => {
               <IdCard />
             </span>
           </div> */}
-          <div className="bubble bubble-7 w-[8svw] h-[8svw]">
+          <div className={`bubble bubble-7 w-[8svw] h-[8svw] ${resolvedTheme == "dark" ? "" : "light"}`}>
             <Image
               src={domainLogo}
               alt="domain-logo"
@@ -339,7 +341,7 @@ const CommonDashboard = () => {
               }}
             />
 
-            <p className="text-white/60 text-xs">{searchQuery}</p>
+            <p className="text-white/80 text-xs">{searchQuery}</p>
           </div>
         </div>
         {/* <div className=" absolute top-[800px] left-[calc(50%-25px)] transform -translate-x-1/2 bg-black/70 text-white p-3 rounded-lg flex items-center justify-center gap-2">

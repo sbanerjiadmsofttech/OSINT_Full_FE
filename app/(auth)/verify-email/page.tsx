@@ -154,9 +154,9 @@ const VerifyEmail = () => {
         </Link>
         <Link href="/" className="">
           <Image
-            src="/icon/k2k-discovery-temp-logo.svg"
+            src="/img/k2k-labs-logo-light.svg"
             alt="logo"
-            width={170}
+            width={100}
             height={50}
           />
         </Link>
@@ -198,7 +198,7 @@ const VerifyEmail = () => {
         <p className="text-[14px] text-[#A3A3A3]">
           Didn’t get a code?{" "}
           <span
-            className="text-[#97BBF8] cursor-pointer"
+            className="text-[var(--theme-color)] cursor-pointer"
             onClick={handleResendEmail}
           >
             Click to resend.
@@ -212,7 +212,7 @@ const VerifyEmail = () => {
             Logout
           </button>
           <button
-            className="w-1/2 bg-[#97BBF8] text-black font-semibold text-[15px] p-2 flex items-center justify-center rounded-full"
+            className="w-1/2 bg-[var(--theme-color)] text-[#ffffff] font-semibold text-[15px] p-2 flex items-center justify-center rounded-full"
             onClick={handleVerifyEmail}
           >
             Verify <GrLinkNext className="text-[16px] ml-3" />

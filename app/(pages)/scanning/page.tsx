@@ -300,6 +300,7 @@ const ScanningPage = () => {
                   value={overallProgress}
                   className="w-full h-2"
                   gradient="var(--progress-gradient-2)"
+
                 />
               </div>
               {scanProgress?.steps?.map((step: any, stepIndex: number) => (
@@ -315,7 +316,7 @@ const ScanningPage = () => {
                     )}
                     <div className="step-content">
                       <h2 className="text-sm font-normal text-[--theme-text]">
-                        {step?.name || ""}
+                        Task {stepIndex + 1} : {step?.name || ""}
                       </h2>
                       <p className="text-[12px] font-thin text-[--theme-text-secondary] flex items-center justify-between">
                         {step?.description || ""}
@@ -332,7 +333,7 @@ const ScanningPage = () => {
                     <Progress
                       value={step.progress ? step.progress : 0}
                       className="w-full h-1"
-                      gradient="var(--progress-gradient-3)"
+                      gradient={resolvedTheme === "dark" ? `var(--progress-gradient-3)` : `var(--progress-gradient-3)`}
                     />
                   </div>
                 </div>

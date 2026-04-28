@@ -43,8 +43,8 @@ const CustomTooltip = ({
       <>
         <div className="custom-tooltip flex flex-col gap-2">
           <div className="flex items-center gap-2">
-            <p className="text-sm font-medium">{label} : </p>
-            <p className="text-sm">{payload[0].value} Leaks</p>
+            <p className="text-sm font-medium text-[--theme-text]">{label} : </p>
+            <p className="text-sm text-[--theme-text]">{payload[0].value} Leaks</p>
           </div>
           {/* <p className="text-[12px] font-light">Click to see data</p> */}
         </div>

@@ -19,11 +19,11 @@ const UpgradeToPremiumBtn = ({ className }: { className: string }) => {
       </TooltipTrigger>
       <TooltipContent
         side="bottom"
-        className="bg-[#0d0e0f79] backdrop-blur-sm border border-[#afc7e43d] rounded-md p-3 w-[230px]"
+        className="bg-[var(--theme-bg)] backdrop-blur-sm border border-[var(--table-border)] rounded-md p-3 w-[230px]"
       >
         <div className="flex flex-col ">
           {/* <h3 className="text-base font-bold">Upgrade to Premium</h3> */}
-          <p className="text-[12px] text-[#afc7e4]">
+          <p className="text-[12px] text-[var(--theme-text-secondary)]">
             Upgrade to Premium to get access to all features.
           </p>
         </div>
