@@ -47,76 +47,59 @@ const CommonDashboard = () => {
     }
   };
 
+  // Modified to allow download of encrypted PDF without using pdf-lib manipulations.
   const downloadPDF = async () => {
     setIsDownloading(true);
-    // router.push(`/report?sessionId=${sessionId}&searchQuery=${searchQuery}&inputType=${inputType}&useCases=${useCases}`);
-    const res = await fetch("/api/generateDashboardPdf", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ sessionId, usecases: useCases.split(",") }),
-    });
-    if (res.ok) {
-      const data = await res.json();
-      console.log(data);
-      if (data.status && data.pdfBase64) {
-        const pdfData = data.pdfBase64;
-        // Step 1: Decode base64 to Uint8Array
-        const byteArray = Uint8Array.from(atob(pdfData), (char) =>
-          char.charCodeAt(0),
-        );
+    try {
+      const res = await fetch("/api/generateDashboardPdf", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ sessionId, usecases: useCases.split(",") }),
+      });
 
-        // Step 2: Load the PDF with pdf-lib
-        const pdfDoc = await PDFDocument.load(byteArray);
-        const totalPages = pdfDoc.getPageCount();
+      if (res.ok) {
+        const data = await res.json();
+        if (data.status && data.pdfBase64) {
+          // Decode base64 to Uint8Array
+          const pdfData = data.pdfBase64;
+          const byteArray = Uint8Array.from(atob(pdfData), (char) =>
+            char.charCodeAt(0)
+          );
 
-        // if (totalPages <= 1) {
-        //   alert("PDF must have more than 1 page to remove the last one.");
-        //   return;
-        // }
-
-        // Step 3: Create new PDF and copy all but the last page
-        const newPdf = await PDFDocument.create();
-        const pagesToKeep = await newPdf.copyPages(pdfDoc, [
-          ...Array.from({ length: totalPages - 1 }, (_, i) => i),
-        ]);
-        pagesToKeep.forEach((page) => newPdf.addPage(page));
-
-        // Step 4: Serialize to Uint8Array
-        const modifiedPdfBytes = await newPdf.save();
-
-        // Step 5: Create blob and trigger download
-        const blob = new Blob([new Uint8Array(modifiedPdfBytes)], { type: "application/pdf" });
-        const url = URL.createObjectURL(blob);
-
-        const link = document.createElement("a");
-        link.href = url;
-        link.download =
-          "report-" +
-          searchQuery +
-          "-" +
-          new Date().toLocaleString("en-US", {
-            year: "numeric",
-            month: "short",
-            day: "numeric",
-            hour: "2-digit",
-            minute: "2-digit",
-            second: "2-digit",
-          }) +
-          ".pdf";
-        link.click();
-
-        URL.revokeObjectURL(url);
-        setIsDownloading(false);
+          // Simply create the Blob and download, skipping pdf-lib because the pdf could be encrypted.
+          const blob = new Blob([byteArray], { type: "application/pdf" });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = url;
+          link.download =
+            "report-" +
+            searchQuery +
+            "-" +
+            new Date().toLocaleString("en-US", {
+              year: "numeric",
+              month: "short",
+              day: "numeric",
+              hour: "2-digit",
+              minute: "2-digit",
+              second: "2-digit",
+            }) +
+            ".pdf";
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          URL.revokeObjectURL(url);
+        } else {
+          console.error("Failed to generate PDF");
+        }
       } else {
         console.error("Failed to generate PDF");
-        setIsDownloading(false);
       }
-    } else {
-      console.error("Failed to generate PDF");
-      setIsDownloading(false);
+    } catch (e) {
+      console.error("Error while downloading PDF", e);
     }
+    setIsDownloading(false);
   };
 
   useEffect(() => {
