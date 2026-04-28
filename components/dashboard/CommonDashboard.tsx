@@ -25,6 +25,7 @@ import { useTheme } from "next-themes";
 const CommonDashboard = () => {
   const { sessionId, data, updateData } = useDashboard();
   const { theme, setTheme, resolvedTheme } = useTheme();
+  const [isThemeMounted, setIsThemeMounted] = useState(false);
   const [dashboard, setDashboard] = useState<any>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [userType, setUserType] = useState<number>(0);
@@ -47,76 +48,59 @@ const CommonDashboard = () => {
     }
   };
 
+  // Modified to allow download of encrypted PDF without using pdf-lib manipulations.
   const downloadPDF = async () => {
     setIsDownloading(true);
-    // router.push(`/report?sessionId=${sessionId}&searchQuery=${searchQuery}&inputType=${inputType}&useCases=${useCases}`);
-    const res = await fetch("/api/generateDashboardPdf", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ sessionId, usecases: useCases.split(",") }),
-    });
-    if (res.ok) {
-      const data = await res.json();
-      console.log(data);
-      if (data.status && data.pdfBase64) {
-        const pdfData = data.pdfBase64;
-        // Step 1: Decode base64 to Uint8Array
-        const byteArray = Uint8Array.from(atob(pdfData), (char) =>
-          char.charCodeAt(0),
-        );
+    try {
+      const res = await fetch("/api/generateDashboardPdf", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ sessionId, usecases: useCases.split(",") }),
+      });
 
-        // Step 2: Load the PDF with pdf-lib
-        const pdfDoc = await PDFDocument.load(byteArray);
-        const totalPages = pdfDoc.getPageCount();
+      if (res.ok) {
+        const data = await res.json();
+        if (data.status && data.pdfBase64) {
+          // Decode base64 to Uint8Array
+          const pdfData = data.pdfBase64;
+          const byteArray = Uint8Array.from(atob(pdfData), (char) =>
+            char.charCodeAt(0)
+          );
 
-        // if (totalPages <= 1) {
-        //   alert("PDF must have more than 1 page to remove the last one.");
-        //   return;
-        // }
-
-        // Step 3: Create new PDF and copy all but the last page
-        const newPdf = await PDFDocument.create();
-        const pagesToKeep = await newPdf.copyPages(pdfDoc, [
-          ...Array.from({ length: totalPages - 1 }, (_, i) => i),
-        ]);
-        pagesToKeep.forEach((page) => newPdf.addPage(page));
-
-        // Step 4: Serialize to Uint8Array
-        const modifiedPdfBytes = await newPdf.save();
-
-        // Step 5: Create blob and trigger download
-        const blob = new Blob([new Uint8Array(modifiedPdfBytes)], { type: "application/pdf" });
-        const url = URL.createObjectURL(blob);
-
-        const link = document.createElement("a");
-        link.href = url;
-        link.download =
-          "report-" +
-          searchQuery +
-          "-" +
-          new Date().toLocaleString("en-US", {
-            year: "numeric",
-            month: "short",
-            day: "numeric",
-            hour: "2-digit",
-            minute: "2-digit",
-            second: "2-digit",
-          }) +
-          ".pdf";
-        link.click();
-
-        URL.revokeObjectURL(url);
-        setIsDownloading(false);
+          // Simply create the Blob and download, skipping pdf-lib because the pdf could be encrypted.
+          const blob = new Blob([byteArray], { type: "application/pdf" });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = url;
+          link.download =
+            "report-" +
+            searchQuery +
+            "-" +
+            new Date().toLocaleString("en-US", {
+              year: "numeric",
+              month: "short",
+              day: "numeric",
+              hour: "2-digit",
+              minute: "2-digit",
+              second: "2-digit",
+            }) +
+            ".pdf";
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          URL.revokeObjectURL(url);
+        } else {
+          console.error("Failed to generate PDF");
+        }
       } else {
         console.error("Failed to generate PDF");
-        setIsDownloading(false);
       }
-    } else {
-      console.error("Failed to generate PDF");
-      setIsDownloading(false);
+    } catch (e) {
+      console.error("Error while downloading PDF", e);
     }
+    setIsDownloading(false);
   };
 
   useEffect(() => {
@@ -155,9 +139,16 @@ const CommonDashboard = () => {
   useEffect(() => {
     setDomainLogo(getFaviconUrl(searchQuery || ""));
   }, [searchQuery]);
+
+  useEffect(() => {
+    setIsThemeMounted(true);
+  }, []);
+
+  const dashboardThemeClass =
+    isThemeMounted && resolvedTheme === "dark" ? "dark" : isThemeMounted && resolvedTheme === "light" ? "light" : "";
+
   return (
-    <div className="content common-dashboard" style={{
-      backgroundImage: resolvedTheme == "dark" ? "url('/backgrounds/search-progress-bg-2.png')" : "url('/backgrounds/search-progress-bg-light-2.png')",
+    <div className={`content common-dashboard ${dashboardThemeClass}`} style={{
       backgroundSize: "90% 145%",
       backgroundPosition: "center -50px",
       backgroundRepeat: "no-repeat",
@@ -263,7 +254,7 @@ const CommonDashboard = () => {
         </div>
         <div className="overlay-bubbles">
           {dashboard?.infrastructure?.subdomains?.length > 0 && (
-            <div className={`bubble bubble-1 w-[9svw] h-[9svw] ${resolvedTheme == "dark" ? "" : "light"}`}>
+            <div className={`bubble bubble-1 w-[9svw] h-[9svw] ${dashboardThemeClass}`}>
               <h4 className="text-[var(--theme-text)] text-3xl font-bold">
                 {dashboard?.infrastructure?.subdomains?.length}
               </h4>
@@ -274,7 +265,7 @@ const CommonDashboard = () => {
             </div>
           )}
           {dashboard?.spoofed_domains?.spoofedDomains?.data?.length > 0 && (
-            <div className={`bubble bubble-2 w-[13svw] h-[13svw] ${resolvedTheme == "dark" ? "" : "light"}`}>
+            <div className={`bubble bubble-2 w-[13svw] h-[13svw] ${dashboardThemeClass}`}>
               <h4 className="text-[var(--theme-text)] text-3xl font-bold">
                 {dashboard?.spoofed_domains?.spoofedDomains?.data?.length}
               </h4>
@@ -285,7 +276,7 @@ const CommonDashboard = () => {
             </div>
           )}
           {dashboard?.spoofed_domains?.kpiCards[3]?.value > 0 && (
-            <div className={`bubble bubble-3 w-[10svw] h-[10svw] ${resolvedTheme == "dark" ? "" : "light"}`}>
+            <div className={`bubble bubble-3 w-[10svw] h-[10svw] ${dashboardThemeClass}`}>
               <h4 className="text-[var(--theme-text)] text-3xl font-bold">
                 {dashboard?.spoofed_domains?.kpiCards[3]?.value}
               </h4>
@@ -296,7 +287,7 @@ const CommonDashboard = () => {
             </div>
           )}
           {dashboard?.credential_exposure?.kpiCards[3]?.value > 0 && (
-            <div className={`bubble bubble-4 w-[10svw] h-[10svw] ${resolvedTheme == "dark" ? "" : "light"}`}>
+            <div className={`bubble bubble-4 w-[10svw] h-[10svw] ${dashboardThemeClass}`}>
               <h4 className="text-[var(--theme-text)] text-3xl font-bold">
                 {dashboard?.credential_exposure?.kpiCards[3]?.value}
               </h4>
@@ -309,7 +300,7 @@ const CommonDashboard = () => {
             </div>
           )}
           {dashboard?.credential_exposure?.kpiCards[0]?.value > 0 && (
-            <div className={`bubble bubble-5 w-[13svw] h-[13svw] ${resolvedTheme == "dark" ? "" : "light"}`}>
+            <div className={`bubble bubble-5 w-[13svw] h-[13svw] ${dashboardThemeClass}`}>
               <h4 className="text-[var(--theme-text)] text-3xl font-bold">
                 {dashboard?.credential_exposure?.kpiCards[0]?.value}
               </h4>
@@ -327,7 +318,7 @@ const CommonDashboard = () => {
               <IdCard />
             </span>
           </div> */}
-          <div className={`bubble bubble-7 w-[8svw] h-[8svw] ${resolvedTheme == "dark" ? "" : "light"}`}>
+          <div className={`bubble bubble-7 w-[8svw] h-[8svw] ${dashboardThemeClass}`}>
             <Image
               src={domainLogo}
               alt="domain-logo"
