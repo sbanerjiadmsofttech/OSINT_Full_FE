@@ -15,13 +15,13 @@ const DnsSummary = ({ data }: {
     const emailSection = sections.find((s: any) => s.section === "Advanced Email Security")!
 
     // Extract MX records from email section
-    const mxCheck = emailSection.checks.find((c: any) => c.id === "EM-003")
+    const mxCheck = emailSection?.checks?.find((c: any) => c.id === "EM-003")
     const mxRecords = mxCheck?.data?.records as { priority: number; host: string }[] | undefined
 
     // Extract nameserver data
-    const nsCountCheck = nsSection.checks.find((c: any) => c.id === "NS-001")
+    const nsCountCheck = nsSection?.checks?.find((c: any) => c.id === "NS-001")
     const nsHosts = nsCountCheck?.data?.hosts as string[] | undefined
-    const nsDiversityCheck = nsSection.checks.find((c: any) => c.id === "NS-002")
+    const nsDiversityCheck = nsSection?.checks?.find((c: any) => c.id === "NS-002")
     const nsIpMap = nsDiversityCheck?.data?.ipMap as Record<string, string> | undefined
     return (
         <div className='p-4'>

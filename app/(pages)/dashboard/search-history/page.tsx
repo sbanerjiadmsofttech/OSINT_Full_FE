@@ -90,7 +90,7 @@ const SearchHistoryPage = () => {
       ) : (
         <div className="content">
           <h1 className="text-2xl font-bold text-[--theme-text]">Previous Scans</h1>
-          <Table className="w-full custom-table history mt-5">
+          <Table className="w-full dashboard-table history mt-5">
             <TableCaption>A list of your recent scans.</TableCaption>
             <TableHeader>
               <TableRow>

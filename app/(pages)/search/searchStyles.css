@@ -183,7 +183,7 @@
 .search-page .main .content .category-cards .card:hover {
   /* border: 1px solid #ffffff1a; */
   box-shadow: 0 0 5px 0 rgba(176, 100, 238, 0.11);
-  background-color: #e3daff1a;
+  background-color: var(--table-header-bg);
   cursor: pointer;
 }
 .search-page .main .content .category-cards .card.selected {
