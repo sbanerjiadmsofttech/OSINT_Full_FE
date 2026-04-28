@@ -418,7 +418,14 @@
 
 .dashboard .main .content.common-dashboard {
   /* color: #ededed; */
+  background-image: none;
   padding: 0px;
+}
+.dashboard .main .content.common-dashboard.light {
+  background-image: url("/backgrounds/search-progress-bg-light-2.png");
+}
+.dashboard .main .content.common-dashboard.dark {
+  background-image: url("/backgrounds/search-progress-bg-2.png");
 }
 .dashboard .main .content.profile-page {
   padding: 0px 24px;

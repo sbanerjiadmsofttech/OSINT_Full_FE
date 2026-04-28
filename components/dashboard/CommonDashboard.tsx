@@ -25,6 +25,7 @@ import { useTheme } from "next-themes";
 const CommonDashboard = () => {
   const { sessionId, data, updateData } = useDashboard();
   const { theme, setTheme, resolvedTheme } = useTheme();
+  const [isThemeMounted, setIsThemeMounted] = useState(false);
   const [dashboard, setDashboard] = useState<any>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [userType, setUserType] = useState<number>(0);
@@ -138,9 +139,16 @@ const CommonDashboard = () => {
   useEffect(() => {
     setDomainLogo(getFaviconUrl(searchQuery || ""));
   }, [searchQuery]);
+
+  useEffect(() => {
+    setIsThemeMounted(true);
+  }, []);
+
+  const dashboardThemeClass =
+    isThemeMounted && resolvedTheme === "dark" ? "dark" : isThemeMounted && resolvedTheme === "light" ? "light" : "";
+
   return (
-    <div className="content common-dashboard" style={{
-      backgroundImage: resolvedTheme == "dark" ? "url('/backgrounds/search-progress-bg-2.png')" : "url('/backgrounds/search-progress-bg-light-2.png')",
+    <div className={`content common-dashboard ${dashboardThemeClass}`} style={{
       backgroundSize: "90% 145%",
       backgroundPosition: "center -50px",
       backgroundRepeat: "no-repeat",
@@ -246,7 +254,7 @@ const CommonDashboard = () => {
         </div>
         <div className="overlay-bubbles">
           {dashboard?.infrastructure?.subdomains?.length > 0 && (
-            <div className={`bubble bubble-1 w-[9svw] h-[9svw] ${resolvedTheme == "dark" ? "" : "light"}`}>
+            <div className={`bubble bubble-1 w-[9svw] h-[9svw] ${dashboardThemeClass}`}>
               <h4 className="text-[var(--theme-text)] text-3xl font-bold">
                 {dashboard?.infrastructure?.subdomains?.length}
               </h4>
@@ -257,7 +265,7 @@ const CommonDashboard = () => {
             </div>
           )}
           {dashboard?.spoofed_domains?.spoofedDomains?.data?.length > 0 && (
-            <div className={`bubble bubble-2 w-[13svw] h-[13svw] ${resolvedTheme == "dark" ? "" : "light"}`}>
+            <div className={`bubble bubble-2 w-[13svw] h-[13svw] ${dashboardThemeClass}`}>
               <h4 className="text-[var(--theme-text)] text-3xl font-bold">
                 {dashboard?.spoofed_domains?.spoofedDomains?.data?.length}
               </h4>
@@ -268,7 +276,7 @@ const CommonDashboard = () => {
             </div>
           )}
           {dashboard?.spoofed_domains?.kpiCards[3]?.value > 0 && (
-            <div className={`bubble bubble-3 w-[10svw] h-[10svw] ${resolvedTheme == "dark" ? "" : "light"}`}>
+            <div className={`bubble bubble-3 w-[10svw] h-[10svw] ${dashboardThemeClass}`}>
               <h4 className="text-[var(--theme-text)] text-3xl font-bold">
                 {dashboard?.spoofed_domains?.kpiCards[3]?.value}
               </h4>
@@ -279,7 +287,7 @@ const CommonDashboard = () => {
             </div>
           )}
           {dashboard?.credential_exposure?.kpiCards[3]?.value > 0 && (
-            <div className={`bubble bubble-4 w-[10svw] h-[10svw] ${resolvedTheme == "dark" ? "" : "light"}`}>
+            <div className={`bubble bubble-4 w-[10svw] h-[10svw] ${dashboardThemeClass}`}>
               <h4 className="text-[var(--theme-text)] text-3xl font-bold">
                 {dashboard?.credential_exposure?.kpiCards[3]?.value}
               </h4>
@@ -292,7 +300,7 @@ const CommonDashboard = () => {
             </div>
           )}
           {dashboard?.credential_exposure?.kpiCards[0]?.value > 0 && (
-            <div className={`bubble bubble-5 w-[13svw] h-[13svw] ${resolvedTheme == "dark" ? "" : "light"}`}>
+            <div className={`bubble bubble-5 w-[13svw] h-[13svw] ${dashboardThemeClass}`}>
               <h4 className="text-[var(--theme-text)] text-3xl font-bold">
                 {dashboard?.credential_exposure?.kpiCards[0]?.value}
               </h4>
@@ -310,7 +318,7 @@ const CommonDashboard = () => {
               <IdCard />
             </span>
           </div> */}
-          <div className={`bubble bubble-7 w-[8svw] h-[8svw] ${resolvedTheme == "dark" ? "" : "light"}`}>
+          <div className={`bubble bubble-7 w-[8svw] h-[8svw] ${dashboardThemeClass}`}>
             <Image
               src={domainLogo}
               alt="domain-logo"
