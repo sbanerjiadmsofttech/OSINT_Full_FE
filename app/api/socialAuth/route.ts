@@ -10,14 +10,14 @@ export async function POST(request: Request) {
     if (!AUTH_API) {
       return NextResponse.json(
         { error: "AUTH_API is not configured in environment variables." },
-        { status: 500 }
+        { status: 500 },
       );
     }
     const origin = request.headers.get("origin");
     if (!origin) {
       return NextResponse.json(
         { error: "Origin is not configured in request headers." },
-        { status: 400 }
+        { status: 400 },
       );
     }
     const authResponse = await fetch(AUTH_API + "/social-auth", {
@@ -35,7 +35,7 @@ export async function POST(request: Request) {
         {
           error: data?.error || "Failed to register user via external API",
         },
-        { status: authResponse.status }
+        { status: authResponse.status },
       );
     }
 
@@ -50,7 +50,7 @@ export async function POST(request: Request) {
       {
         error: error instanceof Error ? error.message : "Internal server error",
       },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
