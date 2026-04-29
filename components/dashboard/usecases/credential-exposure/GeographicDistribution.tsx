@@ -28,6 +28,7 @@ const GeographicDistribution = ({
 }: {
   geographicData: any[];
 }) => {
+  if (geographicData?.length === 0) return null;
   const dots = geographicData.map((country) => ({
     start: {
       lat: country.lat,

@@ -211,7 +211,7 @@ const SecurityRecommendations = ({
           </p>
           <div className="w-full relative">
             <Image
-              src="/backgrounds/recommendations_placeholder.png"
+              src="/backgrounds/recommendations_placeholder.jpg"
               alt="Security Recommendations"
               width={1200}
               height={1000}
