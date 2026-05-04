@@ -10,17 +10,16 @@ import { useSearchParams } from "next/navigation";
 import {
   Download,
   Globe,
-  Globe2,
   IdCard,
   KeyRound,
   ShieldAlert,
   VenetianMaskIcon,
-  WholeWordIcon,
 } from "lucide-react";
 import Countdown from "../countdown";
 import { Spinner } from "../ui/spinner";
 import { PDFDocument } from "pdf-lib";
 import { useTheme } from "next-themes";
+import { useRouter } from "next/navigation";
 
 const CommonDashboard = () => {
   const { sessionId, data, updateData } = useDashboard();
@@ -36,6 +35,7 @@ const CommonDashboard = () => {
   const [overallScore, setOverallScore] = useState<number>(0);
   const [domainLogo, setDomainLogo] = useState<string>("/icon/globe-search.svg");
   const [isDownloading, setIsDownloading] = useState(false);
+  const router = useRouter();
   const getFaviconUrl = (query: string) => {
     if (!query?.trim()) return "/icon/globe-search.svg";
 
@@ -99,8 +99,10 @@ const CommonDashboard = () => {
       }
     } catch (e) {
       console.error("Error while downloading PDF", e);
+    } finally {
+      router.push("/report?sessionId=" + sessionId + "&searchQuery=" + searchQuery + "&inputType=" + inputType + "&useCases=" + useCases);
+      setIsDownloading(false);
     }
-    setIsDownloading(false);
   };
 
   // Modified to allow download of encrypted PDF without using pdf-lib manipulations.
