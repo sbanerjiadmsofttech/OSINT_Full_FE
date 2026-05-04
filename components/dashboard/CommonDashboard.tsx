@@ -100,7 +100,7 @@ const CommonDashboard = () => {
     } catch (e) {
       console.error("Error while downloading PDF", e);
     } finally {
-      router.push("/report?sessionId=" + sessionId + "&searchQuery=" + searchQuery + "&inputType=" + inputType + "&useCases=" + useCases);
+      // router.push("/report?sessionId=" + sessionId + "&searchQuery=" + searchQuery + "&inputType=" + inputType + "&useCases=" + useCases);
       setIsDownloading(false);
     }
   };
