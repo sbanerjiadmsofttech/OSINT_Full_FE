@@ -17,14 +17,10 @@ export async function POST(req) {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        sessionId: requestBody.sessionId,
-        usecases: requestBody.useCases,
+        reportUrl,
       }),
     };
-    const fetchResponse = await fetch(
-      apiUrl + "/generateDashboardPdf",
-      options,
-    );
+    const fetchResponse = await fetch(apiUrl + "/generatePdf", options);
 
     const data = await fetchResponse.json();
     // console.log(data);

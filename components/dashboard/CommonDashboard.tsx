@@ -48,16 +48,16 @@ const CommonDashboard = () => {
     }
   };
 
-  // Modified to allow download of encrypted PDF without using pdf-lib manipulations.
+  //old pdf generation
   const downloadPDF = async () => {
     setIsDownloading(true);
     try {
-      const res = await fetch("/api/generateDashboardPdf", {
+      const res = await fetch("/api/generate-pdf-report", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ sessionId, usecases: useCases.split(",") }),
+        body: JSON.stringify({ sessionId, searchQuery, inputType, usecases: useCases.split(",") }),
       });
 
       if (res.ok) {
@@ -102,6 +102,61 @@ const CommonDashboard = () => {
     }
     setIsDownloading(false);
   };
+
+  // Modified to allow download of encrypted PDF without using pdf-lib manipulations.
+  // const downloadPDF = async () => {
+  //   setIsDownloading(true);
+  //   try {
+  //     const res = await fetch("/api/generateDashboardPdf", {
+  //       method: "POST",
+  //       headers: {
+  //         "Content-Type": "application/json",
+  //       },
+  //       body: JSON.stringify({ sessionId, usecases: useCases.split(",") }),
+  //     });
+
+  //     if (res.ok) {
+  //       const data = await res.json();
+  //       if (data.status && data.pdfBase64) {
+  //         // Decode base64 to Uint8Array
+  //         const pdfData = data.pdfBase64;
+  //         const byteArray = Uint8Array.from(atob(pdfData), (char) =>
+  //           char.charCodeAt(0)
+  //         );
+
+  //         // Simply create the Blob and download, skipping pdf-lib because the pdf could be encrypted.
+  //         const blob = new Blob([byteArray], { type: "application/pdf" });
+  //         const url = URL.createObjectURL(blob);
+  //         const link = document.createElement("a");
+  //         link.href = url;
+  //         link.download =
+  //           "report-" +
+  //           searchQuery +
+  //           "-" +
+  //           new Date().toLocaleString("en-US", {
+  //             year: "numeric",
+  //             month: "short",
+  //             day: "numeric",
+  //             hour: "2-digit",
+  //             minute: "2-digit",
+  //             second: "2-digit",
+  //           }) +
+  //           ".pdf";
+  //         document.body.appendChild(link);
+  //         link.click();
+  //         document.body.removeChild(link);
+  //         URL.revokeObjectURL(url);
+  //       } else {
+  //         console.error("Failed to generate PDF");
+  //       }
+  //     } else {
+  //       console.error("Failed to generate PDF");
+  //     }
+  //   } catch (e) {
+  //     console.error("Error while downloading PDF", e);
+  //   }
+  //   setIsDownloading(false);
+  // };
 
   useEffect(() => {
     // console.log("data", data);
