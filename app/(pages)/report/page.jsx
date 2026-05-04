@@ -323,7 +323,7 @@ function TocColumn({ label, sections }) {
         aria-hidden
       />
       <p
-        className="mt-3 text-[10px] font-semibold uppercase tracking-[0.16em]"
+        className="mt-3 text-[10px] font-semibold uppercase tracking-[0.18em]"
         style={{ color: TOC_TEAL }}
       >
         {label}
@@ -407,7 +407,7 @@ const Results = () => {
               </p>
             </div>
 
-            <h1 className="font-sans text-[2.35rem] font-bold leading-[1.12] tracking-tight text-[#102A43] md:text-[2.5rem]">
+            <h1 className="font-sans text-[2.5rem] font-bold leading-[1.12] tracking-tight text-[#102A43]">
               <span className="block">External</span>
               <span className="block text-[#00ADEF]">Threat Intelligence</span>
               <span className="block">Review</span>
@@ -498,7 +498,7 @@ const Results = () => {
           <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#9CA3AF]">
             00 Executive summary
           </p>
-          <h2 className="mt-2 font-sans text-[1.75rem] font-bold leading-tight tracking-tight text-[#1E293B] md:text-[2rem]">
+          <h2 className="mt-2 font-sans text-[2rem] font-bold leading-tight tracking-tight text-[#1E293B]">
             Board One-Pager <span className="text-[#10b981]">at a glance</span>
           </h2>
           <p className="mt-3 max-w-none text-sm leading-relaxed text-[#64748B]">
@@ -506,13 +506,13 @@ const Results = () => {
             this page is sourced from the detailed sections that follow.
           </p>
 
-          <div className="mt-8 grid grid-cols-1 items-start gap-4 md:grid-cols-[3fr_2fr] md:gap-5">
+          <div className="mt-8 grid grid-cols-[3fr_2fr] items-start gap-5">
             <div className="flex min-w-0 flex-col rounded-lg bg-[#0a192f] p-6 text-white">
               <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#94a3b8]">
                 Horizon index - baseline scan
               </p>
               <div className="mt-5 flex flex-wrap items-start justify-between gap-6">
-                <span className="text-[3.25rem] font-bold leading-none tracking-tight text-[#00bcd4] md:text-[3.5rem]">
+                <span className="text-[3.5rem] font-bold leading-none tracking-tight text-[#00bcd4]">
                   75.5
                 </span>
                 <div className="min-w-0 shrink-0 text-right">
@@ -562,9 +562,9 @@ const Results = () => {
             </div>
           </div>
 
-          <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+          <div className="mt-6 grid grid-cols-4 gap-4">
             <div className="flex flex-col rounded-lg bg-rose-50 p-4 ring-1 ring-rose-100">
-              <span className="text-3xl font-bold tabular-nums text-red-600 md:text-4xl">
+              <span className="text-4xl font-bold tabular-nums text-red-600">
                 33
               </span>
               <span className="mt-2 text-[10px] font-semibold uppercase tracking-wide text-[#9CA3AF]">
@@ -572,7 +572,7 @@ const Results = () => {
               </span>
             </div>
             <div className="flex flex-col rounded-lg bg-amber-50 p-4 ring-1 ring-amber-100">
-              <span className="text-3xl font-bold tabular-nums text-amber-600 md:text-4xl">
+              <span className="text-4xl font-bold tabular-nums text-amber-600">
                 60
               </span>
               <span className="mt-2 text-[10px] font-semibold uppercase tracking-wide text-[#9CA3AF]">
@@ -580,7 +580,7 @@ const Results = () => {
               </span>
             </div>
             <div className="flex flex-col rounded-lg bg-amber-50 p-4 ring-1 ring-amber-100">
-              <span className="text-3xl font-bold tabular-nums text-amber-600 md:text-4xl">
+              <span className="text-4xl font-bold tabular-nums text-amber-600">
                 4
               </span>
               <span className="mt-2 text-[10px] font-semibold uppercase tracking-wide text-[#9CA3AF]">
@@ -588,7 +588,7 @@ const Results = () => {
               </span>
             </div>
             <div className="flex flex-col rounded-lg border-2 border-sky-400 bg-white p-4">
-              <span className="text-3xl font-bold tabular-nums text-sky-500 md:text-4xl">
+              <span className="text-4xl font-bold tabular-nums text-sky-500">
                 151
               </span>
               <span className="mt-2 text-[10px] font-semibold uppercase tracking-wide text-[#9CA3AF]">
@@ -597,7 +597,7 @@ const Results = () => {
             </div>
           </div>
 
-          <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
+          <div className="mt-6 grid grid-cols-2 gap-4">
             <div className="rounded-lg border border-[#E5E7EB] bg-white p-5">
               <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#9CA3AF]">
                 <span className="mr-1">&#8226;</span>
@@ -638,10 +638,10 @@ const Results = () => {
             </div>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-0 border-t border-[#E5E7EB] bg-[#F9FAFB] md:grid-cols-3">
-            <div className="flex border-b border-[#E5E7EB] md:border-b-0 md:border-r md:border-[#E5E7EB]">
+          <div className="mt-8 grid grid-cols-3 border-t border-[#E5E7EB] bg-[#F9FAFB]">
+            <div className="flex border-r border-[#E5E7EB]">
               <div className="w-1 shrink-0 bg-[#38BDF8]" aria-hidden />
-              <div className="min-w-0 flex-1 p-4 md:p-5">
+              <div className="min-w-0 flex-1 p-5">
                 <p className="text-[10px] font-bold uppercase tracking-wide text-[#38BDF8]">
                   Confidence
                 </p>
@@ -651,7 +651,7 @@ const Results = () => {
                 </p>
               </div>
             </div>
-            <div className="border-b border-[#E5E7EB] p-4 md:border-b-0 md:border-r md:border-[#E5E7EB] md:p-5">
+            <div className="border-r border-[#E5E7EB] p-5">
               <p className="text-[10px] font-bold uppercase tracking-wide text-[#38BDF8]">
                 90-day path to B
               </p>
@@ -661,7 +661,7 @@ const Results = () => {
                 sunsetting orphan subdomains.
               </p>
             </div>
-            <div className="p-4 md:p-5">
+            <div className="p-5">
               <p className="text-[10px] font-bold uppercase tracking-wide text-[#38BDF8]">
                 Sector match
               </p>
@@ -684,7 +684,7 @@ const Results = () => {
               Table of contents
             </span>
           </div>
-          <h2 className="mt-4 font-sans text-[1.75rem] font-bold leading-tight tracking-tight text-black md:text-[2rem]">
+          <h2 className="mt-4 font-sans text-[2rem] font-bold leading-tight tracking-tight text-black">
             How to Read <span className="text-[#10b981]">this Report</span>
           </h2>
           <p className="mt-3 max-w-[75ch] text-sm leading-relaxed text-[#64748B]">
@@ -693,14 +693,14 @@ const Results = () => {
             a specific evidence row in the appendices.
           </p>
 
-          <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-x-12 md:gap-y-8">
+          <div className="mt-10 grid grid-cols-2 gap-x-12 gap-y-8">
             <TocColumn label="Main report" sections={TOC_MAIN_SECTIONS} />
             <TocColumn label="Appendices" sections={TOC_APPENDIX_SECTIONS} />
-            <div className="hidden md:block" aria-hidden />
-            <div className="mt-2 md:col-start-2 md:mt-0">
+            <div aria-hidden className="min-h-0" />
+            <div className="min-w-0">
               <div className="flex overflow-hidden rounded-sm bg-[#F9FAFB]">
                 <div
-                  className="w-1 shrink-0 self-stretch"
+                  className="w-1.5 shrink-0 self-stretch"
                   style={{ backgroundColor: TOC_TEAL }}
                   aria-hidden
                 />
@@ -755,7 +755,7 @@ const Results = () => {
             {dashboard?.data && (
               <section className="mt-4">
                 <div className="grid grid-cols-2 gap-4 w-full ">
-                  <Card className="col-span-2 md:col-span-2 lg:col-span-2 p-4 break-after-page shadow-none border-none">
+                  <Card className="col-span-2 p-4 break-after-page shadow-none border-none">
                     <CardHeader className="">
                       <h3 className="text-xl font-bold">
                         {dashboard?.data?.dashboard?.spoofedDomainTypes?.header}
@@ -804,7 +804,7 @@ const Results = () => {
                       </div>
                     </CardContent>
                   </Card>
-                  <Card className="col-span-2 md:col-span-2 lg:col-span-2 p-4 break-after-page shadow-none border-none">
+                  <Card className="col-span-2 p-4 break-after-page shadow-none border-none">
                     <CardHeader className="">
                       <h3 className="text-xl font-bold">
                         {
@@ -832,7 +832,7 @@ const Results = () => {
                       />
                     </CardContent>
                   </Card>
-                  <Card className="col-span-2 md:col-span-2 lg:col-span-2 p-4 break-after-page shadow-none border-none">
+                  <Card className="col-span-2 p-4 break-after-page shadow-none border-none">
                     <CardHeader className="">
                       <h3 className="text-xl font-bold">
                         Domain URL Reputation
@@ -862,7 +862,7 @@ const Results = () => {
                   className="grid grid-cols-2 gap-4 w-full landscape break-after-page scroll-x"
                   id="exposedAccounts"
                 >
-                  <Card className="col-span-2 md:col-span-2 lg:col-span-2 p-4 shadow-none border-none">
+                  <Card className="col-span-2 p-4 shadow-none border-none">
                     <CardContent className="">
                       <h3 className="text-xl font-bold mb-2">
                         Sample of Exposed Accounts in Breaches
@@ -915,7 +915,7 @@ const Results = () => {
                   className="grid grid-cols-2 gap-4 w-full "
                   id="spoofedDomains"
                 >
-                  <Card className="col-span-2 md:col-span-2 lg:col-span-2 p-4 break-after-page shadow-none border-none">
+                  <Card className="col-span-2 p-4 break-after-page shadow-none border-none">
                     <CardHeader className="">
                       <h3 className="text-xl font-bold mb-2">
                         Sample of Potentially Spoofed Domains
@@ -951,7 +951,7 @@ const Results = () => {
                       </Table>
                     </CardContent>
                   </Card>
-                  <Card className="col-span-2 md:col-span-2 lg:col-span-2 p-4 break-after-page shadow-none border-none">
+                  <Card className="col-span-2 p-4 break-after-page shadow-none border-none">
                     <CardHeader className="">
                       <h3 className="text-xl font-bold mb-2">
                         Domain Popularity & Reach
@@ -993,7 +993,7 @@ const Results = () => {
                   className="grid grid-cols-2 gap-4 w-full break-after-page"
                   id="exposedSubdomains"
                 >
-                  <Card className="col-span-2 md:col-span-2 lg:col-span-2 p-4 shadow-none border-none">
+                  <Card className="col-span-2 p-4 shadow-none border-none">
                     <CardHeader className="">
                       <h3 className="text-xl font-bold mb-2">
                         Sample of Exposed Subdomains
