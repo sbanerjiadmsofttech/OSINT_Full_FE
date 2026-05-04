@@ -889,11 +889,20 @@ body {
   gap: 10px;
 }
 
+.pdf-report .pdf-cover {
+  background-color: #ffffff;
+}
+
 @media print {
   /* Existing rules */
   .avoid-page-break {
     break-inside: avoid; /* Standard */
     page-break-inside: avoid; /* Legacy support */
+  }
+
+  .pdf-report .pdf-cover {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 
   .pdf-page.break-after-page:not(:last-child) {
