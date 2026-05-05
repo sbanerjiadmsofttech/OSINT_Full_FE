@@ -871,7 +871,7 @@ body {
 }
 .pdf-page {
   width: 210mm;
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-manrope);
   /* min-height: 250mm; */
   /* border-radius: 10px; */
   /* padding: 30px 30px; */
@@ -893,7 +893,19 @@ body {
   background-color: #ffffff;
 }
 
+/* Preserve backgrounds and fills when printing (dark appendix, charts, etc.) */
+.print-preserve-colors {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
 @media print {
+  /* Reinforce background graphics on elements that opt in (browser-dependent) */
+  .print-preserve-colors {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
   /* Existing rules */
   .avoid-page-break {
     break-inside: avoid; /* Standard */
