@@ -69,14 +69,14 @@ const Results = () => {
             </div>
           </div>
         </div>
-        <div className="page-footer">
+        {/* <div className="page-footer">
           <div>CONFIDENTIAL · AUTHORISED RECIPIENTS ONLY</div>
           <div>K2K-HZR-WESTFALEN-0428-V1</div>
-        </div>
+        </div> */}
       </section>
       {/* ============ PAGE 2 · EXECUTIVE SUMMARY (BOARD ONE-PAGER) ============ */}
       <section className="page" data-screen-label="02 Executive Summary">
-        <div className="page-header">
+        {/* <div className="page-header">
           <img
             src="/img/k2k-labs-logo-dark.svg"
             className="logo-mini"
@@ -85,7 +85,7 @@ const Results = () => {
           <div className="hdr-meta">
             Westfalen · 2026.04.28 · Confidential
           </div>
-        </div>
+        </div> */}
         <div className="page-body">
           <div className="sec-head">
             <div className="sec-num">
@@ -532,7 +532,7 @@ const Results = () => {
       </section>
       {/* ============ PAGE 3 · TABLE OF CONTENTS ============ */}
       <section className="page" data-screen-label="03 Table of Contents">
-        <div className="page-header">
+        {/* <div className="page-header">
           <img
             src="/img/k2k-labs-logo-dark.svg"
             className="logo-mini"
@@ -541,7 +541,7 @@ const Results = () => {
           <div className="hdr-meta">
             Westfalen · 2026.04.28 · Confidential
           </div>
-        </div>
+        </div> */}
         <div className="page-body">
           <div className="sec-head">
             <div className="sec-num">
@@ -1336,21 +1336,21 @@ const Results = () => {
             </div>
           </div>
         </div>
-        <div className="page-footer">
+        {/* <div className="page-footer">
           <div>Table of Contents</div>
           <div>03 / 32</div>
-        </div>
+        </div> */}
       </section>
       {/* ============ PAGE 2 · EXECUTIVE BRIEFING ============ */}
       <section className="page" data-screen-label="02 Executive Briefing">
-        <div className="page-header">
+        {/* <div className="page-header">
           <img
             src="/img/k2k-labs-logo-dark.svg"
             className="logo-mini"
             alt="Infosec K2K"
           />
           <div className="hdr-meta">Westfalen · 2026.04.28</div>
-        </div>
+        </div> */}
         <div className="page-body">
           <div className="sec-head">
             <div className="sec-num">
@@ -1524,21 +1524,21 @@ const Results = () => {
             </div>
           </div>
         </div>
-        <div className="page-footer">
+        {/* <div className="page-footer">
           <div>1 · Executive Briefing</div>
           <div>04 / 32</div>
-        </div>
+        </div> */}
       </section>
       {/* ============ PAGE 3 · EXECUTIVE VERDICT &amp; HORIZON INDEX ============ */}
       <section className="page" data-screen-label="03 HORIZON Index">
-        <div className="page-header">
+        {/* <div className="page-header">
           <img
             src="/img/k2k-labs-logo-dark.svg"
             className="logo-mini"
             alt="Infosec K2K"
           />
           <div className="hdr-meta">Westfalen · 2026.04.28</div>
-        </div>
+        </div> */}
         <div className="page-body">
           <div className="sec-head">
             <div className="sec-num">
@@ -1817,21 +1817,21 @@ const Results = () => {
             </tbody>
           </table>
         </div>
-        <div className="page-footer">
+        {/* <div className="page-footer">
           <div>2 · Executive Verdict &amp; HORIZON Index</div>
           <div>05 / 32</div>
-        </div>
+        </div> */}
       </section>
       {/* ============ PAGE 4 · FINDINGS REGISTER (Credential + Spoofed) ============ */}
       <section className="page" data-screen-label="04 Findings Register I">
-        <div className="page-header">
+        {/* <div className="page-header">
           <img
             src="/img/k2k-labs-logo-dark.svg"
             className="logo-mini"
             alt="Infosec K2K"
           />
           <div className="hdr-meta">Westfalen · 2026.04.28</div>
-        </div>
+        </div> */}
         <div className="page-body">
           <div className="sec-head">
             <div className="sec-num">
@@ -2198,21 +2198,21 @@ const Results = () => {
             </tbody>
           </table>
         </div>
-        <div className="page-footer">
+        {/* <div className="page-footer">
           <div>3 · Master Finding Register</div>
           <div>06 / 32</div>
-        </div>
+        </div> */}
       </section>
       {/* ============ PAGE 5 · FINDINGS REGISTER (DNS &amp; Email) ============ */}
       <section className="page" data-screen-label="05 Findings Register II">
-        <div className="page-header">
+        {/* <div className="page-header">
           <img
             src="/img/k2k-labs-logo-dark.svg"
             className="logo-mini"
             alt="Infosec K2K"
           />
           <div className="hdr-meta">Westfalen · 2026.04.28</div>
-        </div>
+        </div> */}
         <div className="page-body">
           <div className="fr-group-head">
             <div className="fr-group-title">3.3 DNS &amp; Email Security</div>
@@ -2443,14 +2443,14 @@ const Results = () => {
       </section>
       {/* ============ PAGE 6 · FINDINGS REGISTER (Infrastructure) ============ */}
       <section className="page" data-screen-label="06 Findings Register III">
-        <div className="page-header">
+        {/* <div className="page-header">
           <img
             src="/img/k2k-labs-logo-dark.svg"
             className="logo-mini"
             alt="Infosec K2K"
           />
           <div className="hdr-meta">Westfalen · 2026.04.28</div>
-        </div>
+        </div> */}
         <div className="page-body">
           <div className="fr-group-head">
             <div className="fr-group-title">3.4 Infrastructure</div>
@@ -2669,21 +2669,21 @@ const Results = () => {
             </tbody>
           </table>
         </div>
-        <div className="page-footer">
+        {/* <div className="page-footer">
           <div>3 · Master Finding Register</div>
           <div>08 / 32</div>
-        </div>
+        </div> */}
       </section>
       {/* ============ PAGE 7 · FINDINGS REGISTER (MITRESight + Compliance) ============ */}
       <section className="page" data-screen-label="07 Findings Register IV">
-        <div className="page-header">
+        {/* <div className="page-header">
           <img
             src="/img/k2k-labs-logo-dark.svg"
             className="logo-mini"
             alt="Infosec K2K"
           />
           <div className="hdr-meta">Westfalen · 2026.04.28</div>
-        </div>
+        </div> */}
         <div className="page-body">
           <div className="fr-group-head">
             <div className="fr-group-title">3.5 MITRESight ATT&amp;CK</div>
@@ -2954,21 +2954,21 @@ const Results = () => {
             </p>
           </div>
         </div>
-        <div className="page-footer">
+        {/* <div className="page-footer">
           <div>3 · Master Finding Register</div>
           <div>09 / 32</div>
-        </div>
+        </div> */}
       </section>
       {/* ============ PAGE 8 · SECTOR THREAT INTELLIGENCE ============ */}
       <section className="page" data-screen-label="08 Sector Intelligence">
-        <div className="page-header">
+        {/* <div className="page-header">
           <img
             src="/img/k2k-labs-logo-dark.svg"
             className="logo-mini"
             alt="Infosec K2K"
           />
           <div className="hdr-meta">Westfalen · 2026.04.28</div>
-        </div>
+        </div> */}
         <div className="page-body">
           <div className="sec-head">
             <div className="sec-num">
@@ -3126,21 +3126,21 @@ const Results = () => {
             </div>
           </div>
         </div>
-        <div className="page-footer">
+        {/* <div className="page-footer">
           <div>4 · Sector Threat Intelligence</div>
           <div>10 / 32</div>
-        </div>
+        </div> */}
       </section>
       {/* ============ PAGE 9 · 90-DAY ROADMAP ============ */}
       <section className="page" data-screen-label="09 90-day Roadmap">
-        <div className="page-header">
+        {/* <div className="page-header">
           <img
             src="/img/k2k-labs-logo-dark.svg"
             className="logo-mini"
             alt="Infosec K2K"
           />
           <div className="hdr-meta">Westfalen · 2026.04.28</div>
-        </div>
+        </div> */}
         <div className="page-body">
           <div className="sec-head">
             <div className="sec-num">
@@ -3404,17 +3404,17 @@ const Results = () => {
             </div>
           </div>
         </div>
-        <div className="page-footer">
+        {/* <div className="page-footer">
           <div>5 · 90-Day Action Roadmap</div>
           <div>11 / 32</div>
-        </div>
+        </div> */}
       </section>
       {/* ============ PAGE 10 · TECHNICAL APPENDIX DIVIDER ============ */}
       <section
         className="page divider-page"
         data-screen-label="10 Technical Appendix"
       >
-        <div className="page-header">
+        {/* <div className="page-header">
           <img
             src="/img/k2k-labs-logo-dark.svg"
             className="logo-mini"
@@ -3422,7 +3422,7 @@ const Results = () => {
             style={{}}
           />
           <div className="hdr-meta">Westfalen · 2026.04.28</div>
-        </div>
+        </div> */}
         <div className="page-body">
           <div className="divider-eyebrow">Appendices A–G</div>
           <div className="divider-title">
@@ -3473,24 +3473,24 @@ const Results = () => {
             </div>
           </div>
         </div>
-        <div className="page-footer">
+        {/* <div className="page-footer">
           <div>Technical Appendix</div>
           <div>12 / 32</div>
-        </div>
+        </div> */}
       </section>
       {/* ============ PAGE 11 · APPENDIX A · HORIZON RUBRIC ============ */}
       <section
         className="page"
         data-screen-label="11 Appendix A · HORIZON Rubric"
       >
-        <div className="page-header">
+        {/* <div className="page-header">
           <img
             src="/img/k2k-labs-logo-dark.svg"
             className="logo-mini"
             alt="Infosec K2K"
           />
           <div className="hdr-meta">Westfalen · 2026.04.28</div>
-        </div>
+        </div> */}
         <div className="page-body">
           <div className="app-head">
             <div>
@@ -3714,24 +3714,24 @@ const Results = () => {
             </tbody>
           </table>
         </div>
-        <div className="page-footer">
+        {/* <div className="page-footer">
           <div>Appendix A · HORIZON Rubric</div>
           <div>13 / 32</div>
-        </div>
+        </div> */}
       </section>
       {/* ============ PAGE 12 · APPENDIX B · CREDENTIAL EXPOSURE I ============ */}
       <section
         className="page"
         data-screen-label="12 Appendix B · Credentials I"
       >
-        <div className="page-header">
+        {/* <div className="page-header">
           <img
             src="/img/k2k-labs-logo-dark.svg"
             className="logo-mini"
             alt="Infosec K2K"
           />
           <div className="hdr-meta">Westfalen · 2026.04.28</div>
-        </div>
+        </div> */}
         <div className="page-body">
           <div className="app-head">
             <div>
@@ -4016,24 +4016,24 @@ const Results = () => {
             </tbody>
           </table>
         </div>
-        <div className="page-footer">
+        {/* <div className="page-footer">
           <div>Appendix B · Credential Exposure</div>
           <div>14 / 32</div>
-        </div>
+        </div> */}
       </section>
       {/* ============ PAGE 13 · APPENDIX B · CREDENTIAL EXPOSURE II ============ */}
       <section
         className="page"
         data-screen-label="13 Appendix B · Credentials II"
       >
-        <div className="page-header">
+        {/* <div className="page-header">
           <img
             src="/img/k2k-labs-logo-dark.svg"
             className="logo-mini"
             alt="Infosec K2K"
           />
           <div className="hdr-meta">Westfalen · 2026.04.28</div>
-        </div>
+        </div> */}
         <div className="page-body">
           <div className="subhead">B.2 Breach Sources (all 25)</div>
           <div
@@ -4440,24 +4440,24 @@ const Results = () => {
             </div>
           </div>
         </div>
-        <div className="page-footer">
-          <div>Appendix B · Credential Exposure</div>
-          <div>15 / 32</div>
-        </div>
+        {/* <div className="page-footer">
+            <div>Appendix B · Credential Exposure</div>
+            <div>15 / 32</div>
+          </div> */}
       </section>
       {/* ============ PAGE 14 · APPENDIX C · DOMAIN INTELLIGENCE ============ */}
       <section
         className="page"
         data-screen-label="14 Appendix C · Domain Intelligence"
       >
-        <div className="page-header">
+        {/* <div className="page-header">
           <img
             src="/img/k2k-labs-logo-dark.svg"
             className="logo-mini"
             alt="Infosec K2K"
           />
           <div className="hdr-meta">Westfalen · 2026.04.28</div>
-        </div>
+        </div> */}
         <div className="page-body">
           <div className="app-head">
             <div>
@@ -4700,24 +4700,24 @@ const Results = () => {
             Hof restaurant, German citizenship discussion.
           </div>
         </div>
-        <div className="page-footer">
+        {/* <div className="page-footer">
           <div>Appendix C · Domain Intelligence</div>
           <div>16 / 32</div>
-        </div>
+        </div> */}
       </section>
       {/* ============ PAGE 15 · APPENDIX D · INFRASTRUCTURE EVIDENCE ============ */}
       <section
         className="page"
         data-screen-label="15 Appendix D · Infrastructure Evidence"
       >
-        <div className="page-header">
+        {/* <div className="page-header">
           <img
             src="/img/k2k-labs-logo-dark.svg"
             className="logo-mini"
             alt="Infosec K2K"
           />
           <div className="hdr-meta">Westfalen · 2026.04.28</div>
-        </div>
+        </div> */}
         <div className="page-body">
           <div className="app-head">
             <div>
@@ -4957,21 +4957,21 @@ const Results = () => {
             </p>
           </div>
         </div>
-        <div className="page-footer">
+        {/* <div className="page-footer">
           <div>Appendix D · Infrastructure Evidence</div>
           <div>17 / 32</div>
-        </div>
+        </div> */}
       </section>
       {/* ============ PAGE 16 · SUBDOMAIN REGISTER 1/3 ============ */}
       <section className="page" data-screen-label="16 Subdomain Register 1/3">
-        <div className="page-header">
+        {/* <div className="page-header">
           <img
             src="/img/k2k-labs-logo-dark.svg"
             className="logo-mini"
             alt="Infosec K2K"
           />
           <div className="hdr-meta">Westfalen · 2026.04.28</div>
-        </div>
+        </div> */}
         <div className="page-body">
           <div className="app-head">
             <div>
@@ -5301,21 +5301,21 @@ const Results = () => {
             </tbody>
           </table>
         </div>
-        <div className="page-footer">
+        {/* <div className="page-footer">
           <div>Appendix D.6 · Subdomain Register</div>
           <div>18 / 32</div>
-        </div>
+        </div> */}
       </section>
       {/* ============ PAGE 17 · SUBDOMAIN REGISTER 2/3 ============ */}
       <section className="page" data-screen-label="17 Subdomain Register 2/3">
-        <div className="page-header">
+        {/* <div className="page-header">
           <img
             src="/img/k2k-labs-logo-dark.svg"
             className="logo-mini"
             alt="Infosec K2K"
           />
           <div className="hdr-meta">Westfalen · 2026.04.28</div>
-        </div>
+        </div> */}
         <div className="page-body">
           <div className="app-head">
             <div>
@@ -5642,21 +5642,21 @@ const Results = () => {
             </tbody>
           </table>
         </div>
-        <div className="page-footer">
+        {/* <div className="page-footer">
           <div>Appendix D.6 · Subdomain Register</div>
           <div>19 / 32</div>
-        </div>
+        </div> */}
       </section>
       {/* ============ PAGE 18 · SUBDOMAIN REGISTER 3/3 ============ */}
       <section className="page" data-screen-label="18 Subdomain Register 3/3">
-        <div className="page-header">
+        {/* <div className="page-header">
           <img
             src="/img/k2k-labs-logo-dark.svg"
             className="logo-mini"
             alt="Infosec K2K"
           />
           <div className="hdr-meta">Westfalen · 2026.04.28</div>
-        </div>
+        </div> */}
         <div className="page-body">
           <div className="app-head">
             <div>
@@ -5989,24 +5989,24 @@ const Results = () => {
             </tbody>
           </table>
         </div>
-        <div className="page-footer">
+        {/* <div className="page-footer">
           <div>Appendix D.6 · Subdomain Register</div>
           <div>20 / 32</div>
-        </div>
+        </div> */}
       </section>
       {/* ============ PAGE 19 · APPENDIX E · DNS SECURITY AUDIT ============ */}
       <section
         className="page"
         data-screen-label="19 Appendix E · DNS Security Audit"
       >
-        <div className="page-header">
+        {/* <div className="page-header">
           <img
             src="/img/k2k-labs-logo-dark.svg"
             className="logo-mini"
             alt="Infosec K2K"
           />
           <div className="hdr-meta">Westfalen · 2026.04.28</div>
-        </div>
+        </div> */}
         <div className="page-body">
           <div className="app-head">
             <div>
@@ -6967,14 +6967,14 @@ const Results = () => {
             </p>
           </div>
         </div>
-        <div className="page-footer">
+        {/* <div className="page-footer">
           <div>Appendix G · Defensive Coverage Map</div>
           <div>24 / 32</div>
-        </div>
+        </div> */}
       </section>
       {/* ============ APPENDIX G3 · CREDENTIAL EXPOSURE TIMELINE ============ */}
       <section className="page" data-screen-label="Credential Timeline">
-        <div className="page-header">
+        {/* <div className="page-header">
           <img
             src="/img/k2k-labs-logo-dark.svg"
             className="logo-mini"
@@ -6983,7 +6983,7 @@ const Results = () => {
           <div className="hdr-meta">
             Westfalen · 2026.04.28 · Confidential
           </div>
-        </div>
+        </div> */}
         <div className="page-body">
           <div className="app-head">
             <div>
@@ -7674,17 +7674,17 @@ const Results = () => {
             </table>
           </div>
         </div>
-        <div className="page-footer">
+        {/* <div className="page-footer">
           <div>Appendix H · Credential Exposure Timeline</div>
           <div>25 / 32</div>
-        </div>
+        </div> */}
       </section>
       {/* ============ APPENDIX G4 · BRAND &amp; IDENTITY FOOTPRINT ============ */}
       <section
         className="page"
         data-screen-label="Brand & Identity Footprint"
       >
-        <div className="page-header">
+        {/* <div className="page-header">
           <img
             src="/img/k2k-labs-logo-dark.svg"
             className="logo-mini"
@@ -7693,7 +7693,7 @@ const Results = () => {
           <div className="hdr-meta">
             Westfalen · 2026.04.28 · Confidential
           </div>
-        </div>
+        </div> */}
         <div className="page-body">
           <div className="app-head">
             <div>
@@ -8248,7 +8248,7 @@ const Results = () => {
       </section>
       {/* ============ APPENDIX H · INDICATORS OF COMPROMISE (IOC) ============ */}
       <section className="page" data-screen-label="25 Appendix H · IOC">
-        <div className="page-header">
+        {/* <div className="page-header">
           <img
             src="/img/k2k-labs-logo-dark.svg"
             className="logo-mini"
@@ -8257,7 +8257,7 @@ const Results = () => {
           <div className="hdr-meta">
             Westfalen · 2026.04.28 · Confidential
           </div>
-        </div>
+        </div> */}
         <div className="page-body">
           <div className="app-head">
             <div>
@@ -8570,14 +8570,14 @@ const Results = () => {
             "Recent" flag indicates exposure within the prior 12 months.
           </p>
         </div>
-        <div className="page-footer">
+        {/* <div className="page-footer">
           <div>Appendix K · Indicators of Compromise</div>
           <div>28 / 32</div>
-        </div>
+        </div> */}
       </section>
       {/* ============ APPENDIX I · GLOSSARY &amp; ACRONYMS ============ */}
       <section className="page" data-screen-label="26 Appendix I · Glossary">
-        <div className="page-header">
+        {/* <div className="page-header">
           <img
             src="/img/k2k-labs-logo-dark.svg"
             className="logo-mini"
@@ -8586,7 +8586,7 @@ const Results = () => {
           <div className="hdr-meta">
             Westfalen · 2026.04.28 · Confidential
           </div>
-        </div>
+        </div> */}
         <div className="page-body">
           <div className="app-head">
             <div>
@@ -9000,24 +9000,24 @@ const Results = () => {
             </div>
           </div>
         </div>
-        <div className="page-footer">
+        {/* <div className="page-footer">
           <div>Appendix L · Glossary &amp; Acronyms</div>
           <div>29 / 32</div>
-        </div>
+        </div> */}
       </section>
       {/* ============ PAGE 22 · APPENDIX G · METHODOLOGY ============ */}
       <section
         className="page"
         data-screen-label="22 Appendix G · Methodology"
       >
-        <div className="page-header">
+        {/* <div className="page-header">
           <img
             src="/img/k2k-labs-logo-dark.svg"
             className="logo-mini"
             alt="Infosec K2K"
           />
           <div className="hdr-meta">Westfalen · 2026.04.28</div>
-        </div>
+        </div> */}
         <div className="page-body">
           <div className="app-head">
             <div>
@@ -9248,14 +9248,14 @@ const Results = () => {
             </div>
           </div>
         </div>
-        <div className="page-footer">
+        {/* <div className="page-footer">
           <div>Appendix M · Methodology</div>
           <div>30 / 32</div>
-        </div>
+        </div> */}
       </section>
       {/* ============ LEGAL NOTICES ============ */}
       <section className="page" data-screen-label="31 Legal Notices">
-        <div className="page-header">
+        {/* <div className="page-header">
           <img
             src="/img/k2k-labs-logo-dark.svg"
             className="logo-mini"
@@ -9264,7 +9264,7 @@ const Results = () => {
           <div className="hdr-meta">
             Westfalen · 2026.04.28 · Confidential
           </div>
-        </div>
+        </div> */}
         <div className="page-body">
           <div className="app-head">
             <div>
@@ -9482,14 +9482,14 @@ const Results = () => {
             </ul>
           </div>
         </div>
-        <div className="page-footer">
+        {/* <div className="page-footer">
           <div>Legal Notices &amp; Use Restrictions</div>
           <div>31 / 32</div>
-        </div>
+        </div> */}
       </section>
       {/* ============ CONTACT &amp; SUPPORT ============ */}
       <section className="page" data-screen-label="32 Contact & Support">
-        <div className="page-header">
+        {/* <div className="page-header">
           <img
             src="/img/k2k-labs-logo-dark.svg"
             className="logo-mini"
@@ -9498,7 +9498,7 @@ const Results = () => {
           <div className="hdr-meta">
             Westfalen · 2026.04.28 · Confidential
           </div>
-        </div>
+        </div> */}
         <div className="page-body">
           <div className="app-head">
             <div>
@@ -9803,10 +9803,10 @@ const Results = () => {
             <div>K2K-HZR-WESTFALEN-V1 · 2026.04.28</div>
           </div>
         </div>
-        <div className="page-footer">
+        {/* <div className="page-footer">
           <div>Contact &amp; Support</div>
           <div>32 / 32</div>
-        </div>
+        </div> */}
       </section>
     </div>
   );
