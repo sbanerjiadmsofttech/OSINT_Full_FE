@@ -7908,10 +7908,10 @@ const Results = () => {
             </div>
           </div>
         </div>
-        <div className="page-footer">
+        {/* <div className="page-footer">
           <div>Appendix I · Brand &amp; Identity Footprint</div>
           <div>26 / 32</div>
-        </div>
+        </div> */}
       </section>
       {/* ============ APPENDIX G5 · SOURCE CONFIDENCE &amp; COVERAGE ============ */}
       <section
