@@ -6,10 +6,10 @@ const Results = () => {
   return (
     <div className="flex flex-col min-h-screen pb-16 pdf-page " >
       <section className="page cover" data-screen-label="01 Cover">
-        <div className="page-header">
+        {/* <div className="page-header">
           <Image src="/img/k2k-labs-logo-dark.svg" alt="K2K" width={60} height={100} />
           <div className="hdr-meta">Threat Intelligence · Confidential</div>
-        </div>
+        </div> */}
         <div className="page-body">
           <div className="cover-eyebrow">
             K2K HORIZON · Westfalen · Germany
@@ -525,10 +525,10 @@ const Results = () => {
             </div>
           </div>
         </div>
-        <div className="page-footer">
+        {/* <div className="page-footer">
           <div>Executive Summary</div>
           <div>02 / 32</div>
-        </div>
+        </div> */}
       </section>
       {/* ============ PAGE 3 · TABLE OF CONTENTS ============ */}
       <section className="page" data-screen-label="03 Table of Contents">
