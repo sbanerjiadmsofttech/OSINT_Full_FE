@@ -13,7 +13,7 @@ export default function DashboardLayout({
 }) {
     return (
         <>
-            <main className={`${manrope.className} bg-results pdf-report`}>
+            <main className={`${manrope.className} bg-results pdf-report pdf-page`}>
                 {children}
             </main>
         </>

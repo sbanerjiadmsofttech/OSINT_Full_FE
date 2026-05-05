@@ -4,7 +4,7 @@ import React, { Suspense } from "react";
 
 const Results = () => {
   return (
-    <div className="flex flex-col min-h-screen pb-16 pdf-page " >
+    <>
       <section className="page cover" data-screen-label="01 Cover">
         {/* <div className="page-header">
           <Image src="/img/k2k-labs-logo-dark.svg" alt="K2K" width={60} height={100} />
@@ -9808,7 +9808,7 @@ const Results = () => {
           <div>32 / 32</div>
         </div> */}
       </section>
-    </div>
+    </>
   );
 };
 
