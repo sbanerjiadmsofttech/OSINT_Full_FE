@@ -2436,10 +2436,10 @@ const Results = () => {
             </tbody>
           </table>
         </div>
-        <div className="page-footer">
+        {/* <div className="page-footer">
           <div>3 · Master Finding Register</div>
           <div>07 / 32</div>
-        </div>
+        </div> */}
       </section>
       {/* ============ PAGE 6 · FINDINGS REGISTER (Infrastructure) ============ */}
       <section className="page" data-screen-label="06 Findings Register III">
@@ -6208,24 +6208,24 @@ const Results = () => {
             </p>
           </div>
         </div>
-        <div className="page-footer">
+        {/* <div className="page-footer">
           <div>Appendix E · DNS Security Audit</div>
           <div>21 / 32</div>
-        </div>
+        </div> */}
       </section>
       {/* ============ PAGE 20 · APPENDIX F · MITRESIGHT ============ */}
       <section
         className="page"
         data-screen-label="20 Appendix F · MITRESight"
       >
-        <div className="page-header">
+        {/* <div className="page-header">
           <img
             src="/img/k2k-labs-logo-dark.svg"
             className="logo-mini"
             alt="Infosec K2K"
           />
           <div className="hdr-meta">Westfalen · 2026.04.28</div>
-        </div>
+        </div> */}
         <div className="page-body">
           <div className="app-head">
             <div>
@@ -6489,24 +6489,24 @@ const Results = () => {
             </tbody>
           </table>
         </div>
-        <div className="page-footer">
+        {/* <div className="page-footer">
           <div>Appendix F · MITRESight</div>
           <div>22 / 32</div>
-        </div>
+        </div> */}
       </section>
       {/* ============ PAGE 21 · APPENDIX F.3-F.5 · COMPLIANCE MAPPING ============ */}
       <section
         className="page"
         data-screen-label="21 Appendix F · Compliance"
       >
-        <div className="page-header">
+        {/* <div className="page-header">
           <img
             src="/img/k2k-labs-logo-dark.svg"
             className="logo-mini"
             alt="Infosec K2K"
           />
           <div className="hdr-meta">Westfalen · 2026.04.28</div>
-        </div>
+        </div> */}
         <div className="page-body">
           <div className="app-head">
             <div>
@@ -6799,14 +6799,14 @@ const Results = () => {
             </div>
           </div>
         </div>
-        <div className="page-footer">
+        {/* <div className="page-footer">
           <div>Appendix F · Compliance &amp; Provenance</div>
           <div>23 / 32</div>
-        </div>
+        </div> */}
       </section>
       {/* ============ APPENDIX G2 · DEFENSIVE COVERAGE MAP (D3FEND) ============ */}
       <section className="page" data-screen-label="Defensive Coverage Map">
-        <div className="page-header">
+        {/* <div className="page-header">
           <img
             src="/img/k2k-labs-logo-dark.svg"
             className="logo-mini"
@@ -6815,7 +6815,7 @@ const Results = () => {
           <div className="hdr-meta">
             Westfalen · 2026.04.28 · Confidential
           </div>
-        </div>
+        </div> */}
         <div className="page-body">
           <div className="app-head">
             <div>
@@ -7918,7 +7918,7 @@ const Results = () => {
         className="page"
         data-screen-label="Source Confidence & Coverage"
       >
-        <div className="page-header">
+        {/* <div className="page-header">
           <img
             src="/img/k2k-labs-logo-dark.svg"
             className="logo-mini"
@@ -7927,7 +7927,7 @@ const Results = () => {
           <div className="hdr-meta">
             Westfalen · 2026.04.28 · Confidential
           </div>
-        </div>
+        </div> */}
         <div className="page-body">
           <div className="app-head">
             <div>
@@ -8241,10 +8241,10 @@ const Results = () => {
             </div>
           </div>
         </div>
-        <div className="page-footer">
+        {/* <div className="page-footer">
           <div>Appendix J · Source Confidence &amp; Coverage</div>
           <div>27 / 32</div>
-        </div>
+        </div> */}
       </section>
       {/* ============ APPENDIX H · INDICATORS OF COMPROMISE (IOC) ============ */}
       <section className="page" data-screen-label="25 Appendix H · IOC">
