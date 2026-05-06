@@ -7,7 +7,7 @@ const Results = () => {
     <>
       <section className="page cover" data-screen-label="01 Cover">
         {/* <div className="page-header">
-          <Image src="/img/k2k-labs-logo-dark.svg" alt="K2K" width={60} height={100} />
+          <Image src="/img/k2k-horizon-logo-dark.svg" alt="K2K" width={60} height={100} />
           <div className="hdr-meta">Threat Intelligence · Confidential</div>
         </div> */}
         <div className="page-body">
@@ -78,7 +78,7 @@ const Results = () => {
       <section className="page" data-screen-label="02 Executive Summary">
         {/* <div className="page-header">
           <img
-            src="/img/k2k-labs-logo-dark.svg"
+            src="/img/k2k-horizon-logo-dark.svg"
             className="logo-mini"
             alt="Infosec K2K"
           />
@@ -534,7 +534,7 @@ const Results = () => {
       <section className="page" data-screen-label="03 Table of Contents">
         {/* <div className="page-header">
           <img
-            src="/img/k2k-labs-logo-dark.svg"
+            src="/img/k2k-horizon-logo-dark.svg"
             className="logo-mini"
             alt="Infosec K2K"
           />
@@ -1345,7 +1345,7 @@ const Results = () => {
       <section className="page" data-screen-label="02 Executive Briefing">
         {/* <div className="page-header">
           <img
-            src="/img/k2k-labs-logo-dark.svg"
+            src="/img/k2k-horizon-logo-dark.svg"
             className="logo-mini"
             alt="Infosec K2K"
           />
@@ -1533,7 +1533,7 @@ const Results = () => {
       <section className="page" data-screen-label="03 HORIZON Index">
         {/* <div className="page-header">
           <img
-            src="/img/k2k-labs-logo-dark.svg"
+            src="/img/k2k-horizon-logo-dark.svg"
             className="logo-mini"
             alt="Infosec K2K"
           />
@@ -1826,7 +1826,7 @@ const Results = () => {
       <section className="page" data-screen-label="04 Findings Register I">
         {/* <div className="page-header">
           <img
-            src="/img/k2k-labs-logo-dark.svg"
+            src="/img/k2k-horizon-logo-dark.svg"
             className="logo-mini"
             alt="Infosec K2K"
           />
@@ -2207,7 +2207,7 @@ const Results = () => {
       <section className="page" data-screen-label="05 Findings Register II">
         {/* <div className="page-header">
           <img
-            src="/img/k2k-labs-logo-dark.svg"
+            src="/img/k2k-horizon-logo-dark.svg"
             className="logo-mini"
             alt="Infosec K2K"
           />
@@ -2445,7 +2445,7 @@ const Results = () => {
       <section className="page" data-screen-label="06 Findings Register III">
         {/* <div className="page-header">
           <img
-            src="/img/k2k-labs-logo-dark.svg"
+            src="/img/k2k-horizon-logo-dark.svg"
             className="logo-mini"
             alt="Infosec K2K"
           />
@@ -2678,7 +2678,7 @@ const Results = () => {
       <section className="page" data-screen-label="07 Findings Register IV">
         {/* <div className="page-header">
           <img
-            src="/img/k2k-labs-logo-dark.svg"
+            src="/img/k2k-horizon-logo-dark.svg"
             className="logo-mini"
             alt="Infosec K2K"
           />
@@ -2963,7 +2963,7 @@ const Results = () => {
       <section className="page" data-screen-label="08 Sector Intelligence">
         {/* <div className="page-header">
           <img
-            src="/img/k2k-labs-logo-dark.svg"
+            src="/img/k2k-horizon-logo-dark.svg"
             className="logo-mini"
             alt="Infosec K2K"
           />
@@ -3135,7 +3135,7 @@ const Results = () => {
       <section className="page" data-screen-label="09 90-day Roadmap">
         {/* <div className="page-header">
           <img
-            src="/img/k2k-labs-logo-dark.svg"
+            src="/img/k2k-horizon-logo-dark.svg"
             className="logo-mini"
             alt="Infosec K2K"
           />
@@ -3416,7 +3416,7 @@ const Results = () => {
       >
         {/* <div className="page-header">
           <img
-            src="/img/k2k-labs-logo-dark.svg"
+            src="/img/k2k-horizon-logo-dark.svg"
             className="logo-mini"
             alt="Infosec K2K"
             style={{}}
@@ -3485,7 +3485,7 @@ const Results = () => {
       >
         {/* <div className="page-header">
           <img
-            src="/img/k2k-labs-logo-dark.svg"
+            src="/img/k2k-horizon-logo-dark.svg"
             className="logo-mini"
             alt="Infosec K2K"
           />
@@ -3726,7 +3726,7 @@ const Results = () => {
       >
         {/* <div className="page-header">
           <img
-            src="/img/k2k-labs-logo-dark.svg"
+            src="/img/k2k-horizon-logo-dark.svg"
             className="logo-mini"
             alt="Infosec K2K"
           />
@@ -4028,7 +4028,7 @@ const Results = () => {
       >
         {/* <div className="page-header">
           <img
-            src="/img/k2k-labs-logo-dark.svg"
+            src="/img/k2k-horizon-logo-dark.svg"
             className="logo-mini"
             alt="Infosec K2K"
           />
@@ -4452,7 +4452,7 @@ const Results = () => {
       >
         {/* <div className="page-header">
           <img
-            src="/img/k2k-labs-logo-dark.svg"
+            src="/img/k2k-horizon-logo-dark.svg"
             className="logo-mini"
             alt="Infosec K2K"
           />
@@ -4712,7 +4712,7 @@ const Results = () => {
       >
         {/* <div className="page-header">
           <img
-            src="/img/k2k-labs-logo-dark.svg"
+            src="/img/k2k-horizon-logo-dark.svg"
             className="logo-mini"
             alt="Infosec K2K"
           />
@@ -4966,7 +4966,7 @@ const Results = () => {
       <section className="page" data-screen-label="16 Subdomain Register 1/3">
         {/* <div className="page-header">
           <img
-            src="/img/k2k-labs-logo-dark.svg"
+            src="/img/k2k-horizon-logo-dark.svg"
             className="logo-mini"
             alt="Infosec K2K"
           />
@@ -5310,7 +5310,7 @@ const Results = () => {
       <section className="page" data-screen-label="17 Subdomain Register 2/3">
         {/* <div className="page-header">
           <img
-            src="/img/k2k-labs-logo-dark.svg"
+            src="/img/k2k-horizon-logo-dark.svg"
             className="logo-mini"
             alt="Infosec K2K"
           />
@@ -5651,7 +5651,7 @@ const Results = () => {
       <section className="page" data-screen-label="18 Subdomain Register 3/3">
         {/* <div className="page-header">
           <img
-            src="/img/k2k-labs-logo-dark.svg"
+            src="/img/k2k-horizon-logo-dark.svg"
             className="logo-mini"
             alt="Infosec K2K"
           />
@@ -6001,7 +6001,7 @@ const Results = () => {
       >
         {/* <div className="page-header">
           <img
-            src="/img/k2k-labs-logo-dark.svg"
+            src="/img/k2k-horizon-logo-dark.svg"
             className="logo-mini"
             alt="Infosec K2K"
           />
@@ -6220,7 +6220,7 @@ const Results = () => {
       >
         {/* <div className="page-header">
           <img
-            src="/img/k2k-labs-logo-dark.svg"
+            src="/img/k2k-horizon-logo-dark.svg"
             className="logo-mini"
             alt="Infosec K2K"
           />
@@ -6501,7 +6501,7 @@ const Results = () => {
       >
         {/* <div className="page-header">
           <img
-            src="/img/k2k-labs-logo-dark.svg"
+            src="/img/k2k-horizon-logo-dark.svg"
             className="logo-mini"
             alt="Infosec K2K"
           />
@@ -6808,7 +6808,7 @@ const Results = () => {
       <section className="page" data-screen-label="Defensive Coverage Map">
         {/* <div className="page-header">
           <img
-            src="/img/k2k-labs-logo-dark.svg"
+            src="/img/k2k-horizon-logo-dark.svg"
             className="logo-mini"
             alt="Infosec K2K"
           />
@@ -6976,7 +6976,7 @@ const Results = () => {
       <section className="page" data-screen-label="Credential Timeline">
         {/* <div className="page-header">
           <img
-            src="/img/k2k-labs-logo-dark.svg"
+            src="/img/k2k-horizon-logo-dark.svg"
             className="logo-mini"
             alt="Infosec K2K"
           />
@@ -7686,7 +7686,7 @@ const Results = () => {
       >
         {/* <div className="page-header">
           <img
-            src="/img/k2k-labs-logo-dark.svg"
+            src="/img/k2k-horizon-logo-dark.svg"
             className="logo-mini"
             alt="Infosec K2K"
           />
@@ -7920,7 +7920,7 @@ const Results = () => {
       >
         {/* <div className="page-header">
           <img
-            src="/img/k2k-labs-logo-dark.svg"
+            src="/img/k2k-horizon-logo-dark.svg"
             className="logo-mini"
             alt="Infosec K2K"
           />
@@ -8250,7 +8250,7 @@ const Results = () => {
       <section className="page" data-screen-label="25 Appendix H · IOC">
         {/* <div className="page-header">
           <img
-            src="/img/k2k-labs-logo-dark.svg"
+            src="/img/k2k-horizon-logo-dark.svg"
             className="logo-mini"
             alt="Infosec K2K"
           />
@@ -8579,7 +8579,7 @@ const Results = () => {
       <section className="page" data-screen-label="26 Appendix I · Glossary">
         {/* <div className="page-header">
           <img
-            src="/img/k2k-labs-logo-dark.svg"
+            src="/img/k2k-horizon-logo-dark.svg"
             className="logo-mini"
             alt="Infosec K2K"
           />
@@ -9012,7 +9012,7 @@ const Results = () => {
       >
         {/* <div className="page-header">
           <img
-            src="/img/k2k-labs-logo-dark.svg"
+            src="/img/k2k-horizon-logo-dark.svg"
             className="logo-mini"
             alt="Infosec K2K"
           />
@@ -9257,7 +9257,7 @@ const Results = () => {
       <section className="page" data-screen-label="31 Legal Notices">
         {/* <div className="page-header">
           <img
-            src="/img/k2k-labs-logo-dark.svg"
+            src="/img/k2k-horizon-logo-dark.svg"
             className="logo-mini"
             alt="Infosec K2K"
           />
@@ -9491,7 +9491,7 @@ const Results = () => {
       <section className="page" data-screen-label="32 Contact & Support">
         {/* <div className="page-header">
           <img
-            src="/img/k2k-labs-logo-dark.svg"
+            src="/img/k2k-horizon-logo-dark.svg"
             className="logo-mini"
             alt="Infosec K2K"
           />

@@ -43,7 +43,7 @@ export function Navbar() {
         <div className="flex items-center justify-between h-16 lg:h-20">
           {/* Logo */}
           <Image
-            src={"/img/k2k-labs-logo-light.svg"}
+            src={"/img/k2k-horizon-logo-light.svg"}
             alt="logo"
             width={100}
             height={40}

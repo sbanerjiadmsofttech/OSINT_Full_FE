@@ -49,7 +49,7 @@ const Header = ({ view }: { view: string | null }) => {
                 {/* <Link href="/"> */}
                 {typeof window !== "undefined" && (
                     <Image
-                        src={resolvedTheme === "dark" ? "/img/k2k-labs-logo-light.svg" : "/img/k2k-labs-logo-dark.svg"}
+                        src={resolvedTheme === "dark" ? "/img/k2k-horizon-logo-light.svg" : "/img/k2k-horizon-logo-dark.svg"}
                         alt="logo"
                         width={100}
                         height={40}

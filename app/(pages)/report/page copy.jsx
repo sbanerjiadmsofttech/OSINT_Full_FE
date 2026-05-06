@@ -4475,7 +4475,7 @@ const Results = () => {
           }}
         >
           <img
-            src="https://osint-dev-new.vercel.app/img/k2k-labs-logo-dark.svg"
+            src="https://osint-dev-new.vercel.app/img/k2k-horizon-logo-dark.svg"
             alt="logo"
             width={100}
             height={60}

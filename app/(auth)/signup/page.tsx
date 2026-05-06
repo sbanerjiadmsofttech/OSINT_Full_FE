@@ -182,7 +182,7 @@ const SignUp = () => {
       >
         <Link href="/" className="absolute top-5 left-5">
           <Image
-            src="/img/k2k-labs-logo-light.svg"
+            src="/img/k2k-horizon-logo-light.svg"
             alt="Login Image"
             width={100}
             height={40}
