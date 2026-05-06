@@ -33,7 +33,9 @@
 
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import puppeteer from "puppeteer";
+import chromium from "@sparticuz/chromium";
+import puppeteer from "puppeteer-core";
+import puppeteerLocal from "puppeteer";
 import { PDFDocument } from "pdf-lib";
 
 const STANDARD_PDF_FOOTER_TEXT =
@@ -82,10 +84,21 @@ export async function POST(req) {
     const reportUrl = buildReportUrl(req.nextUrl.origin, requestBody);
     const logoDataUri = await getLogoDataUri();
 
-    browser = await puppeteer.launch({
-      headless: true,
-      args: ["--no-sandbox", "--disable-setuid-sandbox"],
-    });
+    const isVercel = !!process.env.VERCEL;
+
+    if (isVercel) {
+      browser = await puppeteer.launch({
+        args: [...chromium.args, "--hide-scrollbars", "--disable-web-security"],
+        defaultViewport: chromium.defaultViewport,
+        executablePath: await chromium.executablePath(),
+        headless: true,
+      });
+    } else {
+      browser = await puppeteerLocal.launch({
+        headless: true,
+        args: ["--no-sandbox", "--disable-setuid-sandbox"],
+      });
+    }
 
     const page = await browser.newPage();
     await page.goto(reportUrl, {
