@@ -1157,6 +1157,8 @@ body {
   padding: 14px 16px;
   background: var(--white);
   margin-bottom: 12px;
+  break-inside: avoid;
+  page-break-inside: avoid;
 }
 .block.surface {
   background: var(--surface);

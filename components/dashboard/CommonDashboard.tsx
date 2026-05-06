@@ -57,46 +57,43 @@ const CommonDashboard = () => {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ sessionId, searchQuery, inputType, usecases: useCases.split(",") }),
+        body: JSON.stringify({
+          sessionId,
+          searchQuery,
+          inputType,
+          useCases,
+        }),
       });
 
-      if (res.ok) {
-        const data = await res.json();
-        if (data.status && data.pdfBase64) {
-          // Decode base64 to Uint8Array
-          const pdfData = data.pdfBase64;
-          const byteArray = Uint8Array.from(atob(pdfData), (char) =>
-            char.charCodeAt(0)
-          );
-
-          // Simply create the Blob and download, skipping pdf-lib because the pdf could be encrypted.
-          const blob = new Blob([byteArray], { type: "application/pdf" });
-          const url = URL.createObjectURL(blob);
-          const link = document.createElement("a");
-          link.href = url;
-          link.download =
-            "report-" +
-            searchQuery +
-            "-" +
-            new Date().toLocaleString("en-US", {
-              year: "numeric",
-              month: "short",
-              day: "numeric",
-              hour: "2-digit",
-              minute: "2-digit",
-              second: "2-digit",
-            }) +
-            ".pdf";
-          document.body.appendChild(link);
-          link.click();
-          document.body.removeChild(link);
-          URL.revokeObjectURL(url);
-        } else {
-          console.error("Failed to generate PDF");
+      if (!res.ok) {
+        let message = "Failed to generate PDF";
+        try {
+          const errData = await res.json();
+          message = errData?.error || message;
+        } catch {
+          // keep fallback message
         }
-      } else {
-        console.error("Failed to generate PDF");
+        throw new Error(message);
       }
+
+      const blob = await res.blob();
+      if (!blob || blob.size === 0) {
+        throw new Error("Received empty PDF response");
+      }
+
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      const safeQuery = String(searchQuery || "report")
+        .replace(/[^\w.-]+/g, "-")
+        .replace(/-+/g, "-");
+      link.href = url;
+      link.download = `report-${safeQuery}-${new Date()
+        .toISOString()
+        .replace(/[:.]/g, "-")}.pdf`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
     } catch (e) {
       console.error("Error while downloading PDF", e);
     } finally {
