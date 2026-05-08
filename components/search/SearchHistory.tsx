@@ -264,102 +264,103 @@ const SearchHistory = ({
 
             </TableHeader>
             <TableBody>
-              {scanHistory.map((history: any) => (
-                <TableRow key={history.sessionId}>
-                  <TableCell className="w-[30%]">
-                    <p className="flex items-center gap-2">
-                      <span className=" bg-[var(--table-border)] rounded-md p-1 w-[35px] h-[35px] flex items-center justify-center">
-                        <Image
-                          src={getFaviconUrl(history.searchQuery)}
-                          alt="domain-logo"
-                          width={25}
-                          height={25}
-                          unoptimized
-                          onError={(e) => {
-                            e.currentTarget.onerror = null;
-                            e.currentTarget.src = "/icon/globe-search.svg";
-                          }}
-                        />
-                      </span>
-                      <span className="flex flex-col">
-                        <span className="text-sm font-medium">{history.searchQuery}</span>
-                        <span className="text-sm text-gray-500">
-                          {(() => {
-                            const raw = history.completed_at;
-                            if (!raw) return "Unknown date";
-                            const dateObj = new Date(raw);
-                            if (isNaN(dateObj.getTime())) return "Invalid date";
-                            return dateObj.toLocaleString("en-US", {
-                              year: "numeric",
-                              month: "short",
-                              day: "2-digit",
-                              hour: "2-digit",
-                              minute: "2-digit",
-                              hour12: true,
-                            }).replace(",", "").replace(/(\d{4}) at/, "$1 at");
-                          })()}
+              {scanHistory.map((history: any) => {
+                return (
+                  <TableRow key={history.sessionId}>
+                    <TableCell className="w-[30%]">
+                      <p className="flex items-center gap-2">
+                        <span className=" bg-[var(--table-border)] rounded-md p-1 w-[35px] h-[35px] flex items-center justify-center">
+                          <Image
+                            src={getFaviconUrl(history.searchQuery)}
+                            alt="domain-logo"
+                            width={25}
+                            height={25}
+                            unoptimized
+                            onError={(e) => {
+                              e.currentTarget.onerror = null;
+                              e.currentTarget.src = "/icon/globe-search.svg";
+                            }}
+                          />
+                        </span>
+                        <span className="flex flex-col">
+                          <span className="text-sm font-medium">{history.searchQuery}</span>
+                          <span className="text-sm text-gray-500">
+                            {(() => {
+                              const raw = history.completed_at;
+                              if (!raw) return "Unknown date";
+                              const dateObj = new Date(raw);
+                              if (isNaN(dateObj.getTime())) return "Invalid date";
+                              return dateObj.toLocaleString("en-US", {
+                                year: "numeric",
+                                month: "short",
+                                day: "2-digit",
+                                hour: "2-digit",
+                                minute: "2-digit",
+                                hour12: true,
+                              }).replace(",", "").replace(/(\d{4}) at/, "$1 at");
+                            })()}
+                          </span>
+
                         </span>
 
-                      </span>
+                      </p>
+                    </TableCell>
+                    <TableCell className="w-[10%]">
+                      {(() => {
+                        const scores = history.usecases.map((usecase: any) => usecase.riskScore.overallScore);
+                        if (scores.length === 0) return "N/A";
+                        const avg = scores.reduce((a: number, b: number) => a + b, 0) / scores.length;
+                        return <CircularProgress score={avg} size={44} />;
+                      })()}
+                    </TableCell>
 
-                    </p>
-                  </TableCell>
-                  <TableCell className="w-[10%]">
-                    {(() => {
-                      const scores = history.usecases.map((usecase: any) => usecase.riskScore.overallScore);
-                      if (scores.length === 0) return "N/A";
-                      const avg = scores.reduce((a: number, b: number) => a + b, 0) / scores.length;
-                      return <CircularProgress score={avg} size={44} />;
-                    })()}
-                  </TableCell>
+                    <TableCell className="w-[50%]">
+                      <p className="flex flex-col gap-2">
+                        {history.usecases.map((usecase: any) =>
+                          <span key={usecase.usecaseId}
+                            className={`text-sm text-[var(--theme-text-secondary)] flex items-center gap-2 bg-[var(--table-header-bg)] rounded-sm p-1 px-3 border-0 border-l-4 ${usecase.usecaseId === "spoofed_domains" ? "border-l-[#dd8b47]" : usecase.usecaseId === "infrastructure" ? "border-l-[#5e68f0]" : "border-l-[#7737df]"}`}>
+                            {
+                              usecase.usecaseId === "spoofed_domains" ?
+                                <Globe size={16} className="mr-1 text-[#dd8b47]" /> : usecase.usecaseId === "infrastructure" ?
+                                  <TbShieldCog size={16} className="mr-1 text-[#5e68f0]" /> :
+                                  <LuIdCard size={16} className="mr-1 text-[#7737df]" />
+                            }
+                            {/* <FaUserLock size={16} className="mr-1 text-[#dd8b47]" /> */}
+                            {usecase.name}
+                            {
+                              <span className={cn("ml-auto font-bold", getScoreColor(usecase.riskScore?.overallScore ?? 0))}>
+                                {typeof usecase.riskScore?.overallScore === "number"
+                                  ? usecase.riskScore.overallScore.toFixed(1)
+                                  : "N/A"}
+                              </span>
 
-                  <TableCell className="w-[50%]">
-                    <p className="flex flex-col gap-2">
-                      {history.usecases.map((usecase: any) =>
-                        <span key={usecase.usecaseId}
-                          className={`text-sm text-[var(--theme-text-secondary)] flex items-center gap-2 bg-[var(--table-header-bg)] rounded-sm p-1 px-3 border-0 border-l-4 ${usecase.usecaseId === "spoofed_domains" ? "border-l-[#dd8b47]" : usecase.usecaseId === "infrastructure" ? "border-l-[#5e68f0]" : "border-l-[#7737df]"}`}>
-                          {
-                            usecase.usecaseId === "spoofed_domains" ?
-                              <Globe size={16} className="mr-1 text-[#dd8b47]" /> : usecase.usecaseId === "infrastructure" ?
-                                <TbShieldCog size={16} className="mr-1 text-[#5e68f0]" /> :
-                                <LuIdCard size={16} className="mr-1 text-[#7737df]" />
-                          }
-                          {/* <FaUserLock size={16} className="mr-1 text-[#dd8b47]" /> */}
-                          {usecase.name}
-                          {
-                            <span className={cn("ml-auto font-bold", getScoreColor(usecase.riskScore?.overallScore ?? 0))}>
-                              {typeof usecase.riskScore?.overallScore === "number"
-                                ? usecase.riskScore.overallScore.toFixed(1)
-                                : "N/A"}
-                            </span>
+                            }
+                          </span>)}
+                      </p>
+                    </TableCell>
+                    <TableCell className="w-[10%] ">
+                      <p className="flex items-center gap-2 justify-center">
+                        {history.status !== "COMPLETED" ?
+                          <button className="text-[var(--theme-text)] hover:underline flex items-center disabled:opacity-50 disabled:cursor-not-allowed"
+                            onClick={() => {
+                              router.push(`/scanning?sessionId=${history.sessionId}&inputType=${history.inputType}&searchQuery=${history.searchQuery}&useCases=${history.usecases.map((usecase: any) => usecase.usecaseId).join(",")}`);
+                            }}>
 
-                          }
-                        </span>)}
-                    </p>
-                  </TableCell>
-                  <TableCell className="w-[10%] ">
-                    <p className="flex items-center gap-2 justify-center">
-                      {history.status !== "COMPLETED" ?
-                        <button className="text-[var(--theme-text)] hover:underline flex items-center disabled:opacity-50 disabled:cursor-not-allowed"
-                          onClick={() => {
-                            router.push(`/scanning?sessionId=${history.sessionId}&inputType=${history.inputType}&searchQuery=${history.searchQuery}&useCases=${history.usecases.map((usecase: any) => usecase.usecaseId).join(",")}`);
-                          }}>
+                            <TbLoader size={20} className="mr-1 text-[var(--theme-color)]" />
+                            Running
+                          </button> :
+                          <button className="text-[var(--theme-text)] hover:underline flex items-center disabled:opacity-50 disabled:cursor-not-allowed"
+                            onClick={() => {
+                              router.push(`/dashboard?sessionId=${history.sessionId}&inputType=${history.inputType}&searchQuery=${history.searchQuery}&useCases=${history.usecases.map((usecase: any) => usecase.usecaseId).join(",")}`);
+                            }}>
 
-                          <TbLoader size={20} className="mr-1 text-[var(--theme-color)]" />
-                          Running
-                        </button> :
-                        <button className="text-[var(--theme-text)] hover:underline flex items-center disabled:opacity-50 disabled:cursor-not-allowed"
-                          onClick={() => {
-                            router.push(`/dashboard?sessionId=${history.sessionId}&inputType=${history.inputType}&searchQuery=${history.searchQuery}&useCases=${history.usecases.map((usecase: any) => usecase.usecaseId).join(",")}`);
-                          }}>
-
-                          <FaEye size={20} className="mr-1 text-[var(--theme-color)]" />
-                          View
-                        </button>
+                            <FaEye size={20} className="mr-1 text-[var(--theme-color)]" />
+                            View
+                          </button>
 
 
-                      }
-                      {/* {history.status !== "COMPLETED" ? <TbLoader size={20} className="mr-1 text-[var(--theme-color)]" /> : <FaEye size={20} className="mr-1 text-[var(--theme-color)]" />}
+                        }
+                        {/* {history.status !== "COMPLETED" ? <TbLoader size={20} className="mr-1 text-[var(--theme-color)]" /> : <FaEye size={20} className="mr-1 text-[var(--theme-color)]" />}
 
                       <button className="text-[var(--theme-text)] hover:underline flex items-center disabled:opacity-50 disabled:cursor-not-allowed"
                         disabled={history.status !== "COMPLETED"}
@@ -369,13 +370,15 @@ const SearchHistory = ({
 
                         {history.status !== "COMPLETED" ? "Running" : "View"}
                       </button> */}
-                      <button className="text-[var(--critical)] hover:underline flex items-center" onClick={() => {
-                        deleteSearchHistory(history.sessionId);
-                      }}><MdOutlineDelete size={24} className="ml-4 " /> </button>
-                    </p>
-                  </TableCell>
-                </TableRow>
-              ))}
+                        <button className="text-[var(--critical)] hover:underline flex items-center" onClick={() => {
+                          deleteSearchHistory(history.sessionId);
+                        }}><MdOutlineDelete size={24} className="ml-4 " /> </button>
+                      </p>
+                    </TableCell>
+                  </TableRow>
+                )
+              }
+              )}
             </TableBody>
           </Table>
         </div>

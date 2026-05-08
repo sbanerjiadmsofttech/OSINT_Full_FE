@@ -1,4 +1,4 @@
-// import type { Metadata } from "next";
+import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import Providers from "../components/providers";
@@ -52,9 +52,37 @@ const manrope = Manrope({
   variable: "--font-manrope",
 });
 
-export const metadata = {
-  title: "K2K Discovery",
-  description: "An Infosec K2K app",
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://horizon.infoseck2k.com";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  title: "K2K Horizon",
+  description:
+    "External intelligence for domains, brands, and attack surfaces. Surface exposures. Prioritize risk. Act with confidence.",
+  openGraph: {
+    title: "K2K Horizon",
+    description:
+      "External intelligence for domains, brands, and attack surfaces. Surface exposures. Prioritize risk. Act with confidence.",
+    url: "/",
+    siteName: "K2K Horizon",
+    images: [
+      {
+        url: "/img/k2k-horizon-thumbnail.png",
+        width: 1200,
+        height: 630,
+        alt: "K2K Horizon preview",
+      },
+    ],
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "K2K Horizon",
+    description:
+      "External intelligence for domains, brands, and attack surfaces. Surface exposures. Prioritize risk. Act with confidence.",
+    images: ["/img/k2k-horizon-thumbnail.png"],
+  },
   icons: {
     icon: "/icon/favicon/favicon.ico",
     shortcut: "/icon/favicon/favicon.ico",
