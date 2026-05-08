@@ -1,65 +1,71 @@
-"use client";
-import { showToast } from "@/components/customComponents/toast";
-import { signOut } from "next-auth/react";
 import Image from "next/image";
-import { useSearchParams } from "next/navigation";
-import { useRouter } from "next/navigation";
-import React, { Suspense, useEffect, useState } from "react";
-import { IoCloseCircleOutline } from "react-icons/io5";
+import { cookies } from "next/headers";
+import React from "react";
 
-const Results = () => {
-  const searchParams = useSearchParams();
-  const sessionId = searchParams.get("sessionId");
-  const useCases = searchParams.get("useCases");
-  const [report, setReport] = useState<any>(null);
-  const [loading, setLoading] = useState<boolean>(false);
-  const router = useRouter();
-  const fetchHorizonReportJson = async () => {
-    try {
-      setLoading(true);
-      const payload = {
-        sessionId: sessionId,
-        usecases: useCases?.split(",") || []
-      }
-      const response = await fetch("/api/fetchHorizonReportJson", {
-        method: "POST",
-        body: JSON.stringify(payload),
-      });
-      if (response.ok) {
-        const data = await response.json();
-        setReport(data);
-      } else {
-        const errorData = await response.json();
-        console.error(errorData?.error?.code, errorData?.error?.error);
-        if (errorData?.error?.code === "TOKEN_EXPIRED") {
-          signOut({ redirect: false });
-          router.push("/login");
-        }
-      }
-    } catch (error) {
-      console.error(error);
-    } finally {
-      setLoading(false);
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
+type ReportSearchParams = {
+  sessionId?: string;
+  useCases?: string;
+};
+
+async function fetchHorizonReport(
+  sessionId: string | undefined,
+  useCases: string[],
+): Promise<any | null> {
+  if (!sessionId) return null;
+
+  const cookieStore = cookies();
+  const accessToken = cookieStore.get("accessToken")?.value;
+
+  const apiBase = process.env.REPORT_API;
+  if (!apiBase) {
+    console.error("REPORT_API env var is not set");
+    return null;
+  }
+
+  try {
+    const response = await fetch(`${apiBase}/fetchHorizonReportJson`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Cookie: accessToken
+          ? `accessToken=${encodeURIComponent(accessToken)}`
+          : "",
+      },
+      body: JSON.stringify({ sessionId, usecases: useCases }),
+      cache: "no-store",
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({}));
+      console.error(
+        "fetchHorizonReportJson failed:",
+        response.status,
+        errorData?.error?.code,
+        errorData?.error?.error,
+      );
+      return null;
     }
-  };
 
-  useEffect(() => {
-    fetchHorizonReportJson();
-  }, []);
+    return await response.json();
+  } catch (error) {
+    console.error("fetchHorizonReportJson error:", error);
+    return null;
+  }
+}
 
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    if (!loading && report) {
-      // Signal to PDF generator (Puppeteer) that the report is fully populated.
-      (window as any).__REPORT_READY__ = true;
-      document.documentElement.setAttribute("data-report-ready", "true");
-    } else {
-      (window as any).__REPORT_READY__ = false;
-      document.documentElement.setAttribute("data-report-ready", "false");
-    }
-  }, [loading, report]);
+const Page = async ({
+  searchParams,
+}: {
+  searchParams: ReportSearchParams;
+}) => {
+  const sessionId = searchParams?.sessionId;
+  const useCases = searchParams?.useCases?.split(",") || [];
 
-
+  const report = await fetchHorizonReport(sessionId, useCases);
+  console.log(report);
 
   return (
     <>
@@ -9910,14 +9916,6 @@ const Results = () => {
         </div> */}
       </section>
     </>
-  );
-};
-
-const Page = () => {
-  return (
-    <Suspense>
-      <Results />
-    </Suspense>
   );
 };
 

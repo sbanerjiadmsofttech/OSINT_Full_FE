@@ -101,27 +101,47 @@ export async function POST(req) {
     }
 
     const page = await browser.newPage();
+
+    // Forward the caller's session cookie so the report page (now a server
+    // component) can authenticate its server-side data fetch.
+    const incomingCookie = req.headers.get("cookie");
+    if (incomingCookie) {
+      const targetUrl = new URL(reportUrl);
+      const cookies = incomingCookie
+        .split(";")
+        .map((part) => part.trim())
+        .filter(Boolean)
+        .map((part) => {
+          const idx = part.indexOf("=");
+          if (idx === -1) return null;
+          const name = part.slice(0, idx).trim();
+          const value = part.slice(idx + 1).trim();
+          return { name, value, domain: targetUrl.hostname, path: "/" };
+        })
+        .filter(Boolean);
+      if (cookies.length) {
+        await page.setCookie(...cookies);
+      }
+    }
+
     await page.goto(reportUrl, {
       waitUntil: "networkidle0",
       timeout: 120000,
     });
 
-    // Wait for the report page to signal that data is fully populated.
-    // The page sets `window.__REPORT_READY__ = true` (and a matching attribute
-    // on <html>) once the client-side data fetch completes.
+    // The report page is now an async Server Component, so the HTML is already
+    // fully populated by the time it reaches Puppeteer. We just wait for fonts
+    // and any final paints before printing.
     try {
-      await page.waitForFunction(
-        () =>
-          (window).__REPORT_READY__ === true ||
-          document.documentElement.getAttribute("data-report-ready") === "true",
-        { timeout: 60000, polling: 250 },
-      );
+      await page.evaluate(async () => {
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
+      });
     } catch {
-      // If the signal never arrives, proceed anyway so the request doesn't hang.
+      // ignore — fonts API not available
     }
-
-    // Small settle delay to let any final paints / fonts apply before printing.
-    await new Promise((resolve) => setTimeout(resolve, 500));
+    await new Promise((resolve) => setTimeout(resolve, 300));
 
     await page.emulateMediaType("print");
     await page.addStyleTag({
