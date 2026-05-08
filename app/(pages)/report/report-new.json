@@ -713,6 +713,24 @@
         "layer": ["I"],
         "admiralty": "A1",
         "tier": "Tier 1"
+      },
+      {
+        "id": "F-050",
+        "severity": "CRITICAL",
+        "title": "ISO 27001 A.9.4.2 partial coverage",
+        "description": "Missing enforcement evidence for secure logon procedures across two SaaS endpoints.",
+        "layer": ["I"],
+        "admiralty": "A1",
+        "tier": "Tier 1"
+      },
+      {
+        "id": "F-050",
+        "severity": "CRITICAL",
+        "title": "ISO 27001 A.9.4.2 partial coverage",
+        "description": "Missing enforcement evidence for secure logon procedures across two SaaS endpoints.",
+        "layer": ["I"],
+        "admiralty": "A1",
+        "tier": "Tier 1"
       }
     ],
     "complianceAndReputation": [
