@@ -105,6 +105,24 @@ export async function POST(req) {
       waitUntil: "networkidle0",
       timeout: 120000,
     });
+
+    // Wait for the report page to signal that data is fully populated.
+    // The page sets `window.__REPORT_READY__ = true` (and a matching attribute
+    // on <html>) once the client-side data fetch completes.
+    try {
+      await page.waitForFunction(
+        () =>
+          (window).__REPORT_READY__ === true ||
+          document.documentElement.getAttribute("data-report-ready") === "true",
+        { timeout: 60000, polling: 250 },
+      );
+    } catch {
+      // If the signal never arrives, proceed anyway so the request doesn't hang.
+    }
+
+    // Small settle delay to let any final paints / fonts apply before printing.
+    await new Promise((resolve) => setTimeout(resolve, 500));
+
     await page.emulateMediaType("print");
     await page.addStyleTag({
       content: `

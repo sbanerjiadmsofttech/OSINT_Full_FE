@@ -1,7 +1,11 @@
 "use client";
+import { showToast } from "@/components/customComponents/toast";
+import { signOut } from "next-auth/react";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import React, { Suspense, useEffect, useState } from "react";
+import { IoCloseCircleOutline } from "react-icons/io5";
 
 const Results = () => {
   const searchParams = useSearchParams();
@@ -9,6 +13,7 @@ const Results = () => {
   const useCases = searchParams.get("useCases");
   const [report, setReport] = useState<any>(null);
   const [loading, setLoading] = useState<boolean>(false);
+  const router = useRouter();
   const fetchHorizonReportJson = async () => {
     try {
       setLoading(true);
@@ -20,8 +25,17 @@ const Results = () => {
         method: "POST",
         body: JSON.stringify(payload),
       });
-      const data = await response.json();
-      setReport(data);
+      if (response.ok) {
+        const data = await response.json();
+        setReport(data);
+      } else {
+        const errorData = await response.json();
+        console.error(errorData?.error?.code, errorData?.error?.error);
+        if (errorData?.error?.code === "TOKEN_EXPIRED") {
+          signOut({ redirect: false });
+          router.push("/login");
+        }
+      }
     } catch (error) {
       console.error(error);
     } finally {
@@ -33,9 +47,19 @@ const Results = () => {
     fetchHorizonReportJson();
   }, []);
 
-  if (loading) {
-    return <div>Loading...</div>;
-  }
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (!loading && report) {
+      // Signal to PDF generator (Puppeteer) that the report is fully populated.
+      (window as any).__REPORT_READY__ = true;
+      document.documentElement.setAttribute("data-report-ready", "true");
+    } else {
+      (window as any).__REPORT_READY__ = false;
+      document.documentElement.setAttribute("data-report-ready", "false");
+    }
+  }, [loading, report]);
+
+
 
   return (
     <>
