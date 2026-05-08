@@ -1,8 +1,42 @@
 "use client";
 import Image from "next/image";
-import React, { Suspense } from "react";
+import { useSearchParams } from "next/navigation";
+import React, { Suspense, useEffect, useState } from "react";
 
 const Results = () => {
+  const searchParams = useSearchParams();
+  const sessionId = searchParams.get("sessionId");
+  const useCases = searchParams.get("useCases");
+  const [report, setReport] = useState<any>(null);
+  const [loading, setLoading] = useState<boolean>(false);
+  const fetchHorizonReportJson = async () => {
+    try {
+      setLoading(true);
+      const payload = {
+        sessionId: sessionId,
+        usecases: useCases?.split(",") || []
+      }
+      const response = await fetch("/api/fetchHorizonReportJson", {
+        method: "POST",
+        body: JSON.stringify(payload),
+      });
+      const data = await response.json();
+      setReport(data);
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchHorizonReportJson();
+  }, []);
+
+  if (loading) {
+    return <div>Loading...</div>;
+  }
+
   return (
     <>
       <section className="page cover" data-screen-label="01 Cover">
@@ -11,8 +45,25 @@ const Results = () => {
           <div className="hdr-meta">Threat Intelligence · Confidential</div>
         </div> */}
         <div className="page-body">
+          {/* "meta": {
+    "domain": "sclowy.com",
+    "inputType": "domain",
+    "scanDate": "2026-05-07T10:21:44.880147",
+    "generatedAt": "2026-05-08T07:14:32.172356+00:00",
+    "engagementRef": "K2K-HZR-SCLOWY-20260507",
+    "clientName": "Purna sri jayachandra",
+    "clientEmail": "chandra4204@gmail.com",
+    "clientLogoUrl": "https://img.logo.dev/sclowy.com?token=pk_TSdhf4CaQqavXK4uq6O4_A&size=64&format=webp&retina=true",
+    "classification": "Confidential",
+    "schemaVersion": null,
+    "payloadVersion": null,
+    "checksum": null,
+    "llmModel": null,
+    "avgConfidence": null,
+    "observedAt": null
+  }, */}
           <div className="cover-eyebrow">
-            K2K HORIZON · Westfalen · Germany
+            K2K HORIZON · {report?.meta?.domain} · {report?.meta?.country}
           </div>
           <h1>
             External <span className="accent">Threat Intelligence</span>
@@ -28,7 +79,7 @@ const Results = () => {
           <div className="cover-meta-grid">
             <div className="cmg-cell">
               <div className="cmg-l">Target</div>
-              <div className="cmg-v featured">westfalen.com</div>
+              <div className="cmg-v featured">{report?.meta?.domain}</div>
             </div>
             <div className="cmg-cell">
               <div className="cmg-l">Assessment Type</div>
@@ -36,11 +87,11 @@ const Results = () => {
             </div>
             <div className="cmg-cell">
               <div className="cmg-l">Generated</div>
-              <div className="cmg-v">28 April 2026 · 06:59 UTC</div>
+              <div className="cmg-v">{report?.meta?.scanDate} · {report?.meta?.generatedAt}</div>
             </div>
             <div className="cmg-cell">
               <div className="cmg-l">Classification</div>
-              <div className="cmg-v">Confidential</div>
+              <div className="cmg-v">{report?.meta?.classification}</div>
             </div>
             <div className="cmg-cell">
               <div className="cmg-l">Prepared By</div>
@@ -48,7 +99,7 @@ const Results = () => {
             </div>
             <div className="cmg-cell">
               <div className="cmg-l">Engagement</div>
-              <div className="cmg-v mono">K2K-HZR-WESTFALEN-V1</div>
+              <div className="cmg-v mono">{report?.meta?.engagementRef}</div>
             </div>
           </div>
           <div className="cover-bottom">
