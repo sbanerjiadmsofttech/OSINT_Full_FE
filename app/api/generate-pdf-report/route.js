@@ -102,25 +102,22 @@ export async function POST(req) {
 
     const page = await browser.newPage();
 
-    // Forward the caller's session cookie so the report page (now a server
-    // component) can authenticate its server-side data fetch.
+    // Forward the caller's session cookie so the report page (now a Server
+    // Component) can authenticate its server-side data fetch. We use the
+    // raw Cookie header rather than `page.setCookie` because Chromium's
+    // setCookie validation rejects some legitimate auth cookies (e.g.
+    // `__Host-` / `__Secure-` prefixed cookies, or cookies with characters
+    // that the protocol considers invalid), surfacing as
+    // "Protocol error (Network.setCookies): Invalid cookie fields".
     const incomingCookie = req.headers.get("cookie");
     if (incomingCookie) {
-      const targetUrl = new URL(reportUrl);
-      const cookies = incomingCookie
-        .split(";")
-        .map((part) => part.trim())
-        .filter(Boolean)
-        .map((part) => {
-          const idx = part.indexOf("=");
-          if (idx === -1) return null;
-          const name = part.slice(0, idx).trim();
-          const value = part.slice(idx + 1).trim();
-          return { name, value, domain: targetUrl.hostname, path: "/" };
-        })
-        .filter(Boolean);
-      if (cookies.length) {
-        await page.setCookie(...cookies);
+      try {
+        await page.setExtraHTTPHeaders({ Cookie: incomingCookie });
+      } catch (cookieErr) {
+        console.warn(
+          "Failed to forward Cookie header to Puppeteer:",
+          cookieErr,
+        );
       }
     }
 
