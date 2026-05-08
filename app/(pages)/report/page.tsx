@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { cookies } from "next/headers";
 import React from "react";
+import reportData from "./report-new.json";
+import Link from "next/link";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -26,30 +28,30 @@ async function fetchHorizonReport(
   }
 
   try {
-    const response = await fetch(`${apiBase}/fetchHorizonReportJson`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Cookie: accessToken
-          ? `accessToken=${encodeURIComponent(accessToken)}`
-          : "",
-      },
-      body: JSON.stringify({ sessionId, usecases: useCases }),
-      cache: "no-store",
-    });
+    // const response = await fetch(`${apiBase}/fetchHorizonReportJson`, {
+    //   method: "POST",
+    //   headers: {
+    //     "Content-Type": "application/json",
+    //     Cookie: accessToken
+    //       ? `accessToken=${encodeURIComponent(accessToken)}`
+    //       : "",
+    //   },
+    //   body: JSON.stringify({ sessionId, usecases: useCases }),
+    //   cache: "no-store",
+    // });
 
-    if (!response.ok) {
-      const errorData = await response.json().catch(() => ({}));
-      console.error(
-        "fetchHorizonReportJson failed:",
-        response.status,
-        errorData?.error?.code,
-        errorData?.error?.error,
-      );
-      return null;
-    }
-
-    return await response.json();
+    // if (!response.ok) {
+    //   const errorData = await response.json().catch(() => ({}));
+    //   console.error(
+    //     "fetchHorizonReportJson failed:",
+    //     response.status,
+    //     errorData?.error?.code,
+    //     errorData?.error?.error,
+    //   );
+    //   return null;
+    // }
+    return reportData
+    // return await response.json();
   } catch (error) {
     console.error("fetchHorizonReportJson error:", error);
     return null;
@@ -75,23 +77,7 @@ const Page = async ({
           <div className="hdr-meta">Threat Intelligence · Confidential</div>
         </div> */}
         <div className="page-body">
-          {/* "meta": {
-    "domain": "sclowy.com",
-    "inputType": "domain",
-    "scanDate": "2026-05-07T10:21:44.880147",
-    "generatedAt": "2026-05-08T07:14:32.172356+00:00",
-    "engagementRef": "K2K-HZR-SCLOWY-20260507",
-    "clientName": "Purna sri jayachandra",
-    "clientEmail": "chandra4204@gmail.com",
-    "clientLogoUrl": "https://img.logo.dev/sclowy.com?token=pk_TSdhf4CaQqavXK4uq6O4_A&size=64&format=webp&retina=true",
-    "classification": "Confidential",
-    "schemaVersion": null,
-    "payloadVersion": null,
-    "checksum": null,
-    "llmModel": null,
-    "avgConfidence": null,
-    "observedAt": null
-  }, */}
+
           <div className="cover-eyebrow">
             K2K HORIZON · {report?.meta?.domain} · {report?.meta?.country}
           </div>
@@ -109,15 +95,18 @@ const Page = async ({
           <div className="cover-meta-grid">
             <div className="cmg-cell">
               <div className="cmg-l">Target</div>
-              <div className="cmg-v featured">{report?.meta?.domain}</div>
+              <div className="cmg-v featured flex items-center">
+                <Image src={report?.meta?.clientLogoUrl} alt="logo" width={24} height={24} className="rounded-sm mr-2 w-5 h-5" />
+                <Link href={`https://${report?.meta?.domain}`} target="_blank">{report?.meta?.domain}</Link>
+              </div>
             </div>
             <div className="cmg-cell">
               <div className="cmg-l">Assessment Type</div>
-              <div className="cmg-v">Passive External Intelligence</div>
+              <div className="cmg-v">{report?.meta?.assessmentType}</div>
             </div>
             <div className="cmg-cell">
               <div className="cmg-l">Generated</div>
-              <div className="cmg-v">{report?.meta?.scanDate} · {report?.meta?.generatedAt}</div>
+              <div className="cmg-v">{new Date(report?.meta?.scanDate).toLocaleDateString()}</div>
             </div>
             <div className="cmg-cell">
               <div className="cmg-l">Classification</div>
@@ -125,7 +114,7 @@ const Page = async ({
             </div>
             <div className="cmg-cell">
               <div className="cmg-l">Prepared By</div>
-              <div className="cmg-v">K2K Labs / Infosec K2K</div>
+              <div className="cmg-v">{report?.meta?.preparedBy}</div>
             </div>
             <div className="cmg-cell">
               <div className="cmg-l">Engagement</div>
@@ -136,16 +125,16 @@ const Page = async ({
             <div>
               <div className="cm-l">Prepared for</div>
               <div className="cm-v">
-                Westfalen AG · CISO / CIO / IT Director
+                {report?.meta?.preparedFor}
               </div>
             </div>
-            <div>
+            <div className="text-right">
               <div className="cm-l">Document reference</div>
               <div
                 className="cm-v"
                 style={{ fontFamily: '"Manrope", sans-serif', fontSize: 11 }}
               >
-                K2K-HZR-WESTFALEN-0428-V1
+                {report?.meta?.documentReference}
               </div>
             </div>
           </div>
@@ -222,7 +211,7 @@ const Page = async ({
                     lineHeight: "0.9",
                   }}
                 >
-                  75.5
+                  {report?.horizonIndex?.overallScore}
                 </div>
                 <div>
                   <div
@@ -246,7 +235,7 @@ const Page = async ({
                       fontWeight: 500,
                     }}
                   >
-                    Band 65–79 / 100
+                    Band {report?.horizonIndex?.band} / 100
                   </div>
                   <div
                     className="pill"
@@ -270,11 +259,7 @@ const Page = async ({
                   lineHeight: "1.55",
                 }}
               >
-                <strong style={{ color: "#fff" }}>Verdict:</strong> Public
-                exposure outpaces controls. Passive collection alone provides
-                sufficient context to plan a targeted intrusion.
-                Internet-reachable services make the environment usable as-is.
-                Immediate containment work is warranted.
+                <strong style={{ color: "#fff" }}>Verdict:</strong> {report?.horizonIndex?.verdict}
               </div>
             </div>
             <div className="block">
@@ -288,102 +273,50 @@ const Page = async ({
                 }}
               >
                 <tbody>
-                  <tr style={{ borderBottom: "1px solid var(--border)" }}>
-                    <td style={{ padding: "5px 0" }}>Harvestable</td>
-                    <td
-                      style={{
-                        textAlign: "right",
-                        fontWeight: 600,
-                        color: "var(--ink)",
-                      }}
-                    >
-                      100/100
-                    </td>
-                    <td style={{ textAlign: "right", width: 70 }}>
-                      <span className="pill crit">Critical</span>
-                    </td>
-                  </tr>
-                  <tr style={{ borderBottom: "1px solid var(--border)" }}>
-                    <td style={{ padding: "5px 0" }}>Operable</td>
-                    <td
-                      style={{
-                        textAlign: "right",
-                        fontWeight: 600,
-                        color: "var(--ink)",
-                      }}
-                    >
-                      90/100
-                    </td>
-                    <td style={{ textAlign: "right" }}>
-                      <span className="pill crit">Critical</span>
-                    </td>
-                  </tr>
-                  <tr style={{ borderBottom: "1px solid var(--border)" }}>
-                    <td style={{ padding: "5px 0" }}>Reproducible</td>
-                    <td
-                      style={{
-                        textAlign: "right",
-                        fontWeight: 600,
-                        color: "var(--ink)",
-                      }}
-                    >
-                      50/100
-                    </td>
-                    <td style={{ textAlign: "right" }}>
-                      <span className="pill med">Moderate</span>
-                    </td>
-                  </tr>
-                  <tr style={{ borderBottom: "1px solid var(--border)" }}>
-                    <td style={{ padding: "5px 0" }}>Intent-signal</td>
-                    <td
-                      style={{
-                        textAlign: "right",
-                        fontWeight: 600,
-                        color: "var(--ink)",
-                      }}
-                    >
-                      80/100
-                    </td>
-                    <td style={{ textAlign: "right" }}>
-                      <span className="pill high">High</span>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td style={{ padding: "5px 0" }}>
-                      Zero-friction pretext
-                    </td>
-                    <td
-                      style={{
-                        textAlign: "right",
-                        fontWeight: 600,
-                        color: "var(--ink)",
-                      }}
-                    >
-                      80/100
-                    </td>
-                    <td style={{ textAlign: "right" }}>
-                      <span className="pill high">High</span>
-                    </td>
-                  </tr>
+                  {
+                    report?.horizonIndex?.layers?.map((layer: any) => (
+                      <tr style={{ borderBottom: "1px solid var(--border)" }}>
+                        <td style={{ padding: "5px 0" }}>{layer?.name}</td>
+                        <td
+                          style={{
+                            textAlign: "right",
+                            fontWeight: 600,
+                            color: "var(--ink)",
+                          }}
+                        >
+                          {layer?.score}/100
+                        </td>
+                        <td style={{ textAlign: "right", width: 70 }}>
+                          <span
+                            className={`pill 
+                            ${layer?.status.toLowerCase() === "critical" ? "text-[--critical] bg-[--crit-bg]"
+                                : layer?.status.toLowerCase() === "high" ? "text-[--high] bg-[--high-bg]"
+                                  : layer?.status.toLowerCase() === "medium" ? "text-[--medium] bg-[--medium-bg]"
+                                    : layer?.status.toLowerCase() === "low" ? "text-[--low] bg-[--low-bg]" : ""}`}>{layer?.status}</span>
+                        </td>
+                      </tr>
+                    ))
+                  }
+
                 </tbody>
               </table>
             </div>
           </div>
-          <div className="tile-grid col-4" style={{ marginBottom: 14 }}>
-            <div className="tile semantic-poor">
-              <div className="tile-num poor">33</div>
+          <div className="grid grid-cols-4 gap-2" style={{ marginBottom: 14 }}>
+            <div className="tile bg-[--critical-bg]">
+              <div className="tile-num text-[--critical]">{report?.kpis?.breachedAccounts}</div>
               <div className="tile-label">Breached Accounts</div>
             </div>
-            <div className="tile semantic-med">
-              <div className="tile-num med">60</div>
+            <div className="tile bg-[--high-bg]">
+              <div className="tile-num text-[--high]">{report?.kpis?.totalExposures}</div>
               <div className="tile-label">Total Exposures</div>
             </div>
-            <div className="tile semantic-med">
-              <div className="tile-num med">4</div>
+            <div className="tile bg-[--high-bg]">
+              <div className="tile-num text-[--high]">{report?.kpis?.lookalikeDomains}</div>
               <div className="tile-label">Lookalike Domains</div>
             </div>
             <div className="tile">
-              <div className="tile-num cyan">151</div>
+              <div className="tile-num cyan">{report?.kpis?.subdomains}</div>
               <div className="tile-label">Subdomains</div>
             </div>
           </div>
@@ -407,60 +340,21 @@ const Page = async ({
                   lineHeight: "1.55",
                 }}
               >
-                <li
-                  style={{
-                    padding: "4px 0",
-                    borderBottom: "1px solid var(--border)",
-                  }}
-                >
-                  <strong style={{ color: "var(--ink)" }}>
-                    1. Stealer-derived credentials in active circulation.
-                  </strong>{" "}
-                  3 senior accounts; 1 reused across 8 sources from 2023 to
-                  2025.
-                </li>
-                <li
-                  style={{
-                    padding: "4px 0",
-                    borderBottom: "1px solid var(--border)",
-                  }}
-                >
-                  <strong style={{ color: "var(--ink)" }}>
-                    2. Email authentication weak.
-                  </strong>{" "}
-                  DMARC at p=none; DKIM/CAA/MTA-STS/DNSSEC absent. Spoofing
-                  trivial.
-                </li>
-                <li
-                  style={{
-                    padding: "4px 0",
-                    borderBottom: "1px solid var(--border)",
-                  }}
-                >
-                  <strong style={{ color: "var(--ink)" }}>
-                    3. Two email-capable lookalike domains live.
-                  </strong>{" "}
-                  westfale.com and westfallen.com both have MX records.
-                </li>
-                <li
-                  style={{
-                    padding: "4px 0",
-                    borderBottom: "1px solid var(--border)",
-                  }}
-                >
-                  <strong style={{ color: "var(--ink)" }}>
-                    4. 151-subdomain attack surface.
-                  </strong>{" "}
-                  Staging, test, and admin portals reachable on the public
-                  internet.
-                </li>
-                <li style={{ padding: "4px 0" }}>
-                  <strong style={{ color: "var(--ink)" }}>
-                    5. Public narrative pretext.
-                  </strong>{" "}
-                  EU cartel case, climate litigation, and consumer scam alerts
-                  give attackers a real story to attach fraud to.
-                </li>
+                {
+                  report?.executiveSummary?.topRisks?.map((risk: any, index: number) => (
+                    <li
+                      key={index}
+                      style={{
+                        padding: "4px 0",
+                        borderBottom: "1px solid var(--border)",
+                      }}
+                    >
+                      <strong style={{ color: "var(--ink)" }}>
+                        {index + 1}. {risk?.title}
+                      </strong>{" "}
+                      {risk?.detail}
+                    </li>))
+                }
               </ul>
             </div>
             <div className="block">
@@ -477,57 +371,21 @@ const Page = async ({
                   lineHeight: "1.55",
                 }}
               >
-                <li
-                  style={{
-                    padding: "4px 0",
-                    borderBottom: "1px solid var(--border)",
-                  }}
-                >
-                  <strong style={{ color: "var(--ink)" }}>
-                    A. Force reset
-                  </strong>{" "}
-                  the 3 accounts with recovered passwords. Deploy FIDO2 MFA
-                  for the same identities.
-                </li>
-                <li
-                  style={{
-                    padding: "4px 0",
-                    borderBottom: "1px solid var(--border)",
-                  }}
-                >
-                  <strong style={{ color: "var(--ink)" }}>
-                    B. EDR sweep
-                  </strong>{" "}
-                  the 3 endpoints whose credentials surfaced in stealer logs.
-                </li>
-                <li
-                  style={{
-                    padding: "4px 0",
-                    borderBottom: "1px solid var(--border)",
-                  }}
-                >
-                  <strong style={{ color: "var(--ink)" }}>C. Block</strong>{" "}
-                  all 4 lookalike domains at the email gateway and DNS
-                  resolver.
-                </li>
-                <li
-                  style={{
-                    padding: "4px 0",
-                    borderBottom: "1px solid var(--border)",
-                  }}
-                >
-                  <strong style={{ color: "var(--ink)" }}>
-                    D. Customer advisory
-                  </strong>{" "}
-                  requiring callback verification on any payment-detail
-                  change.
-                </li>
-                <li style={{ padding: "4px 0" }}>
-                  <strong style={{ color: "var(--ink)" }}>
-                    E. Audit auth logs
-                  </strong>{" "}
-                  for the 6 senior identities, October 2024 to present.
-                </li>
+                {
+                  report?.executiveSummary?.next72hActions?.map((action: any, index: number) => (<li
+                    style={{
+                      padding: "4px 0",
+                      borderBottom: "1px solid var(--border)",
+                    }}
+                  >
+                    <strong style={{ color: "var(--ink)" }}>
+                      {index + 1}. {action?.title?.split(" ")[0]}
+                    </strong>{" "}
+                    {action?.title?.split(" ").slice(1).join(" ")}
+                  </li>))
+
+                }
+
               </ul>
             </div>
           </div>
@@ -561,8 +419,7 @@ const Page = async ({
                   Confidence
                 </div>
                 <div style={{ color: "var(--ink-mid)", lineHeight: "1.55" }}>
-                  334 evidence records collected; Admiralty-graded per
-                  finding. Closed-channel chatter: 0 observed.
+                  {report?.executiveSummary?.narrative?.confidence}
                 </div>
               </div>
               <div>
@@ -580,8 +437,7 @@ const Page = async ({
                   90-Day Path to B
                 </div>
                 <div style={{ color: "var(--ink-mid)", lineHeight: "1.55" }}>
-                  Closing DNSSEC, DMARC enforcement, and DKIM signing alone
-                  lifts the grade from C to B.
+                  {report?.executiveSummary?.narrative?.pathToB}
                 </div>
               </div>
               <div>
@@ -599,8 +455,7 @@ const Page = async ({
                   Sector Match
                 </div>
                 <div style={{ color: "var(--ink-mid)", lineHeight: "1.55" }}>
-                  Profile matches Encevo/Creos (ALPHV) and German Mittelstand
-                  BEC patterns active in 2024–2025.
+                  {report?.executiveSummary?.narrative?.sectorMatch}
                 </div>
               </div>
             </div>
@@ -1460,149 +1315,65 @@ const Page = async ({
           </div>
           <div className="tile-grid col-4">
             <div className="tile semantic-poor">
-              <div className="tile-num poor">33</div>
+              <div className="tile-num poor">{report?.kpis?.breachedAccounts}</div>
               <div className="tile-label">Breached Accounts</div>
             </div>
             <div className="tile semantic-med">
-              <div className="tile-num med">60</div>
+              <div className="tile-num med">{report?.kpis?.totalExposures}</div>
               <div className="tile-label">Total Exposures</div>
             </div>
             <div className="tile semantic-med">
-              <div className="tile-num med">4</div>
+              <div className="tile-num med">{report?.kpis?.lookalikeDomains}</div>
               <div className="tile-label">Lookalike Domains</div>
             </div>
             <div className="tile">
-              <div className="tile-num cyan">151</div>
+              <div className="tile-num cyan">{report?.kpis?.subdomains}</div>
               <div className="tile-label">Subdomains</div>
             </div>
           </div>
           <div className="subhead">▸ 1.2 Potential Attack Scenarios</div>
           <div className="scn-stack">
-            <div className="scn-card high">
-              <div className="scn-head">
-                <span className="pill high">High</span>
-                <span className="scn-title">
-                  Scenario 1: Invoice-Thread Hijack via Credential Reuse
-                </span>
-                <span className="scn-refs">F-001 · F-003</span>
-              </div>
-              <div className="scn-body">
-                Attacker acquires stealer-derived credentials → tests against
-                VPN/OWA → gains mailbox access → monitors LPG invoicing
-                threads → substitutes bank details during real payment cycle.
-                Matches BKA-reported German energy BEC pattern.{" "}
-                <strong>Average loss: €340K–€3.4M per incident.</strong>
-              </div>
-            </div>
-            <div className="scn-card high">
-              <div className="scn-head">
-                <span className="pill high">High</span>
-                <span className="scn-title">
-                  Scenario 2: Spoofed Supplier Email via DMARC p=none
-                </span>
-                <span className="scn-refs">F-002 · F-003</span>
-              </div>
-              <div className="scn-body">
-                DMARC{" "}
-                <span className="mono" style={{ color: "var(--cyan)" }}>
-                  p=none
-                </span>{" "}
-                allows spoofed emails from westfalen.com to deliver.
-                Alternatively, attacker uses{" "}
-                <span className="mono" style={{ color: "var(--cyan)" }}>
-                  westfallen.com
-                </span>{" "}
-                (double-L). Matches Encevo/ALPHV initial access pattern where
-                email auth gaps preceded full ransomware deployment.
-              </div>
-            </div>
-            <div className="scn-card med">
-              <div className="scn-head">
-                <span className="pill med">Medium</span>
-                <span className="scn-title">
-                  Scenario 3: Reconnaissance-Led DDoS or Service Exploitation
-                </span>
-                <span className="scn-refs">F-006</span>
-              </div>
-              <div className="scn-body">
-                151 subdomains and 44 services provide extensive surface.
-                Hacktivist groups (Killnet/NoName057) target German energy
-                companies based on narrative.{" "}
-                <strong>Staging/test environments publicly exposed.</strong>
-              </div>
-            </div>
+            {
+              report?.executiveBriefing?.scenarios?.map((scenario: any, index: number) => (
+                <div className={`scn-card ${scenario?.severity.toLowerCase() === "critical" ? "crit" : scenario?.severity.toLowerCase() === "high" ? "high" : scenario?.severity.toLowerCase() === "medium" ? "med" : "low"}`}>
+                  <div className="scn-head">
+                    <span
+                      className={`pill 
+                    ${scenario?.severity.toLowerCase() === "critical" ? "text-[--critical] bg-[--crit-bg]"
+                          : scenario?.severity.toLowerCase() === "high" ? "text-[--high] bg-[--high-bg]"
+                            : scenario?.severity.toLowerCase() === "medium" ? "text-[--medium] bg-[--medium-bg]"
+                              : "text-[--low] bg-[--low-bg]"}`}>{scenario?.severity}</span>
+                    <span className="scn-title">
+                      {scenario?.title}
+                    </span>
+                    <span className="scn-refs">{scenario?.findingRefs?.join(" · ")}</span>
+                  </div>
+                  <div className="scn-body">
+                    {scenario?.narrative}
+                    <strong>Average loss: {scenario?.impactRange?.low} - {scenario?.impactRange?.high} {scenario?.impactRange?.currency}</strong>
+                  </div>
+                </div>
+              ))
+            }
+
+
           </div>
           <div className="subhead">
             ▸ Severity &amp; Performance Scale · How to read every grade in
             this report
           </div>
-          <div className="sev-scale">
-            <div className="sev sev-a">
-              <div className="sev-letter">A</div>
-              <div className="sev-name">Optimal</div>
-              <div className="sev-def">
-                Controls fully effective. No external risk material to
-                attacker readiness; continue routine monitoring.
-              </div>
-              <div className="sev-foot">
-                <span className="sev-band">90–100</span>
-              </div>
-            </div>
-            <div className="sev sev-b">
-              <div className="sev-letter">B</div>
-              <div className="sev-name">Resilient</div>
-              <div className="sev-def">
-                Strong baseline with minor hygiene gaps. Address
-                opportunistically; no immediate exposure.
-              </div>
-              <div className="sev-foot">
-                <span className="sev-band">80–89</span>
-              </div>
-            </div>
-            <div className="sev sev-c">
-              <div className="sev-letter">C</div>
-              <div className="sev-name">Elevated Risk</div>
-              <div className="sev-def">
-                Several controls below baseline. Adversary can chain
-                weaknesses; remediate within 30 days.
-              </div>
-              <div className="sev-foot">
-                <span className="sev-band">60–79</span>
-              </div>
-            </div>
-            <div className="sev sev-d">
-              <div className="sev-letter">D</div>
-              <div className="sev-name">High Exposure</div>
-              <div className="sev-def">
-                Material gaps. Credible attack paths exist today; remediate
-                within 14 days, document for audit.
-              </div>
-              <div className="sev-foot">
-                <span className="sev-band">40–59</span>
-              </div>
-            </div>
-            <div className="sev sev-e">
-              <div className="sev-letter">E</div>
-              <div className="sev-name">Severe</div>
-              <div className="sev-def">
-                Multiple controls failing. Active targeting likely; engage
-                incident response and remediate in 72 hours.
-              </div>
-              <div className="sev-foot">
-                <span className="sev-band">20–39</span>
-              </div>
-            </div>
-            <div className="sev sev-f">
-              <div className="sev-letter">F</div>
-              <div className="sev-name">Critical</div>
-              <div className="sev-def">
-                Compromise plausible or imminent. Treat as live incident;
-                executive escalation and 24-hour action.
-              </div>
-              <div className="sev-foot">
-                <span className="sev-band">0–19</span>
-              </div>
-            </div>
+          <div className="grid grid-cols-6 gap-1">
+            {
+              report?.executiveBriefing?.scoringScale?.map((scale: any, index: number) => (
+                <div className={`sev sev-${scale?.grade?.toLowerCase()}`}>
+                  <div className="sev-letter">{scale?.grade}</div>
+                  <div className="sev-name">{scale?.label}</div>
+                  <div className="sev-def">{scale?.definition}</div>
+                  <div className="sev-foot"><span className="sev-band">{scale?.band}</span></div>
+                </div>
+              ))
+            }
+
           </div>
         </div>
         {/* <div className="page-footer">
@@ -1674,7 +1445,7 @@ const Page = async ({
                     lineHeight: "0.9",
                   }}
                 >
-                  75.5
+                  {report?.horizonIndex?.overallScore}
                 </div>
                 <div>
                   <div
@@ -1697,7 +1468,7 @@ const Page = async ({
                       marginTop: 2,
                     }}
                   >
-                    Band 65–79 / 100
+                    Band {report?.horizonIndex?.band} / 100
                   </div>
                   <div
                     className="pill"
@@ -1711,10 +1482,23 @@ const Page = async ({
                   </div>
                 </div>
               </div>
+              <div
+                style={{
+                  marginTop: 12,
+                  paddingTop: 10,
+                  borderTop: "1px solid rgba(255,255,255,0.12)",
+                  fontSize: 11,
+                  color: "rgba(255,255,255,0.78)",
+                  lineHeight: "1.55",
+                }}
+              >
+                <strong style={{ color: "#fff" }}>Verdict:</strong> {report?.horizonIndex?.verdict}
+              </div>
             </div>
-            <div className="block">
+            <div className="block" style={{ border: "2px solid var(--critical)" }}
+            >
               <div className="block-l">
-                Four of five layers score High or Critical
+                Four of five layers score High or Critical (Pending)
               </div>
               <p
                 style={{
@@ -1771,94 +1555,21 @@ const Page = async ({
             </div>
           </div>
           <div className="horizon-grid">
-            <div className="h-cell">
-              <div className="h-letter">H</div>
-              <div className="h-word">Harvestable</div>
-              <div className="h-desc">
-                What an adversary collects passively: people, domains,
-                technologies, public context. 151 subdomains, 43 hosts, 26
-                IPs.
-              </div>
-              <div className="h-score">
-                <span className="n crit">100</span>
-                <span className="l">Critical</span>
-              </div>
-            </div>
-            <div className="h-cell">
-              <div className="h-letter">O</div>
-              <div className="h-word">Operable</div>
-              <div className="h-desc">
-                What an adversary can log into or send from. Credential
-                exposure, malware-derived creds, DMARC at p=none.
-              </div>
-              <div className="h-score">
-                <span className="n crit">90</span>
-                <span className="l">Critical</span>
-              </div>
-            </div>
-            <div className="h-cell">
-              <div className="h-letter">R</div>
-              <div className="h-word">Reproducible</div>
-              <div className="h-desc">
-                What an adversary has already built. 4 lookalikes (2
-                email-capable), no CAA, DNS weaknesses lower setup cost.
-              </div>
-              <div className="h-score">
-                <span className="n med">50</span>
-                <span className="l">Moderate</span>
-              </div>
-            </div>
-            <div className="h-cell">
-              <div className="h-letter">I</div>
-              <div className="h-word">Intent-signal</div>
-              <div className="h-desc">
-                Where the adversary is talking about you. Evidence records and
-                breach indicators present; 2024 cluster (19 incidents) is
-                largest.
-              </div>
-              <div className="h-score">
-                <span className="n poor">80</span>
-                <span className="l">High</span>
-              </div>
-            </div>
-            <div className="h-cell">
-              <div className="h-letter">Z</div>
-              <div className="h-word">Zero-friction pretext</div>
-              <div className="h-desc">
-                The story the adversary can tell. Energy transition, hydrogen
-                strategy, supply-chain dependency, pricing.
-              </div>
-              <div className="h-score">
-                <span className="n poor">80</span>
-                <span className="l">High</span>
-              </div>
-            </div>
-            <div className="h-cell">
-              <div className="h-letter">O</div>
-              <div className="h-word">Organisational Leverage</div>
-              <div className="h-desc">
-                How exposed data can be used to pressure operations: executive
-                identities, finance flows, partner links, urgency, and org
-                structure.
-              </div>
-              <div className="h-score">
-                <span className="n poor">85</span>
-                <span className="l">High</span>
-              </div>
-            </div>
-            <div className="h-cell">
-              <div className="h-letter">N</div>
-              <div className="h-word">Network Reachability</div>
-              <div className="h-desc">
-                How easily external attackers can reach internet-facing assets:
-                subdomains, staging/auth/mail endpoints, edge controls, and
-                cloud concentration.
-              </div>
-              <div className="h-score">
-                <span className="n high">75</span>
-                <span className="l">High</span>
-              </div>
-            </div>
+            {
+              report?.horizonIndex?.layers?.map((layer: any, index: number) => (
+                <div className="h-cell">
+                  <h2 className="h-letter">{layer?.code}</h2>
+                  <p className="h-word">{layer?.name}</p>
+                  <p className="h-desc">
+                    {layer?.whatItMeasures}
+                  </p>
+                  <p className="h-score">
+                    <span className="n crit">{layer?.score}</span>
+                    <span className="l">{layer?.status}</span>
+                  </p>
+                </div>))
+            }
+
           </div>
           <table className="tbl">
             <thead>
@@ -1870,57 +1581,20 @@ const Page = async ({
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td>Harvestable</td>
-                <td>
-                  External footprint, public context, passively collectable
-                  signal
-                </td>
-                <td>100 / 100</td>
-                <td>
-                  <span className="pill crit">Critical</span>
-                </td>
-              </tr>
-              <tr>
-                <td>Operable</td>
-                <td>
-                  Credentials, mail authentication, account access potential
-                </td>
-                <td>90 / 100</td>
-                <td>
-                  <span className="pill crit">Critical</span>
-                </td>
-              </tr>
-              <tr>
-                <td>Reproducible</td>
-                <td>
-                  Infrastructure already built or trivially built by an
-                  adversary
-                </td>
-                <td>50 / 100</td>
-                <td>
-                  <span className="pill med">Moderate</span>
-                </td>
-              </tr>
-              <tr>
-                <td>Intent-signal</td>
-                <td>Public chatter, breach context, recency of exposure</td>
-                <td>80 / 100</td>
-                <td>
-                  <span className="pill high">High</span>
-                </td>
-              </tr>
-              <tr>
-                <td>Zero-friction pretext</td>
-                <td>
-                  Real public narrative attackers can attach a fraudulent ask
-                  to
-                </td>
-                <td>80 / 100</td>
-                <td>
-                  <span className="pill high">High</span>
-                </td>
-              </tr>
+              {
+                report?.horizonIndex?.layers?.map((layer: any, index: number) => (
+                  <tr>
+                    <td>{layer?.name}</td>
+                    <td>{layer?.whatItMeasures}</td>
+                    <td>{layer?.score} / 100</td>
+                    <td><span className={`pill ${layer?.status.toLowerCase() === "critical" ? "text-[--critical] bg-[--crit-bg]"
+                      : layer?.status.toLowerCase() === "high" ? "text-[--high] bg-[--high-bg]"
+                        : layer?.status.toLowerCase() === "medium" ? "text-[--medium] bg-[--medium-bg]"
+                          : "text-[--low] bg-[--low-bg]"}`}>{layer?.status}</span></td>
+                  </tr>
+                ))
+              }
+
             </tbody>
           </table>
         </div>
@@ -1956,354 +1630,259 @@ const Page = async ({
               </div>
             </div>
           </div>
-          <div className="fr-group-head">
-            <div className="fr-group-title">3.1 Credential Exposure</div>
-            <div className="fr-group-count">12 findings · F-001 → F-012</div>
-          </div>
-          <table className="fr-tbl">
-            <thead>
-              <tr>
-                <th style={{ width: 42 }}>#</th>
-                <th style={{ width: 75 }}>Severity</th>
-                <th>Finding</th>
-                <th style={{ width: 60 }}>Layer</th>
-                <th style={{ width: 55 }}>Admiralty</th>
-                <th style={{ width: 38 }}>Tier</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td className="fr-id">F-001</td>
-                <td>
-                  <span className="pill crit">Critical</span>
-                </td>
-                <td className="fr-find">
-                  <strong>
-                    <a
-                      href="/cdn-cgi/l/email-protection"
-                      className="__cf_email__"
-                      data-cfemail="c5adeba7a0a0b7a0a7aaaaa885b2a0b6b1a3a4a9a0abeba6aaa8"
-                    >
-                      [email&nbsp;protected]
-                    </a>
-                    : password exposed in 8 stealer/combolist sources
-                    (2023–2025).
-                  </strong>{" "}
-                  Same masked password (R8••••••%) across Data Troll Stealer
-                  Logs, Naz API, Telegram Combolists, Telegram Stealer Logs,
-                  Stealer Logs Jan2025, Alien Stealer Logs, Synthient Stealer
-                  Log, Synthient Credential Stuffing. Never rotated. Most
-                  recent: 2025-04-11.
-                </td>
-                <td className="fr-layer">O</td>
-                <td className="fr-adm">A1</td>
-                <td className="fr-tier">1</td>
-              </tr>
-              <tr>
-                <td className="fr-id">F-002</td>
-                <td>
-                  <span className="pill crit">Critical</span>
-                </td>
-                <td className="fr-find">
-                  <strong>
-                    <a
-                      href="/cdn-cgi/l/email-protection"
-                      className="__cf_email__"
-                      data-cfemail="2e44004a4b4c404f5c6e594b5d5a484f424b40004d4143"
-                    >
-                      [email&nbsp;protected]
-                    </a>
-                    : password exposed in Collection1 + Cit0Day.
-                  </strong>{" "}
-                  Same masked password (92••••••d) across 2 sources
-                  (2019-01-07, 2020-11-04). Legacy exposure but password may
-                  still be in use.
-                </td>
-                <td className="fr-layer">O</td>
-                <td className="fr-adm">A1</td>
-                <td className="fr-tier">1</td>
-              </tr>
-              <tr>
-                <td className="fr-id">F-003</td>
-                <td>
-                  <span className="pill crit">Critical</span>
-                </td>
-                <td className="fr-find">
-                  <strong>
-                    <a
-                      href="/cdn-cgi/l/email-protection"
-                      className="__cf_email__"
-                      data-cfemail="b7df99c4c3d2d2d9dad6d9f7c0d2c4c3d1d6dbd2d999d4d8da"
-                    >
-                      [email&nbsp;protected]
-                    </a>
-                    : password exposed in Cit0Day.
-                  </strong>{" "}
-                  Masked password (lh•••••F) from 2020-11-04. Westfalen Gassen
-                  Nederland BV employee (Koudemiddelspecialist Sales).
-                </td>
-                <td className="fr-layer">O</td>
-                <td className="fr-adm">A1</td>
-                <td className="fr-tier">1</td>
-              </tr>
-              <tr>
-                <td className="fr-id">F-004</td>
-                <td>
-                  <span className="pill crit">Critical</span>
-                </td>
-                <td className="fr-find">
-                  <strong>
-                    Critical risk: email + password exposure within last 12
-                    months.
-                  </strong>{" "}
-                  1 account with both email and password exposed in the most
-                  recent window. Immediate credential-reuse risk.
-                </td>
-                <td className="fr-layer">O</td>
-                <td className="fr-adm">A1</td>
-                <td className="fr-tier">1</td>
-              </tr>
-              <tr>
-                <td className="fr-id">F-005</td>
-                <td>
-                  <span className="pill high">High</span>
-                </td>
-                <td className="fr-find">
-                  <strong>3 malware-derived credentials confirmed.</strong>{" "}
-                  Stealer-log sources indicate endpoint compromise. Browser
-                  session data (passwords, cookies, autofill, VPN tokens) was
-                  exfiltrated. Requires incident response and endpoint
-                  investigation.
-                </td>
-                <td className="fr-layer">O + I</td>
-                <td className="fr-adm">A1</td>
-                <td className="fr-tier">1</td>
-              </tr>
-              <tr>
-                <td className="fr-id">F-006</td>
-                <td>
-                  <span className="pill high">High</span>
-                </td>
-                <td className="fr-find">
-                  <strong>
-                    Password quality: 6 weak (66.7%), 3 medium (33.3%), 0
-                    strong (0%).
-                  </strong>{" "}
-                  Of 9 recovered password records with quality assessment,
-                  zero meet strong-password criteria. Credential-stuffing and
-                  brute-force probability is elevated.
-                </td>
-                <td className="fr-layer">O</td>
-                <td className="fr-adm">A1</td>
-                <td className="fr-tier">1</td>
-              </tr>
-              <tr>
-                <td className="fr-id">F-007</td>
-                <td>
-                  <span className="pill high">High</span>
-                </td>
-                <td className="fr-find">
-                  <strong>6 senior identities exposed in breach data.</strong>{" "}
-                  t.schmeink (Head of Legal &amp; Compliance), t.monschau
-                  (Head of Purchasing), c.wrobel (Leiter IT Services),
-                  e.boenisch (IT Manager), m.schaeffler (Vorstand P&amp;E),
-                  s.gersmeier (Head of Digital). Executive impersonation
-                  surface fully mapped.
-                </td>
-                <td className="fr-layer">H + Z</td>
-                <td className="fr-adm">B2</td>
-                <td className="fr-tier">1</td>
-              </tr>
-              <tr>
-                <td className="fr-id">F-008</td>
-                <td>
-                  <span className="pill high">High</span>
-                </td>
-                <td className="fr-find">
-                  <strong>
-                    33 accounts with repeated breaches across multiple
-                    sources.
-                  </strong>{" "}
-                  Multi-source exposure indicator rated POOR. Each additional
-                  source increases the probability that credentials are in
-                  active circulation on broker marketplaces.
-                </td>
-                <td className="fr-layer">O + I</td>
-                <td className="fr-adm">A1</td>
-                <td className="fr-tier">1</td>
-              </tr>
-              <tr>
-                <td className="fr-id">F-009</td>
-                <td>
-                  <span className="pill med">Medium</span>
-                </td>
-                <td className="fr-find">
-                  <strong>4 recent exposures in the last 12 months.</strong>{" "}
-                  Active credential circulation in current window. Monitoring
-                  required for new additions.
-                </td>
-                <td className="fr-layer">I</td>
-                <td className="fr-adm">A1</td>
-                <td className="fr-tier">2</td>
-              </tr>
-              <tr>
-                <td className="fr-id">F-010</td>
-                <td>
-                  <span className="pill med">Medium</span>
-                </td>
-                <td className="fr-find">
-                  <strong>
-                    Privileged identity exposure: 1 privileged account.
-                  </strong>{" "}
-                  Should be checked against active privilege and
-                  administrative access status. If still privileged, priority
-                  escalation required.
-                </td>
-                <td className="fr-layer">O</td>
-                <td className="fr-adm">A1</td>
-                <td className="fr-tier">2</td>
-              </tr>
-              <tr>
-                <td className="fr-id">F-011</td>
-                <td>
-                  <span className="pill med">Medium</span>
-                </td>
-                <td className="fr-find">
-                  <strong>
-                    Legacy breach reuse: 57 legacy records still circulating.
-                  </strong>{" "}
-                  Accounts appearing in breach datasets from 2011–2021 are
-                  still in circulation. Long-term credential rotation required
-                  across all legacy accounts.
-                </td>
-                <td className="fr-layer">I</td>
-                <td className="fr-adm">A1</td>
-                <td className="fr-tier">2</td>
-              </tr>
-              <tr>
-                <td className="fr-id">F-012</td>
-                <td>
-                  <span className="pill med">Medium</span>
-                </td>
-                <td className="fr-find">
-                  <strong>89 PII exposure records.</strong> Personal
-                  information across 33 accounts: PII (89), Email (30),
-                  Username (12), Password (5). GDPR notification assessment
-                  may be required under Art. 33/34.
-                </td>
-                <td className="fr-layer">I</td>
-                <td className="fr-adm">A1</td>
-                <td className="fr-tier">2</td>
-              </tr>
-            </tbody>
-          </table>
-          <div className="fr-group-head">
-            <div className="fr-group-title">
-              3.2 Spoofed Domains &amp; Sentiment
-            </div>
-            <div className="fr-group-count">5 findings · F-013 → F-017</div>
-          </div>
-          <table className="fr-tbl">
-            <thead>
-              <tr>
-                <th style={{ width: 42 }}>#</th>
-                <th style={{ width: 75 }}>Severity</th>
-                <th>Finding</th>
-                <th style={{ width: 60 }}>Layer</th>
-                <th style={{ width: 55 }}>Admiralty</th>
-                <th style={{ width: 38 }}>Tier</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td className="fr-id">F-013</td>
-                <td>
-                  <span className="pill high">High</span>
-                </td>
-                <td className="fr-find">
-                  <strong>
-                    westfale.com: omission technique, risk score 66, MX
-                    active.
-                  </strong>{" "}
-                  Edit distance 1. Has A record + MX record. Can send and
-                  receive email. Visual classification: unknown (screenshot
-                  failed).
-                </td>
-                <td className="fr-layer">R + Z</td>
-                <td className="fr-adm">A1</td>
-                <td className="fr-tier">1</td>
-              </tr>
-              <tr>
-                <td className="fr-id">F-014</td>
-                <td>
-                  <span className="pill high">High</span>
-                </td>
-                <td className="fr-find">
-                  <strong>
-                    westfallen.com: repetition technique, risk score 60, MX
-                    active.
-                  </strong>{" "}
-                  Edit distance 1. Double-L nearly invisible in email clients.
-                  Has A record + MX record. Email-capable.
-                </td>
-                <td className="fr-layer">R + Z</td>
-                <td className="fr-adm">A1</td>
-                <td className="fr-tier">1</td>
-              </tr>
-              <tr>
-                <td className="fr-id">F-015</td>
-                <td>
-                  <span className="pill med">Medium</span>
-                </td>
-                <td className="fr-find">
-                  <strong>
-                    westfalon.com: vowel-swap technique, risk score 58, MX
-                    active.
-                  </strong>{" "}
-                  Edit distance 1. Has A record + MX record. Email-capable.
-                </td>
-                <td className="fr-layer">R</td>
-                <td className="fr-adm">A1</td>
-                <td className="fr-tier">2</td>
-              </tr>
-              <tr>
-                <td className="fr-id">F-016</td>
-                <td>
-                  <span className="pill low">Low</span>
-                </td>
-                <td className="fr-find">
-                  <strong>
-                    west.falen.com: subdomain technique, risk score 21.
-                  </strong>{" "}
-                  Has A record only. No MX. Lower impersonation risk but
-                  should be monitored.
-                </td>
-                <td className="fr-layer">R</td>
-                <td className="fr-adm">A1</td>
-                <td className="fr-tier">Info</td>
-              </tr>
-              <tr>
-                <td className="fr-id">F-017</td>
-                <td>
-                  <span className="pill med">Medium</span>
-                </td>
-                <td className="fr-find">
-                  <strong>
-                    Sentiment score 0.15 / CRITICAL: negative sentiment
-                    dominance.
-                  </strong>{" "}
-                  30 raw records surfaced; 5 validated as relevant to
-                  Westfalen AG after entity filtering. EU cartel case
-                  (T-303/02), DUH v NRW climate case, ScamAdviser check,
-                  Competition Commission, Glassdoor (3.2 rating). 25 excluded
-                  as noise.
-                </td>
-                <td className="fr-layer">Z</td>
-                <td className="fr-adm">C3</td>
-                <td className="fr-tier">2</td>
-              </tr>
-            </tbody>
-          </table>
+          {
+            report?.findingsRegister?.credentialExposure?.length > 0 && (
+              <>
+                <div className="fr-group-head">
+                  <div className="fr-group-title">3.1 Credential Exposure</div>
+                  <div className="fr-group-count">{report?.findingsRegister?.credentialExposure?.length} findings · F-001 → F-{report?.findingsRegister?.credentialExposure?.length}</div>
+                </div>
+                <table className="fr-tbl">
+                  <thead>
+                    <tr>
+                      <th style={{ width: 42 }}>#</th>
+                      <th style={{ width: 75 }}>Severity</th>
+                      <th>Finding</th>
+                      <th style={{ width: 60 }}>Layer</th>
+                      <th style={{ width: 55 }}>Admiralty</th>
+                      <th style={{ width: 38 }}>Tier</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {
+                      report?.findingsRegister?.credentialExposure?.map((finding: any, index: number) => (
+                        <tr>
+                          <td className="fr-id">{finding?.id}</td>
+                          <td><span className={`pill ${finding?.severity.toLowerCase() === "critical" ? "text-[--critical] bg-[--crit-bg]"
+                            : finding?.severity.toLowerCase() === "high" ? "text-[--high] bg-[--high-bg]"
+                              : finding?.severity.toLowerCase() === "medium" ? "text-[--medium] bg-[--medium-bg]"
+                                : "text-[--low] bg-[--low-bg]"}`}>{finding?.severity}</span></td>
+                          <td className="fr-find">
+                            <strong>{finding?.title}. </strong>
+                            {finding?.description}</td>
+                          <td className="fr-layer">{finding?.layer?.join(" + ")}</td>
+                          <td className="fr-adm">{finding?.admiralty}</td>
+                          <td className="fr-tier">{finding?.tier}</td>
+                        </tr>
+                      ))
+                    }
+                  </tbody>
+                </table>
+              </>
+            )
+          }
+          {
+            report?.findingsRegister?.spoofedDomainsSentiment?.length > 0 && (
+              <>
+                <div className="fr-group-head">
+                  <div className="fr-group-title">3.2 Spoofed Domains &amp; Sentiment</div>
+                  <div className="fr-group-count">
+                    {report?.findingsRegister?.spoofedDomainsSentiment?.length} findings · F-{report?.findingsRegister?.credentialExposure.length + 1} → F-{report?.findingsRegister?.credentialExposure.length + report?.findingsRegister?.spoofedDomainsSentiment?.length}</div>
+                </div>
+                <table className="fr-tbl">
+                  <thead>
+                    <tr>
+                      <th style={{ width: 42 }}>#</th>
+                      <th style={{ width: 75 }}>Severity</th>
+                      <th>Finding</th>
+                      <th style={{ width: 60 }}>Layer</th>
+                      <th style={{ width: 55 }}>Admiralty</th>
+                      <th style={{ width: 38 }}>Tier</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {
+                      report?.findingsRegister?.spoofedDomainsSentiment?.map((finding: any, index: number) => (
+                        <tr>
+                          <td className="fr-id">{finding?.id}</td>
+                          <td><span className={`pill ${finding?.severity.toLowerCase() === "critical" ? "text-[--critical] bg-[--crit-bg]"
+                            : finding?.severity.toLowerCase() === "high" ? "text-[--high] bg-[--high-bg]"
+                              : finding?.severity.toLowerCase() === "medium" ? "text-[--medium] bg-[--medium-bg]"
+                                : "text-[--low] bg-[--low-bg]"}`}>{finding?.severity}</span></td>
+                          <td className="fr-find">
+                            <strong>{finding?.title}. </strong>
+                            {finding?.description}</td>
+                          <td className="fr-layer">{finding?.layer?.join(" + ")}</td>
+                          <td className="fr-adm">{finding?.admiralty}</td>
+                          <td className="fr-tier">{finding?.tier}</td>
+                        </tr>
+                      ))
+                    }
+                  </tbody>
+                </table>
+              </>
+            )
+          }
+          {
+            report?.findingsRegister?.dnsEmailSecurity?.length > 0 && (
+              <>
+                <div className="fr-group-head">
+                  <div className="fr-group-title">3.3 DNS &amp; Email Security</div>
+                  <div className="fr-group-count">
+                    {report?.findingsRegister?.dnsEmailSecurity?.length} findings · F-{report?.findingsRegister?.credentialExposure.length + report?.findingsRegister?.spoofedDomainsSentiment?.length + 1} → F-{report?.findingsRegister?.credentialExposure.length + report?.findingsRegister?.spoofedDomainsSentiment?.length + report?.findingsRegister?.dnsEmailSecurity?.length}</div>
+                </div>
+                <table className="fr-tbl">
+                  <thead>
+                    <tr>
+                      <th style={{ width: 42 }}>#</th>
+                      <th style={{ width: 75 }}>Severity</th>
+                      <th>Finding</th>
+                      <th style={{ width: 60 }}>Layer</th>
+                      <th style={{ width: 55 }}>Admiralty</th>
+                      <th style={{ width: 38 }}>Tier</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {
+                      report?.findingsRegister?.dnsEmailSecurity?.map((finding: any, index: number) => (
+                        <tr>
+                          <td className="fr-id">{finding?.id}</td>
+                          <td><span className={`pill ${finding?.severity.toLowerCase() === "critical" ? "text-[--critical] bg-[--crit-bg]"
+                            : finding?.severity.toLowerCase() === "high" ? "text-[--high] bg-[--high-bg]"
+                              : finding?.severity.toLowerCase() === "medium" ? "text-[--medium] bg-[--medium-bg]"
+                                : "text-[--low] bg-[--low-bg]"}`}>{finding?.severity}</span></td>
+                          <td className="fr-find">
+                            <strong>{finding?.title}. </strong>
+                            {finding?.description}</td>
+                          <td className="fr-layer">{finding?.layer?.join(" + ")}</td>
+                          <td className="fr-adm">{finding?.admiralty}</td>
+                          <td className="fr-tier">{finding?.tier}</td>
+                        </tr>
+                      ))
+                    }
+                  </tbody>
+                </table>
+              </>
+            )
+          }
+          {
+            report?.findingsRegister?.infrastructure?.length > 0 && (
+              <>
+                <div className="fr-group-head">
+                  <div className="fr-group-title">3.4 Infrastructure</div>
+                  <div className="fr-group-count">
+                    {report?.findingsRegister?.infrastructure?.length} findings · F-{report?.findingsRegister?.credentialExposure.length + report?.findingsRegister?.spoofedDomainsSentiment?.length + report?.findingsRegister?.dnsEmailSecurity?.length + 1} → F-{report?.findingsRegister?.credentialExposure.length + report?.findingsRegister?.spoofedDomainsSentiment?.length + report?.findingsRegister?.dnsEmailSecurity?.length + report?.findingsRegister?.infrastructure?.length}</div>
+                </div>
+                <table className="fr-tbl">
+                  <thead>
+                    <tr>
+                      <th style={{ width: 42 }}>#</th>
+                      <th style={{ width: 75 }}>Severity</th>
+                      <th>Finding</th>
+                      <th style={{ width: 60 }}>Layer</th>
+                      <th style={{ width: 55 }}>Admiralty</th>
+                      <th style={{ width: 38 }}>Tier</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {
+                      report?.findingsRegister?.infrastructure?.map((finding: any, index: number) => (
+                        <tr>
+                          <td className="fr-id">{finding?.id}</td>
+                          <td><span className={`pill ${finding?.severity.toLowerCase() === "critical" ? "text-[--critical] bg-[--crit-bg]"
+                            : finding?.severity.toLowerCase() === "high" ? "text-[--high] bg-[--high-bg]"
+                              : finding?.severity.toLowerCase() === "medium" ? "text-[--medium] bg-[--medium-bg]"
+                                : "text-[--low] bg-[--low-bg]"}`}>{finding?.severity}</span></td>
+                          <td className="fr-find">
+                            <strong>{finding?.title}. </strong>
+                            {finding?.description}</td>
+                          <td className="fr-layer">{finding?.layer?.join(" + ")}</td>
+                          <td className="fr-adm">{finding?.admiralty}</td>
+                          <td className="fr-tier">{finding?.tier}</td>
+                        </tr>
+                      ))
+                    }
+                  </tbody>
+                </table>
+              </>
+            )
+          }
+          {
+            report?.findingsRegister?.mitreSightAttack?.length > 0 && (
+              <>
+                <div className="fr-group-head">
+                  <div className="fr-group-title">3.5 MITRESight ATT&CK</div>
+                  <div className="fr-group-count">
+                    {report?.findingsRegister?.mitreSightAttack?.length} findings · F-{report?.findingsRegister?.credentialExposure.length + report?.findingsRegister?.spoofedDomainsSentiment?.length + report?.findingsRegister?.dnsEmailSecurity?.length + report?.findingsRegister?.infrastructure?.length + 1} → F-{report?.findingsRegister?.credentialExposure.length + report?.findingsRegister?.spoofedDomainsSentiment?.length + report?.findingsRegister?.dnsEmailSecurity?.length + report?.findingsRegister?.infrastructure?.length + report?.findingsRegister?.mitreSightAttack?.length}</div>
+                </div>
+                <table className="fr-tbl">
+                  <thead>
+                    <tr>
+                      <th style={{ width: 42 }}>#</th>
+                      <th style={{ width: 75 }}>Severity</th>
+                      <th>Finding</th>
+                      <th style={{ width: 60 }}>Layer</th>
+                      <th style={{ width: 55 }}>Admiralty</th>
+                      <th style={{ width: 38 }}>Tier</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {
+                      report?.findingsRegister?.mitreSightAttack?.map((finding: any, index: number) => (
+                        <tr>
+                          <td className="fr-id">{finding?.id}</td>
+                          <td><span className={`pill ${finding?.severity.toLowerCase() === "critical" ? "text-[--critical] bg-[--crit-bg]"
+                            : finding?.severity.toLowerCase() === "high" ? "text-[--high] bg-[--high-bg]"
+                              : finding?.severity.toLowerCase() === "medium" ? "text-[--medium] bg-[--medium-bg]"
+                                : "text-[--low] bg-[--low-bg]"}`}>{finding?.severity}</span></td>
+                          <td className="fr-find">
+                            <strong>{finding?.title}. </strong>
+                            {finding?.description}</td>
+                          <td className="fr-layer">{finding?.layer?.join(" + ")}</td>
+                          <td className="fr-adm">{finding?.admiralty}</td>
+                          <td className="fr-tier">{finding?.tier}</td>
+                        </tr>
+                      ))
+                    }
+                  </tbody>
+                </table>
+              </>
+            )
+          }
+          {
+            report?.findingsRegister?.complianceAndReputation?.length > 0 && (
+              <>
+                <div className="fr-group-head">
+                  <div className="fr-group-title">3.6 Compliance &amp; Reputation</div>
+                  <div className="fr-group-count">
+                    {report?.findingsRegister?.complianceAndReputation?.length} findings · F-{report?.findingsRegister?.credentialExposure.length + report?.findingsRegister?.spoofedDomainsSentiment?.length + report?.findingsRegister?.dnsEmailSecurity?.length + report?.findingsRegister?.infrastructure?.length + report?.findingsRegister?.mitreSightAttack?.length + 1} → F-{report?.findingsRegister?.credentialExposure.length + report?.findingsRegister?.spoofedDomainsSentiment?.length + report?.findingsRegister?.dnsEmailSecurity?.length + report?.findingsRegister?.infrastructure?.length + report?.findingsRegister?.mitreSightAttack?.length + report?.findingsRegister?.complianceAndReputation?.length}</div>
+                </div>
+                <table className="fr-tbl">
+                  <thead>
+                    <tr>
+                      <th style={{ width: 42 }}>#</th>
+                      <th style={{ width: 75 }}>Severity</th>
+                      <th>Finding</th>
+                      <th style={{ width: 60 }}>Layer</th>
+                      <th style={{ width: 55 }}>Admiralty</th>
+                      <th style={{ width: 38 }}>Tier</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {
+                      report?.findingsRegister?.complianceAndReputation?.map((finding: any, index: number) => (
+                        <tr>
+                          <td className="fr-id">{finding?.id}</td>
+                          <td><span className={`pill ${finding?.severity.toLowerCase() === "critical" ? "text-[--critical] bg-[--crit-bg]"
+                            : finding?.severity.toLowerCase() === "high" ? "text-[--high] bg-[--high-bg]"
+                              : finding?.severity.toLowerCase() === "medium" ? "text-[--medium] bg-[--medium-bg]"
+                                : "text-[--low] bg-[--low-bg]"}`}>{finding?.severity}</span></td>
+                          <td className="fr-find">
+                            <strong>{finding?.title}. </strong>
+                            {finding?.description}</td>
+                          <td className="fr-layer">{finding?.layer?.join(" + ")}</td>
+                          <td className="fr-adm">{finding?.admiralty}</td>
+                          <td className="fr-tier">{finding?.tier}</td>
+                        </tr>
+                      ))
+                    }
+                  </tbody>
+                </table>
+              </>
+            )
+          }
+
+
         </div>
         {/* <div className="page-footer">
           <div>3 · Master Finding Register</div>

@@ -17,7 +17,8 @@
     "checksum": null,
     "llmModel": null,
     "avgConfidence": null,
-    "observedAt": null
+    "observedAt": null,
+    "preparedFor": "Westfalen AG · CISO / CIO / IT Director"
   },
   "horizonIndex": {
     "overallScore": 76,

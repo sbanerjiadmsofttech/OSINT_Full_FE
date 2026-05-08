@@ -149,12 +149,12 @@ body {
   padding: 0 56px;
 }
 .cover .page-body {
-  padding: 48px 56px 32px;
+  padding: 200px 0px 32px 0px;
   position: relative;
 }
 
 /* Vertical accent rail along the left edge, signature element of premium reports */
-.cover .page-body::before {
+/* .cover .page-body::before {
   content: "";
   position: absolute;
   left: 0;
@@ -167,7 +167,7 @@ body {
     var(--green) 50%,
     var(--cyan) 100%
   );
-}
+} */
 
 .cover-eyebrow {
   font-family: "Manrope", sans-serif;
@@ -395,33 +395,8 @@ body {
   font-weight: 600;
 }
 
-/* ======== Tiles (1px gap technique) ======== */
-.tile-grid {
-  display: grid;
-  gap: 1px;
-  background: var(--border);
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  overflow: hidden;
-  margin-bottom: 14px;
-}
-.tile-grid.col-2 {
-  grid-template-columns: repeat(2, 1fr);
-}
-.tile-grid.col-3 {
-  grid-template-columns: repeat(3, 1fr);
-}
-.tile-grid.col-4 {
-  grid-template-columns: repeat(4, 1fr);
-}
-.tile-grid.col-5 {
-  grid-template-columns: repeat(5, 1fr);
-}
-.tile-grid.col-6 {
-  grid-template-columns: repeat(6, 1fr);
-}
 .tile {
-  background: var(--white);
+  /* background: var(--white); */
   padding: 14px 16px;
   transition: all 0.2s ease;
 }
@@ -446,6 +421,7 @@ body {
   line-height: 1;
   color: var(--ink);
   letter-spacing: -0.02em;
+  margin: 0;
   margin-bottom: 5px;
 }
 .tile-num.good {
@@ -934,22 +910,14 @@ body {
 }
 
 /* ======== Severity Scale (page 3) ======== */
-.sev-scale {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 1px;
-  background: var(--border);
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  overflow: hidden;
-  margin-bottom: 8px;
-}
+
 .sev {
-  background: var(--white);
+  /* background: var(--white); */
   padding: 8px 9px 10px;
   display: flex;
   flex-direction: column;
-  border-top: 2px solid transparent;
+  border-top: 3px solid transparent;
+  /* border-radius: 7px; */
 }
 .sev-a {
   border-top-color: var(--sev-a);
