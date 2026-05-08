@@ -1803,6 +1803,32 @@ const Results = () => {
                 <span className="l">High</span>
               </div>
             </div>
+            <div className="h-cell">
+              <div className="h-letter">O</div>
+              <div className="h-word">Organisational Leverage</div>
+              <div className="h-desc">
+                How exposed data can be used to pressure operations: executive
+                identities, finance flows, partner links, urgency, and org
+                structure.
+              </div>
+              <div className="h-score">
+                <span className="n poor">85</span>
+                <span className="l">High</span>
+              </div>
+            </div>
+            <div className="h-cell">
+              <div className="h-letter">N</div>
+              <div className="h-word">Network Reachability</div>
+              <div className="h-desc">
+                How easily external attackers can reach internet-facing assets:
+                subdomains, staging/auth/mail endpoints, edge controls, and
+                cloud concentration.
+              </div>
+              <div className="h-score">
+                <span className="n high">75</span>
+                <span className="l">High</span>
+              </div>
+            </div>
           </div>
           <table className="tbl">
             <thead>
