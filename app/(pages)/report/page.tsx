@@ -348,7 +348,6 @@ const Page = async ({
                         padding: "4px 0",
                         borderBottom: "1px solid var(--border)",
                       }}
-                      key={index}
                     >
                       <strong style={{ color: "var(--ink)" }}>
                         {index + 1}. {risk?.title}
