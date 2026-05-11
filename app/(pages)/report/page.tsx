@@ -4065,473 +4065,152 @@ const Page = async ({
             <div className="app-no">H · Timeline</div>
           </div>
           <div className="block" style={{ background: "var(--surface)" }}>
-            <div
-              style={{
-                display: "flex",
-                alignItems: "flex-end",
-                gap: 10,
-                height: 200,
-                padding: "20px 8px 4px",
-                borderBottom: "1px solid var(--border)",
-              }}
-            >
-              {/* Bars sized proportional to incident counts; max = 19 */}
-              <div
-                style={{
-                  flex: 1,
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
-                }}
-              >
-                <div
-                  style={{
-                    width: "80%",
-                    height: "5%",
-                    background: "var(--ink-muted)",
-                    borderRadius: "3px 3px 0 0",
-                  }}
-                />
-                <div
-                  style={{
-                    fontSize: 11,
-                    fontWeight: 600,
-                    color: "var(--ink)",
-                    marginTop: 6,
-                  }}
-                >
-                  1
-                </div>
-                <div
-                  style={{
-                    fontSize: "9.5px",
-                    color: "var(--ink-muted)",
-                    fontWeight: 500,
-                  }}
-                >
-                  2011
-                </div>
-              </div>
-              <div
-                style={{
-                  flex: 1,
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
-                }}
-              >
-                <div
-                  style={{
-                    width: "80%",
-                    height: "5%",
-                    background: "var(--ink-muted)",
-                    borderRadius: "3px 3px 0 0",
-                  }}
-                />
-                <div
-                  style={{
-                    fontSize: 11,
-                    fontWeight: 600,
-                    color: "var(--ink)",
-                    marginTop: 6,
-                  }}
-                >
-                  1
-                </div>
-                <div
-                  style={{
-                    fontSize: "9.5px",
-                    color: "var(--ink-muted)",
-                    fontWeight: 500,
-                  }}
-                >
-                  2015
-                </div>
-              </div>
-              <div
-                style={{
-                  flex: 1,
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
-                }}
-              >
-                <div
-                  style={{
-                    width: "80%",
-                    height: "5%",
-                    background: "var(--ink-muted)",
-                    borderRadius: "3px 3px 0 0",
-                  }}
-                />
-                <div
-                  style={{
-                    fontSize: 11,
-                    fontWeight: 600,
-                    color: "var(--ink)",
-                    marginTop: 6,
-                  }}
-                >
-                  1
-                </div>
-                <div
-                  style={{
-                    fontSize: "9.5px",
-                    color: "var(--ink-muted)",
-                    fontWeight: 500,
-                  }}
-                >
-                  2017
-                </div>
-              </div>
-              <div
-                style={{
-                  flex: 1,
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
-                }}
-              >
-                <div
-                  style={{
-                    width: "80%",
-                    height: "47%",
-                    background: "#7DC242",
-                    borderRadius: "3px 3px 0 0",
-                  }}
-                />
-                <div
-                  style={{
-                    fontSize: 11,
-                    fontWeight: 600,
-                    color: "var(--ink)",
-                    marginTop: 6,
-                  }}
-                >
-                  9
-                </div>
-                <div
-                  style={{
-                    fontSize: "9.5px",
-                    color: "var(--ink-muted)",
-                    fontWeight: 500,
-                  }}
-                >
-                  2018
-                </div>
-              </div>
-              <div
-                style={{
-                  flex: 1,
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
-                }}
-              >
-                <div
-                  style={{
-                    width: "80%",
-                    height: "42%",
-                    background: "#7DC242",
-                    borderRadius: "3px 3px 0 0",
-                  }}
-                />
-                <div
-                  style={{
-                    fontSize: 11,
-                    fontWeight: 600,
-                    color: "var(--ink)",
-                    marginTop: 6,
-                  }}
-                >
-                  8
-                </div>
-                <div
-                  style={{
-                    fontSize: "9.5px",
-                    color: "var(--ink-muted)",
-                    fontWeight: 500,
-                  }}
-                >
-                  2019
-                </div>
-              </div>
-              <div
-                style={{
-                  flex: 1,
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
-                }}
-              >
-                <div
-                  style={{
-                    width: "80%",
-                    height: "21%",
-                    background: "var(--cyan)",
-                    borderRadius: "3px 3px 0 0",
-                  }}
-                />
-                <div
-                  style={{
-                    fontSize: 11,
-                    fontWeight: 600,
-                    color: "var(--ink)",
-                    marginTop: 6,
-                  }}
-                >
-                  4
-                </div>
-                <div
-                  style={{
-                    fontSize: "9.5px",
-                    color: "var(--ink-muted)",
-                    fontWeight: 500,
-                  }}
-                >
-                  2020
-                </div>
-              </div>
-              <div
-                style={{
-                  flex: 1,
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
-                }}
-              >
-                <div
-                  style={{
-                    width: "80%",
-                    height: "32%",
-                    background: "var(--cyan)",
-                    borderRadius: "3px 3px 0 0",
-                  }}
-                />
-                <div
-                  style={{
-                    fontSize: 11,
-                    fontWeight: 600,
-                    color: "var(--ink)",
-                    marginTop: 6,
-                  }}
-                >
-                  6
-                </div>
-                <div
-                  style={{
-                    fontSize: "9.5px",
-                    color: "var(--ink-muted)",
-                    fontWeight: 500,
-                  }}
-                >
-                  2021
-                </div>
-              </div>
-              <div
-                style={{
-                  flex: 1,
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
-                }}
-              >
-                <div
-                  style={{
-                    width: "80%",
-                    height: "5%",
-                    background: "var(--cyan)",
-                    borderRadius: "3px 3px 0 0",
-                  }}
-                />
-                <div
-                  style={{
-                    fontSize: 11,
-                    fontWeight: 600,
-                    color: "var(--ink)",
-                    marginTop: 6,
-                  }}
-                >
-                  1
-                </div>
-                <div
-                  style={{
-                    fontSize: "9.5px",
-                    color: "var(--ink-muted)",
-                    fontWeight: 500,
-                  }}
-                >
-                  2023
-                </div>
-              </div>
-              <div
-                style={{
-                  flex: 1,
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
-                }}
-              >
-                <div
-                  style={{
-                    width: "80%",
-                    height: "100%",
-                    background: "#C9303A",
-                    borderRadius: "3px 3px 0 0",
-                  }}
-                />
-                <div
-                  style={{
-                    fontSize: 11,
-                    fontWeight: 600,
-                    color: "var(--ink)",
-                    marginTop: 6,
-                  }}
-                >
-                  19
-                </div>
-                <div
-                  style={{
-                    fontSize: "9.5px",
-                    color: "var(--ink-muted)",
-                    fontWeight: 500,
-                  }}
-                >
-                  2024
-                </div>
-              </div>
-              <div
-                style={{
-                  flex: 1,
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
-                }}
-              >
-                <div
-                  style={{
-                    width: "80%",
-                    height: "47%",
-                    background: "#C9303A",
-                    borderRadius: "3px 3px 0 0",
-                  }}
-                />
-                <div
-                  style={{
-                    fontSize: 11,
-                    fontWeight: 600,
-                    color: "var(--ink)",
-                    marginTop: 6,
-                  }}
-                >
-                  9
-                </div>
-                <div
-                  style={{
-                    fontSize: "9.5px",
-                    color: "var(--ink-muted)",
-                    fontWeight: 500,
-                  }}
-                >
-                  2025
-                </div>
-              </div>
-              <div
-                style={{
-                  flex: 1,
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
-                }}
-              >
-                <div
-                  style={{
-                    width: "80%",
-                    height: "5%",
-                    background: "#C9303A",
-                    borderRadius: "3px 3px 0 0",
-                  }}
-                />
-                <div
-                  style={{
-                    fontSize: 11,
-                    fontWeight: 600,
-                    color: "var(--ink)",
-                    marginTop: 6,
-                  }}
-                >
-                  1
-                </div>
-                <div
-                  style={{
-                    fontSize: "9.5px",
-                    color: "var(--ink-muted)",
-                    fontWeight: 500,
-                  }}
-                >
-                  2026
-                </div>
-              </div>
-            </div>
-            <div
-              style={{
-                display: "flex",
-                gap: 18,
-                fontSize: "10.5px",
-                color: "var(--ink-mid)",
-                marginTop: 14,
-                padding: "0 8px",
-              }}
-            >
-              <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                <span
-                  style={{
-                    width: 10,
-                    height: 10,
-                    background: "var(--ink-muted)",
-                    borderRadius: 2,
-                    display: "inline-block",
-                  }}
-                />
-                Legacy data-broker era (2011–2017)
-              </div>
-              <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                <span
-                  style={{
-                    width: 10,
-                    height: 10,
-                    background: "#7DC242",
-                    borderRadius: 2,
-                    display: "inline-block",
-                  }}
-                />
-                Mass-breach era (2018–2019)
-              </div>
-              <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                <span
-                  style={{
-                    width: 10,
-                    height: 10,
-                    background: "var(--cyan)",
-                    borderRadius: 2,
-                    display: "inline-block",
-                  }}
-                />
-                Combolist era (2020–2023)
-              </div>
-              <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                <span
-                  style={{
-                    width: 10,
-                    height: 10,
-                    background: "#C9303A",
-                    borderRadius: 2,
-                    display: "inline-block",
-                  }}
-                />
-                Infostealer era (2024–2026)
-              </div>
-            </div>
+            {(() => {
+              const timeline: Array<{
+                year: number;
+                incidents: number;
+                era: string;
+              }> = report?.appendixH?.timelineByYear ?? [];
+              const eras: Array<{
+                key: string;
+                name: string;
+                range: string;
+                color: string;
+              }> = report?.appendixH?.eras ?? [];
+              const eraMap: Record<string, (typeof eras)[number]> =
+                Object.fromEntries(eras.map((e) => [e.key, e]));
+              const maxCount = Math.max(
+                1,
+                ...timeline.map((t) => Number(t?.incidents) || 0),
+              );
+              const MAX_BAR_PX = 170;
+              const chartTitle: string =
+                report?.appendixH?.chartTitle ?? "Incidents per year";
+
+              return (
+                <>
+                  <div
+                    style={{
+                      fontSize: 10,
+                      fontWeight: 600,
+                      color: "var(--ink-muted)",
+                      letterSpacing: "0.10em",
+                      textTransform: "uppercase",
+                      padding: "2px 8px 10px",
+                    }}
+                  >
+                    {chartTitle}
+                  </div>
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "flex-end",
+                      gap: 10,
+                      height: 200,
+                      padding: "8px 8px 0",
+                      borderBottom: "1px solid var(--border)",
+                    }}
+                  >
+                    {timeline.map((row) => {
+                      const era = eraMap[row.era];
+                      const barPx = Math.max(
+                        2,
+                        (Number(row.incidents) / maxCount) * MAX_BAR_PX,
+                      );
+                      return (
+                        <div
+                          key={`bar-${row.year}`}
+                          style={{
+                            flex: 1,
+                            display: "flex",
+                            flexDirection: "column",
+                            justifyContent: "flex-end",
+                            alignItems: "center",
+                            gap: 4,
+                          }}
+                        >
+                          <div
+                            style={{
+                              fontSize: 11,
+                              fontWeight: 600,
+                              color: "var(--ink)",
+                              lineHeight: 1,
+                            }}
+                          >
+                            {row.incidents}
+                          </div>
+                          <div
+                            style={{
+                              width: "80%",
+                              height: `${barPx}px`,
+                              background: era?.color ?? "var(--ink-muted)",
+                              borderRadius: "3px 3px 0 0",
+                            }}
+                          />
+                        </div>
+                      );
+                    })}
+                  </div>
+                  <div
+                    style={{
+                      display: "flex",
+                      gap: 10,
+                      padding: "8px 8px 0",
+                    }}
+                  >
+                    {timeline.map((row) => (
+                      <div
+                        key={`year-${row.year}`}
+                        style={{ flex: 1, textAlign: "center" }}
+                      >
+                        <div
+                          style={{
+                            fontSize: "9.5px",
+                            color: "var(--ink-muted)",
+                            fontWeight: 500,
+                          }}
+                        >
+                          {row.year}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  <div
+                    style={{
+                      display: "flex",
+                      gap: 18,
+                      fontSize: "10.5px",
+                      color: "var(--ink-mid)",
+                      marginTop: 14,
+                      padding: "0 8px",
+                      flexWrap: "wrap",
+                    }}
+                  >
+                    {eras.map((era) => (
+                      <div
+                        key={`legend-${era.key}`}
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          gap: 6,
+                        }}
+                      >
+                        <span
+                          style={{
+                            width: 10,
+                            height: 10,
+                            background: era.color,
+                            borderRadius: 2,
+                            display: "inline-block",
+                          }}
+                        />
+                        {era.name} ({era.range})
+                      </div>
+                    ))}
+                  </div>
+                </>
+              );
+            })()}
           </div>
           <div
             style={{
@@ -4541,7 +4220,7 @@ const Page = async ({
               marginTop: 14,
             }}
           >
-            <div className="block">
+            <div className="block" style={{ border: "1px solid red" }}>
               <div className="block-l">▸ Reading the curve</div>
               <p
                 style={{
@@ -4558,7 +4237,7 @@ const Page = async ({
                 bulk dumps and is reuse risk only.
               </p>
             </div>
-            <div className="block">
+            <div className="block " style={{ border: "1px solid red" }}>
               <div className="block-l">▸ Implication for response</div>
               <p
                 style={{
@@ -4579,164 +4258,53 @@ const Page = async ({
             className="block surface"
             style={{ marginTop: 14, borderLeft: "3px solid var(--cyan)" }}
           >
-            <table
-              style={{
-                width: "100%",
-                borderCollapse: "collapse",
-                fontSize: 11,
-              }}
+            <table className="tbl w-full"
             >
               <thead>
                 <tr>
                   <th
-                    style={{
-                      textAlign: "left",
-                      padding: "6px 8px",
-                      color: "var(--ink-muted)",
-                      fontSize: 10,
-                      letterSpacing: "0.10em",
-                      textTransform: "uppercase",
-                      fontWeight: 500,
-                    }}
+                    className=" px-2 py-1 text-[10px] font-medium uppercase tracking-[0.10em] text-ink-muted"
+
                   >
                     Era
                   </th>
                   <th
-                    style={{
-                      textAlign: "right",
-                      padding: "6px 8px",
-                      color: "var(--ink-muted)",
-                      fontSize: 10,
-                      letterSpacing: "0.10em",
-                      textTransform: "uppercase",
-                      fontWeight: 500,
-                    }}
+                    className=" px-2 py-1 text-[10px] font-medium uppercase tracking-[0.10em] text-ink-muted"
                   >
                     Incidents
                   </th>
                   <th
-                    style={{
-                      textAlign: "right",
-                      padding: "6px 8px",
-                      color: "var(--ink-muted)",
-                      fontSize: 10,
-                      letterSpacing: "0.10em",
-                      textTransform: "uppercase",
-                      fontWeight: 500,
-                    }}
+                    className=" px-2 py-1 text-[10px] font-medium uppercase tracking-[0.10em] text-ink-muted"
                   >
                     Share
                   </th>
                   <th
-                    style={{
-                      textAlign: "right",
-                      padding: "6px 8px",
-                      color: "var(--ink-muted)",
-                      fontSize: 10,
-                      letterSpacing: "0.10em",
-                      textTransform: "uppercase",
-                      fontWeight: 500,
-                    }}
+                    className=" px-2 py-1 text-[10px] font-medium uppercase tracking-[0.10em] text-ink-muted"
                   >
                     Action
                   </th>
                 </tr>
               </thead>
               <tbody>
-                <tr style={{ borderTop: "1px solid var(--border)" }}>
-                  <td style={{ padding: "6px 8px" }}>
-                    Legacy data-broker (2011–2017)
-                  </td>
-                  <td style={{ textAlign: "right", padding: "6px 8px" }}>
-                    3
-                  </td>
-                  <td style={{ textAlign: "right", padding: "6px 8px" }}>
-                    5%
-                  </td>
-                  <td
-                    style={{
-                      textAlign: "right",
-                      padding: "6px 8px",
-                      color: "var(--ink)",
-                    }}
-                  >
-                    Rotate, monitor
-                  </td>
-                </tr>
-                <tr style={{ borderTop: "1px solid var(--border)" }}>
-                  <td style={{ padding: "6px 8px" }}>
-                    Mass breach (2018–2019)
-                  </td>
-                  <td style={{ textAlign: "right", padding: "6px 8px" }}>
-                    17
-                  </td>
-                  <td style={{ textAlign: "right", padding: "6px 8px" }}>
-                    29%
-                  </td>
-                  <td
-                    style={{
-                      textAlign: "right",
-                      padding: "6px 8px",
-                      color: "var(--ink)",
-                    }}
-                  >
-                    Rotate
-                  </td>
-                </tr>
-                <tr style={{ borderTop: "1px solid var(--border)" }}>
-                  <td style={{ padding: "6px 8px" }}>
-                    Combolist (2020–2023)
-                  </td>
-                  <td style={{ textAlign: "right", padding: "6px 8px" }}>
-                    11
-                  </td>
-                  <td style={{ textAlign: "right", padding: "6px 8px" }}>
-                    19%
-                  </td>
-                  <td
-                    style={{
-                      textAlign: "right",
-                      padding: "6px 8px",
-                      color: "var(--ink)",
-                    }}
-                  >
-                    Rotate, monitor
-                  </td>
-                </tr>
-                <tr style={{ borderTop: "1px solid var(--border)" }}>
-                  <td
-                    style={{ padding: "6px 8px", color: "var(--poor-text)" }}
-                  >
-                    <strong>Infostealer (2024–2026)</strong>
-                  </td>
-                  <td
-                    style={{
-                      textAlign: "right",
-                      padding: "6px 8px",
-                      color: "var(--poor-text)",
-                    }}
-                  >
-                    <strong>29</strong>
-                  </td>
-                  <td
-                    style={{
-                      textAlign: "right",
-                      padding: "6px 8px",
-                      color: "var(--poor-text)",
-                    }}
-                  >
-                    <strong>49%</strong>
-                  </td>
-                  <td
-                    style={{
-                      textAlign: "right",
-                      padding: "6px 8px",
-                      color: "var(--poor-text)",
-                    }}
-                  >
-                    <strong>EDR sweep + reset + FIDO2</strong>
-                  </td>
-                </tr>
+                {
+                  report?.appendixH?.eras?.map((year: any, index: number) => (
+                    <tr key={index}>
+                      <td className="px-2 py-1">
+                        {year?.name} ({year?.range})
+                      </td>
+                      <td className=" px-2 py-1">
+                        {year?.incidents}
+                      </td>
+                      <td className=" px-2 py-1">
+                        {year?.sharePct}%
+                      </td>
+                      <td className="px-2 py-1 text-ink">
+                        {year?.action}
+                      </td>
+                    </tr>
+                  ))
+                }
+
               </tbody>
             </table>
           </div>
@@ -4788,189 +4356,59 @@ const Page = async ({
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td>Mobile App Stores</td>
-                <td>1</td>
-                <td>
-                  <span className="pill med">Monitor</span>
-                </td>
-                <td>
-                  "Westfalen Mobil" listed on Apple App Store; verify
-                  publisher chain and review velocity
-                </td>
-              </tr>
-              <tr>
-                <td>Employer Review (Glassdoor)</td>
-                <td>2</td>
-                <td>
-                  <span className="pill med">Pretext risk</span>
-                </td>
-                <td>
-                  3.2 rating with 18 anonymous reviews; recruitment-themed
-                  phishing pretext available
-                </td>
-              </tr>
-              <tr>
-                <td>Social (Facebook)</td>
-                <td>1</td>
-                <td>
-                  <span className="pill info">Low</span>
-                </td>
-                <td>
-                  "@westfalennorthamerica" page; likely legitimate, confirm
-                  ownership and verification state
-                </td>
-              </tr>
-              <tr>
-                <td>Reddit Threads</td>
-                <td>5</td>
-                <td>
-                  <span className="pill info">Low</span>
-                </td>
-                <td>
-                  Discussions referencing Nordrhein-Westfalen and SMS
-                  Westfalen; mostly off-topic noise
-                </td>
-              </tr>
-              <tr>
-                <td>Local Reviews (Yelp, TripAdvisor, Booking)</td>
-                <td>4</td>
-                <td>
-                  <span className="pill info">Low</span>
-                </td>
-                <td>
-                  Westfalenhof Rahden, Westfalen Hof Golden, Hotel
-                  Westfalenhaus; not related to Westfalen AG
-                </td>
-              </tr>
-              <tr>
-                <td>Trustpilot (Westfalia EU)</td>
-                <td>1</td>
-                <td>
-                  <span className="pill med">Disambiguation</span>
-                </td>
-                <td>
-                  1410 reviews of westfalia.eu; brand-collision risk for
-                  customers searching "Westfalen"
-                </td>
-              </tr>
-              <tr>
-                <td>Consumer Scam Alert (Polizei NRW)</td>
-                <td>1</td>
-                <td>
-                  <span className="pill crit">Pretext risk</span>
-                </td>
-                <td>
-                  Door-to-door cable-connection scam alert in NRW; usable by
-                  attackers as a credibility hook
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  Litigation &amp; Regulatory (EUR-Lex, climate, antitrust)
-                </td>
-                <td>6</td>
-                <td>
-                  <span className="pill crit">Pretext risk</span>
-                </td>
-                <td>
-                  Case T-303/02 cartel ruling; DUH v. NRW climate case; Court
-                  of Justice class-action procedural files
-                </td>
-              </tr>
-              <tr>
-                <td>Domain Reputation (ScamAdviser)</td>
-                <td>1</td>
-                <td>
-                  <span className="pill info">Low</span>
-                </td>
-                <td>
-                  westfalen.com queried for legitimacy; routine monitoring
-                  indicator
-                </td>
-              </tr>
-              <tr>
-                <td>Open-Web Reuse (West Elm, hotels in NRW)</td>
-                <td>9</td>
-                <td>
-                  <span className="pill info">Noise</span>
-                </td>
-                <td>
-                  Generic "Westfalen" mentions excluded from validated risk
-                  after entity filtering
-                </td>
-              </tr>
+              {
+                report?.appendixI?.surfaces?.map((surface: any, index: number) => (
+                  <tr>
+                    <td>{surface?.surface}</td>
+                    <td>{surface?.records}</td>
+                    <td>
+                      <span className={`pill ${surface?.riskTag?.toLowerCase() === "high" ? "high" : surface?.riskTag?.toLowerCase() === "medium" ? "med" : "low"}`}>{surface?.riskTag}</span>
+                    </td>
+                    <td>
+                      {surface?.sampleObservation}
+                    </td>
+                  </tr>
+                ))
+              }
+
             </tbody>
           </table>
           <p
-            style={{
-              fontSize: "10.5px",
-              color: "var(--ink-muted)",
-              lineHeight: "1.55",
-              marginTop: 8,
-            }}
+            className="text-[10.5px] text-[#5b6478] leading-[1.55] mt-2"
           >
-            30 raw records surfaced; 5 validated as relevant to Westfalen AG
-            after entity disambiguation. Remaining 25 records carried but
+            {report?.appendixI?.sentiment?.rawCount} raw records surfaced; {report?.appendixI?.sentiment?.validatedCount} validated as relevant to Westfalen AG
+            after entity disambiguation. Remaining {report?.appendixI?.sentiment?.excludedCount} records carried but
             flagged as noise.
           </p>
           <div className="subhead">
             G.4.2 Surfaces NOT Yet Observed (collection gap)
           </div>
           <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "1fr 1fr",
-              gap: 12,
-              fontSize: 11,
-              color: "var(--ink-mid)",
-              lineHeight: "1.6",
-            }}
+            className="grid grid-cols-1 md:grid-cols-2 gap-4 text-[11px] text-[#5b6478] leading-[1.6]"
           >
             <div className="block">
               <div className="block-l" style={{ color: "var(--ink-mid)" }}>
-                ▸ Recommend extending coverage to
+                Recommend extending coverage to
               </div>
-              <ul style={{ listStyle: "none", padding: 0, marginTop: 4 }}>
-                <li style={{ padding: "3px 0" }}>
-                  LinkedIn impersonation (fake recruiter accounts using
-                  Westfalen identity)
-                </li>
-                <li style={{ padding: "3px 0" }}>
-                  X / Twitter handles claiming Westfalen affiliation
-                </li>
-                <li style={{ padding: "3px 0" }}>
-                  GitHub / GitLab repositories using @westfalen.com email
-                  addresses
-                </li>
-                <li style={{ padding: "3px 0" }}>
-                  Paste sites (Pastebin, GitHub Gists, Doxbin)
-                </li>
-                <li style={{ padding: "3px 0" }}>
-                  Newly-issued TLS certificates referencing the brand (CT log
-                  monitoring)
-                </li>
+              <ul className="list-none p-0 mt-2">
+                {
+                  report?.appendixI?.collectionGaps?.recommended?.map((gap: any, index: number) => (
+                    <li key={index} className="py-1">{index + 1}. {gap}</li>
+                  ))
+                }
               </ul>
             </div>
             <div className="block">
               <div className="block-l" style={{ color: "var(--ink-mid)" }}>
-                ▸ What we did look at, no signal found
+                What we did look at, no signal found
               </div>
-              <ul style={{ listStyle: "none", padding: 0, marginTop: 4 }}>
-                <li style={{ padding: "3px 0" }}>
-                  Forum / Telegram / IAB-board chatter (Tier 2 closed
-                  channels): 0 observations
-                </li>
-                <li style={{ padding: "3px 0" }}>
-                  Threat-intelligence reputation feeds (VirusTotal, Talos): 0
-                  malicious, 0 suspicious
-                </li>
-                <li style={{ padding: "3px 0" }}>
-                  DNSBL listings for primary mail IP: clean
-                </li>
-                <li style={{ padding: "3px 0" }}>
-                  DNSBL listings for primary A-record IP: clean
-                </li>
+              <ul className="list-none p-0 mt-2">
+                {
+                  report?.appendixI?.collectionGaps?.checkedNoSignal?.map((gap: any, index: number) => (
+                    <li key={index} className="py-1">{index + 1}. {gap}</li>
+                  ))
+                }
+
               </ul>
             </div>
           </div>
@@ -5022,64 +4460,16 @@ const Page = async ({
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td>
-                  <strong style={{ color: "var(--green-text)" }}>A</strong>
-                </td>
-                <td>Completely reliable</td>
-                <td>
-                  Direct first-party source: DNS responses, CT logs, public
-                  regulator filings, official customer-named records.
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <strong style={{ color: "var(--green-text)" }}>B</strong>
-                </td>
-                <td>Usually reliable</td>
-                <td>
-                  Established commercial breach partners, mature OSINT tooling
-                  vendors, recognised security-research bodies.
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <strong style={{ color: "#9A6B00" }}>C</strong>
-                </td>
-                <td>Fairly reliable</td>
-                <td>
-                  Single-source media reports, Reddit/Glassdoor user content
-                  with corroboration, OSINT aggregators.
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <strong style={{ color: "var(--high-text)" }}>D</strong>
-                </td>
-                <td>Not usually reliable</td>
-                <td>
-                  Anonymous forums, unverified Telegram channels (carried for
-                  context only).
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <strong style={{ color: "var(--poor-text)" }}>E</strong>
-                </td>
-                <td>Unreliable</td>
-                <td>
-                  Known-poor sources retained for completeness; not used as
-                  the basis of a critical finding.
-                </td>
-              </tr>
-              <tr>
-                <td>F</td>
-                <td>Reliability cannot be judged</td>
-                <td>
-                  New or anonymous source with no track record; flagged for
-                  human review before action.
-                </td>
-              </tr>
+              {
+                report?.appendixJ?.admiralty?.sourceReliability?.map((reliability: any, index: number) => (
+                  <tr key={index}>
+                    <td>{reliability?.code}</td>
+                    <td>{reliability?.reliability}</td>
+                    <td>{reliability?.definition}</td>
+                  </tr>
+                ))
+              }
+
             </tbody>
           </table>
           <div className="subhead">
@@ -5094,55 +4484,15 @@ const Page = async ({
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td>
-                  <strong style={{ color: "var(--green-text)" }}>1</strong>
-                </td>
-                <td>Confirmed</td>
-                <td>
-                  Independently confirmed by a separate, reliable source.
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <strong style={{ color: "var(--green-text)" }}>2</strong>
-                </td>
-                <td>Probably true</td>
-                <td>
-                  Logical and consistent with other observations; likely true.
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <strong style={{ color: "#9A6B00" }}>3</strong>
-                </td>
-                <td>Possibly true</td>
-                <td>
-                  Plausible but not corroborated; treat as a working
-                  hypothesis.
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <strong style={{ color: "var(--high-text)" }}>4</strong>
-                </td>
-                <td>Doubtful</td>
-                <td>
-                  Inconsistent with established facts; verify before action.
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <strong style={{ color: "var(--poor-text)" }}>5</strong>
-                </td>
-                <td>Improbable</td>
-                <td>Contradicted by other reliable evidence.</td>
-              </tr>
-              <tr>
-                <td>6</td>
-                <td>Cannot be judged</td>
-                <td>No basis to evaluate; carried for completeness only.</td>
-              </tr>
+              {
+                report?.appendixJ?.admiralty?.infoCredibility?.map((credibility: any, index: number) => (
+                  <tr key={index}>
+                    <td>{credibility?.code}</td>
+                    <td>{credibility?.credibility}</td>
+                    <td>{credibility?.definition}</td>
+                  </tr>
+                ))
+              }
             </tbody>
           </table>
           <div className="subhead">G.5.3 Tier-2 Closed-Channel Coverage</div>
@@ -5167,6 +4517,7 @@ const Page = async ({
                 width: "100%",
                 borderCollapse: "collapse",
                 fontSize: "10.5px",
+                border: "1px solid red",
               }}
             >
               <thead>
@@ -5291,19 +4642,19 @@ const Page = async ({
             }}
           >
             <div className="tile">
-              <div className="tile-num cyan">334</div>
+              <div className="tile-num cyan">{report?.appendixJ?.evidenceVolume?.total}</div>
               <div className="tile-label">Total evidence records</div>
             </div>
             <div className="tile">
-              <div className="tile-num cyan">334</div>
+              <div className="tile-num cyan">{report?.appendixJ?.evidenceVolume?.highConfidence}</div>
               <div className="tile-label">High-confidence (≥0.7)</div>
             </div>
             <div className="tile">
-              <div className="tile-num cyan">30</div>
+              <div className="tile-num cyan">{report?.appendixJ?.evidenceVolume?.sentimentRiskRecords}</div>
               <div className="tile-label">Sentiment risk records</div>
             </div>
             <div className="tile">
-              <div className="tile-num cyan">30</div>
+              <div className="tile-num cyan">{report?.appendixJ?.evidenceVolume?.newsArticles}</div>
               <div className="tile-label">News articles</div>
             </div>
           </div>
@@ -5355,36 +4706,20 @@ const Page = async ({
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td>1</td>
-                <td className="mono-cell">h.beereboom@westfalen.com</td>
-                <td className="mono-cell">R8••••••%</td>
-                <td>8 stealer + combolist sources</td>
-                <td>2025-04-11</td>
-                <td>
-                  <span className="pill crit">Reset + FIDO2</span>
-                </td>
-              </tr>
-              <tr>
-                <td>2</td>
-                <td className="mono-cell">j.debnar@westfalen.com</td>
-                <td className="mono-cell">92••••••d</td>
-                <td>Collection1, Cit0Day</td>
-                <td>2020-11-04</td>
-                <td>
-                  <span className="pill crit">Reset + FIDO2</span>
-                </td>
-              </tr>
-              <tr>
-                <td>3</td>
-                <td className="mono-cell">h.steenman@westfalen.com</td>
-                <td className="mono-cell">lh•••••F</td>
-                <td>Cit0Day</td>
-                <td>2020-11-04</td>
-                <td>
-                  <span className="pill crit">Reset + FIDO2</span>
-                </td>
-              </tr>
+              {
+                report?.appendixK?.iocs?.identities?.map((identity: any, index: number) => (
+                  <tr>
+                    <td>{index + 1}</td>
+                    <td className="mono-cell">{identity?.email}</td>
+                    <td className="mono-cell">{identity?.passwordMasked}</td>
+                    <td>{identity?.sources}</td>
+                    <td>{identity?.mostRecentDate}</td>
+                    <td>
+                      <span className="pill crit">{identity?.action}</span>
+                    </td>
+                  </tr>
+                ))
+              }
             </tbody>
           </table>
           <div className="subhead">
@@ -5402,54 +4737,21 @@ const Page = async ({
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td className="mono-cell">westfale.com</td>
-                <td>Omission</td>
-                <td>
-                  <span className="pill high">66</span>
-                </td>
-                <td>Active</td>
-                <td>Edit-distance 1, can send and receive email</td>
-                <td>
-                  <span className="pill crit">Block + watch</span>
-                </td>
-              </tr>
-              <tr>
-                <td className="mono-cell">westfallen.com</td>
-                <td>Repetition</td>
-                <td>
-                  <span className="pill high">60</span>
-                </td>
-                <td>Active</td>
-                <td>Edit-distance 1, double-L invisible to readers</td>
-                <td>
-                  <span className="pill crit">Block + watch</span>
-                </td>
-              </tr>
-              <tr>
-                <td className="mono-cell">westfalon.com</td>
-                <td>Vowel-swap</td>
-                <td>
-                  <span className="pill med">58</span>
-                </td>
-                <td>Active</td>
-                <td>Edit-distance 1, email-capable</td>
-                <td>
-                  <span className="pill med">Block</span>
-                </td>
-              </tr>
-              <tr>
-                <td className="mono-cell">west.falen.com</td>
-                <td>Subdomain</td>
-                <td>
-                  <span className="pill low">21</span>
-                </td>
-                <td>None</td>
-                <td>A record only, lower impersonation risk</td>
-                <td>
-                  <span className="pill info">Monitor</span>
-                </td>
-              </tr>
+              {
+                report?.appendixK?.iocs?.domains?.map((domain: any, index: number) => (
+                  <tr key={index}>
+                    <td className="mono-cell">{domain?.domain}</td>
+                    <td>{domain?.technique}</td>
+                    <td><span className="pill high">{domain?.risk}</span></td>
+                    <td>{domain?.mx}</td>
+                    <td>{domain?.notes}</td>
+                    <td>
+                      <span className="pill crit">{domain?.action}</span>
+                    </td>
+                  </tr>
+                ))
+              }
+
             </tbody>
           </table>
           <div className="subhead">
@@ -5466,68 +4768,21 @@ const Page = async ({
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td className="mono-cell">mc.westfalen.com</td>
-                <td className="mono-cell">20.86.48.136</td>
-                <td>Azure (NL)</td>
-                <td>
-                  <span className="pill high">200</span>
-                </td>
-                <td>
-                  "Westfalen AG Login" portal exposed; credential-stuffing
-                  target
-                </td>
-              </tr>
-              <tr>
-                <td className="mono-cell">paste.westfalen.com</td>
-                <td className="mono-cell">139.28.245.30</td>
-                <td>OEDIV (DE)</td>
-                <td>
-                  <span className="pill med">Internal</span>
-                </td>
-                <td>
-                  Paste service; validate purpose, can leak internal data
-                </td>
-              </tr>
-              <tr>
-                <td className="mono-cell">gpt.westfalen.com</td>
-                <td className="mono-cell">108.142.57.137</td>
-                <td>Azure (NL)</td>
-                <td>
-                  <span className="pill high">200</span>
-                </td>
-                <td>
-                  AI/LLM service plus dev/qas/alt variants; review access
-                  controls
-                </td>
-              </tr>
-              <tr>
-                <td className="mono-cell">id.westfalen.com</td>
-                <td className="mono-cell">104.21.66.196</td>
-                <td>Cloudflare</td>
-                <td>
-                  <span className="pill high">200</span>
-                </td>
-                <td>
-                  Identity provider; ensure MFA and conditional access
-                  enforced
-                </td>
-              </tr>
-              <tr>
-                <td className="mono-cell">hub.staging.westfalen.com</td>
-                <td className="mono-cell">3.68.44.174</td>
-                <td>AWS (DE)</td>
-                <td>
-                  <span className="pill med">200</span>
-                </td>
-                <td>
-                  Staging environment publicly reachable; restrict to VPN
-                </td>
-              </tr>
+              {
+                report?.appendixK?.iocs?.services?.map((service: any, index: number) => (
+                  <tr key={index}>
+                    <td className="mono-cell">{service?.subdomain}</td>
+                    <td className="mono-cell">{service?.ip}</td>
+                    <td>{service?.hosting}</td>
+                    <td><span className="pill high">{service?.status}</span></td>
+                    <td>{service?.recommendation}</td>
+                  </tr>
+                ))
+              }
             </tbody>
           </table>
           <div className="subhead">
-            H.4 Breach Sources Observed (top 12 of 25)
+            H.4 Breach Sources Observed
           </div>
           <div
             style={{
@@ -5545,36 +4800,16 @@ const Page = async ({
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <td>DemandScience</td>
-                  <td>17</td>
-                  <td>No</td>
-                </tr>
-                <tr>
-                  <td>BVD</td>
-                  <td>6</td>
-                  <td>No</td>
-                </tr>
-                <tr>
-                  <td>Apollo</td>
-                  <td>4</td>
-                  <td>No</td>
-                </tr>
-                <tr>
-                  <td>MyFitnessPal</td>
-                  <td>4</td>
-                  <td>No</td>
-                </tr>
-                <tr>
-                  <td>Synthient Credential Stuffing</td>
-                  <td>3</td>
-                  <td>No</td>
-                </tr>
-                <tr>
-                  <td>Cit0Day</td>
-                  <td>3</td>
-                  <td>No</td>
-                </tr>
+                {
+                  report?.appendixK?.breachSourcesTop?.slice(0, Math.ceil(report?.appendixK?.breachSourcesTop?.length / 2))?.map((source: any, index: number) => (
+                    <tr key={index}>
+                      <td>{source?.name}</td>
+                      <td>{source?.count}</td>
+                      <td><span className="pill high">{source?.isRecent ? "Yes" : "No"}</span></td>
+                    </tr>
+                  ))
+                }
+
               </tbody>
             </table>
             <table className="tbl">
@@ -5586,54 +4821,24 @@ const Page = async ({
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <td>Canva</td>
-                  <td>3</td>
-                  <td>No</td>
-                </tr>
-                <tr>
-                  <td>Under Armour</td>
-                  <td>2</td>
-                  <td>
-                    <span className="pill poor">Yes</span>
-                  </td>
-                </tr>
-                <tr>
-                  <td>Collection1</td>
-                  <td>2</td>
-                  <td>No</td>
-                </tr>
-                <tr>
-                  <td>Data Troll Stealer Logs</td>
-                  <td>1</td>
-                  <td>
-                    <span className="pill poor">Yes</span>
-                  </td>
-                </tr>
-                <tr>
-                  <td>Odido</td>
-                  <td>1</td>
-                  <td>
-                    <span className="pill poor">Yes</span>
-                  </td>
-                </tr>
-                <tr>
-                  <td>Naz API</td>
-                  <td>1</td>
-                  <td>No</td>
-                </tr>
+                {
+                  report?.appendixK?.breachSourcesTop?.slice(Math.ceil(report?.appendixK?.breachSourcesTop?.length / 2))?.map((source: any, index: number) => (
+                    <tr key={Math.ceil(report?.appendixK?.breachSourcesTop?.length / 2) + index}>
+                      <td>{source?.name}</td>
+                      <td>{source?.count}</td>
+                      <td><span className="pill high">{source?.isRecent ? "Yes" : "No"}</span></td>
+                    </tr>
+                  ))
+                }
+
               </tbody>
             </table>
           </div>
           <p
-            style={{
-              fontSize: "10.5px",
-              color: "var(--ink-muted)",
-              lineHeight: "1.55",
-              marginTop: 8,
-            }}
+            className="text-[10.5px] text-ink-muted leading-[1.55] mt-2"
+
           >
-            Full list (25 sources) provided as CSV alongside this report.
+            Full list ({report?.appendixK?.breachSourcesTop?.length} sources) provided as CSV alongside this report.
             "Recent" flag indicates exposure within the prior 12 months.
           </p>
         </div>
@@ -6192,7 +5397,7 @@ const Page = async ({
               gridTemplateColumns: "1fr 1fr",
               gap: 1,
               background: "var(--border)",
-              border: "1px solid var(--border)",
+              border: "1px solid red",
               borderRadius: 7,
               overflow: "hidden",
               marginTop: 14,

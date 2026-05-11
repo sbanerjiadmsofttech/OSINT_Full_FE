@@ -1798,6 +1798,7 @@
   },
 
   "appendixH": {
+    "chartTitle": "Breach incidents per year",
     "timelineByYear": [
       { "year": 2011, "incidents": 1, "era": "legacy" },
       { "year": 2015, "incidents": 1, "era": "legacy" },
@@ -1917,64 +1918,64 @@
       "sourceReliability": [
         {
           "code": "A",
-          "label": "Completely reliable",
+          "reliability": "Completely reliable",
           "definition": "No doubt of authenticity, history of validity."
         },
         {
           "code": "B",
-          "label": "Usually reliable",
+          "reliability": "Usually reliable",
           "definition": "Minor doubt about authenticity, mostly valid history."
         },
         {
           "code": "C",
-          "label": "Fairly reliable",
+          "reliability": "Fairly reliable",
           "definition": "Doubt of authenticity, some valid information in past."
         },
         {
           "code": "D",
-          "label": "Not usually reliable",
+          "reliability": "Not usually reliable",
           "definition": "Significant doubt about authenticity."
         },
         {
           "code": "E",
-          "label": "Unreliable",
+          "reliability": "Unreliable",
           "definition": "Lacking authenticity, history of invalid information."
         },
         {
           "code": "F",
-          "label": "Reliability cannot be judged",
+          "reliability": "Reliability cannot be judged",
           "definition": "Insufficient information to evaluate reliability."
         }
       ],
       "infoCredibility": [
         {
           "code": "1",
-          "label": "Confirmed",
+          "credibility": "Confirmed",
           "definition": "Confirmed by other independent sources, logical, consistent."
         },
         {
           "code": "2",
-          "label": "Probably true",
+          "credibility": "Probably true",
           "definition": "Not confirmed, logical, consistent with other information."
         },
         {
           "code": "3",
-          "label": "Possibly true",
+          "credibility": "Possibly true",
           "definition": "Not confirmed, reasonable but not consistent with other info."
         },
         {
           "code": "4",
-          "label": "Doubtful",
+          "credibility": "Doubtful",
           "definition": "Not confirmed, possible but not logical."
         },
         {
           "code": "5",
-          "label": "Improbable",
+          "credibility": "Improbable",
           "definition": "Not confirmed, illogical or contradicted by other info."
         },
         {
           "code": "6",
-          "label": "Cannot be judged",
+          "credibility": "Cannot be judged",
           "definition": "Validity cannot be determined."
         }
       ]
@@ -2025,63 +2026,109 @@
       "identities": [
         {
           "type": "email",
-          "value": "anna.mueller@example.com",
-          "confidence": "A1",
-          "source": "Collection #1",
-          "action": "Force rotation",
-          "notes": "Privileged; CFO."
+          "email": "k.luedekom@westfalen.com",
+          "passwordMasked": "R*****6",
+          "sources": "6 stealer + combolist sources",
+          "mostRecentDate": "2023-01-11",
+          "action": "RESET + FID02"
         },
         {
           "type": "email",
-          "value": "daniel.schmidt@example.com",
-          "confidence": "A1",
-          "source": "ParkMobile 2021",
-          "action": "Force rotation",
-          "notes": "Privileged; Head of IT."
+          "email": "j.petroni@westfalen.com",
+          "passwordMasked": "Q*****4",
+          "sources": "Collection1, CrtD0by",
+          "mostRecentDate": "2020-11-04",
+          "action": "RESET + FID02"
+        },
+        {
+          "type": "email",
+          "email": "h.steenmans@westfalen.com",
+          "passwordMasked": "H*****F",
+          "sources": "CrtD0by",
+          "mostRecentDate": "2020-11-04",
+          "action": "RESET + FID02"
         }
       ],
+
       "domains": [
         {
           "type": "domain",
-          "value": "examp1e.com",
-          "confidence": "A1",
-          "source": "K2K-INT-22",
-          "action": "Block on email + perimeter",
-          "notes": "Active phishing page."
+          "domain": "westfale.com",
+          "technique": "Omission",
+          "risk": 86,
+          "mx": "Active",
+          "notes": "Edit-distance 1, can send and receive email",
+          "action": "BLOCK + WATCH"
         },
         {
           "type": "domain",
-          "value": "exarnple.com",
-          "confidence": "A1",
-          "source": "K2K-INT-22",
-          "action": "Block on email + perimeter",
-          "notes": "Active MX."
+          "domain": "westfallen.com",
+          "technique": "Repetition",
+          "risk": 60,
+          "mx": "Active",
+          "notes": "Edit-distance 1, double-L invisible to readers",
+          "action": "BLOCK + WATCH"
         },
         {
           "type": "domain",
-          "value": "example-co.com",
-          "confidence": "B2",
-          "source": "Internal",
-          "action": "Monitor",
-          "notes": "Brand-suggesting suffix."
+          "domain": "westfalon.com",
+          "technique": "Vowel-swap",
+          "risk": 58,
+          "mx": "Active",
+          "notes": "Edit-distance 1, email-capable",
+          "action": "BLOCK"
+        },
+        {
+          "type": "domain",
+          "domain": "westfalen.com",
+          "technique": "Subdomain",
+          "risk": 21,
+          "mx": "None",
+          "notes": "A record only, lower impersonation risk",
+          "action": "MONITOR"
         }
       ],
+
       "services": [
         {
-          "type": "ip",
-          "value": "203.0.113.10",
-          "confidence": "B2",
-          "source": "Internal scan",
-          "action": "Inventory",
-          "notes": "Primary website."
+          "subdomain": "mc.westfalen.com",
+          "ip": "20.86.48.136",
+          "hosting": "Azure (NL)",
+          "status": "200",
+          "statusClass": "high",
+          "recommendation": "\"Westfalen AG Login\" portal exposed; credential-stuffing target"
         },
         {
-          "type": "ip",
-          "value": "198.51.100.10",
-          "confidence": "C2",
-          "source": "Internal scan",
-          "action": "Decommission candidate",
-          "notes": "Stale dev environment."
+          "subdomain": "paste.westfalen.com",
+          "ip": "139.28.245.30",
+          "hosting": "OEDIV (DE)",
+          "status": "INTERNAL",
+          "statusClass": "med",
+          "recommendation": "Paste service; validate purpose, can leak internal data"
+        },
+        {
+          "subdomain": "gpt.westfalen.com",
+          "ip": "108.142.57.137",
+          "hosting": "Azure (NL)",
+          "status": "200",
+          "statusClass": "high",
+          "recommendation": "AI/LLM service plus dev/qas/alt variants; review access controls"
+        },
+        {
+          "subdomain": "id.westfalen.com",
+          "ip": "104.21.66.196",
+          "hosting": "Cloudflare",
+          "status": "200",
+          "statusClass": "high",
+          "recommendation": "Identity provider; ensure MFA and conditional access enforced"
+        },
+        {
+          "subdomain": "hub.staging.westfalen.com",
+          "ip": "3.68.44.174",
+          "hosting": "AWS (DE)",
+          "status": "200",
+          "statusClass": "med",
+          "recommendation": "Staging environment publicly reachable; restrict to VPN"
         }
       ]
     },
@@ -2093,167 +2140,5 @@
       { "name": "ParkMobile 2021", "count": 9 }
     ],
     "breachSourcesFullUrlOrAsset": "/api/exports/breach-sources/{sessionId}.csv"
-  },
-
-  "appendixL": {
-    "glossary": [
-      {
-        "term": "Admiralty Code",
-        "definition": "NATO source/credibility rating system used to grade intelligence (e.g. A1 = completely reliable + confirmed).",
-        "category": "Methodology"
-      },
-      {
-        "term": "ATT&CK",
-        "definition": "MITRE ATT&CK framework — a knowledge base of adversary tactics and techniques.",
-        "category": "Methodology"
-      },
-      {
-        "term": "BEC",
-        "definition": "Business Email Compromise — fraudulent email scheme targeting corporate finance functions.",
-        "category": "Threat"
-      },
-      {
-        "term": "DMARC",
-        "definition": "Domain-based Message Authentication, Reporting & Conformance — email authentication policy.",
-        "category": "Email Security"
-      },
-      {
-        "term": "D3FEND",
-        "definition": "MITRE D3FEND — a defensive countermeasures knowledge base.",
-        "category": "Methodology"
-      },
-      {
-        "term": "HORIZON Index",
-        "definition": "Infosec K2K's composite external-exposure index (0-100), summarizing five risk layers.",
-        "category": "Methodology"
-      },
-      {
-        "term": "IOC",
-        "definition": "Indicator of Compromise — a piece of forensic data (IP, domain, hash) suggesting malicious activity.",
-        "category": "Threat"
-      },
-      {
-        "term": "Lookalike domain",
-        "definition": "A domain visually or phonetically similar to a target brand domain, used for impersonation.",
-        "category": "Brand"
-      },
-      {
-        "term": "Subdomain takeover",
-        "definition": "Hostile reuse of a dangling DNS record pointing to a deprovisioned cloud asset.",
-        "category": "Infrastructure"
-      }
-    ]
-  },
-
-  "methodology": {
-    "collectionTiers": [
-      {
-        "tier": 1,
-        "name": "Open web",
-        "description": "Public news, search, social media."
-      },
-      {
-        "tier": 2,
-        "name": "Closed channels",
-        "description": "Paid feeds, ISAC, broker data, vetted forums."
-      },
-      {
-        "tier": 3,
-        "name": "Direct telemetry",
-        "description": "Active scans, certificate transparency, DNS, infrastructure."
-      }
-    ],
-    "scoringFormula": "HORIZON = round( 0.10·H + 0.25·O + 0.20·R + 0.25·I + 0.20·Z )",
-    "limits": [
-      "Findings reflect external observability only; no internal telemetry was used.",
-      "Confidence is based on Admiralty Code rating of contributing sources.",
-      "Breach corpora may include re-publications; counts are deduplicated by record-hash where possible."
-    ]
-  },
-
-  "legal": {
-    "governingLaw": "Laws of England & Wales",
-    "jurisdiction": "Courts of London",
-    "recipientOrg": "Example Client AG",
-    "entities": [
-      {
-        "name": "Infosec K2K Ltd",
-        "role": "Service Provider",
-        "country": "United Kingdom",
-        "registration": "Companies House #12345678"
-      }
-    ],
-    "noticesEffectiveOn": "2026-04-28"
-  },
-
-  "contact": {
-    "primary": {
-      "phone": "+44 20 0000 0000",
-      "email": "support@infoseck2k.com",
-      "availability": "24x7"
-    },
-    "web": {
-      "website": "https://www.infoseck2k.com",
-      "contactForm": "https://www.infoseck2k.com/contact"
-    },
-    "offices": [
-      {
-        "region": "EMEA",
-        "legalEntity": "Infosec K2K Ltd",
-        "address": "5 New Street Square, London EC4A 3TW, UK"
-      },
-      {
-        "region": "APAC",
-        "legalEntity": "Infosec K2K Pte Ltd",
-        "address": "Marina Bay, Singapore"
-      },
-      {
-        "region": "AMER",
-        "legalEntity": "Infosec K2K Inc.",
-        "address": "Boston, MA, USA"
-      }
-    ],
-    "escalation": [
-      {
-        "level": 1,
-        "role": "Support Desk",
-        "sla": "1 business day",
-        "channel": "support@infoseck2k.com"
-      },
-      {
-        "level": 2,
-        "role": "Engagement Lead",
-        "sla": "4 hours (business)",
-        "channel": "engagement-lead@infoseck2k.com"
-      },
-      {
-        "level": 3,
-        "role": "Director, Threat Intelligence",
-        "sla": "1 hour (24x7 critical)",
-        "channel": "director-ti@infoseck2k.com"
-      }
-    ],
-    "social": [
-      {
-        "platform": "LinkedIn",
-        "label": "infosec-k2k",
-        "url": "https://www.linkedin.com/company/infosec-k2k"
-      },
-      {
-        "platform": "X",
-        "label": "@InfosecK2K",
-        "url": "https://x.com/InfosecK2K"
-      },
-      {
-        "platform": "Instagram",
-        "label": "@infoseck2k",
-        "url": "https://www.instagram.com/infoseck2k"
-      },
-      {
-        "platform": "Facebook",
-        "label": "Infosec K2K",
-        "url": "https://www.facebook.com/Infosec-K2K-106655591484385"
-      }
-    ]
   }
 }
