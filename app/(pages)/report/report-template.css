@@ -400,9 +400,7 @@ body {
   padding: 14px 16px;
   transition: all 0.2s ease;
 }
-.tile:hover {
-  background: rgba(247, 248, 250, 0.7);
-}
+
 .tile.semantic-good {
   background: var(--good-bg);
 }
@@ -783,6 +781,9 @@ body {
 .peer-card.med {
   border-left-color: var(--med-text);
 }
+.peer-card.low {
+  border-left-color: var(--good-text);
+}
 .peer-tag {
   display: flex;
   justify-content: space-between;
@@ -833,7 +834,6 @@ body {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1px;
-  background: var(--border);
   border: 1px solid var(--border);
   border-radius: 7px;
   overflow: hidden;

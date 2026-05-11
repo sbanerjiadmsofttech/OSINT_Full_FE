@@ -816,131 +816,167 @@
   },
 
   "roadmap": {
-    "phases": [
+    "columns": [
       {
-        "phase": "0-72h",
-        "window": "Immediate (0-72 hours)",
-        "title": "Containment",
+        "phase": "Immediate",
+        "window": "Now · 0–12h",
         "actions": [
           {
-            "id": "R0-1",
-            "title": "Force password rotation for impacted identities",
-            "detail": "All 165 affected emails; expire active sessions in IdP.",
-            "findingRefs": ["F-001", "F-002"],
-            "effort": "S",
-            "owner": "IAM"
+            "id": "01",
+            "title": "Force reset + session revoke",
+            "desc": "for h.beereboom, j.debnar, h.steenman. Deploy FIDO2 MFA.",
+            "findingRefs": ["F-001"],
+            "effort": "STANDARD"
           },
           {
-            "id": "R0-2",
-            "title": "Block 5 active-MX lookalikes at email + perimeter",
-            "detail": "Add to deny-list and outbound DNS sinkhole.",
+            "id": "02",
+            "title": "EDR scan",
+            "desc": "on 3 endpoints with stealer-derived credentials.",
+            "findingRefs": ["F-001"],
+            "effort": "QUICK WIN"
+          },
+          {
+            "id": "03",
+            "title": "Validate all 33 accounts.",
+            "desc": "Current/disabled/legacy/third-party. Prioritise IT, finance, legal.",
+            "findingRefs": ["F-001", "F-004"],
+            "effort": "STANDARD"
+          },
+          {
+            "id": "04",
+            "title": "Block 4 lookalike domains",
+            "desc": "at email gateway + DNS resolver.",
+            "findingRefs": ["F-003"],
+            "effort": "QUICK WIN"
+          },
+          {
+            "id": "05",
+            "title": "Customer advisory:",
+            "desc": "mandate callback on verification requests for fund transfers.",
             "findingRefs": ["F-009"],
-            "effort": "S",
-            "owner": "SecOps"
+            "effort": "STANDARD"
           },
           {
-            "id": "R0-3",
-            "title": "Enable DMARC p=quarantine in monitor mode",
-            "detail": "Capture telemetry without rejecting legitimate mail; promote to reject in 14 days.",
+            "id": "06",
+            "title": "Review auth logs for 5 senior identities.",
+            "desc": "O365/AZ · 24h to present.",
+            "findingRefs": ["F-001", "F-005"],
+            "effort": "STANDARD"
+          }
+        ]
+      },
+      {
+        "phase": "Remediation",
+        "window": "Short-term · 30 days",
+        "actions": [
+          {
+            "id": "07",
+            "title": "DMARC—p=quarantine.",
+            "desc": "Target roll-up by day 15.",
             "findingRefs": ["F-018"],
-            "effort": "S",
-            "owner": "Email Security"
-          }
-        ]
-      },
-      {
-        "phase": "30d",
-        "window": "Short-term (30 days)",
-        "title": "Hardening",
-        "actions": [
-          {
-            "id": "R30-1",
-            "title": "Decommission 9 stale subdomains",
-            "detail": "Remove CNAMEs to deprovisioned cloud assets; rotate orphan certs.",
-            "findingRefs": ["F-032"],
-            "effort": "M",
-            "owner": "Infra"
+            "effort": "QUICK WIN"
           },
           {
-            "id": "R30-2",
-            "title": "Roll DKIM keys and enforce alignment",
-            "detail": "New 2048-bit keys, alignment with envelope-from in primary mail flow.",
+            "id": "08",
+            "title": "Configure DKIM + publish CAA + MTA-STS + DNSSEC.",
+            "desc": "",
             "findingRefs": ["F-019"],
-            "effort": "M",
-            "owner": "Email Security"
+            "effort": "STANDARD"
           },
           {
-            "id": "R30-3",
-            "title": "Diversify hosting concentration",
-            "detail": "Move 30% of services off the dominant provider.",
+            "id": "09",
+            "title": "Fix name/issuer mismatches",
+            "desc": "for ssl/tls/cnaacdeas.de FQDN.",
             "findingRefs": ["F-035"],
-            "effort": "L",
-            "owner": "Infra"
+            "effort": "STANDARD"
+          },
+          {
+            "id": "10",
+            "title": "Continuous credential monitoring.",
+            "desc": "Add new breach sources (B:001, B:002, Coll3).",
+            "findingRefs": ["F-001"],
+            "effort": "STANDARD"
+          },
+          {
+            "id": "11",
+            "title": "Asset inventory audit.",
+            "desc": "Validate 151 environments. Fix orphan DNS records.",
+            "findingRefs": ["F-032"],
+            "effort": "STANDARD"
+          },
+          {
+            "id": "12",
+            "title": "Defensive domain registrations.",
+            "desc": "Extend to typographical permutations.",
+            "findingRefs": ["F-003"],
+            "effort": "STANDARD"
           }
         ]
       },
       {
-        "phase": "90d",
-        "window": "Strategic (90 days)",
-        "title": "Detection & Resilience",
+        "phase": "Board + Ongoing",
+        "window": "Strategic · 90 days",
         "actions": [
           {
-            "id": "R90-1",
-            "title": "Deploy MFA on remaining SaaS endpoints",
-            "detail": "Cover the 4 endpoints currently password-only.",
-            "findingRefs": ["F-005"],
-            "effort": "M",
-            "owner": "IAM"
+            "id": "13",
+            "title": "K2K HORIZON Assurance.",
+            "desc": "Continuous monitoring + weekly debrief.",
+            "findingRefs": [],
+            "effort": "PROJECT"
           },
           {
-            "id": "R90-2",
-            "title": "Stand up brand-monitoring service",
-            "detail": "Continuous lookalike + sentiment monitoring with 24h SLA.",
-            "findingRefs": ["TR-002"],
-            "effort": "M",
-            "owner": "CISO Office"
+            "id": "14",
+            "title": "External attack surface management.",
+            "desc": "Living ratings + alerting.",
+            "findingRefs": [],
+            "effort": "PROJECT"
           },
           {
-            "id": "R90-3",
-            "title": "ATT&CK detection coverage uplift",
-            "detail": "Close 5 high-severity D3FEND gaps identified in Appendix G.",
-            "findingRefs": ["F-045"],
-            "effort": "L",
-            "owner": "SOC"
+            "id": "15",
+            "title": "Brand protection.",
+            "desc": "Lookalike monitoring + takedown SLA.",
+            "findingRefs": [],
+            "effort": "PROJECT"
+          },
+          {
+            "id": "16",
+            "title": "Monthly executive report:",
+            "desc": "HORIZON threat trends.",
+            "findingRefs": [],
+            "effort": "PROJECT"
+          },
+          {
+            "id": "17",
+            "title": "Incident playbook.",
+            "desc": "Credential exposure update.",
+            "findingRefs": [],
+            "effort": "PROJECT"
+          },
+          {
+            "id": "18",
+            "title": "NIS2 / KRITIS / GDPR posture:",
+            "desc": "HORIZON as regulatory secondary.",
+            "findingRefs": [],
+            "effort": "PROJECT"
           }
         ]
       }
     ],
     "ownerMap": [
       {
-        "owner": "CISO Office",
-        "primaryActions": 4,
-        "responsibilities": "Executive oversight, board reporting, brand-monitoring program."
+        "label": "IAM & ENDPOINT",
+        "actions": ["01", "02", "03", "05", "10"],
+        "owner": "Leiter IT Services"
       },
       {
-        "owner": "IAM",
-        "primaryActions": 3,
-        "responsibilities": "Identity rotation, MFA expansion, IdP hygiene."
+        "label": "DNS, MAIL & BRAND",
+        "actions": ["04", "05", "07", "09", "12", "15"],
+        "owner": "IT Manager + Comms"
       },
       {
-        "owner": "SecOps",
-        "primaryActions": 2,
-        "responsibilities": "Perimeter blocks, lookalike takedown, threat intel ops."
-      },
-      {
-        "owner": "Email Security",
-        "primaryActions": 3,
-        "responsibilities": "DMARC, DKIM, SPF, sender authentication."
-      },
-      {
-        "owner": "Infra",
-        "primaryActions": 3,
-        "responsibilities": "Subdomain hygiene, host diversification, certificate management."
-      },
-      {
-        "owner": "SOC",
-        "primaryActions": 2,
-        "responsibilities": "Detection engineering, ATT&CK coverage."
+        "label": "GOVERNANCE & BOARD",
+        "actions": ["11", "13", "14", "16", "17", "18"],
+        "owner": "CISO / Vorstand P&E"
       }
     ]
   },
@@ -962,8 +998,6 @@
   },
 
   "appendixB": {
-    "accountsCount": 165,
-    "sourcesCount": 31,
     "exposedAccounts": [
       {
         "index": 1,
@@ -1162,13 +1196,29 @@
       }
     ],
     "domainRiskIndicators": [
-      { "indicator": "MX configured", "value": 5, "severity": "CRITICAL" },
-      { "indicator": "HTTP 200 reachable", "value": 3, "severity": "HIGH" },
-      { "indicator": "Registered <30 days", "value": 2, "severity": "HIGH" },
+      {
+        "indicator": "MX configured",
+        "value": 5,
+        "severity": "CRITICAL",
+        "focus": "Monitor and mitigate email exposure risk"
+      },
+      {
+        "indicator": "HTTP 200 reachable",
+        "value": 3,
+        "severity": "HIGH",
+        "focus": "Detect and address active web servers"
+      },
+      {
+        "indicator": "Registered <30 days",
+        "value": 2,
+        "severity": "HIGH",
+        "focus": "Prioritize new domains for urgent review"
+      },
       {
         "indicator": "Brand-suggesting suffix",
         "value": 4,
-        "severity": "MEDIUM"
+        "severity": "MEDIUM",
+        "focus": "Identify and track potential impersonation"
       }
     ],
     "sentimentRecords": [
@@ -1194,15 +1244,42 @@
         "sourceType": "blog"
       }
     ],
-    "sentimentExcludedCount": 12,
-    "excludedExamples": [
+    "excludedRecords": [
       {
-        "title": "Generic blog mentioning brand keyword",
-        "reason": "Unrelated context."
+        "title": "Horse breed (r/Horses, r/Equestrian)",
+        "reason": "Refers to horse breed, not Westfalen AG."
       },
       {
-        "title": "Marketing case study",
-        "reason": "Promotional, no risk signal."
+        "title": "Battleship (War Thunder)",
+        "reason": "Refers to battleship, not Westfalen AG."
+      },
+      {
+        "title": "Hotels (Westfalenhof, Hotel Westfalenhaus)",
+        "reason": "Refers to hotels, not Westfalen AG."
+      },
+      {
+        "title": "Apartments (cover.de)",
+        "reason": "References apartments, not the organization."
+      },
+      {
+        "title": "Regional street types",
+        "reason": "Street types, not relevant to Westfalen AG."
+      },
+      {
+        "title": "MiraLdry, westfalia.eu reviews",
+        "reason": "Product and domain reviews unrelated to target."
+      },
+      {
+        "title": "Yelp/Cologne listing",
+        "reason": "Local business listing, not associated with Westfalen AG."
+      },
+      {
+        "title": "Westfalen Hof restaurant",
+        "reason": "Restaurant reference, not the target organization."
+      },
+      {
+        "title": "German citizenship discussion",
+        "reason": "Citizenship discussion, not relevant to scope."
       }
     ]
   },
@@ -1268,6 +1345,13 @@
       { "provider": "OVH SAS", "count": 8, "sharePct": 5, "asn": "AS16276" },
       { "provider": "Other", "count": 4, "sharePct": 3, "asn": null }
     ],
+    "reputationMetrics": [
+      { "metric": "Malicious", "value": 0 },
+      { "metric": "Suspicious", "value": 0 },
+      { "metric": "Undetected", "value": 34 },
+      { "metric": "Harmless", "value": 57 },
+      { "metric": "Timeout", "value": 0 }
+    ],
     "geoDistribution": [
       {
         "country": "Germany",
@@ -1305,7 +1389,7 @@
         "index": 1,
         "subdomain": "www.example.com",
         "ip": "203.0.113.10",
-        "statusCodeOrLabel": "200",
+        "statusCode": "200",
         "httpState": "Active",
         "tags": ["marketing"]
       },
@@ -1313,7 +1397,7 @@
         "index": 2,
         "subdomain": "mail.example.com",
         "ip": "203.0.113.20",
-        "statusCodeOrLabel": "200",
+        "statusCode": "200",
         "httpState": "Active",
         "tags": ["mail"]
       },
@@ -1321,7 +1405,7 @@
         "index": 3,
         "subdomain": "portal.example.com",
         "ip": "203.0.113.30",
-        "statusCodeOrLabel": "200",
+        "statusCode": "200",
         "httpState": "Active",
         "tags": ["customer-portal"]
       },
@@ -1329,7 +1413,7 @@
         "index": 4,
         "subdomain": "dev.example.com",
         "ip": "198.51.100.10",
-        "statusCodeOrLabel": "401",
+        "statusCode": "401",
         "httpState": "Auth-Required",
         "tags": ["dev"]
       },
@@ -1337,63 +1421,104 @@
         "index": 5,
         "subdomain": "old-marketing.example.com",
         "ip": null,
-        "statusCodeOrLabel": "NXDOMAIN",
+        "statusCode": "NXDOMAIN",
         "httpState": "Stale",
         "tags": ["stale", "takeover-candidate"]
       }
-    ]
+    ],
+    "subdomainRegisterInfo": "All 151 subdomains discovered for westafel.com. Registrar: COREhub, S.R.L. Domain created: 1996-10-17, expires: 2027-10-16. All assessed at Low individual risk; aggregate risk arises from breadth and presence of staging/test subdomains. Full table on pages 16–18."
   },
 
-  "appendixE": {
+  "dnsSecurityAudit": {
     "grade": "D",
     "score": 62,
     "sectionScorecard": [
       {
-        "section": "DMARC",
-        "pass": 1,
-        "fail": 3,
-        "warn": 1,
+        "section": "Zone Transfer",
+        "pass": 4,
+        "fail": 0,
+        "warn": 0,
         "info": 0,
-        "total": 5
+        "total": 4
       },
       {
-        "section": "SPF",
+        "section": "Nameserver Security",
         "pass": 4,
         "fail": 1,
-        "warn": 2,
-        "info": 1,
-        "total": 8
-      },
-      {
-        "section": "DKIM",
-        "pass": 2,
-        "fail": 2,
         "warn": 1,
-        "info": 0,
-        "total": 5
+        "info": 1,
+        "total": 7
       },
       {
         "section": "DNSSEC",
         "pass": 0,
-        "fail": 2,
-        "warn": 0,
-        "info": 1,
-        "total": 3
-      },
-      {
-        "section": "TLS-RPT / MTA-STS",
-        "pass": 1,
-        "fail": 2,
-        "warn": 0,
-        "info": 1,
+        "fail": 3,
+        "warn": 1,
+        "info": 0,
         "total": 4
       },
       {
-        "section": "BIMI",
-        "pass": 0,
+        "section": "SPF",
+        "pass": 4,
+        "fail": 0,
+        "warn": 1,
+        "info": 0,
+        "total": 5
+      },
+      {
+        "section": "DMARC",
+        "pass": 3,
+        "fail": 1,
+        "warn": 1,
+        "info": 0,
+        "total": 5
+      },
+      {
+        "section": "DKIM",
+        "pass": 1,
+        "fail": 1,
+        "warn": 1,
+        "info": 0,
+        "total": 3
+      },
+      {
+        "section": "Advanced Email Security",
+        "pass": 2,
         "fail": 1,
         "warn": 1,
         "info": 1,
+        "total": 5
+      },
+      {
+        "section": "Certificate & Web DNS",
+        "pass": 0,
+        "fail": 1,
+        "warn": 0,
+        "info": 2,
+        "total": 3
+      },
+      {
+        "section": "Infrastructure Exposure",
+        "pass": 3,
+        "fail": 1,
+        "warn": 0,
+        "info": 0,
+        "total": 4
+      },
+      {
+        "section": "Blacklist / Reputation",
+        "pass": 2,
+        "fail": 0,
+        "warn": 0,
+        "info": 0,
+        "total": 2
+      },
+      {
+        "section": "Compliance & Governance",
+        "pass": 2,
+        "fail": 0,
+        "warn": 1,
+        "info": 0,
         "total": 3
       }
     ],
@@ -1409,30 +1534,102 @@
     "hypotheses": [
       {
         "rank": 1,
-        "hypothesis": "Spearphishing of CFO office via lookalike + leaked exec emails",
-        "severity": "CRITICAL",
-        "technique": "T1566.001",
+        "hypothesis": "Credential Phishing Preparation",
+        "severity": "HIGH",
+        "technique": "T1566.002",
         "tactic": "Initial Access",
-        "confidencePct": 88,
-        "actors": ["FIN6", "TA505"]
+        "confidencePct": 76,
+        "actors": ["BlackTech", "MuddyWater"]
       },
       {
         "rank": 2,
-        "hypothesis": "Credential-stuffing into customer portals",
+        "hypothesis": "Credential Phishing Preparation",
         "severity": "HIGH",
-        "technique": "T1110.004",
-        "tactic": "Credential Access",
-        "confidencePct": 76,
-        "actors": ["Generic"]
+        "technique": "T1566",
+        "tactic": "Initial Access",
+        "confidencePct": 74,
+        "actors": ["Axiom", "GOLD SOUTHFIELD"]
       },
       {
         "rank": 3,
-        "hypothesis": "Subdomain takeover for credential phishing under brand",
+        "hypothesis": "Exposed Portal",
         "severity": "HIGH",
-        "technique": "T1584.001",
-        "tactic": "Resource Development",
+        "technique": "T1584.004",
+        "tactic": "Resource Dev.",
         "confidencePct": 71,
-        "actors": ["Generic"]
+        "actors": ["Lazarus Group", "Volt Typhoon"]
+      },
+      {
+        "rank": 4,
+        "hypothesis": "Exposed Portal",
+        "severity": "MEDIUM",
+        "technique": "T1190",
+        "tactic": "Initial Access",
+        "confidencePct": 66,
+        "actors": ["Rocke Threat Group", "3300"]
+      },
+      {
+        "rank": 5,
+        "hypothesis": "Valid Accounts Follow-on",
+        "severity": "MEDIUM",
+        "technique": "T1078.004",
+        "tactic": "Credential Access",
+        "confidencePct": 63,
+        "actors": ["APT28", "APT35"]
+      },
+      {
+        "rank": 6,
+        "hypothesis": "Credential Phishing Preparation",
+        "severity": "MEDIUM",
+        "technique": "T1584.001",
+        "tactic": "Resource Dev.",
+        "confidencePct": 61,
+        "actors": ["APT28", "TA505"]
+      },
+      {
+        "rank": 7,
+        "hypothesis": "Exposed Portal",
+        "severity": "MEDIUM",
+        "technique": "T1190",
+        "tactic": "Initial Access",
+        "confidencePct": 60,
+        "actors": ["TeamTNT", "FIN15"]
+      },
+      {
+        "rank": 8,
+        "hypothesis": "Brand News Pivot",
+        "severity": "MEDIUM",
+        "technique": "T1595",
+        "tactic": "Reconnaissance",
+        "confidencePct": 59,
+        "actors": ["Crimson"]
+      },
+      {
+        "rank": 9,
+        "hypothesis": "Valid Accounts Follow-on",
+        "severity": "MEDIUM",
+        "technique": "T1078.004",
+        "tactic": "Credential Access",
+        "confidencePct": 58,
+        "actors": ["Chimera"]
+      },
+      {
+        "rank": 10,
+        "hypothesis": "Exposed Portal",
+        "severity": "MEDIUM",
+        "technique": "T1190",
+        "tactic": "Initial Access",
+        "confidencePct": 54,
+        "actors": ["Wicked Spider"]
+      },
+      {
+        "rank": 11,
+        "hypothesis": "Unclassified Infrastructure",
+        "severity": "LOW",
+        "technique": "T1595",
+        "tactic": "Reconnaissance",
+        "confidencePct": 52,
+        "actors": []
       }
     ],
     "techniqueCoverage": [
@@ -1484,6 +1681,17 @@
         "confidencePct": 84
       }
     ],
+    "evidenceProvenance": {
+      "averageConfidencePct": 80,
+      "restrictedLegalNoteRecords": 60,
+      "latestEvidenceObserved": "2026-04-28T08:59:43Z",
+      "schemaVersion": "1.1",
+      "payloadVersion": "1",
+      "phase": 2,
+      "rationaleFallbackRate": "0%",
+      "llmModel": "GPT-4o Mini",
+      "checksum": "sha256:98d20e79287b...cee250f9f"
+    },
     "useCaseMatrix": [
       {
         "useCase": "Credential exposure",
@@ -1591,43 +1799,63 @@
 
   "appendixH": {
     "timelineByYear": [
-      { "year": 2012, "incidents": 18 },
-      { "year": 2013, "incidents": 22 },
-      { "year": 2014, "incidents": 11 },
-      { "year": 2015, "incidents": 9 },
-      { "year": 2016, "incidents": 14 },
-      { "year": 2017, "incidents": 12 },
-      { "year": 2018, "incidents": 19 },
-      { "year": 2019, "incidents": 11 },
-      { "year": 2020, "incidents": 16 },
-      { "year": 2021, "incidents": 51 },
-      { "year": 2022, "incidents": 26 },
-      { "year": 2023, "incidents": 31 },
-      { "year": 2024, "incidents": 41 },
-      { "year": 2025, "incidents": 12 }
+      { "year": 2011, "incidents": 1, "era": "legacy" },
+      { "year": 2015, "incidents": 1, "era": "legacy" },
+      { "year": 2017, "incidents": 1, "era": "legacy" },
+      { "year": 2018, "incidents": 9, "era": "mass-breach" },
+      { "year": 2019, "incidents": 8, "era": "mass-breach" },
+      { "year": 2020, "incidents": 4, "era": "combolist" },
+      { "year": 2021, "incidents": 6, "era": "combolist" },
+      { "year": 2023, "incidents": 1, "era": "combolist" },
+      { "year": 2024, "incidents": 19, "era": "infostealer" },
+      { "year": 2025, "incidents": 9, "era": "infostealer" },
+      { "year": 2026, "incidents": 1, "era": "infostealer" }
     ],
     "peakYear": 2021,
     "eras": [
       {
-        "name": "Early era",
-        "range": "2012-2016",
-        "incidents": 74,
-        "sharePct": 23,
-        "recommendedAction": "Confirm rotation; archive old hashes."
+        "key": "legacy",
+        "name": "Legacy data-broker era",
+        "range": "2011–2017",
+        "tableLabel": "Legacy data-broker (2011–2017)",
+        "color": "var(--ink-muted)",
+        "incidents": 3,
+        "sharePct": 5,
+        "action": "Rotate, monitor",
+        "emphasize": false
       },
       {
-        "name": "Mid era",
-        "range": "2017-2020",
-        "incidents": 58,
-        "sharePct": 18,
-        "recommendedAction": "Targeted re-auth where reuse detected."
+        "key": "mass-breach",
+        "name": "Mass-breach era",
+        "range": "2018–2019",
+        "tableLabel": "Mass breach (2018–2019)",
+        "color": "#7DC242",
+        "incidents": 17,
+        "sharePct": 29,
+        "action": "Rotate",
+        "emphasize": false
       },
       {
-        "name": "Recent era",
-        "range": "2021-2025",
-        "incidents": 161,
+        "key": "combolist",
+        "name": "Combolist era",
+        "range": "2020–2023",
+        "tableLabel": "Combolist (2020–2023)",
+        "color": "var(--cyan)",
+        "incidents": 11,
+        "sharePct": 19,
+        "action": "Rotate, monitor",
+        "emphasize": false
+      },
+      {
+        "key": "infostealer",
+        "name": "Infostealer era",
+        "range": "2024–2026",
+        "tableLabel": "Infostealer (2024–2026)",
+        "color": "#C9303A",
+        "incidents": 29,
         "sharePct": 49,
-        "recommendedAction": "Force rotation, expand MFA coverage, monitor infostealer logs."
+        "action": "EDR sweep + reset + FIDO2",
+        "emphasize": true
       }
     ]
   },

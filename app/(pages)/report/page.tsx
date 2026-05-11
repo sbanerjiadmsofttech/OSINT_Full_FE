@@ -1,4 +1,4 @@
-import Image from "next/image";
+﻿import Image from "next/image";
 import { cookies } from "next/headers";
 import React from "react";
 import reportData from "./report-new.json";
@@ -274,8 +274,8 @@ const Page = async ({
               >
                 <tbody>
                   {
-                    report?.horizonIndex?.layers?.map((layer: any) => (
-                      <tr style={{ borderBottom: "1px solid var(--border)" }}>
+                    report?.horizonIndex?.layers?.map((layer: any, index: number) => (
+                      <tr style={{ borderBottom: "1px solid var(--border)" }} key={index}>
                         <td style={{ padding: "5px 0" }}>{layer?.name}</td>
                         <td
                           style={{
@@ -286,7 +286,7 @@ const Page = async ({
                         >
                           {layer?.score}/100
                         </td>
-                        <td style={{ textAlign: "right", width: 70 }}>
+                        <td style={{ textAlign: "right", width: 80 }}>
                           <span
                             className={`pill 
                             ${layer?.status.toLowerCase() === "critical" ? "text-[--critical] bg-[--crit-bg]"
@@ -348,6 +348,7 @@ const Page = async ({
                         padding: "4px 0",
                         borderBottom: "1px solid var(--border)",
                       }}
+                      key={index}
                     >
                       <strong style={{ color: "var(--ink)" }}>
                         {index + 1}. {risk?.title}
@@ -377,6 +378,7 @@ const Page = async ({
                       padding: "4px 0",
                       borderBottom: "1px solid var(--border)",
                     }}
+                    key={index}
                   >
                     <strong style={{ color: "var(--ink)" }}>
                       {index + 1}. {action?.title?.split(" ")[0]}
@@ -1335,7 +1337,7 @@ const Page = async ({
           <div className="scn-stack">
             {
               report?.executiveBriefing?.scenarios?.map((scenario: any, index: number) => (
-                <div className={`scn-card ${scenario?.severity.toLowerCase() === "critical" ? "crit" : scenario?.severity.toLowerCase() === "high" ? "high" : scenario?.severity.toLowerCase() === "medium" ? "med" : "low"}`}>
+                <div key={index} className={`scn-card ${scenario?.severity.toLowerCase() === "critical" ? "crit" : scenario?.severity.toLowerCase() === "high" ? "high" : scenario?.severity.toLowerCase() === "medium" ? "med" : "low"}`}>
                   <div className="scn-head">
                     <span
                       className={`pill 
@@ -1365,7 +1367,7 @@ const Page = async ({
           <div className="grid grid-cols-6 gap-1">
             {
               report?.executiveBriefing?.scoringScale?.map((scale: any, index: number) => (
-                <div className={`sev sev-${scale?.grade?.toLowerCase()}`}>
+                <div key={index} className={`sev sev-${scale?.grade?.toLowerCase()}`}>
                   <div className="sev-letter">{scale?.grade}</div>
                   <div className="sev-name">{scale?.label}</div>
                   <div className="sev-def">{scale?.definition}</div>
@@ -1557,7 +1559,7 @@ const Page = async ({
           <div className="horizon-grid">
             {
               report?.horizonIndex?.layers?.map((layer: any, index: number) => (
-                <div className="h-cell">
+                <div key={index} className="h-cell">
                   <h2 className="h-letter">{layer?.code}</h2>
                   <p className="h-word">{layer?.name}</p>
                   <p className="h-desc">
@@ -1583,7 +1585,7 @@ const Page = async ({
             <tbody>
               {
                 report?.horizonIndex?.layers?.map((layer: any, index: number) => (
-                  <tr>
+                  <tr key={index}>
                     <td>{layer?.name}</td>
                     <td>{layer?.whatItMeasures}</td>
                     <td>{layer?.score} / 100</td>
@@ -1651,7 +1653,7 @@ const Page = async ({
                   <tbody>
                     {
                       report?.findingsRegister?.credentialExposure?.map((finding: any, index: number) => (
-                        <tr>
+                        <tr key={index}>
                           <td className="fr-id">{finding?.id}</td>
                           <td><span className={`pill ${finding?.severity.toLowerCase() === "critical" ? "text-[--critical] bg-[--crit-bg]"
                             : finding?.severity.toLowerCase() === "high" ? "text-[--high] bg-[--high-bg]"
@@ -1693,7 +1695,7 @@ const Page = async ({
                   <tbody>
                     {
                       report?.findingsRegister?.spoofedDomainsSentiment?.map((finding: any, index: number) => (
-                        <tr>
+                        <tr key={index}>
                           <td className="fr-id">{finding?.id}</td>
                           <td><span className={`pill ${finding?.severity.toLowerCase() === "critical" ? "text-[--critical] bg-[--crit-bg]"
                             : finding?.severity.toLowerCase() === "high" ? "text-[--high] bg-[--high-bg]"
@@ -1735,7 +1737,7 @@ const Page = async ({
                   <tbody>
                     {
                       report?.findingsRegister?.dnsEmailSecurity?.map((finding: any, index: number) => (
-                        <tr>
+                        <tr key={index}>
                           <td className="fr-id">{finding?.id}</td>
                           <td><span className={`pill ${finding?.severity.toLowerCase() === "critical" ? "text-[--critical] bg-[--crit-bg]"
                             : finding?.severity.toLowerCase() === "high" ? "text-[--high] bg-[--high-bg]"
@@ -1777,7 +1779,7 @@ const Page = async ({
                   <tbody>
                     {
                       report?.findingsRegister?.infrastructure?.map((finding: any, index: number) => (
-                        <tr>
+                        <tr key={index}>
                           <td className="fr-id">{finding?.id}</td>
                           <td><span className={`pill ${finding?.severity.toLowerCase() === "critical" ? "text-[--critical] bg-[--crit-bg]"
                             : finding?.severity.toLowerCase() === "high" ? "text-[--high] bg-[--high-bg]"
@@ -1819,7 +1821,7 @@ const Page = async ({
                   <tbody>
                     {
                       report?.findingsRegister?.mitreSightAttack?.map((finding: any, index: number) => (
-                        <tr>
+                        <tr key={index}>
                           <td className="fr-id">{finding?.id}</td>
                           <td><span className={`pill ${finding?.severity.toLowerCase() === "critical" ? "text-[--critical] bg-[--crit-bg]"
                             : finding?.severity.toLowerCase() === "high" ? "text-[--high] bg-[--high-bg]"
@@ -1861,7 +1863,7 @@ const Page = async ({
                   <tbody>
                     {
                       report?.findingsRegister?.complianceAndReputation?.map((finding: any, index: number) => (
-                        <tr>
+                        <tr key={index}>
                           <td className="fr-id">{finding?.id}</td>
                           <td><span className={`pill ${finding?.severity.toLowerCase() === "critical" ? "text-[--critical] bg-[--crit-bg]"
                             : finding?.severity.toLowerCase() === "high" ? "text-[--high] bg-[--high-bg]"
@@ -1889,762 +1891,7 @@ const Page = async ({
           <div>06 / 32</div>
         </div> */}
       </section>
-      {/* ============ PAGE 5 · FINDINGS REGISTER (DNS &amp; Email) ============ */}
-      <section className="page" data-screen-label="05 Findings Register II">
-        {/* <div className="page-header">
-          <img
-            src="/img/k2k-horizon-logo-dark.svg"
-            className="logo-mini"
-            alt="Infosec K2K"
-          />
-          <div className="hdr-meta">Westfalen · 2026.04.28</div>
-        </div> */}
-        <div className="page-body">
-          <div className="fr-group-head">
-            <div className="fr-group-title">3.3 DNS &amp; Email Security</div>
-            <div className="fr-group-count">14 findings · F-018 → F-031</div>
-          </div>
-          <table className="fr-tbl">
-            <thead>
-              <tr>
-                <th style={{ width: 42 }}>#</th>
-                <th style={{ width: 75 }}>Severity</th>
-                <th>Finding</th>
-                <th style={{ width: 60 }}>Layer</th>
-                <th style={{ width: 55 }}>Admiralty</th>
-                <th style={{ width: 38 }}>Tier</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td className="fr-id">F-018</td>
-                <td>
-                  <span className="pill crit">Critical</span>
-                </td>
-                <td className="fr-find">
-                  <strong>DMARC policy p=none.</strong> Monitor-only mode.
-                  Spoofed emails from westfalen.com will be delivered by
-                  receiving mail servers. DMARC record exists and pct=100, but
-                  enforcement is absent.
-                </td>
-                <td className="fr-layer">O + R</td>
-                <td className="fr-adm">A1</td>
-                <td className="fr-tier">1</td>
-              </tr>
-              <tr>
-                <td className="fr-id">F-019</td>
-                <td>
-                  <span className="pill high">High</span>
-                </td>
-                <td className="fr-find">
-                  <strong>No DKIM common selectors responded.</strong> DKIM
-                  signing not configured or keys not published. Email
-                  authentication chain is incomplete.
-                </td>
-                <td className="fr-layer">O</td>
-                <td className="fr-adm">A1</td>
-                <td className="fr-tier">1</td>
-              </tr>
-              <tr>
-                <td className="fr-id">F-020</td>
-                <td>
-                  <span className="pill high">High</span>
-                </td>
-                <td className="fr-find">
-                  <strong>No MTA-STS.</strong> SMTP downgrade and MITM attacks
-                  are possible on mail transport. No policy file published.
-                </td>
-                <td className="fr-layer">R</td>
-                <td className="fr-adm">A1</td>
-                <td className="fr-tier">1</td>
-              </tr>
-              <tr>
-                <td className="fr-id">F-021</td>
-                <td>
-                  <span className="pill high">High</span>
-                </td>
-                <td className="fr-find">
-                  <strong>No CAA record.</strong> Any certificate authority
-                  can issue TLS certificates for westfalen.com. No restriction
-                  on who can obtain certs for the domain.
-                </td>
-                <td className="fr-layer">R</td>
-                <td className="fr-adm">A1</td>
-                <td className="fr-tier">1</td>
-              </tr>
-              <tr>
-                <td className="fr-id">F-022</td>
-                <td>
-                  <span className="pill med">Medium</span>
-                </td>
-                <td className="fr-find">
-                  <strong>No DNSSEC DS record at parent.</strong> Zone
-                  responses can be forged. DNS cache poisoning attacks are
-                  possible.
-                </td>
-                <td className="fr-layer">R</td>
-                <td className="fr-adm">A1</td>
-                <td className="fr-tier">2</td>
-              </tr>
-              <tr>
-                <td className="fr-id">F-023</td>
-                <td>
-                  <span className="pill med">Medium</span>
-                </td>
-                <td className="fr-find">
-                  <strong>No DNSKEY present in zone.</strong> DNSSEC signing
-                  not enabled.
-                </td>
-                <td className="fr-layer">R</td>
-                <td className="fr-adm">A1</td>
-                <td className="fr-tier">2</td>
-              </tr>
-              <tr>
-                <td className="fr-id">F-024</td>
-                <td>
-                  <span className="pill med">Medium</span>
-                </td>
-                <td className="fr-find">
-                  <strong>No RRSIG: records unsigned.</strong> Zone signing
-                  not enabled. Completes the DNSSEC gap (F-022, F-023, F-024).
-                </td>
-                <td className="fr-layer">R</td>
-                <td className="fr-adm">A1</td>
-                <td className="fr-tier">2</td>
-              </tr>
-              <tr>
-                <td className="fr-id">F-025</td>
-                <td>
-                  <span className="pill med">Medium</span>
-                </td>
-                <td className="fr-find">
-                  <strong>
-                    Lame nameservers: ns1.dts-online.net, ns4.icsmedia.de,
-                    ns3.icsmedia.de.
-                  </strong>{" "}
-                  Delegated nameservers not responding authoritatively. DNS
-                  hygiene finding.
-                </td>
-                <td className="fr-layer">R</td>
-                <td className="fr-adm">A1</td>
-                <td className="fr-tier">2</td>
-              </tr>
-              <tr>
-                <td className="fr-id">F-026</td>
-                <td>
-                  <span className="pill med">Medium</span>
-                </td>
-                <td className="fr-find">
-                  <strong>No TLS-RPT.</strong> SMTP TLS failures are
-                  unreported. No _smtp._tls TXT record. Transport-layer issues
-                  may go undetected.
-                </td>
-                <td className="fr-layer">R</td>
-                <td className="fr-adm">A1</td>
-                <td className="fr-tier">2</td>
-              </tr>
-              <tr>
-                <td className="fr-id">F-027</td>
-                <td>
-                  <span className="pill low">Low</span>
-                </td>
-                <td className="fr-find">
-                  <strong>
-                    SPF policy set to softfail (~all) instead of hardfail
-                    (-all).
-                  </strong>{" "}
-                  Reduced enforcement of sender verification.
-                </td>
-                <td className="fr-layer">O</td>
-                <td className="fr-adm">A1</td>
-                <td className="fr-tier">2</td>
-              </tr>
-              <tr>
-                <td className="fr-id">F-028</td>
-                <td>
-                  <span className="pill low">Low</span>
-                </td>
-                <td className="fr-find">
-                  <strong>
-                    DMARC subdomain policy inherited (sp= not set).
-                  </strong>{" "}
-                  Subdomains inherit the parent p=none policy. Should be set
-                  to sp=reject independently.
-                </td>
-                <td className="fr-layer">O</td>
-                <td className="fr-adm">A1</td>
-                <td className="fr-tier">2</td>
-              </tr>
-              <tr>
-                <td className="fr-id">F-029</td>
-                <td>
-                  <span className="pill low">Low</span>
-                </td>
-                <td className="fr-find">
-                  <strong>
-                    autodiscover.westfalen.com resolves (40.99.10.120).
-                  </strong>{" "}
-                  Exchange Autodiscover endpoint is publicly accessible.
-                  Should be intentional and secured.
-                </td>
-                <td className="fr-layer">H</td>
-                <td className="fr-adm">A1</td>
-                <td className="fr-tier">Info</td>
-              </tr>
-              <tr>
-                <td className="fr-id">F-030</td>
-                <td>
-                  <span className="pill info">Info</span>
-                </td>
-                <td className="fr-find">
-                  <strong>No security.txt.</strong> No public vulnerability
-                  disclosure path configured via DNS or
-                  /.well-known/security.txt.
-                </td>
-                <td className="fr-layer">–</td>
-                <td className="fr-adm">A1</td>
-                <td className="fr-tier">Info</td>
-              </tr>
-              <tr>
-                <td className="fr-id">F-031</td>
-                <td>
-                  <span className="pill info">Info</span>
-                </td>
-                <td className="fr-find">
-                  <strong>No BIMI.</strong> Brand Indicators for Message
-                  Identification not configured. Requires DMARC p=reject first
-                  (F-018).
-                </td>
-                <td className="fr-layer">–</td>
-                <td className="fr-adm">A1</td>
-                <td className="fr-tier">Info</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        {/* <div className="page-footer">
-          <div>3 · Master Finding Register</div>
-          <div>07 / 32</div>
-        </div> */}
-      </section>
-      {/* ============ PAGE 6 · FINDINGS REGISTER (Infrastructure) ============ */}
-      <section className="page" data-screen-label="06 Findings Register III">
-        {/* <div className="page-header">
-          <img
-            src="/img/k2k-horizon-logo-dark.svg"
-            className="logo-mini"
-            alt="Infosec K2K"
-          />
-          <div className="hdr-meta">Westfalen · 2026.04.28</div>
-        </div> */}
-        <div className="page-body">
-          <div className="fr-group-head">
-            <div className="fr-group-title">3.4 Infrastructure</div>
-            <div className="fr-group-count">13 findings · F-032 → F-044</div>
-          </div>
-          <table className="fr-tbl">
-            <thead>
-              <tr>
-                <th style={{ width: 42 }}>#</th>
-                <th style={{ width: 75 }}>Severity</th>
-                <th>Finding</th>
-                <th style={{ width: 60 }}>Layer</th>
-                <th style={{ width: 55 }}>Admiralty</th>
-                <th style={{ width: 38 }}>Tier</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td className="fr-id">F-032</td>
-                <td>
-                  <span className="pill med">Medium</span>
-                </td>
-                <td className="fr-find">
-                  <strong>151 subdomains externally discoverable.</strong>{" "}
-                  Full subdomain register in Appendix D.6. Registrar: COREhub
-                  S.R.L. Domain registered 1996, expires 2027.
-                </td>
-                <td className="fr-layer">H</td>
-                <td className="fr-adm">A1</td>
-                <td className="fr-tier">2</td>
-              </tr>
-              <tr>
-                <td className="fr-id">F-033</td>
-                <td>
-                  <span className="pill med">Medium</span>
-                </td>
-                <td className="fr-find">
-                  <strong>43 reachable hosts detected.</strong> Hosts
-                  responding to probes across 26 public IPs. Full host table
-                  in Appendix D.
-                </td>
-                <td className="fr-layer">H</td>
-                <td className="fr-adm">A1</td>
-                <td className="fr-tier">2</td>
-              </tr>
-              <tr>
-                <td className="fr-id">F-034</td>
-                <td>
-                  <span className="pill med">Medium</span>
-                </td>
-                <td className="fr-find">
-                  <strong>44 services discovered.</strong> Potential attack
-                  paths across HTTP (80), HTTPS (443), SMTP (25), and
-                  high-port services (50000). Full service table in Appendix
-                  D.
-                </td>
-                <td className="fr-layer">H</td>
-                <td className="fr-adm">A1</td>
-                <td className="fr-tier">2</td>
-              </tr>
-              <tr>
-                <td className="fr-id">F-035</td>
-                <td>
-                  <span className="pill low">Low</span>
-                </td>
-                <td className="fr-find">
-                  <strong>16 SSL certificates found.</strong> Issuers: Amazon
-                  RSA 2048, DigiCert Global G2, Let's Encrypt R12/R13,
-                  GeoTrust TLS RSA. Trust boundary indicators. None expired.
-                </td>
-                <td className="fr-layer">R</td>
-                <td className="fr-adm">A1</td>
-                <td className="fr-tier">Info</td>
-              </tr>
-              <tr>
-                <td className="fr-id">F-036</td>
-                <td>
-                  <span className="pill low">Low</span>
-                </td>
-                <td className="fr-find">
-                  <strong>26 public IPs discovered.</strong> Track public IP
-                  footprint and unexpected movement weekly.
-                </td>
-                <td className="fr-layer">H</td>
-                <td className="fr-adm">A1</td>
-                <td className="fr-tier">Info</td>
-              </tr>
-              <tr>
-                <td className="fr-id">F-037</td>
-                <td>
-                  <span className="pill high">High</span>
-                </td>
-                <td className="fr-find">
-                  <strong>
-                    Sensitive subdomains publicly resolving: autodiscover,
-                    api.
-                  </strong>{" "}
-                  These should be validated as intentional. Autodiscover
-                  exposes Exchange configuration. API endpoints may accept
-                  unauthenticated requests.
-                </td>
-                <td className="fr-layer">H</td>
-                <td className="fr-adm">A1</td>
-                <td className="fr-tier">1</td>
-              </tr>
-              <tr>
-                <td className="fr-id">F-038</td>
-                <td>
-                  <span className="pill high">High</span>
-                </td>
-                <td className="fr-find">
-                  <strong>Staging environments publicly accessible.</strong>{" "}
-                  hub.staging.westfalen.com (3.68.44.174, 200 OK),
-                  gaas.staging.westfalen.com (3.170.3.129, 200 OK),
-                  ms-staging.westfalen.com (18.185.175.255, 404),
-                  id.staging.westfalen.com (172.67.172.106, 200 OK). Staging
-                  should not be internet-facing.
-                </td>
-                <td className="fr-layer">H</td>
-                <td className="fr-adm">A1</td>
-                <td className="fr-tier">1</td>
-              </tr>
-              <tr>
-                <td className="fr-id">F-039</td>
-                <td>
-                  <span className="pill med">Medium</span>
-                </td>
-                <td className="fr-find">
-                  <strong>Test environments publicly accessible.</strong>{" "}
-                  webcube-test, box-test, tms-test, safms-test, launchpadtest,
-                  tmsbulk-test, dox-api-test. Test environments may have
-                  weaker security controls.
-                </td>
-                <td className="fr-layer">H</td>
-                <td className="fr-adm">A1</td>
-                <td className="fr-tier">2</td>
-              </tr>
-              <tr>
-                <td className="fr-id">F-040</td>
-                <td>
-                  <span className="pill high">High</span>
-                </td>
-                <td className="fr-find">
-                  <strong>
-                    mc.westfalen.com: "Westfalen AG Login" portal exposed.
-                  </strong>{" "}
-                  Authenticated portal at 20.86.48.136 (Azure, Amsterdam).
-                  Login page visible on public internet. Credential-stuffing
-                  target using F-001 through F-003 credentials.
-                </td>
-                <td className="fr-layer">O + H</td>
-                <td className="fr-adm">A1</td>
-                <td className="fr-tier">1</td>
-              </tr>
-              <tr>
-                <td className="fr-id">F-041</td>
-                <td>
-                  <span className="pill med">Medium</span>
-                </td>
-                <td className="fr-find">
-                  <strong>paste.westfalen.com exposed.</strong> Paste service
-                  at 139.28.245.30 (OEDIV). Validate purpose; paste services
-                  can leak sensitive internal data.
-                </td>
-                <td className="fr-layer">H</td>
-                <td className="fr-adm">A1</td>
-                <td className="fr-tier">2</td>
-              </tr>
-              <tr>
-                <td className="fr-id">F-042</td>
-                <td>
-                  <span className="pill med">Medium</span>
-                </td>
-                <td className="fr-find">
-                  <strong>gpt.westfalen.com: AI/GPT service exposed.</strong>{" "}
-                  At 108.142.57.137 (Azure), 200 OK. Also dev.gpt, alt.gpt,
-                  qas.gpt subdomains present. Validate access controls and
-                  data exposure.
-                </td>
-                <td className="fr-layer">H</td>
-                <td className="fr-adm">A1</td>
-                <td className="fr-tier">2</td>
-              </tr>
-              <tr>
-                <td className="fr-id">F-043</td>
-                <td>
-                  <span className="pill low">Low</span>
-                </td>
-                <td className="fr-find">
-                  <strong>
-                    WordPress instance detected (wordpress.westfalen.com).
-                  </strong>{" "}
-                  Currently unreachable (500). If reactivated, WordPress
-                  requires continuous patching and plugin security review.
-                </td>
-                <td className="fr-layer">H</td>
-                <td className="fr-adm">A1</td>
-                <td className="fr-tier">Info</td>
-              </tr>
-              <tr>
-                <td className="fr-id">F-044</td>
-                <td>
-                  <span className="pill low">Low</span>
-                </td>
-                <td className="fr-find">
-                  <strong>
-                    SAP B2B instance detected (sapb2b1.ms.westfalen.com).
-                  </strong>{" "}
-                  Currently unreachable (500). SAP-facing subdomains indicate
-                  ERP exposure if reactivated.
-                </td>
-                <td className="fr-layer">H</td>
-                <td className="fr-adm">A1</td>
-                <td className="fr-tier">Info</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        {/* <div className="page-footer">
-          <div>3 · Master Finding Register</div>
-          <div>08 / 32</div>
-        </div> */}
-      </section>
-      {/* ============ PAGE 7 · FINDINGS REGISTER (MITRESight + Compliance) ============ */}
-      <section className="page" data-screen-label="07 Findings Register IV">
-        {/* <div className="page-header">
-          <img
-            src="/img/k2k-horizon-logo-dark.svg"
-            className="logo-mini"
-            alt="Infosec K2K"
-          />
-          <div className="hdr-meta">Westfalen · 2026.04.28</div>
-        </div> */}
-        <div className="page-body">
-          <div className="fr-group-head">
-            <div className="fr-group-title">3.5 MITRESight ATT&amp;CK</div>
-            <div className="fr-group-count">11 findings · F-045 → F-055</div>
-          </div>
-          <table className="fr-tbl">
-            <thead>
-              <tr>
-                <th style={{ width: 42 }}>#</th>
-                <th style={{ width: 75 }}>Severity</th>
-                <th>Finding</th>
-                <th style={{ width: 60 }}>Layer</th>
-                <th style={{ width: 55 }}>Admiralty</th>
-                <th style={{ width: 38 }}>Tier</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td className="fr-id">F-045</td>
-                <td>
-                  <span className="pill crit">Critical</span>
-                </td>
-                <td className="fr-find">
-                  <strong>T1078 Valid Accounts.</strong> 7 exposed passwords
-                  enable direct authentication. Likely actors: FIN7, APT29,
-                  LAPSUS$. D3FEND: MFA, Account Locking, Auth Cache
-                  Invalidation.
-                </td>
-                <td className="fr-layer">O</td>
-                <td className="fr-adm">A1</td>
-                <td className="fr-tier">1</td>
-              </tr>
-              <tr>
-                <td className="fr-id">F-046</td>
-                <td>
-                  <span className="pill crit">Critical</span>
-                </td>
-                <td className="fr-find">
-                  <strong>T1555 Credentials from Password Stores.</strong>{" "}
-                  Evidence from 25 breach sources. Likely actors: LAPSUS$,
-                  Scattered Spider, Infostealer affiliates. D3FEND: Credential
-                  Rotation, Credential Hardening.
-                </td>
-                <td className="fr-layer">O</td>
-                <td className="fr-adm">A1</td>
-                <td className="fr-tier">1</td>
-              </tr>
-              <tr>
-                <td className="fr-id">F-047</td>
-                <td>
-                  <span className="pill high">High</span>
-                </td>
-                <td className="fr-find">
-                  <strong>T1110 Brute Force.</strong> 7 evidence records of
-                  cracking using password collections. Likely actors: FIN6,
-                  APT28, credential-stuffing operators. D3FEND: Account
-                  Locking, Auth Event Thresholding.
-                </td>
-                <td className="fr-layer">O</td>
-                <td className="fr-adm">A1</td>
-                <td className="fr-tier">1</td>
-              </tr>
-              <tr>
-                <td className="fr-id">F-048</td>
-                <td>
-                  <span className="pill med">Medium</span>
-                </td>
-                <td className="fr-find">
-                  <strong>T1566 Phishing.</strong> 25 breach sources indicate
-                  probability of phishing operations. Likely actors: TA505,
-                  APT29, FIN7. D3FEND: Message Authentication, User Awareness.
-                </td>
-                <td className="fr-layer">O + R</td>
-                <td className="fr-adm">B2</td>
-                <td className="fr-tier">2</td>
-              </tr>
-              <tr>
-                <td className="fr-id">F-049</td>
-                <td>
-                  <span className="pill med">Medium</span>
-                </td>
-                <td className="fr-find">
-                  <strong>T1005 Data from Local System.</strong> 70 accounts
-                  with personal information. Likely actors: APT41, FIN7.
-                  D3FEND: File Encryption, File Access Monitoring.
-                </td>
-                <td className="fr-layer">I</td>
-                <td className="fr-adm">B2</td>
-                <td className="fr-tier">2</td>
-              </tr>
-              <tr>
-                <td className="fr-id">F-050</td>
-                <td>
-                  <span className="pill med">Medium</span>
-                </td>
-                <td className="fr-find">
-                  <strong>T1583.001 Acquire Infrastructure: Domains.</strong>{" "}
-                  4 lookalike domains registered. Likely actors: APT29,
-                  Storm-0558. D3FEND: DNS Allowlisting, Homoglyph Detection.
-                </td>
-                <td className="fr-layer">R</td>
-                <td className="fr-adm">A1</td>
-                <td className="fr-tier">2</td>
-              </tr>
-              <tr>
-                <td className="fr-id">F-051</td>
-                <td>
-                  <span className="pill med">Medium</span>
-                </td>
-                <td className="fr-find">
-                  <strong>
-                    T1608.003 Stage Capabilities: Digital Certificate.
-                  </strong>{" "}
-                  Lookalike domains may issue TLS certs to appear legitimate.
-                  D3FEND: Certificate Transparency Logging, Certificate
-                  Analysis.
-                </td>
-                <td className="fr-layer">R</td>
-                <td className="fr-adm">B2</td>
-                <td className="fr-tier">2</td>
-              </tr>
-              <tr>
-                <td className="fr-id">F-052</td>
-                <td>
-                  <span className="pill med">Medium</span>
-                </td>
-                <td className="fr-find">
-                  <strong>T1566.002 Spearphishing Link.</strong> 4
-                  attacker-controlled domains usable as phishing landing
-                  pages. Likely actors: FIN7, Storm-0558. D3FEND: Email
-                  Hyperlink Pattern Validation.
-                </td>
-                <td className="fr-layer">R + Z</td>
-                <td className="fr-adm">B2</td>
-                <td className="fr-tier">2</td>
-              </tr>
-              <tr>
-                <td className="fr-id">F-053</td>
-                <td>
-                  <span className="pill high">High</span>
-                </td>
-                <td className="fr-find">
-                  <strong>
-                    Hypothesis: Credential Phishing Preparation.
-                  </strong>{" "}
-                  76% confidence. Attributed to BlackTech, MuddyWater.
-                  Technique T1566.002 (Spearphishing Link). Tactic: Initial
-                  Access.
-                </td>
-                <td className="fr-layer">All</td>
-                <td className="fr-adm">B2</td>
-                <td className="fr-tier">1</td>
-              </tr>
-              <tr>
-                <td className="fr-id">F-054</td>
-                <td>
-                  <span className="pill high">High</span>
-                </td>
-                <td className="fr-find">
-                  <strong>Hypothesis: Exposed Portal.</strong> 71% confidence.
-                  Attributed to Lazarus Group, Volt Typhoon. Technique
-                  T1584.004 (Server). Tactic: Resource Development.
-                </td>
-                <td className="fr-layer">R + H</td>
-                <td className="fr-adm">B2</td>
-                <td className="fr-tier">1</td>
-              </tr>
-              <tr>
-                <td className="fr-id">F-055</td>
-                <td>
-                  <span className="pill med">Medium</span>
-                </td>
-                <td className="fr-find">
-                  <strong>Hypothesis: Valid Accounts Follow-on.</strong> 61%
-                  confidence. Attributed to APT29, APT5. Technique T1078.004
-                  (Cloud Accounts). Tactic: Initial Access.
-                </td>
-                <td className="fr-layer">O</td>
-                <td className="fr-adm">B2</td>
-                <td className="fr-tier">2</td>
-              </tr>
-            </tbody>
-          </table>
-          <div className="fr-group-head">
-            <div className="fr-group-title">
-              3.6 Compliance &amp; Reputation
-            </div>
-            <div className="fr-group-count">3 findings · F-056 → F-058</div>
-          </div>
-          <table className="fr-tbl">
-            <thead>
-              <tr>
-                <th style={{ width: 42 }}>#</th>
-                <th style={{ width: 75 }}>Severity</th>
-                <th>Finding</th>
-                <th style={{ width: 60 }}>Layer</th>
-                <th style={{ width: 55 }}>Admiralty</th>
-                <th style={{ width: 38 }}>Tier</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td className="fr-id">F-056</td>
-                <td>
-                  <span className="pill med">Medium</span>
-                </td>
-                <td className="fr-find">
-                  <strong>
-                    DORA Art.9 ICT risk management framework: Material Gap.
-                  </strong>{" "}
-                  85% mapping confidence. Mapped to all 11 threat hypotheses.
-                  EU jurisdiction.
-                </td>
-                <td className="fr-layer">All</td>
-                <td className="fr-adm">B2</td>
-                <td className="fr-tier">2</td>
-              </tr>
-              <tr>
-                <td className="fr-id">F-057</td>
-                <td>
-                  <span className="pill med">Medium</span>
-                </td>
-                <td className="fr-find">
-                  <strong>
-                    NIS2 Art.21(2)(g) Human Factor Controls &amp; MFA.
-                  </strong>{" "}
-                  Mapped to 6 threat hypotheses. 85% confidence. Credential
-                  exposure and password quality findings create direct
-                  compliance gap.
-                </td>
-                <td className="fr-layer">O</td>
-                <td className="fr-adm">B2</td>
-                <td className="fr-tier">2</td>
-              </tr>
-              <tr>
-                <td className="fr-id">F-058</td>
-                <td>
-                  <span className="pill info">Info</span>
-                </td>
-                <td className="fr-find">
-                  <strong>Website reputation clean.</strong> 0 malicious, 0
-                  suspicious, 57 harmless, 34 undetected across threat
-                  intelligence sources. No reputation deterioration detected.
-                </td>
-                <td className="fr-layer">–</td>
-                <td className="fr-adm">A1</td>
-                <td className="fr-tier">Info</td>
-              </tr>
-            </tbody>
-          </table>
-          <div className="block surface" style={{ marginTop: 12 }}>
-            <div className="block-l">▸ Finding Register Summary</div>
-            <p
-              style={{
-                fontSize: 11,
-                color: "var(--ink-mid)",
-                lineHeight: "1.6",
-              }}
-            >
-              <strong style={{ color: "var(--ink)" }}>
-                58 total findings.
-              </strong>{" "}
-              By severity: 7 Critical, 14 High, 22 Medium, 8 Low, 7 Info. By
-              tier: 18 Tier 1 (0–72h action), 25 Tier 2 (30-day remediation),
-              15 Info (monitor/validate). By domain: Credentials (12), Spoofed
-              Domains (5), DNS &amp; Email (14), Infrastructure (13),
-              MITRESight (11), Compliance (3).
-            </p>
-          </div>
-        </div>
-        {/* <div className="page-footer">
-          <div>3 · Master Finding Register</div>
-          <div>09 / 32</div>
-        </div> */}
-      </section>
+
       {/* ============ PAGE 8 · SECTOR THREAT INTELLIGENCE ============ */}
       <section className="page" data-screen-label="08 Sector Intelligence">
         {/* <div className="page-header">
@@ -2673,143 +1920,40 @@ const Page = async ({
             </div>
           </div>
           <div className="peer-grid">
-            <div className="peer-card crit">
-              <div className="peer-tag">
-                <span className="peer-tag-l">Ransomware · Energy</span>
-                <span className="pill crit">Critical</span>
-              </div>
-              <div className="peer-title">
-                Encevo / Creos Luxembourg, ALPHV/BlackCat
-              </div>
-              <div className="peer-desc">
-                Gas pipeline operator, same profile as Westfalen. 150GB+
-                exfiltrated. Multi-week disruption. Pattern: VPN-credential
-                entry → AD compromise → mass deployment.
-              </div>
-              <div className="peer-foot">
-                <span>
-                  Maps to <strong>F-001 · F-002</strong>
-                </span>
-                <span>
-                  Cost: <strong>€15–25M</strong>
-                </span>
-              </div>
-            </div>
-            <div className="peer-card crit">
-              <div className="peer-tag">
-                <span className="peer-tag-l">Invoice Fraud · Energy</span>
-                <span className="pill crit">Critical</span>
-              </div>
-              <div className="peer-title">
-                German Mittelstand BEC: BKA 2025
-              </div>
-              <div className="peer-desc">
-                47% increase in BEC targeting energy Mittelstand. LPG/gas
-                distributors specifically named. Invoice substitution via
-                mailbox-resident attacker on real payment threads.
-              </div>
-              <div className="peer-foot">
-                <span>
-                  Maps to <strong>F-001 · F-002 · F-003</strong>
-                </span>
-                <span>
-                  Avg loss: <strong>€340K–€3.4M</strong>
-                </span>
-              </div>
-            </div>
-            <div className="peer-card high">
-              <div className="peer-tag">
-                <span className="peer-tag-l">
-                  Stealer Campaigns · BSI 2025
-                </span>
-                <span className="pill high">High</span>
-              </div>
-              <div className="peer-title">
-                Raccoon / RedLine / Vidar: German Corporate
-              </div>
-              <div className="peer-desc">
-                62% increase in infostealer infections. 3 of Westfalen's
-                exposed credentials are malware-derived, a direct match with
-                this campaign cluster.
-              </div>
-              <div className="peer-foot">
-                <span>
-                  Maps to <strong>F-001</strong>
-                </span>
-                <span>
-                  BSI:{" "}
-                  <strong>Infection→sale: 48h · Sale→login: 5 days</strong>
-                </span>
-              </div>
-            </div>
-            <div className="peer-card high">
-              <div className="peer-tag">
-                <span className="peer-tag-l">
-                  Hacktivism · European Energy
-                </span>
-                <span className="pill high">High</span>
-              </div>
-              <div className="peer-title">Killnet / NoName057(16) DDoS</div>
-              <div className="peer-desc">
-                Narrative-driven DDoS against German energy. Hydrogen/LPG role
-                matches targeting criteria. 151 subdomains create wide DDoS
-                surface.
-              </div>
-              <div className="peer-foot">
-                <span>
-                  Maps to <strong>F-006</strong> (151 subdomains)
-                </span>
-                <span>
-                  Trigger: <strong>Public narrative</strong>
-                </span>
-              </div>
-            </div>
-            <div className="peer-card med">
-              <div className="peer-tag">
-                <span className="peer-tag-l">Supply-chain · IT</span>
-                <span className="pill med">Medium</span>
-              </div>
-              <div className="peer-title">
-                MOVEit / Third-Party Access Pattern
-              </div>
-              <div className="peer-desc">
-                Energy companies rely on managed IT. Hosting concentration
-                (89% Amazon) creates shared entry points across portfolio of
-                services.
-              </div>
-              <div className="peer-foot">
-                <span>
-                  Maps to <strong>F-006</strong>
-                </span>
-                <span>
-                  Question: <strong>3rd-party managed?</strong>
-                </span>
-              </div>
-            </div>
-            <div className="peer-card med">
-              <div className="peer-tag">
-                <span className="peer-tag-l">
-                  IAB Targeting · Industrial Gas
-                </span>
-                <span className="pill med">Medium</span>
-              </div>
-              <div className="peer-title">
-                Stealer-Log Initial Access Broker Pattern
-              </div>
-              <div className="peer-desc">
-                Harvest creds → test VPN/OWA → establish persistence → deploy
-                ransomware timed for supply-chain disruption. Westfalen
-                profile matches IAB target criteria.
-              </div>
-              <div className="peer-foot">
-                <span>
-                  Maps to <strong>F-001</strong>
-                </span>
-                <span>
-                  Window: <strong>5–14 days</strong>
-                </span>
-              </div>
-            </div>
+            {
+              report?.sectorIntelligence?.campaigns?.map((campaign: any, index: number) => (
+                <div className={`py-2 px-4 border-l-2 rounded-md
+                ${campaign?.severity.toLowerCase() === "critical" ? "border-l-[var(--critical)]"
+                    : campaign?.severity.toLowerCase() === "high" ? "border-l-[var(--high)]"
+                      : campaign?.severity.toLowerCase() === "medium" ? "border-l-[var(--medium)]" : "border-l-[var(--table-border)]"
+                  }`}
+                  key={index}
+                >
+                  <div className="peer-tag">
+                    <span className="peer-tag-l">{campaign?.category}</span>
+                    <span className={`pill 
+                      ${campaign?.severity.toLowerCase() === "critical" ? "text-[--critical] bg-[--crit-bg]"
+                        : campaign?.severity.toLowerCase() === "high" ? "text-[--high] bg-[--high-bg]"
+                          : campaign?.severity.toLowerCase() === "medium" ? "text-[--medium] bg-[--medium-bg]"
+                            : "text-[--low] bg-[--low-bg]"}`}>{campaign?.severity}</span>
+                  </div>
+                  <div className="peer-title">
+                    {campaign?.title}
+                  </div>
+                  <div className="peer-desc">
+                    {campaign?.description}
+                  </div>
+                  <div className="peer-foot">
+                    <span>
+                      Maps to <strong>{campaign?.mappedFindingIds?.join(" · ")}</strong>
+                    </span>
+                    <span>
+                      {campaign?.impactMetricLabel}: <strong>{campaign?.impactMetricValue}</strong>
+                    </span>
+                  </div>
+                </div>))
+            }
+
           </div>
         </div>
         {/* <div className="page-footer">
@@ -2845,248 +1989,53 @@ const Page = async ({
             </div>
           </div>
           <div className="roadmap-grid">
-            <div className="rm-col urgent">
-              <div className="rm-when">Now · 0–72h</div>
-              <div className="rm-title">Immediate</div>
-              <ul className="rm-list">
-                <li>
-                  <span className="n">01</span>
-                  <span>
-                    <strong>Force reset + session revoke</strong> for
-                    h.beereboom, j.debnar, h.steenman. Deploy FIDO2 MFA.{" "}
-                    <span className="ref">F-001</span>{" "}
-                    <span className="eff s">Standard</span>
-                  </span>
-                </li>
-                <li>
-                  <span className="n">02</span>
-                  <span>
-                    <strong>EDR scan</strong> on 3 endpoints with
-                    stealer-derived credentials.{" "}
-                    <span className="ref">F-001</span>{" "}
-                    <span className="eff q">Quick win</span>
-                  </span>
-                </li>
-                <li>
-                  <span className="n">03</span>
-                  <span>
-                    <strong>Validate all 33 accounts.</strong>{" "}
-                    Current/disabled/legacy/third-party. Prioritise IT,
-                    finance, legal. <span className="ref">F-001 · F-004</span>{" "}
-                    <span className="eff s">Standard</span>
-                  </span>
-                </li>
-                <li>
-                  <span className="n">04</span>
-                  <span>
-                    <strong>Block 4 lookalike domains</strong> at email
-                    gateway + DNS resolver. <span className="ref">F-003</span>{" "}
-                    <span className="eff q">Quick win</span>
-                  </span>
-                </li>
-                <li>
-                  <span className="n">05</span>
-                  <span>
-                    <strong>Customer advisory:</strong> mandate callback on
-                    payment-detail changes. <span className="ref">F-003</span>{" "}
-                    <span className="eff q">Quick win</span>
-                  </span>
-                </li>
-                <li>
-                  <span className="n">06</span>
-                  <span>
-                    <strong>Review auth logs</strong> for 6 senior identities,
-                    Oct 2024 to present. <span className="ref">F-004</span>{" "}
-                    <span className="eff s">Standard</span>
-                  </span>
-                </li>
-              </ul>
-            </div>
-            <div className="rm-col soon">
-              <div className="rm-when">Short-term · 30 days</div>
-              <div className="rm-title">Remediation</div>
-              <ul className="rm-list">
-                <li>
-                  <span className="n">07</span>
-                  <span>
-                    <strong>DMARC → p=quarantine.</strong> Target p=reject by
-                    day 60. <span className="ref">F-002</span>{" "}
-                    <span className="eff q">Quick win</span>
-                  </span>
-                </li>
-                <li>
-                  <span className="n">08</span>
-                  <span>
-                    <strong>
-                      Configure DKIM + publish CAA + MTA-STS + DNSSEC.
-                    </strong>{" "}
-                    <span className="ref">F-002 · F-005</span>{" "}
-                    <span className="eff p">Project</span>
-                  </span>
-                </li>
-                <li>
-                  <span className="n">09</span>
-                  <span>
-                    <strong>Fix lame nameservers.</strong> ns1.dts-online.net,
-                    ns3/4.icsmedia.de. <span className="ref">F-005</span>{" "}
-                    <span className="eff s">Standard</span>
-                  </span>
-                </li>
-                <li>
-                  <span className="n">10</span>
-                  <span>
-                    <strong>Continuous credential monitoring.</strong> Add
-                    weekly delta alerting.{" "}
-                    <span className="ref">F-001 · F-007</span>{" "}
-                    <span className="eff s">Standard</span>
-                  </span>
-                </li>
-                <li>
-                  <span className="n">11</span>
-                  <span>
-                    <strong>Asset inventory audit.</strong> Validate 151
-                    subdomains. Retire staging/test environments.{" "}
-                    <span className="ref">F-006</span>{" "}
-                    <span className="eff p">Project</span>
-                  </span>
-                </li>
-                <li>
-                  <span className="n">12</span>
-                  <span>
-                    <strong>Defensive domain registrations.</strong>{" "}
-                    Edit-distance neighbours of westfalen.com.{" "}
-                    <span className="ref">F-003</span>{" "}
-                    <span className="eff s">Standard</span>
-                  </span>
-                </li>
-              </ul>
-            </div>
-            <div className="rm-col later">
-              <div className="rm-when">Strategic · 90 days</div>
-              <div className="rm-title">Board + Ongoing</div>
-              <ul className="rm-list">
-                <li>
-                  <span className="n">13</span>
-                  <span>
-                    <strong>K2K HORIZON Assurance.</strong> Continuous
-                    monitoring + weekly deltas.{" "}
-                    <span className="eff p">Project</span>
-                  </span>
-                </li>
-                <li>
-                  <span className="n">14</span>
-                  <span>
-                    <strong>External attack surface management.</strong>{" "}
-                    Living register + alerting.{" "}
-                    <span className="eff p">Project</span>
-                  </span>
-                </li>
-                <li>
-                  <span className="n">15</span>
-                  <span>
-                    <strong>Brand protection.</strong> Lookalike monitoring +
-                    takedown SLA. <span className="eff p">Project</span>
-                  </span>
-                </li>
-                <li>
-                  <span className="n">16</span>
-                  <span>
-                    <strong>Monthly executive report.</strong> HORIZON trend +
-                    remediation status. <span className="eff p">Project</span>
-                  </span>
-                </li>
-                <li>
-                  <span className="n">17</span>
-                  <span>
-                    <strong>Incident playbook.</strong> Credential exposure,
-                    BEC, brand impersonation, DDoS.{" "}
-                    <span className="eff p">Project</span>
-                  </span>
-                </li>
-                <li>
-                  <span className="n">18</span>
-                  <span>
-                    <strong>NIS2 / KRITIS / GDPR posture.</strong> HORIZON as
-                    regulatory evidence.{" "}
-                    <span className="eff p">Project</span>
-                  </span>
-                </li>
-              </ul>
-            </div>
+            {
+              report?.roadmap?.columns?.map((column: any, index: number) => (
+                <div key={index} className={`rm-col ${column?.phase.toLowerCase() === "immediate" ? "urgent" : column?.phase.toLowerCase() === "remediation" ? "soon" : "later"}`}>
+                  <p className="rm-when">{column?.window}</p>
+                  <p className="rm-title">{column?.phase}</p>
+                  <ul className="rm-list">
+                    {
+                      column?.actions?.map((action: any, actionIndex: number) => (
+                        <li key={actionIndex}>
+                          <span className="n">{action?.id}</span>
+                          <span>
+                            <strong>{action?.title}</strong> {action?.desc}
+                            <span className="ref">{action?.findingRefs?.join(" · ")}</span>
+                            <span className="eff s">{action?.effort}</span>
+                          </span>
+                        </li>))
+                    }
+
+                  </ul>
+                </div>
+              ))
+            }
           </div>
           <div className="block surface" style={{ marginTop: 14 }}>
             <div className="block-l">▸ Owner Map · Suggested</div>
             <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(3, 1fr)",
-                gap: 16,
-                fontSize: 11,
-              }}
+              className="grid grid-cols-3 gap-4"
             >
-              <div>
-                <div
-                  style={{
-                    fontFamily: '"Manrope", sans-serif',
-                    fontSize: 9,
-                    letterSpacing: "0.18em",
-                    color: "var(--cyan)",
-                    textTransform: "uppercase",
-                    marginBottom: 4,
-                  }}
-                >
-                  IAM &amp; Endpoint
-                </div>
-                <div style={{ color: "var(--ink-mid)", lineHeight: "1.55" }}>
-                  Actions 01–03, 06, 10. Owner:{" "}
-                  <strong style={{ color: "var(--ink)" }}>
-                    Leiter IT Services
-                  </strong>
-                  .
-                </div>
-              </div>
-              <div>
-                <div
-                  style={{
-                    fontFamily: '"Manrope", sans-serif',
-                    fontSize: 9,
-                    letterSpacing: "0.18em",
-                    color: "var(--cyan)",
-                    textTransform: "uppercase",
-                    marginBottom: 4,
-                  }}
-                >
-                  DNS, Mail &amp; Brand
-                </div>
-                <div style={{ color: "var(--ink-mid)", lineHeight: "1.55" }}>
-                  Actions 04–05, 07–09, 12, 15. Owner:{" "}
-                  <strong style={{ color: "var(--ink)" }}>
-                    IT Manager + Comms
-                  </strong>
-                  .
-                </div>
-              </div>
-              <div>
-                <div
-                  style={{
-                    fontFamily: '"Manrope", sans-serif',
-                    fontSize: 9,
-                    letterSpacing: "0.18em",
-                    color: "var(--cyan)",
-                    textTransform: "uppercase",
-                    marginBottom: 4,
-                  }}
-                >
-                  Governance &amp; Board
-                </div>
-                <div style={{ color: "var(--ink-mid)", lineHeight: "1.55" }}>
-                  Actions 11, 13–14, 16–18. Owner:{" "}
-                  <strong style={{ color: "var(--ink)" }}>
-                    CISO / Vorstand P&amp;E
-                  </strong>
-                  .
-                </div>
-              </div>
+              {
+                report?.roadmap?.ownerMap?.map((owner: any, index: number) => (
+                  <div key={index}>
+                    <div
+                      className="text-[9px] font-bold uppercase tracking-[0.18em] text-[--cyan]"
+                    >
+                      {owner?.label}
+                    </div>
+                    <div className="text-[--ink-mid] leading-[1.55] text-[12px]">
+                      Actions {owner?.actions?.join(", ")}. <br /> Owner:{" "}
+                      <strong className="text-[--ink]">
+                        {owner?.owner}
+                      </strong>
+                      .
+                    </div>
+                  </div>
+                ))
+              }
+
             </div>
           </div>
         </div>
@@ -3430,13 +2379,13 @@ const Page = async ({
                 findings F-001 through F-012.
               </div>
             </div>
-            <div className="app-no">B · 17 accounts · 25 sources</div>
+            <div className="app-no">B · {report?.appendixB?.exposedAccounts?.length} accounts · {report?.appendixB?.breachSources?.length} sources</div>
           </div>
-          <div className="subhead">B.1 Exposed Accounts (all 17)</div>
+          <div className="subhead">B.1 Exposed Accounts (all {report?.appendixB?.exposedAccounts?.length})</div>
           <table className="tbl">
             <thead>
               <tr>
-                <th style={{ width: 24 }}>#</th>
+                <th className="w-[24px]">#</th>
                 <th>Name</th>
                 <th>Title</th>
                 <th>Email</th>
@@ -3444,261 +2393,19 @@ const Page = async ({
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td>1</td>
-                <td>Kirsten Herzig</td>
-                <td>–</td>
-                <td className="mono-cell">
-                  <a
-                    href="/cdn-cgi/l/email-protection"
-                    className="__cf_email__"
-                    data-cfemail="73185d1b1601091a14330416000715121f161d5d101c1e"
-                  >
-                    [email&nbsp;protected]
-                  </a>
-                </td>
-                <td>–</td>
-              </tr>
-              <tr>
-                <td>2</td>
-                <td>Timo Monschau</td>
-                <td>Head of Purchasing</td>
-                <td className="mono-cell">
-                  <a
-                    href="/cdn-cgi/l/email-protection"
-                    className="__cf_email__"
-                    data-cfemail="fd89d39092938e9e959c88bd8a988e899b9c919893d39e9290"
-                  >
-                    [email&nbsp;protected]
-                  </a>
-                </td>
-                <td>DELTA Qualitätsstahl GmbH</td>
-              </tr>
-              <tr>
-                <td>3</td>
-                <td>Dirk Kopplow</td>
-                <td>Managing Director</td>
-                <td className="mono-cell">
-                  <a
-                    href="/cdn-cgi/l/email-protection"
-                    className="__cf_email__"
-                    data-cfemail="482f3e272d082f3e272d662c2d"
-                  >
-                    [email&nbsp;protected]
-                  </a>
-                </td>
-                <td>GVÖ Gebinde Verwertungsgesellschaft</td>
-              </tr>
-              <tr>
-                <td>4</td>
-                <td>Meike Schaeffler</td>
-                <td>Vorstand P&amp;E</td>
-                <td className="mono-cell">
-                  <a
-                    href="/cdn-cgi/l/email-protection"
-                    className="__cf_email__"
-                    data-cfemail="117c3f627279707477777d7463516674626577707d747f3f727e7c"
-                  >
-                    [email&nbsp;protected]
-                  </a>
-                </td>
-                <td>QHSE</td>
-              </tr>
-              <tr>
-                <td>5</td>
-                <td>Torsten Jagdt</td>
-                <td>Managing Director</td>
-                <td className="mono-cell">
-                  <a
-                    href="/cdn-cgi/l/email-protection"
-                    className="__cf_email__"
-                    data-cfemail="a6d2c9d4d5d2c3c8f9ccc7c1c2d2e6d1c3d5d2c0c7cac3c888c5c9cb"
-                  >
-                    [email&nbsp;protected]
-                  </a>
-                </td>
-                <td>TOI TOI &amp; DIXI Group GmbH</td>
-              </tr>
-              <tr>
-                <td>6</td>
-                <td>Oliver Klein</td>
-                <td>IT Administrator</td>
-                <td className="mono-cell">
-                  <a
-                    href="/cdn-cgi/l/email-protection"
-                    className="__cf_email__"
-                    data-cfemail="e38ccd888f868a8da39486909785828f868dcd808c8e"
-                  >
-                    [email&nbsp;protected]
-                  </a>
-                </td>
-                <td>Thermotraffic</td>
-              </tr>
-              <tr>
-                <td>7</td>
-                <td>Frank Droste</td>
-                <td>Informationssicherheitsbeauftragter</td>
-                <td className="mono-cell">
-                  <a
-                    href="/cdn-cgi/l/email-protection"
-                    className="__cf_email__"
-                    data-cfemail="b6d098d2c4d9c5c2d3f6c1d3c5c2d0d7dad3d898d5d9db"
-                  >
-                    [email&nbsp;protected]
-                  </a>
-                </td>
-                <td>Vivawest</td>
-              </tr>
-              <tr>
-                <td>8</td>
-                <td>Torben Schmeink</td>
-                <td>Head of Legal &amp; Compliance</td>
-                <td className="mono-cell">
-                  <a
-                    href="/cdn-cgi/l/email-protection"
-                    className="__cf_email__"
-                    data-cfemail="8efaa0fdede6e3ebe7e0e5cef9ebfdfae8efe2ebe0a0ede1e3"
-                  >
-                    [email&nbsp;protected]
-                  </a>
-                </td>
-                <td>Westfalen AG</td>
-              </tr>
-              <tr>
-                <td>9</td>
-                <td>Thomas Perkmann</td>
-                <td>Member, Chamber of Industry &amp; Commerce</td>
-                <td className="mono-cell">
-                  <a
-                    href="/cdn-cgi/l/email-protection"
-                    className="__cf_email__"
-                    data-cfemail="bbcf95cbdec9d0d6dad5d5fbccdec8cfdddad7ded595d8d4d6"
-                  >
-                    [email&nbsp;protected]
-                  </a>
-                </td>
-                <td>Westfalen AG</td>
-              </tr>
-              <tr>
-                <td>10</td>
-                <td>Marie Jaegers</td>
-                <td>Financial Controllerin Industrial Gases</td>
-                <td className="mono-cell">
-                  <a
-                    href="/cdn-cgi/l/email-protection"
-                    className="__cf_email__"
-                    data-cfemail="5c3172363d393b392e2f1c2b392f283a3d303932723f3331"
-                  >
-                    [email&nbsp;protected]
-                  </a>
-                </td>
-                <td>Westfalen AG</td>
-              </tr>
-              <tr>
-                <td>11</td>
-                <td>Eva Boenisch</td>
-                <td>IT Manager</td>
-                <td className="mono-cell">
-                  <a
-                    href="/cdn-cgi/l/email-protection"
-                    className="__cf_email__"
-                    data-cfemail="284d064a474d46415b4b40685f4d5b5c4e49444d46064b4745"
-                  >
-                    [email&nbsp;protected]
-                  </a>
-                </td>
-                <td>Westfalen AG</td>
-              </tr>
-              <tr>
-                <td>12</td>
-                <td>Carsten Wrobel</td>
-                <td>Leiter IT Services</td>
-                <td className="mono-cell">
-                  <a
-                    href="/cdn-cgi/l/email-protection"
-                    className="__cf_email__"
-                    data-cfemail="45266b32372a2720290532203631232429202b6b262a28"
-                  >
-                    [email&nbsp;protected]
-                  </a>
-                </td>
-                <td>Westfalen AG</td>
-              </tr>
-              <tr>
-                <td>13</td>
-                <td>Dennis Wildt</td>
-                <td>Head of Corporate Marketing</td>
-                <td className="mono-cell">
-                  <a
-                    href="/cdn-cgi/l/email-protection"
-                    className="__cf_email__"
-                    data-cfemail="33571d5f5a405a49585a734456404755525f565d1d505c5e"
-                  >
-                    [email&nbsp;protected]
-                  </a>
-                </td>
-                <td>Westfalen AG</td>
-              </tr>
-              <tr>
-                <td>14</td>
-                <td>Henk Jan Steenman</td>
-                <td>Koudemiddelspecialist Sales</td>
-                <td className="mono-cell">
-                  <a
-                    href="/cdn-cgi/l/email-protection"
-                    className="__cf_email__"
-                    data-cfemail="9af2b4e9eefffff4f7fbf4daedffe9eefcfbf6fff4b4f9f5f7"
-                  >
-                    [email&nbsp;protected]
-                  </a>
-                </td>
-                <td>Westfalen Gassen Nederland BV</td>
-              </tr>
-              <tr>
-                <td>15</td>
-                <td>Evelien Neurink</td>
-                <td>Administrative Employee</td>
-                <td className="mono-cell">
-                  <a
-                    href="/cdn-cgi/l/email-protection"
-                    className="__cf_email__"
-                    data-cfemail="1a7f34747f6f687374715a6d7f696e7c7b767f7434797577"
-                  >
-                    [email&nbsp;protected]
-                  </a>
-                </td>
-                <td>Westfalen Gassen Nederland BV</td>
-              </tr>
-              <tr>
-                <td>16</td>
-                <td>Bulter Jeroen</td>
-                <td>ICT</td>
-                <td className="mono-cell">
-                  <a
-                    href="/cdn-cgi/l/email-protection"
-                    className="__cf_email__"
-                    data-cfemail="f69cd894839a829384b68193858290979a9398d895999b"
-                  >
-                    [email&nbsp;protected]
-                  </a>
-                </td>
-                <td>Westfalen Gassen Nederland BV</td>
-              </tr>
-              <tr>
-                <td>17</td>
-                <td>Stefan Gersmeier</td>
-                <td>Head of Digital Program Office</td>
-                <td className="mono-cell">
-                  <a
-                    href="/cdn-cgi/l/email-protection"
-                    className="__cf_email__"
-                    data-cfemail="364518515344455b535f5344764153454250575a53581855595b"
-                  >
-                    [email&nbsp;protected]
-                  </a>
-                </td>
-                <td>Winkelmann Group</td>
-              </tr>
+              {
+                report?.appendixB?.exposedAccounts?.map((account: any, index: number) => (
+                  <tr key={index}>
+                    <td>{index + 1}</td>
+                    <td>{account?.name}</td>
+                    <td>{account?.title}</td>
+                    <td className="mono-cell">
+                      <a href={`mailto:${account?.email}`}>{account?.email}</a></td>
+                    <td>{account?.organization}</td>
+                  </tr>
+                ))
+              }
+
             </tbody>
           </table>
         </div>
@@ -3721,246 +2428,61 @@ const Page = async ({
           <div className="hdr-meta">Westfalen · 2026.04.28</div>
         </div> */}
         <div className="page-body">
-          <div className="subhead">B.2 Breach Sources (all 25)</div>
+          <div className="subhead">B.2 Breach Sources (all {report?.appendixB?.breachSources?.length})</div>
           <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "1fr 1fr",
-              gap: 10,
-            }}
+            className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-[#f5f5f5] rounded-md p-2"
           >
             <table className="tbl">
               <thead>
                 <tr>
-                  <th style={{ width: 24 }}>#</th>
+                  <th className="w-[24px]">#</th>
                   <th>Source</th>
-                  <th style={{ width: 48 }}>Count</th>
-                  <th style={{ width: 46 }}>Recent</th>
+                  <th className="w-[48px]">Count</th>
+                  <th className="w-[46px]">Recent</th>
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <td>1</td>
-                  <td>DemandScience</td>
-                  <td>17</td>
-                  <td>
-                    <span className="pill info">No</span>
-                  </td>
-                </tr>
-                <tr>
-                  <td>2</td>
-                  <td>BVD</td>
-                  <td>6</td>
-                  <td>
-                    <span className="pill info">No</span>
-                  </td>
-                </tr>
-                <tr>
-                  <td>3</td>
-                  <td>Apollo</td>
-                  <td>4</td>
-                  <td>
-                    <span className="pill info">No</span>
-                  </td>
-                </tr>
-                <tr>
-                  <td>4</td>
-                  <td>MyFitnessPal</td>
-                  <td>4</td>
-                  <td>
-                    <span className="pill info">No</span>
-                  </td>
-                </tr>
-                <tr>
-                  <td>5</td>
-                  <td>Synthient Credential Stuffing</td>
-                  <td>3</td>
-                  <td>
-                    <span className="pill info">No</span>
-                  </td>
-                </tr>
-                <tr>
-                  <td>6</td>
-                  <td>Cit0Day</td>
-                  <td>3</td>
-                  <td>
-                    <span className="pill info">No</span>
-                  </td>
-                </tr>
-                <tr>
-                  <td>7</td>
-                  <td>Canva</td>
-                  <td>3</td>
-                  <td>
-                    <span className="pill info">No</span>
-                  </td>
-                </tr>
-                <tr>
-                  <td>8</td>
-                  <td>Under Armour</td>
-                  <td>2</td>
-                  <td>
-                    <span className="pill high">Yes</span>
-                  </td>
-                </tr>
-                <tr>
-                  <td>9</td>
-                  <td>Collection1</td>
-                  <td>2</td>
-                  <td>
-                    <span className="pill info">No</span>
-                  </td>
-                </tr>
-                <tr>
-                  <td>10</td>
-                  <td>Data Troll Stealer Logs</td>
-                  <td>1</td>
-                  <td>
-                    <span className="pill high">Yes</span>
-                  </td>
-                </tr>
-                <tr>
-                  <td>11</td>
-                  <td>Odido</td>
-                  <td>1</td>
-                  <td>
-                    <span className="pill high">Yes</span>
-                  </td>
-                </tr>
-                <tr>
-                  <td>12</td>
-                  <td>Naz API</td>
-                  <td>1</td>
-                  <td>
-                    <span className="pill info">No</span>
-                  </td>
-                </tr>
-                <tr>
-                  <td>13</td>
-                  <td>Telegram Combolists</td>
-                  <td>1</td>
-                  <td>
-                    <span className="pill info">No</span>
-                  </td>
-                </tr>
+                {
+                  report?.appendixB?.breachSources?.slice(0, Math.ceil(report?.appendixB?.breachSources?.length / 2))?.map((source: any, index: number) => (
+                    <tr key={index}>
+                      <td>{index + 1}</td>
+                      <td>{source?.name}</td>
+                      <td>{source?.count}</td>
+                      <td>
+                        <span className={`pill ${source?.isRecent ? "high" : "info"}`}>{source?.isRecent ? "Yes" : "No"}</span>
+                      </td>
+                    </tr>
+                  ))
+                }
               </tbody>
             </table>
             <table className="tbl">
               <thead>
                 <tr>
-                  <th style={{ width: 24 }}>#</th>
+                  <th className="w-[24px]">#</th>
                   <th>Source</th>
-                  <th style={{ width: 48 }}>Count</th>
-                  <th style={{ width: 46 }}>Recent</th>
+                  <th className="w-[48px]">Count</th>
+                  <th className="w-[46px]">Recent</th>
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <td>14</td>
-                  <td>Telegram Stealer Logs</td>
-                  <td>1</td>
-                  <td>
-                    <span className="pill info">No</span>
-                  </td>
-                </tr>
-                <tr>
-                  <td>15</td>
-                  <td>Stealer Logs Jan2025</td>
-                  <td>1</td>
-                  <td>
-                    <span className="pill info">No</span>
-                  </td>
-                </tr>
-                <tr>
-                  <td>16</td>
-                  <td>Alien Stealer Logs</td>
-                  <td>1</td>
-                  <td>
-                    <span className="pill info">No</span>
-                  </td>
-                </tr>
-                <tr>
-                  <td>17</td>
-                  <td>Synthient Stealer Log</td>
-                  <td>1</td>
-                  <td>
-                    <span className="pill info">No</span>
-                  </td>
-                </tr>
-                <tr>
-                  <td>18</td>
-                  <td>Verifications.io</td>
-                  <td>1</td>
-                  <td>
-                    <span className="pill info">No</span>
-                  </td>
-                </tr>
-                <tr>
-                  <td>19</td>
-                  <td>PDL</td>
-                  <td>1</td>
-                  <td>
-                    <span className="pill info">No</span>
-                  </td>
-                </tr>
-                <tr>
-                  <td>20</td>
-                  <td>GateHub</td>
-                  <td>1</td>
-                  <td>
-                    <span className="pill info">No</span>
-                  </td>
-                </tr>
-                <tr>
-                  <td>21</td>
-                  <td>NetEase</td>
-                  <td>1</td>
-                  <td>
-                    <span className="pill info">No</span>
-                  </td>
-                </tr>
-                <tr>
-                  <td>22</td>
-                  <td>Dodonew</td>
-                  <td>1</td>
-                  <td>
-                    <span className="pill info">No</span>
-                  </td>
-                </tr>
-                <tr>
-                  <td>23</td>
-                  <td>Onliner Spambot</td>
-                  <td>1</td>
-                  <td>
-                    <span className="pill info">No</span>
-                  </td>
-                </tr>
-                <tr>
-                  <td>24</td>
-                  <td>2844 Breaches</td>
-                  <td>1</td>
-                  <td>
-                    <span className="pill info">No</span>
-                  </td>
-                </tr>
-                <tr>
-                  <td>25</td>
-                  <td>Nitro</td>
-                  <td>1</td>
-                  <td>
-                    <span className="pill info">No</span>
-                  </td>
-                </tr>
+                {
+                  report?.appendixB?.breachSources?.slice(Math.ceil(report?.appendixB?.breachSources?.length / 2))?.map((source: any, index: number) => (
+                    <tr key={index}>
+                      <td>{Math.ceil(report?.appendixB?.breachSources?.length / 2) + index + 1}</td>
+                      <td>{source?.name}</td>
+                      <td>{source?.count}</td>
+                      <td>
+                        <span className={`pill ${source?.isRecent ? "high" : "info"}`}>{source?.isRecent ? "Yes" : "No"}</span>
+                      </td>
+                    </tr>
+                  ))
+                }
               </tbody>
             </table>
           </div>
           <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "1fr 1fr",
-              gap: 10,
-              marginTop: 14,
-            }}
+            className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2"
           >
             <div>
               <div className="subhead" style={{ marginTop: 0 }}>
@@ -3975,63 +2497,16 @@ const Page = async ({
                   </tr>
                 </thead>
                 <tbody>
-                  <tr>
-                    <td>2011</td>
-                    <td>1</td>
-                    <td>Legacy</td>
-                  </tr>
-                  <tr>
-                    <td>2015</td>
-                    <td>1</td>
-                    <td>Legacy</td>
-                  </tr>
-                  <tr>
-                    <td>2017</td>
-                    <td>1</td>
-                    <td>Legacy</td>
-                  </tr>
-                  <tr>
-                    <td>2018</td>
-                    <td>9</td>
-                    <td>Historic cluster</td>
-                  </tr>
-                  <tr>
-                    <td>2019</td>
-                    <td>8</td>
-                    <td>Historic cluster</td>
-                  </tr>
-                  <tr>
-                    <td>2020</td>
-                    <td>4</td>
-                    <td>Historic</td>
-                  </tr>
-                  <tr>
-                    <td>2021</td>
-                    <td>6</td>
-                    <td>Historic</td>
-                  </tr>
-                  <tr>
-                    <td>2023</td>
-                    <td>1</td>
-                    <td>Recent</td>
-                  </tr>
-                  <tr>
-                    <td>2024</td>
-                    <td>19</td>
-                    <td>
-                      <span className="pill high">Peak year</span>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>2025</td>
-                    <td>9</td>
-                    <td>Validation required</td>
-                  </tr>
-                  <tr>
-                    <td>2026</td>
-                    <td>1</td>
-                    <td>Priority review</td>
-                  </tr>
+                  {
+                    report?.appendixB?.timelineByYear?.map((timeline: any, index: number) => (
+                      <tr key={index}>
+                        <td>{timeline?.year}</td>
+                        <td>{timeline?.incidents}</td>
+                        <td>{timeline?.note}</td>
+                      </tr>
+                    ))
+                  }
+
                 </tbody>
               </table>
             </div>
@@ -4048,34 +2523,18 @@ const Page = async ({
                   </tr>
                 </thead>
                 <tbody>
-                  <tr>
-                    <td>PII Exposures</td>
-                    <td>89</td>
-                    <td>
-                      <span className="pill poor">Poor</span>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>Email Exposures</td>
-                    <td>30</td>
-                    <td>
-                      <span className="pill poor">Poor</span>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>Username Exposures</td>
-                    <td>12</td>
-                    <td>
-                      <span className="pill med">Medium</span>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>Password Exposures</td>
-                    <td>5</td>
-                    <td>
-                      <span className="pill poor">Poor</span>
-                    </td>
-                  </tr>
+                  {
+                    report?.appendixB?.exposureCategories?.map((category: any, index: number) => (
+                      <tr key={index}>
+                        <td>{category?.category}</td>
+                        <td>{category?.count}</td>
+                        <td>
+                          <span className={`pill ${category?.severity?.toLowerCase() === "critical" ? "crit" : category?.severity?.toLowerCase() === "high" ? "high" : "med"}`}>{category?.severity}</span>
+                        </td>
+                      </tr>
+                    ))
+                  }
+
                 </tbody>
               </table>
               <div className="subhead">
@@ -4091,36 +2550,17 @@ const Page = async ({
                   </tr>
                 </thead>
                 <tbody>
-                  <tr>
-                    <td>Critical Risk</td>
-                    <td>3.03</td>
-                    <td>30.0%</td>
-                    <td>0.91</td>
-                  </tr>
-                  <tr>
-                    <td>Password Exposure Rate</td>
-                    <td>9.09</td>
-                    <td>25.0%</td>
-                    <td>2.27</td>
-                  </tr>
-                  <tr>
-                    <td>Recent Breach Activity</td>
-                    <td>6.67</td>
-                    <td>20.0%</td>
-                    <td>1.33</td>
-                  </tr>
-                  <tr>
-                    <td>Password Security Quality</td>
-                    <td>0.0</td>
-                    <td>15.0%</td>
-                    <td>0.0</td>
-                  </tr>
-                  <tr>
-                    <td>Breach Source Diversity</td>
-                    <td>27.96</td>
-                    <td>10.0%</td>
-                    <td>2.80</td>
-                  </tr>
+                  {
+                    report?.appendixB?.riskScoreBreakdown?.map((row: any, index: number) => (
+                      <tr key={index}>
+                        <td>{row?.factor}</td>
+                        <td>{row?.score}</td>
+                        <td>{row?.weightPct}%</td>
+                        <td>{row?.contribution}</td>
+                      </tr>
+                    ))
+                  }
+
                 </tbody>
               </table>
             </div>
@@ -4157,7 +2597,7 @@ const Page = async ({
               </div>
             </div>
             <div className="app-no">
-              C · 4 lookalikes · 30 sentiment records
+              C · {report?.appendixC?.lookalikes?.length} lookalikes · {report?.appendixC?.sentimentRecords?.length} sentiment records
             </div>
           </div>
           <div className="subhead">C.1 Spoofed Domain Detail</div>
@@ -4175,54 +2615,21 @@ const Page = async ({
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td className="mono-cell">westfale.com</td>
-                <td>66</td>
-                <td>
-                  <span className="pill med">Medium</span>
-                </td>
-                <td>Omission</td>
-                <td>1</td>
-                <td>Yes</td>
-                <td>Yes</td>
-                <td>200</td>
-              </tr>
-              <tr>
-                <td className="mono-cell">westfallen.com</td>
-                <td>60</td>
-                <td>
-                  <span className="pill med">Medium</span>
-                </td>
-                <td>Repetition</td>
-                <td>1</td>
-                <td>Yes</td>
-                <td>Yes</td>
-                <td>200</td>
-              </tr>
-              <tr>
-                <td className="mono-cell">westfalon.com</td>
-                <td>58</td>
-                <td>
-                  <span className="pill med">Medium</span>
-                </td>
-                <td>Vowel-swap</td>
-                <td>1</td>
-                <td>Yes</td>
-                <td>Yes</td>
-                <td>200</td>
-              </tr>
-              <tr>
-                <td className="mono-cell">west.falen.com</td>
-                <td>21</td>
-                <td>
-                  <span className="pill good">Good</span>
-                </td>
-                <td>Subdomain</td>
-                <td>–</td>
-                <td>Yes</td>
-                <td>No</td>
-                <td>200</td>
-              </tr>
+              {
+                report?.appendixC?.lookalikes?.map((lookalike: any, index: number) => (
+                  <tr key={index}>
+                    <td className="mono-cell">{lookalike?.domain}</td>
+                    <td>{lookalike?.score}</td>
+                    <td><span className={`pill ${lookalike?.riskLevel?.toLowerCase() === "critical" ? "crit" : lookalike?.riskLevel?.toLowerCase() === "high" ? "high" : "med"}`}>{lookalike?.riskLevel}</span></td>
+                    <td>{lookalike?.technique}</td>
+                    <td>{lookalike?.editDistance}</td>
+                    <td>{lookalike?.aRecord}</td>
+                    <td>{lookalike?.mx}</td>
+                    <td>{lookalike?.httpStatus}</td>
+                  </tr>
+                ))
+              }
+
             </tbody>
           </table>
           <div className="subhead">C.2 Domain Risk Indicators</div>
@@ -4236,38 +2643,16 @@ const Page = async ({
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td>Email Capable Domains</td>
-                <td>
-                  <span className="pill med">Medium</span>
-                </td>
-                <td>2 domains</td>
-                <td>Prioritise monitoring &amp; takedown</td>
-              </tr>
-              <tr>
-                <td>Active Domains</td>
-                <td>
-                  <span className="pill med">Medium</span>
-                </td>
-                <td>4 domains</td>
-                <td>Continuous monitoring</td>
-              </tr>
-              <tr>
-                <td>Registrar Concentration</td>
-                <td>
-                  <span className="pill poor">Poor</span>
-                </td>
-                <td>Single</td>
-                <td>Coordinate takedown process</td>
-              </tr>
-              <tr>
-                <td>Infrastructure Diversity</td>
-                <td>
-                  <span className="pill good">Good</span>
-                </td>
-                <td>Single host</td>
-                <td>Track infrastructure reuse</td>
-              </tr>
+              {
+                report?.appendixC?.domainRiskIndicators?.map((indicator: any, index: number) => (
+                  <tr key={index}>
+                    <td>{indicator?.indicator}</td>
+                    <td><span className={`pill ${indicator?.severity?.toLowerCase() === "critical" ? "crit" : indicator?.severity?.toLowerCase() === "high" ? "high" : "med"}`}>{indicator?.severity}</span></td>
+                    <td>{indicator?.value}</td>
+                    <td>{indicator?.focus}</td>
+                  </tr>
+                ))
+              }
             </tbody>
           </table>
           <div className="subhead">
@@ -4283,107 +2668,27 @@ const Page = async ({
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td>
-                  <span className="pill good">Validated</span>
-                </td>
-                <td>
-                  <span className="pill crit">Critical</span>
-                </td>
-                <td>Case T-303/02 Westfalen Gassen Nederland BV (EUR-Lex)</td>
-                <td>
-                  EU cartel penalty against Westfalen entity. Provides
-                  attacker pretext.
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <span className="pill good">Validated</span>
-                </td>
-                <td>
-                  <span className="pill crit">Critical</span>
-                </td>
-                <td>DUH v. Nordrhein-Westfalen (Climate litigation)</td>
-                <td>
-                  Climate case in Westfalen's operating region.
-                  Energy-transition pretext.
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <span className="pill good">Validated</span>
-                </td>
-                <td>
-                  <span className="pill med">Medium</span>
-                </td>
-                <td>westfalen.com Reviews (ScamAdviser)</td>
-                <td>Domain queried for legitimacy. Monitoring indicator.</td>
-              </tr>
-              <tr>
-                <td>
-                  <span className="pill good">Validated</span>
-                </td>
-                <td>
-                  <span className="pill info">Info</span>
-                </td>
-                <td>Competition Commission, Westfalen case</td>
-                <td>Historical EU competition case. Public record.</td>
-              </tr>
-              <tr>
-                <td>
-                  <span className="pill good">Validated</span>
-                </td>
-                <td>
-                  <span className="pill info">Info</span>
-                </td>
-                <td>Westfalen AG, Glassdoor (3.2 rating)</td>
-                <td>
-                  Employee sentiment. Recruitment-themed phishing pretext.
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <span className="pill poor">Excluded</span>
-                </td>
-                <td>
-                  <span className="pill crit">Critical</span>
-                </td>
-                <td>Fraud By Company Based In North Rhine Westphalia</td>
-                <td>
-                  Refers to NRW region, not Westfalen AG. Generic fraud post.
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <span className="pill poor">Excluded</span>
-                </td>
-                <td>
-                  <span className="pill crit">Critical</span>
-                </td>
-                <td>Caution with door-to-door sales for cable connection</td>
-                <td>
-                  NRW police warning about cable TV scam. No relation to
-                  Westfalen AG.
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <span className="pill poor">Excluded</span>
-                </td>
-                <td>
-                  <span className="pill crit">Critical</span>
-                </td>
-                <td>Telegram interview scam</td>
-                <td>Generic scam post. No relation to target.</td>
-              </tr>
+              {
+                report?.appendixC?.sentimentRecords?.map((record: any, index: number) => (
+                  <tr key={index}>
+                    <td>
+                      <span className={`pill ${record?.status?.toLowerCase() === "validated" ? "good" : "poor"}`}>{record?.status}</span>
+                    </td>
+                    <td>
+                      <span className={`pill ${record?.level?.toLowerCase() === "critical" ? "crit" : record?.level?.toLowerCase() === "high" ? "high" : "med"}`}>{record?.level}</span>
+                    </td>
+                    <td>{record?.title}</td>
+                    <td>{record?.reason}</td>
+                  </tr>
+                ))
+              }
+
             </tbody>
           </table>
           <div className="note" style={{ marginTop: 8 }}>
-            + 22 additional excluded records: horse breed (r/Horses,
-            r/Equestrian), battleship (War Thunder), hotels (Westfalenhof,
-            Hotel Westfalenhaus), apartments (Dover DE), regional stereotypes,
-            heraldry, Westfalia EU reviews, Yelp/Cologne listing, Westfalen
-            Hof restaurant, German citizenship discussion.
+            + {report?.appendixC?.excludedRecords?.length} additional excluded records: {report?.appendixC?.excludedRecords?.map((record: any, index: number) => (
+              record?.title
+            )).join(", ")}
           </div>
         </div>
         {/* <div className="page-footer">
@@ -4438,48 +2743,16 @@ const Page = async ({
                   </tr>
                 </thead>
                 <tbody>
-                  <tr>
-                    <td>Attack Surface</td>
-                    <td>42.20</td>
-                    <td>23.0%</td>
-                    <td>9.71</td>
-                  </tr>
-                  <tr>
-                    <td>Service Exposure</td>
-                    <td>33.06</td>
-                    <td>18.0%</td>
-                    <td>5.95</td>
-                  </tr>
-                  <tr>
-                    <td>Website Reputation</td>
-                    <td>5.00</td>
-                    <td>18.0%</td>
-                    <td>0.90</td>
-                  </tr>
-                  <tr>
-                    <td>Infrastructure Diversity</td>
-                    <td>17.12</td>
-                    <td>10.0%</td>
-                    <td>1.71</td>
-                  </tr>
-                  <tr>
-                    <td>Geographic Spread</td>
-                    <td>15.05</td>
-                    <td>10.0%</td>
-                    <td>1.51</td>
-                  </tr>
-                  <tr>
-                    <td>Subdomain Risk</td>
-                    <td>7.05</td>
-                    <td>11.0%</td>
-                    <td>0.78</td>
-                  </tr>
-                  <tr>
-                    <td>DNS Audit</td>
-                    <td>40.00</td>
-                    <td>10.0%</td>
-                    <td>4.00</td>
-                  </tr>
+                  {
+                    report?.appendixD?.riskScoreBreakdown?.map((row: any, index: number) => (
+                      <tr key={index}>
+                        <td>{row?.factor}</td>
+                        <td>{row?.score}</td>
+                        <td>{row?.weightPct}%</td>
+                        <td>{row?.contribution}</td>
+                      </tr>
+                    ))
+                  }
                 </tbody>
               </table>
             </div>
@@ -4496,20 +2769,15 @@ const Page = async ({
                   </tr>
                 </thead>
                 <tbody>
-                  <tr>
-                    <td>Amazon</td>
-                    <td>17</td>
-                    <td>
-                      <strong style={{ color: "var(--poor-text)" }}>
-                        89.47%
-                      </strong>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>Azure</td>
-                    <td>2</td>
-                    <td>10.53%</td>
-                  </tr>
+                  {
+                    report?.appendixD?.providers?.map((provider: any, index: number) => (
+                      <tr key={index}>
+                        <td>{provider?.provider}</td>
+                        <td>{provider?.count}</td>
+                        <td>{provider?.sharePct}%</td>
+                      </tr>
+                    ))
+                  }
                 </tbody>
               </table>
               <div className="subhead">D.5 Website Reputation</div>
@@ -4521,30 +2789,14 @@ const Page = async ({
                   </tr>
                 </thead>
                 <tbody>
-                  <tr>
-                    <td>Malicious</td>
-                    <td>
-                      <span className="pill good">0</span>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>Suspicious</td>
-                    <td>
-                      <span className="pill good">0</span>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>Undetected</td>
-                    <td>34</td>
-                  </tr>
-                  <tr>
-                    <td>Harmless</td>
-                    <td>57</td>
-                  </tr>
-                  <tr>
-                    <td>Timeout</td>
-                    <td>0</td>
-                  </tr>
+                  {
+                    report?.appendixD?.reputationMetrics?.map((metric: any, index: number) => (
+                      <tr key={index}>
+                        <td>{metric?.metric}</td>
+                        <td>{metric?.value}</td>
+                      </tr>
+                    ))
+                  }
                 </tbody>
               </table>
             </div>
@@ -4569,22 +2821,15 @@ const Page = async ({
                   </tr>
                 </thead>
                 <tbody>
-                  <tr>
-                    <td>Germany</td>
-                    <td>19</td>
-                  </tr>
-                  <tr>
-                    <td>Unknown</td>
-                    <td>17</td>
-                  </tr>
-                  <tr>
-                    <td>United States</td>
-                    <td>5</td>
-                  </tr>
-                  <tr>
-                    <td>Netherlands</td>
-                    <td>2</td>
-                  </tr>
+                  {
+                    report?.appendixD?.geoDistribution?.map((row: any, index: number) => (
+                      <tr key={index}>
+                        <td>{row?.country}</td>
+                        <td>{row?.count}</td>
+                      </tr>
+                    ))
+                  }
+
                 </tbody>
               </table>
             </div>
@@ -4600,18 +2845,15 @@ const Page = async ({
                   </tr>
                 </thead>
                 <tbody>
-                  <tr>
-                    <td>Other</td>
-                    <td>146</td>
-                  </tr>
-                  <tr>
-                    <td>APIs</td>
-                    <td>3</td>
-                  </tr>
-                  <tr>
-                    <td>Admin / Portals</td>
-                    <td>2</td>
-                  </tr>
+                  {
+                    report?.appendixD?.subdomainCategories?.map((category: any, index: number) => (
+                      <tr key={index}>
+                        <td>{category?.category}</td>
+                        <td>{category?.count}</td>
+                      </tr>
+                    ))
+                  }
+
                 </tbody>
               </table>
             </div>
@@ -4627,19 +2869,7 @@ const Page = async ({
                 lineHeight: "1.55",
               }}
             >
-              All 151 subdomains discovered for westfalen.com. Registrar{" "}
-              <strong style={{ color: "var(--ink)" }}>COREhub, S.R.L.</strong>{" "}
-              Domain created{" "}
-              <span className="mono" style={{ color: "var(--cyan)" }}>
-                1996-10-17
-              </span>
-              , expires{" "}
-              <span className="mono" style={{ color: "var(--cyan)" }}>
-                2027-10-16
-              </span>
-              . All assessed at Low individual risk; aggregate risk arises
-              from breadth and presence of staging/test subdomains. Full table
-              on pages 16–18.
+              {report?.appendixD?.subdomainRegisterInfo}
             </p>
           </div>
         </div>
@@ -4663,14 +2893,14 @@ const Page = async ({
             <div>
               <div className="app-eyebrow">Appendix D.6</div>
               <div className="app-title">
-                Complete Subdomain Register · 1 of 3
+                Complete Subdomain Register
               </div>
               <div className="app-sub">
-                Subdomains 1–50 of 151. Cross-reference column for stage/test
+                total {report?.appendixD?.subdomainRegister?.length} subdomains. Cross-reference column for stage/test
                 environments and exposed portals.
               </div>
             </div>
-            <div className="app-no">001 → 050</div>
+            {/* <div className="app-no">001 → 050</div> */}
           </div>
           <table className="sub-tbl">
             <thead>
@@ -4682,308 +2912,16 @@ const Page = async ({
               </tr>
             </thead>
             <tbody id="sub-1">
-              <tr>
-                <td className="num">1</td>
-                <td className="sub">sapb2b1.ms.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">2</td>
-                <td className="sub">docs.westfalen.com</td>
-                <td className="ip">46.183.45.131</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">3</td>
-                <td className="sub">blog.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">4</td>
-                <td className="sub">webcube.westfalen.com</td>
-                <td className="ip">46.183.45.131</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">5</td>
-                <td className="sub">www.karriere.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">6</td>
-                <td className="sub">www.vp.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">7</td>
-                <td className="sub">brand.westfalen.com</td>
-                <td className="ip">3.124.136.197</td>
-                <td className="st ok">200 OK</td>
-              </tr>
-              <tr>
-                <td className="num">8</td>
-                <td className="sub">smpp.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">9</td>
-                <td className="sub">fuel-api.westfalen.com</td>
-                <td className="ip">57.153.115.215</td>
-                <td className="st ok">200 OK</td>
-              </tr>
-              <tr>
-                <td className="num">10</td>
-                <td className="sub">portal.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">11</td>
-                <td className="sub">temp.test.blog.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">12</td>
-                <td className="sub">heiznavigator.westfalen.com</td>
-                <td className="ip">57.153.115.215</td>
-                <td className="st ok">200 OK</td>
-              </tr>
-              <tr>
-                <td className="num">13</td>
-                <td className="sub">box.westfalen.com</td>
-                <td className="ip">139.28.245.21</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">14</td>
-                <td className="sub">webcube-test.westfalen.com</td>
-                <td className="ip">46.183.45.131</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">15</td>
-                <td className="sub">compass.westfalen.com</td>
-                <td className="ip">57.153.115.215</td>
-                <td className="st ok">200 OK</td>
-              </tr>
-              <tr>
-                <td className="num">16</td>
-                <td className="sub">www.cag.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">17</td>
-                <td className="sub">www.webcube.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">18</td>
-                <td className="sub">aktion.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">19</td>
-                <td className="sub">
-                  www.newsletterverwaltung.westfalen.com
-                </td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">20</td>
-                <td className="sub">news.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">21</td>
-                <td className="sub">headventures.westfalen.com</td>
-                <td className="ip">57.153.115.215</td>
-                <td className="st ok">200 OK</td>
-              </tr>
-              <tr>
-                <td className="num">22</td>
-                <td className="sub">ras.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">23</td>
-                <td className="sub">www.pas-defra1.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">24</td>
-                <td className="sub">s4cal.westfalen.com</td>
-                <td className="ip">13.69.30.255</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">25</td>
-                <td className="sub">hub.staging.westfalen.com</td>
-                <td className="ip">3.68.44.174</td>
-                <td className="st ok">200 OK</td>
-              </tr>
-              <tr>
-                <td className="num">26</td>
-                <td className="sub">www.box.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">27</td>
-                <td className="sub">safms.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">28</td>
-                <td className="sub">gaas.staging.westfalen.com</td>
-                <td className="ip">3.170.3.129</td>
-                <td className="st ok">200 OK</td>
-              </tr>
-              <tr>
-                <td className="num">29</td>
-                <td className="sub">westfalen.com</td>
-                <td className="ip">57.153.115.215</td>
-                <td className="st ok">200 OK</td>
-              </tr>
-              <tr>
-                <td className="num">30</td>
-                <td className="sub">qas.gpt.westfalen.com</td>
-                <td className="ip">57.153.162.77</td>
-                <td className="st ok">200 OK</td>
-              </tr>
-              <tr>
-                <td className="num">31</td>
-                <td className="sub">www.extranet.westfalen.com</td>
-                <td className="ip">57.153.115.215</td>
-                <td className="st ok">200 OK</td>
-              </tr>
-              <tr>
-                <td className="num">32</td>
-                <td className="sub">ns5.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">33</td>
-                <td className="sub">mc.westfalen.com</td>
-                <td className="ip">20.86.48.136</td>
-                <td className="st ok">200 OK</td>
-              </tr>
-              <tr>
-                <td className="num">34</td>
-                <td className="sub">fluessiggas-staging.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">35</td>
-                <td className="sub">safms-test.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">36</td>
-                <td className="sub">iem.westfalen.com</td>
-                <td className="ip">139.28.245.29</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">37</td>
-                <td className="sub">image.email.westfalen.com</td>
-                <td className="ip">13.33.88.58</td>
-                <td className="st fb">403 Forbidden</td>
-              </tr>
-              <tr>
-                <td className="num">38</td>
-                <td className="sub">id.staging.westfalen.com</td>
-                <td className="ip">172.67.172.106</td>
-                <td className="st ok">200 OK</td>
-              </tr>
-              <tr>
-                <td className="num">39</td>
-                <td className="sub">smpd.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">40</td>
-                <td className="sub">id.westfalen.com</td>
-                <td className="ip">172.67.163.236</td>
-                <td className="st ok">200 OK</td>
-              </tr>
-              <tr>
-                <td className="num">41</td>
-                <td className="sub">www.ras.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">42</td>
-                <td className="sub">www.gaz-france.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">43</td>
-                <td className="sub">www.stellen-api.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">44</td>
-                <td className="sub">www.datafer.westfalen.com</td>
-                <td className="ip">3.165.75.86</td>
-                <td className="st ok">200 OK</td>
-              </tr>
-              <tr>
-                <td className="num">45</td>
-                <td className="sub">cavok.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">46</td>
-                <td className="sub">www.partner.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">47</td>
-                <td className="sub">www.paste.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">48</td>
-                <td className="sub">netweaver.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">49</td>
-                <td className="sub">karriere.westfalen.com</td>
-                <td className="ip">130.214.193.81</td>
-                <td className="st ok">200 OK</td>
-              </tr>
-              <tr>
-                <td className="num">50</td>
-                <td className="sub">www.charge.westfalen.com</td>
-                <td className="ip">34.250.11.42</td>
-                <td className="st ok">200 OK</td>
-              </tr>
+              {
+                report?.appendixD?.subdomainRegister?.map((subdomain: any, index: number) => (
+                  <tr key={index}>
+                    <td className="num">{index + 1}</td>
+                    <td className="sub">{subdomain?.subdomain}</td>
+                    <td className="ip">{subdomain?.ip || "----"}</td>
+                    <td className="st"><span className={`pill ${subdomain?.statusCode?.toLowerCase() === "200" ? "good" : subdomain?.statusCode?.toLowerCase() === "401" ? "poor" : "med"}`}>{subdomain?.statusCode}</span></td>
+                  </tr>
+                ))
+              }
             </tbody>
           </table>
         </div>
@@ -4992,16 +2930,7 @@ const Page = async ({
           <div>18 / 32</div>
         </div> */}
       </section>
-      {/* ============ PAGE 17 · SUBDOMAIN REGISTER 2/3 ============ */}
-      <section className="page" data-screen-label="17 Subdomain Register 2/3">
-        {/* <div className="page-header">
-          <img
-            src="/img/k2k-horizon-logo-dark.svg"
-            className="logo-mini"
-            alt="Infosec K2K"
-          />
-          <div className="hdr-meta">Westfalen · 2026.04.28</div>
-        </div> */}
+      {/* <section className="page" data-screen-label="17 Subdomain Register 2/3">
         <div className="page-body">
           <div className="app-head">
             <div>
@@ -5328,21 +3257,8 @@ const Page = async ({
             </tbody>
           </table>
         </div>
-        {/* <div className="page-footer">
-          <div>Appendix D.6 · Subdomain Register</div>
-          <div>19 / 32</div>
-        </div> */}
       </section>
-      {/* ============ PAGE 18 · SUBDOMAIN REGISTER 3/3 ============ */}
       <section className="page" data-screen-label="18 Subdomain Register 3/3">
-        {/* <div className="page-header">
-          <img
-            src="/img/k2k-horizon-logo-dark.svg"
-            className="logo-mini"
-            alt="Infosec K2K"
-          />
-          <div className="hdr-meta">Westfalen · 2026.04.28</div>
-        </div> */}
         <div className="page-body">
           <div className="app-head">
             <div>
@@ -5675,11 +3591,7 @@ const Page = async ({
             </tbody>
           </table>
         </div>
-        {/* <div className="page-footer">
-          <div>Appendix D.6 · Subdomain Register</div>
-          <div>20 / 32</div>
-        </div> */}
-      </section>
+      </section> */}
       {/* ============ PAGE 19 · APPENDIX E · DNS SECURITY AUDIT ============ */}
       <section
         className="page"
@@ -5699,11 +3611,11 @@ const Page = async ({
               <div className="app-eyebrow">Appendix E</div>
               <div className="app-title">DNS Security Audit: Full Detail</div>
               <div className="app-sub">
-                Section-wise scorecard from the 46-check DNS audit (Grade C,
-                60/100). Maps directly to findings F-018 through F-031.
+                Section-wise scorecard from the 46-check DNS audit (Grade {report?.dnsSecurityAudit?.grade},
+                {report?.dnsSecurityAudit?.score}/100). Maps directly to findings F-018 through F-031.
               </div>
             </div>
-            <div className="app-no">E · Grade C · 60/100</div>
+            <div className="app-no">{report?.dnsSecurityAudit?.grade} Grade  ·  {report?.dnsSecurityAudit?.score}/100</div>
           </div>
           <div className="subhead">E.1 Section-wise Scorecard</div>
           <table className="tbl">
@@ -5718,159 +3630,36 @@ const Page = async ({
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td>Zone Transfer</td>
-                <td>
-                  <span
-                    style={{ color: "var(--good-text)", fontWeight: 600 }}
-                  >
-                    4
-                  </span>
-                </td>
-                <td>0</td>
-                <td>0</td>
-                <td>0</td>
-                <td>4</td>
-              </tr>
-              <tr>
-                <td>Nameserver Security</td>
-                <td>4</td>
-                <td>
-                  <span
-                    style={{ color: "var(--poor-text)", fontWeight: 600 }}
-                  >
-                    1
-                  </span>
-                </td>
-                <td>1</td>
-                <td>1</td>
-                <td>7</td>
-              </tr>
-              <tr>
-                <td>DNSSEC</td>
-                <td>0</td>
-                <td>
-                  <span
-                    style={{ color: "var(--poor-text)", fontWeight: 600 }}
-                  >
-                    3
-                  </span>
-                </td>
-                <td>1</td>
-                <td>0</td>
-                <td>4</td>
-              </tr>
-              <tr>
-                <td>SPF</td>
-                <td>4</td>
-                <td>0</td>
-                <td>1</td>
-                <td>0</td>
-                <td>5</td>
-              </tr>
-              <tr>
-                <td>DMARC</td>
-                <td>3</td>
-                <td>
-                  <span
-                    style={{ color: "var(--poor-text)", fontWeight: 600 }}
-                  >
-                    1
-                  </span>
-                </td>
-                <td>1</td>
-                <td>0</td>
-                <td>5</td>
-              </tr>
-              <tr>
-                <td>DKIM</td>
-                <td>0</td>
-                <td>
-                  <span
-                    style={{ color: "var(--poor-text)", fontWeight: 600 }}
-                  >
-                    1
-                  </span>
-                </td>
-                <td>0</td>
-                <td>0</td>
-                <td>1</td>
-              </tr>
-              <tr>
-                <td>Advanced Email Security</td>
-                <td>2</td>
-                <td>
-                  <span
-                    style={{ color: "var(--poor-text)", fontWeight: 600 }}
-                  >
-                    1
-                  </span>
-                </td>
-                <td>1</td>
-                <td>1</td>
-                <td>5</td>
-              </tr>
-              <tr>
-                <td>Certificate &amp; Web DNS</td>
-                <td>0</td>
-                <td>
-                  <span
-                    style={{ color: "var(--poor-text)", fontWeight: 600 }}
-                  >
-                    1
-                  </span>
-                </td>
-                <td>0</td>
-                <td>3</td>
-                <td>4</td>
-              </tr>
-              <tr>
-                <td>Infrastructure Exposure</td>
-                <td>3</td>
-                <td>0</td>
-                <td>2</td>
-                <td>1</td>
-                <td>6</td>
-              </tr>
-              <tr>
-                <td>Blacklist / Reputation</td>
-                <td>
-                  <span
-                    style={{ color: "var(--good-text)", fontWeight: 600 }}
-                  >
-                    2
-                  </span>
-                </td>
-                <td>0</td>
-                <td>0</td>
-                <td>0</td>
-                <td>2</td>
-              </tr>
-              <tr>
-                <td>Compliance &amp; Governance</td>
-                <td>2</td>
-                <td>0</td>
-                <td>1</td>
-                <td>0</td>
-                <td>3</td>
-              </tr>
+              {
+                report?.dnsSecurityAudit?.sectionScorecard?.map((section: any, index: number) => (
+                  <tr key={index}>
+                    <td>{section?.section}</td>
+                    <td>{section?.pass}</td>
+                    <td>{section?.fail}</td>
+                    <td>{section?.warn}</td>
+                    <td>{section?.info}</td>
+                    <td>{section?.total}</td>
+                  </tr>
+                ))
+              }
+
             </tbody>
           </table>
-          <div className="tile-grid col-4" style={{ marginTop: 14 }}>
+          <div className="grid grid-cols-4 gap-2" style={{ marginTop: 14 }}>
             <div className="tile semantic-good">
-              <div className="tile-num good">24</div>
+              <div className="tile-num good">{report?.dnsSecurityAudit?.totals?.pass}</div>
               <div className="tile-label">Pass</div>
             </div>
             <div className="tile semantic-poor">
-              <div className="tile-num poor">8</div>
+              <div className="tile-num poor">{report?.dnsSecurityAudit?.totals?.fail}</div>
               <div className="tile-label">Fail</div>
             </div>
             <div className="tile semantic-med">
-              <div className="tile-num med">8</div>
+              <div className="tile-num med">{report?.dnsSecurityAudit?.totals?.warn}</div>
               <div className="tile-label">Warn</div>
             </div>
             <div className="tile">
-              <div className="tile-num navy">6</div>
+              <div className="tile-num navy">{report?.dnsSecurityAudit?.totals?.info}</div>
               <div className="tile-label">Info</div>
             </div>
           </div>
@@ -5883,14 +3672,7 @@ const Page = async ({
                 lineHeight: "1.6",
               }}
             >
-              DNSSEC chain is the largest material gap (3 fails: DS, DNSKEY,
-              RRSIG all absent), followed by DKIM (single fail: no common
-              selector responding) and DMARC enforcement (p=none). Strong
-              basics on zone transfer and reputation.{" "}
-              <strong style={{ color: "var(--ink)" }}>
-                Closing DNSSEC + DMARC enforcement + DKIM signing alone would
-                lift the grade to B.
-              </strong>
+              {report?.dnsSecurityAudit?.summaryNarrative}
             </p>
           </div>
         </div>
@@ -5924,23 +3706,23 @@ const Page = async ({
                 evidence signals, with corresponding D3FEND defender actions.
               </div>
             </div>
-            <div className="app-no">F · 82% avg confidence</div>
+            <div className="app-no border border-red-500 px-2 py-1">F · 82% avg confidence</div>
           </div>
-          <div className="tile-grid col-4">
-            <div className="tile semantic-poor">
-              <div className="tile-num poor">High</div>
+          <div className="grid grid-cols-4 gap-2">
+            <div className="tile bg-[--critical-bg] flex flex-col gap-1">
+              <div className="tile-num poor">{report?.appendixF?.overallSeverity}</div>
               <div className="tile-label">Overall Severity</div>
             </div>
-            <div className="tile">
-              <div className="tile-num navy">11</div>
+            <div className="tile bg-[--navy-bg] flex flex-col gap-1">
+              <div className="tile-num navy">{report?.appendixF?.hypothesesCount}</div>
               <div className="tile-label">Hypotheses</div>
             </div>
-            <div className="tile">
-              <div className="tile-num navy">11</div>
+            <div className="tile bg-[--navy-bg] flex flex-col gap-1">
+              <div className="tile-num navy">{report?.appendixF?.defenderActionsCount}</div>
               <div className="tile-label">Defender Actions</div>
             </div>
-            <div className="tile">
-              <div className="tile-num cyan">331</div>
+            <div className="tile bg-[--cyan-bg] flex flex-col gap-1">
+              <div className="tile-num cyan">{report?.appendixF?.evidenceSignals}</div>
               <div className="tile-label">Evidence Signals</div>
             </div>
           </div>
@@ -5959,135 +3741,21 @@ const Page = async ({
                 <th>Actors</th>
               </tr>
             </thead>
-            <tbody>
-              <tr>
-                <td>1</td>
-                <td>Credential Phishing Preparation</td>
-                <td>
-                  <span className="pill high">High</span>
-                </td>
-                <td className="mono-cell">T1566.002</td>
-                <td>Initial Access</td>
-                <td>
-                  <strong style={{ color: "var(--cyan)" }}>76%</strong>
-                </td>
-                <td>BlackTech, MuddyWater</td>
-              </tr>
-              <tr>
-                <td>2</td>
-                <td>Credential Phishing Preparation</td>
-                <td>
-                  <span className="pill high">High</span>
-                </td>
-                <td className="mono-cell">T1566</td>
-                <td>Initial Access</td>
-                <td>
-                  <strong style={{ color: "var(--cyan)" }}>74%</strong>
-                </td>
-                <td>Axiom, GOLD SOUTHFIELD</td>
-              </tr>
-              <tr>
-                <td>3</td>
-                <td>Exposed Portal</td>
-                <td>
-                  <span className="pill high">High</span>
-                </td>
-                <td className="mono-cell">T1584.004</td>
-                <td>Resource Dev.</td>
-                <td>
-                  <strong style={{ color: "var(--cyan)" }}>71%</strong>
-                </td>
-                <td>Lazarus Group, Volt Typhoon</td>
-              </tr>
-              <tr>
-                <td>4</td>
-                <td>Exposed Portal</td>
-                <td>
-                  <span className="pill med">Medium</span>
-                </td>
-                <td className="mono-cell">T1190</td>
-                <td>Initial Access</td>
-                <td>66%</td>
-                <td>Rocke, Threat Group-3390</td>
-              </tr>
-              <tr>
-                <td>5</td>
-                <td>Valid Accounts Follow-on</td>
-                <td>
-                  <span className="pill med">Medium</span>
-                </td>
-                <td className="mono-cell">T1078.004</td>
-                <td>Initial Access</td>
-                <td>61%</td>
-                <td>APT29, APT5</td>
-              </tr>
-              <tr>
-                <td>6</td>
-                <td>Credential Phishing Preparation</td>
-                <td>
-                  <span className="pill med">Medium</span>
-                </td>
-                <td className="mono-cell">T1583.001</td>
-                <td>Resource Dev.</td>
-                <td>61%</td>
-                <td>APT28, TA505</td>
-              </tr>
-              <tr>
-                <td>7</td>
-                <td>Exposed Portal</td>
-                <td>
-                  <span className="pill med">Medium</span>
-                </td>
-                <td className="mono-cell">T1133</td>
-                <td>Initial Access</td>
-                <td>57%</td>
-                <td>TeamTNT, FIN13</td>
-              </tr>
-              <tr>
-                <td>8</td>
-                <td>Brand News Pivot</td>
-                <td>
-                  <span className="pill med">Medium</span>
-                </td>
-                <td className="mono-cell">T1595</td>
-                <td>Reconnaissance</td>
-                <td>56%</td>
-                <td>–</td>
-              </tr>
-              <tr>
-                <td>9</td>
-                <td>Valid Accounts Follow-on</td>
-                <td>
-                  <span className="pill med">Medium</span>
-                </td>
-                <td className="mono-cell">T1110.004</td>
-                <td>Credential Access</td>
-                <td>55%</td>
-                <td>Chimera</td>
-              </tr>
-              <tr>
-                <td>10</td>
-                <td>Exposed Portal</td>
-                <td>
-                  <span className="pill med">Medium</span>
-                </td>
-                <td className="mono-cell">T1021</td>
-                <td>Lateral Movement</td>
-                <td>54%</td>
-                <td>Wizard Spider</td>
-              </tr>
-              <tr>
-                <td>11</td>
-                <td>Unclassified Infrastructure</td>
-                <td>
-                  <span className="pill low">Low</span>
-                </td>
-                <td className="mono-cell">T1595</td>
-                <td>Reconnaissance</td>
-                <td>52%</td>
-                <td>–</td>
-              </tr>
-            </tbody>
+            <tbody> {
+              report?.appendixF?.hypotheses?.map((hypothesis: any, index: number) => (
+                <tr key={index}>
+                  <td>{hypothesis?.rank}</td>
+                  <td>{hypothesis?.hypothesis}</td>
+                  <td>
+                    <span className={`pill ${hypothesis?.severity?.toLowerCase() === "high" ? "high" : hypothesis?.severity?.toLowerCase() === "medium" ? "med" : "low"}`}>{hypothesis?.severity}</span>
+                  </td>
+                  <td className="mono-cell">{hypothesis?.technique}</td>
+                  <td>{hypothesis?.tactic}</td>
+                  <td className="">{hypothesis?.confidencePct}%</td>
+                  <td>{hypothesis?.actors?.join(", ")}</td>
+                </tr>
+              ))
+            }</tbody>
           </table>
           <div className="subhead">F.2 ATT&amp;CK Technique Coverage</div>
           <table className="tbl">
@@ -6100,78 +3768,18 @@ const Page = async ({
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td className="mono-cell">T1078 Valid Accounts</td>
-                <td>
-                  <span className="pill crit">Critical</span>
-                </td>
-                <td>7 exposed passwords</td>
-                <td className="mono-cell">
-                  D3-MFA · D3-AL · D3-ANCI · D3-UAP
-                </td>
-              </tr>
-              <tr>
-                <td className="mono-cell">T1555 Credentials from Stores</td>
-                <td>
-                  <span className="pill crit">Critical</span>
-                </td>
-                <td>25 breach sources</td>
-                <td className="mono-cell">
-                  D3-CR · D3-CHN · D3-PWA · D3-LFP
-                </td>
-              </tr>
-              <tr>
-                <td className="mono-cell">T1110 Brute Force</td>
-                <td>
-                  <span className="pill high">High</span>
-                </td>
-                <td>7 cracking-target records</td>
-                <td className="mono-cell">
-                  D3-AL · D3-ANET · D3-MFA · D3-CR
-                </td>
-              </tr>
-              <tr>
-                <td className="mono-cell">T1566 Phishing</td>
-                <td>
-                  <span className="pill med">Medium</span>
-                </td>
-                <td>25 breach sources</td>
-                <td className="mono-cell">
-                  D3-MA · D3-MFA · D3-UA · D3-EHPV
-                </td>
-              </tr>
-              <tr>
-                <td className="mono-cell">T1005 Data from Local System</td>
-                <td>
-                  <span className="pill med">Medium</span>
-                </td>
-                <td>70 accounts with PII</td>
-                <td className="mono-cell">D3-FE · D3-LFP · D3-FAM</td>
-              </tr>
-              <tr>
-                <td className="mono-cell">T1583.001 Acquire Domains</td>
-                <td>
-                  <span className="pill med">Medium</span>
-                </td>
-                <td>4 lookalike domains</td>
-                <td className="mono-cell">D3-DNSAL · D3-DNSDL · D3-HD</td>
-              </tr>
-              <tr>
-                <td className="mono-cell">T1608.003 Stage Capabilities</td>
-                <td>
-                  <span className="pill med">Medium</span>
-                </td>
-                <td>Lookalike TLS certs</td>
-                <td className="mono-cell">D3-CTL · D3-CA</td>
-              </tr>
-              <tr>
-                <td className="mono-cell">T1566.002 Spearphishing Link</td>
-                <td>
-                  <span className="pill med">Medium</span>
-                </td>
-                <td>4 attacker-controlled domains</td>
-                <td className="mono-cell">D3-EHPV · D3-MFA · D3-UA</td>
-              </tr>
+              {
+                report?.appendixF?.techniqueCoverage?.map((technique: any, index: number) => (
+                  <tr key={index}>
+                    <td className="mono-cell">{technique?.techniqueId}</td>
+                    <td>
+                      <span className={`pill ${technique?.severity?.toLowerCase() === "high" ? "high" : technique?.severity?.toLowerCase() === "medium" ? "med" : "low"}`}>{technique?.severity}</span>
+                    </td>
+                    <td>{technique?.evidence}</td>
+                    <td className="mono-cell">{technique?.d3fend?.join(", ")}</td>
+                  </tr>
+                ))
+              }
             </tbody>
           </table>
         </div>
@@ -6201,8 +3809,7 @@ const Page = async ({
                 Compliance Mapping &amp; Provenance
               </div>
               <div className="app-sub">
-                DORA, NIS2, NIST CSF and ISO 27001 controls mapped to the 11
-                threat hypotheses; evidence provenance metadata.
+                DORA, NIS2, NIST CSF and ISO 27001 controls mapped to the {report?.appendixF?.hypothesesCount} threat hypotheses; evidence provenance metadata.
               </div>
             </div>
             <div className="app-no">F.3–F.5</div>
@@ -6211,158 +3818,36 @@ const Page = async ({
           <table className="tbl">
             <thead>
               <tr>
-                <th style={{ width: 80 }}>Framework</th>
+                <th className="w-24">Framework</th>
                 <th>Control</th>
-                <th style={{ width: 130 }}>Mapped Hypotheses</th>
-                <th style={{ width: 74 }}>Confidence</th>
+                <th className="w-40">Mapped Hypotheses</th>
+                <th className="w-24">Confidence</th>
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td>
-                  <span className="pill navy">DORA</span>
-                </td>
-                <td>Art.9 ICT risk management</td>
-                <td>
-                  <strong style={{ color: "var(--poor-text)" }}>11</strong>{" "}
-                  (all)
-                </td>
-                <td>85%</td>
-              </tr>
-              <tr>
-                <td>
-                  <span className="pill navy">NIS2</span>
-                </td>
-                <td>Art.21(2)(g) Human factor &amp; MFA</td>
-                <td>
-                  <strong>6</strong>
-                </td>
-                <td>85%</td>
-              </tr>
-              <tr>
-                <td>
-                  <span className="pill cyan">NIST CSF</span>
-                </td>
-                <td>PR.IP Information Protection</td>
-                <td>4</td>
-                <td>85%</td>
-              </tr>
-              <tr>
-                <td>
-                  <span className="pill navy">NIS2</span>
-                </td>
-                <td>Art.21(2)(b) Network Segmentation</td>
-                <td>3</td>
-                <td>85%</td>
-              </tr>
-              <tr>
-                <td>
-                  <span className="pill cyan">NIST CSF</span>
-                </td>
-                <td>PR.AC Access Control</td>
-                <td>3</td>
-                <td>85%</td>
-              </tr>
-              <tr>
-                <td>
-                  <span className="pill info">ISO 27001</span>
-                </td>
-                <td>A.5.15 Access Control</td>
-                <td>2</td>
-                <td>85%</td>
-              </tr>
-              <tr>
-                <td>
-                  <span className="pill info">ISO 27001</span>
-                </td>
-                <td>A.5.7 Threat Intelligence</td>
-                <td>2</td>
-                <td>85%</td>
-              </tr>
-              <tr>
-                <td>
-                  <span className="pill info">ISO 27001</span>
-                </td>
-                <td>A.8.16 Monitoring Activities</td>
-                <td>2</td>
-                <td>85%</td>
-              </tr>
-              <tr>
-                <td>
-                  <span className="pill navy">NIS2</span>
-                </td>
-                <td>Art.21(2)(c) Vulnerability Handling</td>
-                <td>2</td>
-                <td>85%</td>
-              </tr>
-              <tr>
-                <td>
-                  <span className="pill navy">NIS2</span>
-                </td>
-                <td>Art.21(2)(d) Incident Handling</td>
-                <td>2</td>
-                <td>85%</td>
-              </tr>
-              <tr>
-                <td>
-                  <span className="pill cyan">NIST CSF</span>
-                </td>
-                <td>PR.AT Awareness &amp; Training</td>
-                <td>2</td>
-                <td>85%</td>
-              </tr>
-              <tr>
-                <td>
-                  <span className="pill cyan">NIST CSF</span>
-                </td>
-                <td>ID.AM Asset Management</td>
-                <td>2</td>
-                <td>85%</td>
-              </tr>
-              <tr>
-                <td>
-                  <span className="pill info">ISO 27001</span>
-                </td>
-                <td>A.5.10 Acceptable Use</td>
-                <td>2</td>
-                <td>85%</td>
-              </tr>
-              <tr>
-                <td>
-                  <span className="pill info">ISO 27001</span>
-                </td>
-                <td>A.5.14 Information Transfer</td>
-                <td>2</td>
-                <td>85%</td>
-              </tr>
-              <tr>
-                <td>
-                  <span className="pill info">ISO 27001</span>
-                </td>
-                <td>A.8.25 Secure Development</td>
-                <td>2</td>
-                <td>85%</td>
-              </tr>
-              <tr>
-                <td>
-                  <span className="pill info">ISO 27001</span>
-                </td>
-                <td>A.8.22 Network Segregation</td>
-                <td>1</td>
-                <td>85%</td>
-              </tr>
+              {
+                report?.appendixF?.complianceMappings?.map((complianceMapping: any, index: number) => (
+                  <tr key={index}>
+                    <td>
+                      <span className="pill navy">{complianceMapping?.framework}</span>
+                    </td>
+                    <td>{complianceMapping?.control}</td>
+                    <td>
+                      <strong style={{ color: "var(--poor-text)" }}>{complianceMapping?.mappedHypothesesCount}</strong>
+                    </td>
+                    <td>
+                      {complianceMapping?.confidencePct}%
+                    </td>
+                  </tr>
+                ))
+              }
             </tbody>
           </table>
           <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "1fr 1fr",
-              gap: 10,
-              marginTop: 14,
-            }}
+            className="grid grid-cols-2 gap-2"
           >
-            <div>
-              <div className="subhead" style={{ marginTop: 0 }}>
+            <div className="col-span-1">
+              <div className="subhead">
                 F.4 Evidence Provenance
               </div>
               <table className="tbl">
@@ -6376,48 +3861,48 @@ const Page = async ({
                   <tr>
                     <td>Average confidence</td>
                     <td>
-                      <strong style={{ color: "var(--cyan)" }}>82%</strong>
+                      <strong style={{ color: "var(--cyan)" }}>{report?.appendixF?.evidenceProvenance?.averageConfidencePct}%</strong>
                     </td>
                   </tr>
                   <tr>
                     <td>Restricted legal-note records</td>
-                    <td>60</td>
+                    <td>{report?.appendixF?.evidenceProvenance?.restrictedLegalNoteRecords}</td>
                   </tr>
                   <tr>
                     <td>Latest evidence observed</td>
-                    <td className="mono-cell">2026-04-28T06:59:43Z</td>
+                    <td className="mono-cell">{report?.appendixF?.evidenceProvenance?.latestEvidenceObserved}</td>
                   </tr>
                   <tr>
                     <td>Schema version</td>
-                    <td>1.1</td>
+                    <td>{report?.appendixF?.evidenceProvenance?.schemaVersion}</td>
                   </tr>
                   <tr>
                     <td>Payload version</td>
-                    <td>1</td>
+                    <td>{report?.appendixF?.evidenceProvenance?.payloadVersion}</td>
                   </tr>
                   <tr>
                     <td>Phase</td>
-                    <td>2</td>
+                    <td>{report?.appendixF?.evidenceProvenance?.phase}</td>
                   </tr>
                   <tr>
                     <td>Rationale fallback rate</td>
-                    <td>0%</td>
+                    <td>{report?.appendixF?.evidenceProvenance?.rationaleFallbackRate}%</td>
                   </tr>
                   <tr>
                     <td>LLM model</td>
-                    <td>GPT-4o Mini</td>
+                    <td>{report?.appendixF?.evidenceProvenance?.llmModel}</td>
                   </tr>
                   <tr>
                     <td>Checksum</td>
                     <td className="mono-cell" style={{ fontSize: "8.5px" }}>
-                      sha256:99d20e79287b…cee25f09f
+                      {report?.appendixF?.evidenceProvenance?.checksum}
                     </td>
                   </tr>
                 </tbody>
               </table>
             </div>
-            <div>
-              <div className="subhead" style={{ marginTop: 0 }}>
+            <div className="col-span-1">
+              <div className="subhead" >
                 F.5 Per-Use-Case Operational Matrix
               </div>
               <table className="tbl">
@@ -6431,57 +3916,29 @@ const Page = async ({
                   </tr>
                 </thead>
                 <tbody>
-                  <tr>
-                    <td>Credential Exposure</td>
-                    <td>
-                      <strong style={{ color: "var(--good-text)" }}>
-                        77 / 77
-                      </strong>
-                    </td>
-                    <td>0</td>
-                    <td>3</td>
-                    <td>3</td>
-                  </tr>
-                  <tr>
-                    <td>Spoofed Domains</td>
-                    <td>
-                      <strong style={{ color: "var(--good-text)" }}>
-                        8 / 8
-                      </strong>
-                    </td>
-                    <td>0</td>
-                    <td>3</td>
-                    <td>3</td>
-                  </tr>
-                  <tr>
-                    <td>Infrastructure</td>
-                    <td>153 / 305</td>
-                    <td>
-                      <strong style={{ color: "var(--med-text-deep)" }}>
-                        152
-                      </strong>
-                    </td>
-                    <td>5</td>
-                    <td>5</td>
-                  </tr>
+                  {
+                    report?.appendixF?.useCaseMatrix?.map((useCase: any, index: number) => (
+                      <tr key={index}>
+                        <td>{useCase?.useCase}</td>
+                        <td>
+                          <strong style={{ color: "var(--good-text)" }}>{useCase?.mapped} / {useCase?.total}</strong>
+                        </td>
+                        <td>{useCase?.unmapped}</td>
+                        <td>{useCase?.hypotheses}</td>
+                        <td>{useCase?.actions}</td>
+                      </tr>
+                    ))
+                  }
                 </tbody>
               </table>
-              <div
-                className="note"
-                style={{
-                  marginTop: 8,
-                  fontSize: 9,
-                  lineHeight: "1.5",
-                  letterSpacing: "0.04em",
-                  textTransform: "none",
-                  color: "var(--ink-muted)",
-                }}
+              <p
+                className="mt-2 text-[var(--ink-muted)] text-xs border border-red-500 p-2"
               >
                 Infrastructure mapping is intentionally partial. 152 records
                 describe inventory rather than actor behaviour and are
                 surfaced as evidence rather than mapped to a single
                 hypothesis.
-              </div>
+              </p>
             </div>
           </div>
         </div>
@@ -6516,121 +3973,45 @@ const Page = async ({
             </div>
             <div className="app-no">G · D3FEND</div>
           </div>
-          <div className="subhead">G.2.1 Initial Access</div>
-          <table className="tbl">
-            <thead>
-              <tr>
-                <th style={{ width: "14%" }}>ATT&amp;CK</th>
-                <th>Technique</th>
-                <th style={{ width: "14%" }}>Severity</th>
-                <th style={{ width: "30%" }}>Evidence</th>
-                <th style={{ width: "28%" }}>D3FEND counter-techniques</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td className="mono-cell">T1078</td>
-                <td>Valid Accounts</td>
-                <td>
-                  <span className="pill crit">Critical</span>
-                </td>
-                <td>11 password records recovered across 3 identities</td>
-                <td>
-                  D3-MFA Multi-Factor Authentication, D3-AL Account Locking,
-                  D3-ANCI Auth Cache Invalidation, D3-UAP User Account
-                  Permissions
-                </td>
-              </tr>
-              <tr>
-                <td className="mono-cell">T1566</td>
-                <td>Phishing</td>
-                <td>
-                  <span className="pill med">Medium</span>
-                </td>
-                <td>
-                  25 breach sources indicate elevated phishing probability
-                </td>
-                <td>
-                  D3-MA Message Authentication (DMARC/SPF/DKIM), D3-MFA, D3-UA
-                  User Awareness Training, D3-EHPV Hyperlink Pattern
-                  Validation
-                </td>
-              </tr>
-            </tbody>
-          </table>
-          <div className="subhead">G.2.2 Credential Access</div>
-          <table className="tbl">
-            <thead>
-              <tr>
-                <th style={{ width: "14%" }}>ATT&amp;CK</th>
-                <th>Technique</th>
-                <th style={{ width: "14%" }}>Severity</th>
-                <th style={{ width: "30%" }}>Evidence</th>
-                <th style={{ width: "28%" }}>D3FEND counter-techniques</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td className="mono-cell">T1555</td>
-                <td>Credentials From Password Stores</td>
-                <td>
-                  <span className="pill crit">Critical</span>
-                </td>
-                <td>
-                  25 breach sources observed (Cit0Day, Naz API, Stealer Logs,
-                  Telegram Combolists, Synthient)
-                </td>
-                <td>
-                  D3-CR Credential Rotation, D3-CHN Credential Hardening,
-                  D3-PWA Password Authentication, D3-LFP Local File
-                  Permissions
-                </td>
-              </tr>
-              <tr>
-                <td className="mono-cell">T1110</td>
-                <td>Brute Force</td>
-                <td>
-                  <span className="pill high">High</span>
-                </td>
-                <td>
-                  7 records of credential-stuffing-suitable password
-                  collections
-                </td>
-                <td>
-                  D3-AL Account Locking, D3-ANET Authentication Event
-                  Thresholding, D3-MFA, D3-CR Credential Rotation
-                </td>
-              </tr>
-            </tbody>
-          </table>
-          <div className="subhead">G.2.3 Collection</div>
-          <table className="tbl">
-            <thead>
-              <tr>
-                <th style={{ width: "14%" }}>ATT&amp;CK</th>
-                <th>Technique</th>
-                <th style={{ width: "14%" }}>Severity</th>
-                <th style={{ width: "30%" }}>Evidence</th>
-                <th style={{ width: "28%" }}>D3FEND counter-techniques</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td className="mono-cell">T1005</td>
-                <td>Data From Local System</td>
-                <td>
-                  <span className="pill med">Medium</span>
-                </td>
-                <td>
-                  70 accounts carry personal information in breach corpus
-                </td>
-                <td>
-                  D3-FE File Encryption, D3-LFP Local File Permissions, D3-FAM
-                  File Access Monitoring
-                </td>
-              </tr>
-            </tbody>
-          </table>
+          {
+            report?.appendixG?.coverageSections?.map((coverageSection: any, index: number) => (
+
+              <>
+                <div className="subhead">G.2.{index + 1} {coverageSection?.tactic}</div>
+                <table className="tbl">
+                  <thead>
+                    <tr>
+                      <th style={{ width: "14%" }}>ATT&amp;CK</th>
+                      <th>Technique</th>
+                      <th style={{ width: "14%" }}>Severity</th>
+                      <th style={{ width: "30%" }}>Evidence</th>
+                      <th style={{ width: "28%" }}>D3FEND counter-techniques</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {
+                      coverageSection?.rows?.map((row: any, index: number) => (
+
+                        <tr key={index}>
+                          <td className="mono-cell">{row?.techniqueId}</td>
+                          <td>{row?.techniqueName}</td>
+                          <td>
+                            <span className={`pill ${row?.severity?.toLowerCase() === "high" ? "high" : row?.severity?.toLowerCase() === "medium" ? "med" : "low"}`}>{row?.severity}</span>
+                          </td>
+                          <td>{row?.evidence}</td>
+                          <td>
+                            {row?.d3fendControls?.join(", ")}
+                          </td>
+                        </tr>
+                      ))
+                    }
+                  </tbody>
+                </table>
+              </>
+            ))
+
+          }
+
           <div
             className="block surface"
             style={{ borderLeft: "3px solid var(--cyan)", marginTop: 14 }}
