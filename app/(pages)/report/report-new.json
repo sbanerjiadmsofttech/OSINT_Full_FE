@@ -997,6 +997,88 @@
     "windowDays": 180
   },
 
+  "appendixA": {
+    "subFactors": [
+      {
+        "H1": {
+          "id": "H1",
+          "layer": "H",
+          "layerName": "Harvestable",
+          "subFactorName": "Named employee enumeration",
+          "score": 20,
+          "maxScore": 20,
+          "evidence": "17 identities in Apollo enrichment"
+        }
+      },
+      {
+        "O1": {
+          "id": "O1",
+          "layer": "O",
+          "layerName": "Operable",
+          "subFactorName": "Recent breach presence",
+          "score": 20,
+          "maxScore": 20,
+          "evidence": "2 breach sources flagged recent"
+        }
+      },
+      {
+        "R1": {
+          "id": "R1",
+          "layer": "R",
+          "layerName": "Reputable",
+          "subFactorName": "Recent breach presence",
+          "score": 20,
+          "maxScore": 20,
+          "evidence": "2 breach sources flagged recent"
+        }
+      },
+      {
+        "I1": {
+          "id": "I1",
+          "layer": "I",
+          "layerName": "Intentional",
+          "subFactorName": "Recent breach presence",
+          "score": 20,
+          "maxScore": 20,
+          "evidence": "2 breach sources flagged recent"
+        }
+      },
+      {
+        "Z1": {
+          "id": "Z1",
+          "layer": "Z",
+          "layerName": "Zero-trust",
+          "subFactorName": "Recent breach presence",
+          "score": 20,
+          "maxScore": 20,
+          "evidence": "2 breach sources flagged recent"
+        }
+      },
+      {
+        "O1": {
+          "id": "O1",
+          "layer": "O",
+          "layerName": "Observable",
+          "subFactorName": "Open S3 buckets",
+          "score": 20,
+          "maxScore": 20,
+          "evidence": "1 public S3 bucket found"
+        }
+      },
+      {
+        "N1": {
+          "id": "N1",
+          "layer": "N",
+          "layerName": "Non-repudiable",
+          "subFactorName": "Lack of logging",
+          "score": 15,
+          "maxScore": 20,
+          "evidence": "Absence of audit log events observed for authentication attempts"
+        }
+      }
+    ]
+  },
+
   "appendixB": {
     "exposedAccounts": [
       {

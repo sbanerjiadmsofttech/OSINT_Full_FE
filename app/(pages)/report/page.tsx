@@ -28,30 +28,30 @@ async function fetchHorizonReport(
   }
 
   try {
-    // const response = await fetch(`${apiBase}/fetchHorizonReportJson`, {
-    //   method: "POST",
-    //   headers: {
-    //     "Content-Type": "application/json",
-    //     Cookie: accessToken
-    //       ? `accessToken=${encodeURIComponent(accessToken)}`
-    //       : "",
-    //   },
-    //   body: JSON.stringify({ sessionId, usecases: useCases }),
-    //   cache: "no-store",
-    // });
+    const response = await fetch(`${apiBase}/fetchHorizonReportJson`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Cookie: accessToken
+          ? `accessToken=${encodeURIComponent(accessToken)}`
+          : "",
+      },
+      body: JSON.stringify({ sessionId, usecases: useCases }),
+      cache: "no-store",
+    });
 
-    // if (!response.ok) {
-    //   const errorData = await response.json().catch(() => ({}));
-    //   console.error(
-    //     "fetchHorizonReportJson failed:",
-    //     response.status,
-    //     errorData?.error?.code,
-    //     errorData?.error?.error,
-    //   );
-    //   return null;
-    // }
-    return reportData
-    // return await response.json();
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({}));
+      console.error(
+        "fetchHorizonReportJson failed:",
+        response.status,
+        errorData?.error?.code,
+        errorData?.error?.error,
+      );
+      return null;
+    }
+    // return reportData
+    return await response.json();
   } catch (error) {
     console.error("fetchHorizonReportJson error:", error);
     return null;
@@ -66,8 +66,10 @@ const Page = async ({
   const sessionId = searchParams?.sessionId;
   const useCases = searchParams?.useCases?.split(",") || [];
 
-  const report = await fetchHorizonReport(sessionId, useCases);
-  console.log(report);
+  const report = await fetchHorizonReport(sessionId, useCases)
+  // const report = {}
+
+  // console.log("testing", report?.appendixC?.domainRiskIndicators);
 
   return (
     <>
