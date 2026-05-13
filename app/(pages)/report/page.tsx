@@ -2417,7 +2417,7 @@ const Page = async ({
         <div className="page-body">
           <div className="subhead">B.2 Breach Sources (all {report?.appendixB?.breachSources?.length})</div>
           <div
-            className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-[#f5f5f5] rounded-md p-2"
+            className="grid grid-cols-2 gap-4 bg-[#f5f5f5] rounded-md p-2"
           >
             <table className="tbl">
               <thead>
@@ -2469,10 +2469,10 @@ const Page = async ({
             </table>
           </div>
           <div
-            className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2"
+            className="grid grid-cols-2 gap-4 mt-2"
           >
             <div>
-              <div className="subhead" style={{ marginTop: 0 }}>
+              <div className="subhead" style={{ marginTop: "10px" }}>
                 B.3 Breach Timeline
               </div>
               <table className="tbl">
@@ -2489,7 +2489,7 @@ const Page = async ({
                       <tr key={index}>
                         <td>{timeline?.year}</td>
                         <td>{timeline?.incidents}</td>
-                        <td>{timeline?.note}</td>
+                        <td>{timeline?.era}</td>
                       </tr>
                     ))
                   }
@@ -3694,7 +3694,7 @@ const Page = async ({
             G.4.2 Surfaces NOT Yet Observed (collection gap)
           </div>
           <div
-            className="grid grid-cols-1 md:grid-cols-2 gap-4 text-[11px] text-[#5b6478] leading-[1.6]"
+            className="grid grid-cols-2 gap-4 text-[11px] text-[#5b6478] leading-[1.6]"
           >
             <div className="block">
               <div className="block-l" style={{ color: "var(--ink-mid)" }}>
