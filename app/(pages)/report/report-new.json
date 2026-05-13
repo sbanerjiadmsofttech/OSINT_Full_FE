@@ -34,7 +34,18 @@
     "overallScore": 76,
     "band": "Elevated / 65-79",
     "verdict": "Elevated exposure across identity and infrastructure layers; remediation required within 30 days.",
-
+    "executiveCallout": {
+      "headline": "FIVE OF FIVE LAYERS SCORE HIGH OR CRITICAL (PENDING)",
+      "body": "Harvestable (100), Network Reachability (100), Operable Access (90) are at or near maximum exposure for their layer scores. Brand and impersonation telemetry shows 6 lookalike domain(s) and 0 material finding(s) with phishing or impersonation language in Tier 1. This external profile warrants prioritised review for Purna sri jayachandra against the assessed sector campaign patterns and the current HORIZON band (Severe / 80-100).",
+      "severityLayerCounts": {
+        "CRITICAL": 6,
+        "HIGH": 1,
+        "MODERATE": 0,
+        "LOW": 0
+      },
+      "actionWindow": "0-72h",
+      "generation": "template"
+    },
     "layers": [
       {
         "code": "H",

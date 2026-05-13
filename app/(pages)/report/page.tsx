@@ -69,7 +69,7 @@ const Page = async ({
   const report = await fetchHorizonReport(sessionId, useCases)
   // const report = {}
 
-  // console.log("testing", report?.appendixC?.domainRiskIndicators);
+  console.log("testing", report?.appendixF?.matrixNarrative);
 
   return (
     <>
@@ -1282,14 +1282,7 @@ const Page = async ({
       </section>
       {/* ============ PAGE 2 · EXECUTIVE BRIEFING ============ */}
       <section className="page" data-screen-label="02 Executive Briefing">
-        {/* <div className="page-header">
-          <img
-            src="/img/k2k-horizon-logo-dark.svg"
-            className="logo-mini"
-            alt="Infosec K2K"
-          />
-          <div className="hdr-meta">Westfalen · 2026.04.28</div>
-        </div> */}
+
         <div className="page-body">
           <div className="sec-head">
             <div className="sec-num">
@@ -1498,10 +1491,10 @@ const Page = async ({
                 <strong style={{ color: "#fff" }}>Verdict:</strong> {report?.horizonIndex?.verdict}
               </div>
             </div>
-            <div className="block" style={{ border: "2px solid var(--critical)" }}
+            <div className="block"
             >
               <div className="block-l">
-                Four of five layers score High or Critical (Pending)
+                {report?.horizonIndex?.executiveCallout?.headline}
               </div>
               <p
                 style={{
@@ -1510,14 +1503,7 @@ const Page = async ({
                   lineHeight: "1.6",
                 }}
               >
-                Harvestable (100) and Operable (90) are at or near maximum.
-                Only Reproducible (50) is moderate: 4 lookalike domains
-                registered, 0 confirmed phishing pages. This profile places
-                Westfalen in the{" "}
-                <strong style={{ color: "var(--ink)" }}>
-                  initial-access broker target window
-                </strong>{" "}
-                for campaigns active in the German energy sector.
+                {report?.horizonIndex?.executiveCallout?.body}
               </p>
               <div
                 style={{
@@ -1533,25 +1519,25 @@ const Page = async ({
                 <div>
                   <span className="pill crit">Critical</span>{" "}
                   <span style={{ color: "var(--ink-mid)", marginLeft: 4 }}>
-                    2 layers
+                    {report?.horizonIndex?.executiveCallout?.severityLayerCounts?.CRITICAL} layers
                   </span>
                 </div>
                 <div>
                   <span className="pill high">High</span>{" "}
                   <span style={{ color: "var(--ink-mid)", marginLeft: 4 }}>
-                    2 layers
+                    {report?.horizonIndex?.executiveCallout?.severityLayerCounts?.HIGH} layers
                   </span>
                 </div>
                 <div>
                   <span className="pill med">Moderate</span>{" "}
                   <span style={{ color: "var(--ink-mid)", marginLeft: 4 }}>
-                    1 layer
+                    {report?.horizonIndex?.executiveCallout?.severityLayerCounts?.MODERATE} layers
                   </span>
                 </div>
                 <div>
                   <span className="pill low">Low</span>{" "}
                   <span style={{ color: "var(--ink-mid)", marginLeft: 4 }}>
-                    0 layers
+                    {report?.horizonIndex?.executiveCallout?.severityLayerCounts?.LOW} layers
                   </span>
                 </div>
               </div>
@@ -3015,13 +3001,7 @@ const Page = async ({
         className="page"
         data-screen-label="20 Appendix F · MITRESight"
       >
-        {/* <div className="page-header">
-          <img
-            src="/img/k2k-horizon-logo-dark.svg"
-            className="logo-mini"
-            alt="Infosec K2K"
-          />
-        </div> */}
+
         <div className="page-body">
           <div className="app-head">
             <div>
@@ -3034,7 +3014,6 @@ const Page = async ({
                 evidence signals, with corresponding D3FEND defender actions.
               </div>
             </div>
-            <div className="app-no border border-red-500 px-2 py-1">F · 82% avg confidence</div>
           </div>
           <div className="grid grid-cols-4 gap-2">
             <div className="tile bg-[--critical-bg] flex flex-col gap-1">
@@ -3111,10 +3090,7 @@ const Page = async ({
             </tbody>
           </table>
         </div>
-        {/* <div className="page-footer">
-          <div>Appendix F · MITRESight</div>
-          <div>22 / 32</div>
-        </div> */}
+
       </section>
       {/* ============ PAGE 21 · APPENDIX F.3-F.5 · COMPLIANCE MAPPING ============ */}
       <section
@@ -3259,20 +3235,14 @@ const Page = async ({
                 </tbody>
               </table>
               <p
-                className="mt-2 text-[var(--ink-muted)] text-xs border border-red-500 p-2"
+                className="mt-2 text-[var(--ink-muted)] text-xs p-2"
               >
-                Infrastructure mapping is intentionally partial. 152 records
-                describe inventory rather than actor behaviour and are
-                surfaced as evidence rather than mapped to a single
-                hypothesis.
+                {report?.appendixF?.matrixNarrative?.body}
               </p>
             </div>
           </div>
         </div>
-        {/* <div className="page-footer">
-          <div>Appendix F · Compliance &amp; Provenance</div>
-          <div>23 / 32</div>
-        </div> */}
+
       </section>
       {/* ============ APPENDIX G2 · DEFENSIVE COVERAGE MAP (D3FEND) ============ */}
       <section className="page" data-screen-label="Defensive Coverage Map">
@@ -3542,7 +3512,7 @@ const Page = async ({
               marginTop: 14,
             }}
           >
-            <div className="block" style={{ border: "1px solid red" }}>
+            <div className="block" >
               <div className="block-l">▸ Reading the curve</div>
               <p
                 style={{
@@ -3551,15 +3521,10 @@ const Page = async ({
                   lineHeight: "1.6",
                 }}
               >
-                The 2024 spike (19 incidents in a single year) reflects the
-                wider European pivot to infostealer-derived credential trade.
-                Three of Westfalen's exposed identities surface in stealer
-                logs from 2024 to 2025, pointing at endpoint compromise rather
-                than upstream breach. The 2018–2019 cluster represents legacy
-                bulk dumps and is reuse risk only.
+                {report?.appendixH?.narratives?.readingTheCurve}
               </p>
             </div>
-            <div className="block " style={{ border: "1px solid red" }}>
+            <div className="block " >
               <div className="block-l">▸ Implication for response</div>
               <p
                 style={{
@@ -3568,11 +3533,7 @@ const Page = async ({
                   lineHeight: "1.6",
                 }}
               >
-                Recent rows (2024 onward) demand EDR investigation on the
-                source endpoint. Older rows demand credential rotation only.
-                Splitting remediation along this line keeps incident-response
-                capacity focused where it matters: the three identities that
-                touched stealer-log sources from 2023 onward.
+                {report?.appendixH?.narratives?.implicationForResponse}
               </p>
             </div>
           </div>
@@ -3827,15 +3788,15 @@ const Page = async ({
               }}
             >
               <strong style={{ color: "var(--ink)" }}>
-                We searched. We found nothing. Here is what we searched.
+                {report?.appendixJ?.tier2Coverage?.headline}
               </strong>
             </p>
+
             <table
               style={{
                 width: "100%",
                 borderCollapse: "collapse",
                 fontSize: "10.5px",
-                border: "1px solid red",
               }}
             >
               <thead>
@@ -3882,55 +3843,17 @@ const Page = async ({
                 </tr>
               </thead>
               <tbody>
-                <tr style={{ borderTop: "1px solid var(--border)" }}>
-                  <td style={{ padding: "5px 8px" }}>
-                    Invite-only forums (Russian / Western)
-                  </td>
-                  <td style={{ padding: "5px 8px" }}>
-                    Continuous monitoring via partner
-                  </td>
-                  <td style={{ textAlign: "right", padding: "5px 8px" }}>
-                    0
-                  </td>
-                </tr>
-                <tr style={{ borderTop: "1px solid var(--border)" }}>
-                  <td style={{ padding: "5px 8px" }}>
-                    Telegram channels (Cl0p, ALPHV, BlackBasta affiliates)
-                  </td>
-                  <td style={{ padding: "5px 8px" }}>Crawled at scan time</td>
-                  <td style={{ textAlign: "right", padding: "5px 8px" }}>
-                    0
-                  </td>
-                </tr>
-                <tr style={{ borderTop: "1px solid var(--border)" }}>
-                  <td style={{ padding: "5px 8px" }}>
-                    Initial Access Broker listing boards
-                  </td>
-                  <td style={{ padding: "5px 8px" }}>Sampled at scan time</td>
-                  <td style={{ textAlign: "right", padding: "5px 8px" }}>
-                    0
-                  </td>
-                </tr>
-                <tr style={{ borderTop: "1px solid var(--border)" }}>
-                  <td style={{ padding: "5px 8px" }}>
-                    Paste / leak repositories
-                  </td>
-                  <td style={{ padding: "5px 8px" }}>Indexed corpus</td>
-                  <td style={{ textAlign: "right", padding: "5px 8px" }}>
-                    0
-                  </td>
-                </tr>
-                <tr style={{ borderTop: "1px solid var(--border)" }}>
-                  <td style={{ padding: "5px 8px" }}>
-                    Threat-intel reputation feeds (VirusTotal, Talos)
-                  </td>
-                  <td style={{ padding: "5px 8px" }}>
-                    Queried per IP and per domain
-                  </td>
-                  <td style={{ textAlign: "right", padding: "5px 8px" }}>
-                    0 malicious, 0 suspicious
-                  </td>
-                </tr>
+                {
+                  report?.appendixJ?.tier2Coverage?.rows?.map((channel: any, index: number) => (
+
+                    <tr key={index}>
+                      <td style={{ padding: "5px 8px" }}>{channel?.channelClass}</td>
+                      <td style={{ padding: "5px 8px" }}>{channel?.coverage}</td>
+                      <td style={{ textAlign: "right", padding: "5px 8px" }}>{channel?.observations}</td>
+                    </tr>
+                  ))
+                }
+
               </tbody>
             </table>
             <p
@@ -3941,12 +3864,7 @@ const Page = async ({
                 marginTop: 10,
               }}
             >
-              <strong>Important caveat:</strong> zero observations means zero
-              observed in the channels above during the collection window. It
-              does not prove absence. Westfalen-specific chatter may exist in
-              channels not yet covered (private-trust forums, encrypted DMs);
-              those become available under bespoke Tier-3 collection if scope
-              allows.
+              <strong>Important caveat:</strong> {report?.appendixJ?.tier2Coverage?.caveat}
             </p>
           </div>
           <div className="subhead">
