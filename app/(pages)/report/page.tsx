@@ -4097,13 +4097,13 @@ const Page = async ({
               </tbody>
             </table>
           </div>
-          <p
+          {/* <p
             className="text-[10.5px] text-ink-muted leading-[1.55] mt-2"
 
           >
             Full list ({report?.appendixK?.breachSourcesTop?.length} sources) provided as CSV alongside this report.
             "Recent" flag indicates exposure within the prior 12 months.
-          </p>
+          </p> */}
         </div>
         {/* <div className="page-footer">
           <div>Appendix K · Indicators of Compromise</div>
