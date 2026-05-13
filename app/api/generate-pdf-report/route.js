@@ -50,8 +50,8 @@ async function getLogoDataUri() {
     const logoPath = path.join(
       process.cwd(),
       "public",
-      "infosec_logos",
-      "infoseck2k.png",
+      "img",
+      "infoseck2k-dark.svg",
     );
     const svgBuffer = await readFile(logoPath);
     logoDataUriCache = `data:image/svg+xml;base64,${svgBuffer.toString("base64")}`;
