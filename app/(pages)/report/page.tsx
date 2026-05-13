@@ -3059,7 +3059,36 @@ const Page = async ({
                   <td className="mono-cell">{hypothesis?.technique}</td>
                   <td>{hypothesis?.tactic}</td>
                   <td className="">{hypothesis?.confidencePct}%</td>
-                  <td>{hypothesis?.actors?.join(", ")}</td>
+                  <td>
+                    {/* {
+  id: "G0129",
+  name: "Mustang Panda",
+  source: "mitre-attack",
+  aliases: [
+  ],
+  is_primary: true,
+  description: "[Mustang Panda](https://attack.mitre.org/groups/G0129) is a China-based cyber espionage threat actor that was first observed in 2017 but may have been conducting operations since at least 2014. [Mustang Panda](https://attack.mitre.org/groups/G0129) has targeted government entities, nonprofits, religious, and other non-governmental organizations in the U.S., Europe, Mongolia, Myanmar, Pakistan, and Vietnam, among others.(Citation: Crowdstrike MUSTANG PANDA June 2018)(Citation: Anomali MUSTANG PAN",
+} */}
+                    {hypothesis?.actors && Array.isArray(hypothesis.actors) && hypothesis.actors.length > 0 ? (
+                      <ul style={{ margin: 0, padding: 0, listStyle: "none" }}>
+                        {hypothesis.actors.map((actor: any, idx: number) => (
+                          <li key={actor.id || idx} style={{ marginBottom: 2, lineHeight: 1.3 }}>
+                            <span style={{ fontWeight: 600, color: "var(--ink)" }}>{actor.name}</span>
+                            {actor.description &&
+                              <span style={{ fontSize: 11, color: "var(--ink-mid)", marginLeft: 6, fontStyle: "italic" }}>
+                                {actor.description.length > 180
+                                  ? actor.description.slice(0, 180).replace(/\s+\S*$/, "") + "…"
+                                  : actor.description}
+                              </span>
+                            }
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <span style={{ color: "var(--ink-mid)" }}>—</span>
+                    )}
+                  </td>
+
                 </tr>
               ))
             }</tbody>
