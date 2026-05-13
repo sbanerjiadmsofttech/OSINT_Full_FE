@@ -4511,8 +4511,7 @@ const Page = async ({
       </section>
       {/* ============ PAGE 22 · APPENDIX G · METHODOLOGY ============ */}
       <section
-        className="page"
-        data-screen-label="22 Appendix G · Methodology"
+        className="page" data-screen-label="22 Appendix G · Methodology"
       >
         {/* <div className="page-header">
           <img
@@ -4650,9 +4649,9 @@ const Page = async ({
                   marginTop: 6,
                 }}
               >
-                K2K Labs / Infosec K2K
+                K2K Horizon - Infosec K2K
               </div>
-              <div
+              {/* <div
                 style={{
                   fontSize: 11,
                   color: "var(--ink-mid)",
@@ -4663,7 +4662,7 @@ const Page = async ({
                 Horizon Intelligence Unit
                 <br />
                 Hyderabad · London · Singapore
-              </div>
+              </div> */}
             </div>
             <div className="tile">
               <div
