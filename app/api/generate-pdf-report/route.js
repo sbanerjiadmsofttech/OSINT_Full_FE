@@ -177,8 +177,8 @@ export async function POST(req) {
         ? `
         <div style="width:100%;padding:0 16px 4px;font-size:7px;color:#555;box-sizing:border-box;">
           <div style="display:flex;justify-content:space-between;align-items:center;width:100%;">
-            <div>Page </div>
-            <div><span class="pageNumber"></span> / <span class="totalPages"></span></div>
+            <div> </div>
+            <div><span style="font-weight: 500;">Page</span> <span class="pageNumber"></span> / <span class="totalPages"></span></div>
           </div>
           <div style="margin-top:2px;text-align:center;">${STANDARD_PDF_FOOTER_TEXT}</div>
         </div>`
