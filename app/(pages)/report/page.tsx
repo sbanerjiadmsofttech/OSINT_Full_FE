@@ -119,11 +119,11 @@ const Page = async ({
               <div className="cmg-v">{report?.meta?.preparedBy}</div>
             </div>
             <div className="cmg-cell">
-              <div className="cmg-l">Engagement</div>
+              <div className="cmg-l">Scan ID</div>
               <div className="cmg-v mono">{report?.meta?.engagementRef}</div>
             </div>
           </div>
-          <div className="cover-bottom">
+          {/* <div className="cover-bottom">
             <div>
               <div className="cm-l">Prepared for</div>
               <div className="cm-v">
@@ -139,7 +139,7 @@ const Page = async ({
                 {report?.meta?.documentReference}
               </div>
             </div>
-          </div>
+          </div> */}
         </div>
         {/* <div className="page-footer">
           <div>CONFIDENTIAL · AUTHORISED RECIPIENTS ONLY</div>
