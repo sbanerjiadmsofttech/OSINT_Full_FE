@@ -40,7 +40,7 @@ import { PDFDocument } from "pdf-lib";
 
 const STANDARD_PDF_FOOTER_TEXT =
   "© 2026 Infosec K2K Ltd. K2K HORIZON™, HIRR™, MITRESight™ are proprietary to Infosec K2K Ltd. All rights reserved";
-const STANDARD_PDF_HEADER_META = "Westfalen · 2026.04.28 · Confidential";
+// const STANDARD_PDF_HEADER_META = "Westfalen · 2026.04.28 · Confidential";
 
 let logoDataUriCache = null;
 
@@ -82,6 +82,8 @@ export async function POST(req) {
   try {
     const requestBody = await req.json();
     const reportUrl = buildReportUrl(req.nextUrl.origin, requestBody);
+    const targetDomain = requestBody.searchQuery;
+    const reportDate = requestBody.date;
     const logoDataUri = await getLogoDataUri();
 
     const isVercel = !!process.env.VERCEL;
@@ -164,18 +166,18 @@ export async function POST(req) {
           <div style="display:flex;align-items:center;gap:8px;">
             ${
               logoDataUri
-                ? `<img src="${logoDataUri}" alt="Infosec K2K" style="height:14px;width:auto;display:block;" />`
+                ? `<img src="${logoDataUri}" alt="K2K Horizon" style="height:14px;width:auto;display:block;" />`
                 : ""
             }
           </div>
-          <div style="font-size:8px;letter-spacing:0.2px;">${STANDARD_PDF_HEADER_META}</div>
+          <div style="font-size:8px;letter-spacing:0.2px;">${targetDomain} · ${reportDate} · Confidential</div>
         </div>`
         : "<div></div>",
       footerTemplate: shouldUseHeaderFooter
         ? `
         <div style="width:100%;padding:0 16px 4px;font-size:7px;color:#555;box-sizing:border-box;">
           <div style="display:flex;justify-content:space-between;align-items:center;width:100%;">
-            <div>Table of Contents</div>
+            <div>Page </div>
             <div><span class="pageNumber"></span> / <span class="totalPages"></span></div>
           </div>
           <div style="margin-top:2px;text-align:center;">${STANDARD_PDF_FOOTER_TEXT}</div>

@@ -1300,7 +1300,7 @@ const Page = async ({
                 Business Impact <em>Overview</em>
               </div>
               <div className="sec-lede">
-                What the gathered intelligence means for westfalen.com, and
+                What the gathered intelligence means for {report?.target?.name}, and
                 the most plausible ways an attacker could turn it into harm.
               </div>
             </div>
@@ -1910,7 +1910,7 @@ const Page = async ({
             </div>
             <div>
               <div className="sec-title">
-                Active Campaigns Targeting <em>Westfalen's Sector Profile</em>
+                Active Campaigns Targeting <em>{report?.target?.name}'s Sector Profile</em>
               </div>
               <div className="sec-lede">
                 Each card maps to specific findings above. These are observed
@@ -2881,14 +2881,7 @@ const Page = async ({
       </section>
       {/* ============ PAGE 16 · SUBDOMAIN REGISTER 1/3 ============ */}
       <section className="page" data-screen-label="16 Subdomain Register 1/3">
-        {/* <div className="page-header">
-          <img
-            src="/img/k2k-horizon-logo-dark.svg"
-            className="logo-mini"
-            alt="Infosec K2K"
-          />
-          <div className="hdr-meta">Westfalen · 2026.04.28</div>
-        </div> */}
+
         <div className="page-body">
           <div className="app-head">
             <div>
@@ -2926,673 +2919,9 @@ const Page = async ({
             </tbody>
           </table>
         </div>
-        {/* <div className="page-footer">
-          <div>Appendix D.6 · Subdomain Register</div>
-          <div>18 / 32</div>
-        </div> */}
+
       </section>
-      {/* <section className="page" data-screen-label="17 Subdomain Register 2/3">
-        <div className="page-body">
-          <div className="app-head">
-            <div>
-              <div className="app-eyebrow">Appendix D.6</div>
-              <div className="app-title">
-                Complete Subdomain Register · 2 of 3
-              </div>
-              <div className="app-sub">
-                Subdomains 51–100 of 151. Continued from page 16.
-              </div>
-            </div>
-            <div className="app-no">051 → 100</div>
-          </div>
-          <table className="sub-tbl">
-            <thead>
-              <tr>
-                <th className="num">#</th>
-                <th>Subdomain</th>
-                <th style={{ width: 130 }}>IP</th>
-                <th className="st">Status</th>
-              </tr>
-            </thead>
-            <tbody id="sub-2">
-              <tr>
-                <td className="num">51</td>
-                <td className="sub">innovision.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">52</td>
-                <td className="sub">newsletterverwaltung.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">53</td>
-                <td className="sub">q2.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">54</td>
-                <td className="sub">v2.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">55</td>
-                <td className="sub">shop.westfalen.com</td>
-                <td className="ip">57.153.115.215</td>
-                <td className="st ok">200 OK</td>
-              </tr>
-              <tr>
-                <td className="num">56</td>
-                <td className="sub">gaseshop.westfalen.com</td>
-                <td className="ip">57.153.115.215</td>
-                <td className="st ok">200 OK</td>
-              </tr>
-              <tr>
-                <td className="num">57</td>
-                <td className="sub">shop-dev.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">58</td>
-                <td className="sub">charge.westfalen.com</td>
-                <td className="ip">34.250.11.42</td>
-                <td className="st fb">404 Not Found</td>
-              </tr>
-              <tr>
-                <td className="num">59</td>
-                <td className="sub">alt.gpt.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">60</td>
-                <td className="sub">stage1.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">61</td>
-                <td className="sub">www.ucc.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">62</td>
-                <td className="sub">temp.blog.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">63</td>
-                <td className="sub">gaas.westfalen.com</td>
-                <td className="ip">18.65.214.55</td>
-                <td className="st ok">200 OK</td>
-              </tr>
-              <tr>
-                <td className="num">64</td>
-                <td className="sub">launchpadtest.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">65</td>
-                <td className="sub">tms-test.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">66</td>
-                <td className="sub">view.email.westfalen.com</td>
-                <td className="ip">13.111.37.21</td>
-                <td className="st ok">200 OK</td>
-              </tr>
-              <tr>
-                <td className="num">67</td>
-                <td className="sub">ngc.westfalen.com</td>
-                <td className="ip">57.153.115.215</td>
-                <td className="st ok">200 OK</td>
-              </tr>
-              <tr>
-                <td className="num">68</td>
-                <td className="sub">www.tms.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">69</td>
-                <td className="sub">webquest.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">70</td>
-                <td className="sub">partner.westfalen.com</td>
-                <td className="ip">13.228.64.84</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">71</td>
-                <td className="sub">autodiscover.westfalen.com</td>
-                <td className="ip">40.99.10.120</td>
-                <td className="st ok">200 OK</td>
-              </tr>
-              <tr>
-                <td className="num">72</td>
-                <td className="sub">hub.westfalen.com</td>
-                <td className="ip">18.193.39.222</td>
-                <td className="st ok">200 OK</td>
-              </tr>
-              <tr>
-                <td className="num">73</td>
-                <td className="sub">docs-staging.westfalen.com</td>
-                <td className="ip">46.183.45.131</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">74</td>
-                <td className="sub">api.v2.westfalen.com</td>
-                <td className="ip">20.103.122.195</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">75</td>
-                <td className="sub">www.box-test.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">76</td>
-                <td className="sub">www.safms.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">77</td>
-                <td className="sub">www.westfalen.com</td>
-                <td className="ip">57.153.115.215</td>
-                <td className="st ok">200 OK</td>
-              </tr>
-              <tr>
-                <td className="num">78</td>
-                <td className="sub">www.ngc.westfalen.com</td>
-                <td className="ip">57.153.115.215</td>
-                <td className="st ok">200 OK</td>
-              </tr>
-              <tr>
-                <td className="num">79</td>
-                <td className="sub">www.shop-staging.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">80</td>
-                <td className="sub">dox-api-test.westfalen.com</td>
-                <td className="ip">46.183.45.131</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">81</td>
-                <td className="sub">fluessiggas.westfalen.com</td>
-                <td className="ip">57.153.115.215</td>
-                <td className="st ok">200 OK</td>
-              </tr>
-              <tr>
-                <td className="num">82</td>
-                <td className="sub">info.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">83</td>
-                <td className="sub">paste.westfalen.com</td>
-                <td className="ip">139.28.245.30</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">84</td>
-                <td className="sub">tms.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">85</td>
-                <td className="sub">cards.westfalen.com</td>
-                <td className="ip">57.153.115.215</td>
-                <td className="st ok">200 OK</td>
-              </tr>
-              <tr>
-                <td className="num">86</td>
-                <td className="sub">www.extra.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">87</td>
-                <td className="sub">datenschutz.westfalen.com</td>
-                <td className="ip">57.153.115.215</td>
-                <td className="st ok">200 OK</td>
-              </tr>
-              <tr>
-                <td className="num">88</td>
-                <td className="sub">www.info.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">89</td>
-                <td className="sub">go.westfalen.com</td>
-                <td className="ip">207.174.61.1</td>
-                <td className="st ok">200 OK</td>
-              </tr>
-              <tr>
-                <td className="num">90</td>
-                <td className="sub">gase-shop.westfalen.com</td>
-                <td className="ip">57.153.115.215</td>
-                <td className="st ok">200 OK</td>
-              </tr>
-              <tr>
-                <td className="num">91</td>
-                <td className="sub">events.westfalen.com</td>
-                <td className="ip">128.140.119.19</td>
-                <td className="st ok">200 OK</td>
-              </tr>
-              <tr>
-                <td className="num">92</td>
-                <td className="sub">www.shop.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">93</td>
-                <td className="sub">portal.es.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">94</td>
-                <td className="sub">dox-api-prod.westfalen.com</td>
-                <td className="ip">46.183.45.131</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">95</td>
-                <td className="sub">ucc.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">96</td>
-                <td className="sub">internalmail.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">97</td>
-                <td className="sub">extranet.westfalen.com</td>
-                <td className="ip">57.153.115.215</td>
-                <td className="st ok">200 OK</td>
-              </tr>
-              <tr>
-                <td className="num">98</td>
-                <td className="sub">ms.westfalen.com</td>
-                <td className="ip">3.77.89.109</td>
-                <td className="st fb">404 Not Found</td>
-              </tr>
-              <tr>
-                <td className="num">99</td>
-                <td className="sub">dev.gpt.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">100</td>
-                <td className="sub">westfalen.com.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-      <section className="page" data-screen-label="18 Subdomain Register 3/3">
-        <div className="page-body">
-          <div className="app-head">
-            <div>
-              <div className="app-eyebrow">Appendix D.6</div>
-              <div className="app-title">
-                Complete Subdomain Register · 3 of 3
-              </div>
-              <div className="app-sub">
-                Subdomains 101–151 of 151. Continued from page 17.
-              </div>
-            </div>
-            <div className="app-no">101 → 151</div>
-          </div>
-          <table className="sub-tbl">
-            <thead>
-              <tr>
-                <th className="num">#</th>
-                <th>Subdomain</th>
-                <th style={{ width: 130 }}>IP</th>
-                <th className="st">Status</th>
-              </tr>
-            </thead>
-            <tbody id="sub-3">
-              <tr>
-                <td className="num">101</td>
-                <td className="sub">api.westfalen.com</td>
-                <td className="ip">3.74.35.133</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">102</td>
-                <td className="sub">www.portal.es.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">103</td>
-                <td className="sub">gaas.dev.westfalen.com</td>
-                <td className="ip">13.226.69.110</td>
-                <td className="st ok">200 OK</td>
-              </tr>
-              <tr>
-                <td className="num">104</td>
-                <td className="sub">xn--flssiggasr9a.westfalen.com</td>
-                <td className="ip">57.153.115.215</td>
-                <td className="st ok">200 OK</td>
-              </tr>
-              <tr>
-                <td className="num">105</td>
-                <td className="sub">fluessiggas-dev.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">106</td>
-                <td className="sub">dev.non-prod-api.westfalen.com</td>
-                <td className="ip">18.199.33.238</td>
-                <td className="st fb">404 Not Found</td>
-              </tr>
-              <tr>
-                <td className="num">107</td>
-                <td className="sub">piwik.blog.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">108</td>
-                <td className="sub">www.tms-test.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">109</td>
-                <td className="sub">be.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">110</td>
-                <td className="sub">pages.westfalen.com</td>
-                <td className="ip">34.49.73.66</td>
-                <td className="st fb">404 Not Found</td>
-              </tr>
-              <tr>
-                <td className="num">111</td>
-                <td className="sub">www.fluessiggas.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">112</td>
-                <td className="sub">alumini.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">113</td>
-                <td className="sub">pas.westfalen.com</td>
-                <td className="ip">54.230.70.65</td>
-                <td className="st ok">200 OK</td>
-              </tr>
-              <tr>
-                <td className="num">114</td>
-                <td className="sub">ausbildung.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">115</td>
-                <td className="sub">www.s4cal.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">116</td>
-                <td className="sub">newbranddesign.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">117</td>
-                <td className="sub">www.internalmail.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">118</td>
-                <td className="sub">hostmaster.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">119</td>
-                <td className="sub">smpq.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">120</td>
-                <td className="sub">stellen-api.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">121</td>
-                <td className="sub">www.gase-shop.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">122</td>
-                <td className="sub">www.cavok.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">123</td>
-                <td className="sub">shop-staging.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">124</td>
-                <td className="sub">testblog.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">125</td>
-                <td className="sub">www.blog.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">126</td>
-                <td className="sub">ns2.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">127</td>
-                <td className="sub">ssiggas.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">128</td>
-                <td className="sub">tmsbulk.westfalen.com</td>
-                <td className="ip">139.28.245.27</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">129</td>
-                <td className="sub">webhosting.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">130</td>
-                <td className="sub">tmsbulk-test.westfalen.com</td>
-                <td className="ip">139.28.245.28</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">131</td>
-                <td className="sub">wordpress.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">132</td>
-                <td className="sub">anfahrschutz.westfalen.com</td>
-                <td className="ip">57.153.115.215</td>
-                <td className="st ok">200 OK</td>
-              </tr>
-              <tr>
-                <td className="num">133</td>
-                <td className="sub">corpadur.westfalen.com</td>
-                <td className="ip">57.153.115.215</td>
-                <td className="st ok">200 OK</td>
-              </tr>
-              <tr>
-                <td className="num">134</td>
-                <td className="sub">qas.non-prod-api.westfalen.com</td>
-                <td className="ip">18.199.33.238</td>
-                <td className="st fb">404 Not Found</td>
-              </tr>
-              <tr>
-                <td className="num">135</td>
-                <td className="sub">vp.westfalen.com</td>
-                <td className="ip">157.133.205.199</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">136</td>
-                <td className="sub">cag.westfalen.com</td>
-                <td className="ip">139.28.245.25</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">137</td>
-                <td className="sub">web.westfalen.com</td>
-                <td className="ip">13.111.35.22</td>
-                <td className="st fb">404 Not Found</td>
-              </tr>
-              <tr>
-                <td className="num">138</td>
-                <td className="sub">pas-defra1.westfalen.com</td>
-                <td className="ip">98.67.183.229</td>
-                <td className="st ok">200 OK</td>
-              </tr>
-              <tr>
-                <td className="num">139</td>
-                <td className="sub">newsletter.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">140</td>
-                <td className="sub">event.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">141</td>
-                <td className="sub">www.cards.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">142</td>
-                <td className="sub">datafer.westfalen.com</td>
-                <td className="ip">13.33.183.21</td>
-                <td className="st ok">200 OK</td>
-              </tr>
-              <tr>
-                <td className="num">143</td>
-                <td className="sub">launchpad.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">144</td>
-                <td className="sub">www.api.westfalen.com</td>
-                <td className="ip">3.124.237.80</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">145</td>
-                <td className="sub">click.email.westfalen.com</td>
-                <td className="ip">13.111.36.21</td>
-                <td className="st fb">403 Forbidden</td>
-              </tr>
-              <tr>
-                <td className="num">146</td>
-                <td className="sub">www.webcube-test.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">147</td>
-                <td className="sub">gaz-france.westfalen.com</td>
-                <td className="ip">–</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">148</td>
-                <td className="sub">ms-staging.westfalen.com</td>
-                <td className="ip">18.185.175.255</td>
-                <td className="st fb">404 Not Found</td>
-              </tr>
-              <tr>
-                <td className="num">149</td>
-                <td className="sub">gpt.westfalen.com</td>
-                <td className="ip">108.142.57.137</td>
-                <td className="st ok">200 OK</td>
-              </tr>
-              <tr>
-                <td className="num">150</td>
-                <td className="sub">box-test.westfalen.com</td>
-                <td className="ip">139.28.245.24</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-              <tr>
-                <td className="num">151</td>
-                <td className="sub">extra.westfalen.com</td>
-                <td className="ip">18.176.14.86</td>
-                <td className="st ur">Unreachable</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section> */}
+
       {/* ============ PAGE 19 · APPENDIX E · DNS SECURITY AUDIT ============ */}
       <section
         className="page"
@@ -3604,7 +2933,6 @@ const Page = async ({
             className="logo-mini"
             alt="Infosec K2K"
           />
-          <div className="hdr-meta">Westfalen · 2026.04.28</div>
         </div> */}
         <div className="page-body">
           <div className="app-head">
@@ -3693,7 +3021,6 @@ const Page = async ({
             className="logo-mini"
             alt="Infosec K2K"
           />
-          <div className="hdr-meta">Westfalen · 2026.04.28</div>
         </div> */}
         <div className="page-body">
           <div className="app-head">
@@ -3800,7 +3127,6 @@ const Page = async ({
             className="logo-mini"
             alt="Infosec K2K"
           />
-          <div className="hdr-meta">Westfalen · 2026.04.28</div>
         </div> */}
         <div className="page-body">
           <div className="app-head">
@@ -3956,9 +3282,6 @@ const Page = async ({
             className="logo-mini"
             alt="Infosec K2K"
           />
-          <div className="hdr-meta">
-            Westfalen · 2026.04.28 · Confidential
-          </div>
         </div> */}
         <div className="page-body">
           <div className="app-head">
@@ -4048,9 +3371,7 @@ const Page = async ({
             className="logo-mini"
             alt="Infosec K2K"
           />
-          <div className="hdr-meta">
-            Westfalen · 2026.04.28 · Confidential
-          </div>
+         
         </div> */}
         <div className="page-body">
           <div className="app-head">
@@ -4326,9 +3647,7 @@ const Page = async ({
             className="logo-mini"
             alt="Infosec K2K"
           />
-          <div className="hdr-meta">
-            Westfalen · 2026.04.28 · Confidential
-          </div>
+         
         </div> */}
         <div className="page-body">
           <div className="app-head">
@@ -4377,7 +3696,7 @@ const Page = async ({
           <p
             className="text-[10.5px] text-[#5b6478] leading-[1.55] mt-2"
           >
-            {report?.appendixI?.sentiment?.rawCount} raw records surfaced; {report?.appendixI?.sentiment?.validatedCount} validated as relevant to Westfalen AG
+            {report?.appendixI?.sentiment?.rawCount} raw records surfaced; {report?.appendixI?.sentiment?.validatedCount} validated as relevant to {report?.target?.name}
             after entity disambiguation. Remaining {report?.appendixI?.sentiment?.excludedCount} records carried but
             flagged as noise.
           </p>
@@ -4430,9 +3749,7 @@ const Page = async ({
             className="logo-mini"
             alt="Infosec K2K"
           />
-          <div className="hdr-meta">
-            Westfalen · 2026.04.28 · Confidential
-          </div>
+          
         </div> */}
         <div className="page-body">
           <div className="app-head">
@@ -4673,9 +3990,7 @@ const Page = async ({
             className="logo-mini"
             alt="Infosec K2K"
           />
-          <div className="hdr-meta">
-            Westfalen · 2026.04.28 · Confidential
-          </div>
+         
         </div> */}
         <div className="page-body">
           <div className="app-head">
@@ -4856,9 +4171,7 @@ const Page = async ({
             className="logo-mini"
             alt="Infosec K2K"
           />
-          <div className="hdr-meta">
-            Westfalen · 2026.04.28 · Confidential
-          </div>
+         
         </div> */}
         <div className="page-body">
           <div className="app-head">
@@ -5449,7 +4762,7 @@ const Page = async ({
                   marginTop: 6,
                 }}
               >
-                Westfalen AG
+                {report?.target?.name}
               </div>
               <div
                 style={{
@@ -5517,7 +4830,7 @@ const Page = async ({
                 color: "var(--ink-muted)",
               }}
             >
-              K2K-HZR-WESTFALEN-0428-V1 · 2026.04.28
+              {report?.meta?.documentReference}
             </div>
           </div>
         </div>
@@ -5534,9 +4847,7 @@ const Page = async ({
             className="logo-mini"
             alt="Infosec K2K"
           />
-          <div className="hdr-meta">
-            Westfalen · 2026.04.28 · Confidential
-          </div>
+         
         </div> */}
         <div className="page-body">
           <div className="app-head">
@@ -5566,7 +4877,7 @@ const Page = async ({
               }}
             >
               This report is the confidential property of Infosec K2K and is
-              prepared exclusively for the addressed recipient (Westfalen AG).
+              prepared exclusively for the addressed recipient ({report?.meta?.preparedFor}).
               It is shared under the engagement contract executed between the
               parties.{" "}
               <strong>
@@ -5768,9 +5079,7 @@ const Page = async ({
             className="logo-mini"
             alt="Infosec K2K"
           />
-          <div className="hdr-meta">
-            Westfalen · 2026.04.28 · Confidential
-          </div>
+          
         </div> */}
         <div className="page-body">
           <div className="app-head">
@@ -5818,7 +5127,7 @@ const Page = async ({
               >
                 Available 24/7 for active-incident escalation. Quote
                 engagement reference{" "}
-                <code className="mono">K2K-HZR-WESTFALEN-V1</code>.
+                <code className="mono">{report?.meta?.engagementRef}</code>.
               </div>
             </div>
             <div className="block">
@@ -6073,13 +5382,9 @@ const Page = async ({
             }}
           >
             <div>© 2026 Infosec K2K · K2K HORIZON™</div>
-            <div>K2K-HZR-WESTFALEN-V1 · 2026.04.28</div>
+            <div>{report?.meta?.documentReference}</div>
           </div>
         </div>
-        {/* <div className="page-footer">
-          <div>Contact &amp; Support</div>
-          <div>32 / 32</div>
-        </div> */}
       </section>
     </>
   );
