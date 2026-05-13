@@ -1309,7 +1309,7 @@ const Page = async ({
               containment work is warranted.
             </div>
           </div>
-          <div className="tile-grid col-4">
+          <div className="grid grid-cols-4 gap-2">
             <div className="tile semantic-poor">
               <div className="tile-num poor">{report?.kpis?.breachedAccounts}</div>
               <div className="tile-label">Breached Accounts</div>
@@ -3971,7 +3971,7 @@ const Page = async ({
             <tbody>
               {
                 report?.appendixK?.iocs?.identities?.map((identity: any, index: number) => (
-                  <tr>
+                  <tr key={index}>
                     <td>{index + 1}</td>
                     <td className="mono-cell">{identity?.email}</td>
                     <td className="mono-cell">{identity?.passwordMasked}</td>
