@@ -265,7 +265,7 @@ const Page = async ({
               </div>
             </div>
             <div className="block">
-              <div className="block-l">▸ Five Layer Decomposition</div>
+              <div className="block-l">▸ Seven Layer Decomposition</div>
               <table
                 style={{
                   width: "100%",
@@ -331,7 +331,7 @@ const Page = async ({
             }}
           >
             <div className="block">
-              <div className="block-l">▸ Top Five Risks</div>
+              <div className="block-l">▸ Top Risks</div>
               <ul
                 style={{
                   listStyle: "none",
@@ -361,7 +361,7 @@ const Page = async ({
             </div>
             <div className="block">
               <div className="block-l">
-                ▸ Five Actions for the Next 72 Hours
+                ▸ Actions for the Next 72 Hours
               </div>
               <ul
                 style={{
@@ -2480,7 +2480,7 @@ const Page = async ({
                   <tr>
                     <th style={{ width: 54 }}>Year</th>
                     <th style={{ width: 60 }}>Incidents</th>
-                    <th>Notes</th>
+                    {/* <th>Notes</th> */}
                   </tr>
                 </thead>
                 <tbody>
@@ -2489,7 +2489,7 @@ const Page = async ({
                       <tr key={index}>
                         <td>{timeline?.year}</td>
                         <td>{timeline?.incidents}</td>
-                        <td>{timeline?.era}</td>
+                        {/* <td>{timeline?.era}</td> */}
                       </tr>
                     ))
                   }

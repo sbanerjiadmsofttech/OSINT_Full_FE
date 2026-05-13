@@ -166,7 +166,7 @@ export async function POST(req) {
           <div style="display:flex;align-items:center;gap:8px;">
             ${
               logoDataUri
-                ? `<img src="${logoDataUri}" alt="K2K Horizon" style="height:14px;width:auto;display:block;" />`
+                ? `<img src="${logoDataUri}" alt="K2K Horizon" style="height:20px;width:auto;display:block;" />`
                 : ""
             }
           </div>
