@@ -3193,7 +3193,7 @@ const Page = async ({
                   <tr>
                     <td>Average confidence</td>
                     <td>
-                      <strong style={{ color: "var(--cyan)" }}>{report?.appendixF?.evidenceProvenance?.averageConfidencePct}%</strong>
+                      {report?.appendixF?.evidenceProvenance?.averageConfidencePct}%
                     </td>
                   </tr>
                   <tr>
@@ -3202,7 +3202,7 @@ const Page = async ({
                   </tr>
                   <tr>
                     <td>Latest evidence observed</td>
-                    <td className="mono-cell">{report?.appendixF?.evidenceProvenance?.latestEvidenceObserved}</td>
+                    <td className="">{report?.appendixF?.evidenceProvenance?.latestEvidenceObserved}</td>
                   </tr>
                   <tr>
                     <td>Schema version</td>
@@ -3226,7 +3226,7 @@ const Page = async ({
                   </tr>
                   <tr>
                     <td>Checksum</td>
-                    <td className="mono-cell" style={{ fontSize: "8.5px" }}>
+                    <td className="break-all" style={{ fontSize: "8.5px" }}>
                       {report?.appendixF?.evidenceProvenance?.checksum}
                     </td>
                   </tr>
