@@ -1,4 +1,4 @@
-import { cookies } from "next/headers";
+﻿import { cookies } from "next/headers";
 import React from "react";
 import reportData from "./report-new.json";
 import Link from "next/link";
@@ -112,7 +112,7 @@ function formatHorizonDeltaLine(
   // ASCII arrows: headless Chromium PDFs on Linux often drop geometric glyphs
   // (▲▼→) if the primary webfont subset is not fully embedded in time.
   const sym = (d as number) < 0 ? "v " : "^ ";
-  return `${sym}${stripped}`;
+  return `${stripped} `;
 }
 
 const Page = async ({
@@ -174,26 +174,28 @@ const Page = async ({
               ),
             )}
           </div>
-          <table
-            className="cover-date-table "
-            role="grid"
-            aria-label="Baseline and update dates"
-          >
-            <tbody>
-              <tr>
-                <td>
-                  {report?.cover?.baselineCard?.label ?? "Baseline"}
-                </td>
-                <td>
-                  {report?.cover?.updateCard?.label ?? "Update date"}
-                </td>
-              </tr>
-              <tr>
-                <td>{report?.cover?.baselineCard?.value}</td>
-                <td>{report?.cover?.updateCard?.value}</td>
-              </tr>
-            </tbody>
-          </table>
+          <div className="weekly-cover-date-wrap">
+            <table
+              className="cover-date-table"
+              role="grid"
+              aria-label="Baseline and update dates"
+            >
+              <tbody>
+                <tr>
+                  <td>
+                    {report?.cover?.baselineCard?.label ?? "Baseline"}
+                  </td>
+                  <td>
+                    {report?.cover?.updateCard?.label ?? "Update date"}
+                  </td>
+                </tr>
+                <tr>
+                  <td>{report?.cover?.baselineCard?.value}</td>
+                  <td>{report?.cover?.updateCard?.value}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
       {/* ============ PAGE 2 · WEEKLY BRIEFING ============ */}
@@ -237,6 +239,7 @@ const Page = async ({
             <p className="weekly-p2-lede">{report?.horizonIndex?.description}</p>
             <div className="weekly-p2-hz-split">
               <div className="weekly-p2-score-grid-wrap">
+
                 <table
                   className="weekly-p2-score-grid"
                   role="grid"
@@ -255,7 +258,7 @@ const Page = async ({
                         )}
                       </td>
                     </tr>
-                    <tr>
+                    <tr className="h-[100px]">
                       <td className="weekly-p2-sg-score weekly-p2-sg-score--prev">
                         {report?.horizonIndex?.previousScore?.value}
                       </td>
@@ -263,7 +266,7 @@ const Page = async ({
                         {report?.horizonIndex?.currentScore?.value}
                       </td>
                     </tr>
-                    <tr>
+                    <tr className="h-[70px]">
                       <td className="weekly-p2-sg-detail">
                         <div className="weekly-p2-sg-band weekly-p2-sg-band--muted">
                           {formatHorizonBand(

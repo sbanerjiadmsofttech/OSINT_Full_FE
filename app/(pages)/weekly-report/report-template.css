@@ -3,7 +3,7 @@
   --navy: #13294b;
   --green: #009f4d;
   --cyan: #00b5e2;
-  --cyan-text: #00b5e2;
+  --cyan-text: #0490d1;
   --cyan-bg: #e6f7fc;
 
   /* Severity Scale (A–F) */
@@ -28,11 +28,11 @@
   --crit-bg: #fce7f3;
 
   /* Neutrals */
-  --ink: #1a2333;
-  --ink-mid: #4a5568;
-  --ink-muted: #5b6478;
+  --ink: #090d13;
+  --ink-mid: #363d4b;
+  --ink-muted: #323844;
   --border: #e2e8f0;
-  --surface: #f7f8fa;
+  --surface: #e7eefc;
   --white: #ffffff;
 }
 * {
@@ -45,11 +45,7 @@ html {
 }
 body {
   font-family:
-    "Manrope",
-    "DejaVu Sans",
-    "Liberation Sans",
-    "Segoe UI",
-    system-ui,
+    "Manrope", "DejaVu Sans", "Liberation Sans", "Segoe UI", system-ui,
     sans-serif;
   background: var(--surface);
   color: var(--ink);
@@ -336,21 +332,32 @@ body {
 .weekly-cover .cover-meta-grid {
   margin-bottom: 0;
 }
+/* Outer ring on a div — overflow:hidden on <table> breaks collapsed borders in Chrome/PDF */
+.weekly-cover .weekly-cover-date-wrap {
+  width: 100%;
+  margin-top: auto;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--white);
+  box-shadow: 0 0 0 1px #cbd5e1;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
 .weekly-cover .cover-date-table {
   width: 100%;
   table-layout: fixed;
   border-collapse: collapse;
-  border: 1px solid #646464;
-  border-radius: 6px;
-  overflow: hidden;
-  margin-top: 300px;
+  border: none;
+  margin: 0;
 }
 .weekly-cover .cover-date-table td {
   width: 50%;
   padding: 10px 14px;
-  border: 1px solid var(--border);
+  border: 1px solid #cbd5e1;
   vertical-align: top;
   box-sizing: border-box;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
 }
 .weekly-cover .cover-date-table tr:first-child td {
   font-family: "Manrope", sans-serif;
@@ -418,7 +425,7 @@ body {
   max-width: 72ch;
 }
 .weekly-p2-lede {
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 400;
   line-height: 1.55;
   color: var(--ink-muted);
@@ -432,7 +439,7 @@ body {
   align-items: start;
   background: var(--surface);
   border-left: 4px solid var(--cyan);
-  border-radius: 0 6px 6px 0;
+  border-radius: 6px;
   padding: 12px 16px 14px;
 }
 .weekly-p2-verdict-label {
@@ -447,7 +454,7 @@ body {
 .weekly-p2-verdict-text {
   margin: 0;
   font-size: 11.5px;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.55;
   color: var(--ink);
 }
@@ -569,7 +576,7 @@ body {
   text-align: center;
 }
 .weekly-p2-layer-tbl tbody td {
-  padding: 10px 12px;
+  padding: 5px 12px;
   border: 1px solid var(--border);
   vertical-align: middle;
 }
@@ -635,13 +642,13 @@ body {
   margin-top: 4px;
 }
 .weekly-p2-delta-col-cat {
-  width: 15%;
+  width: 24%;
 }
 .weekly-p2-delta-col-num {
-  width: 7%;
+  width: 6.5%;
 }
 .weekly-p2-delta-col-notes {
-  width: 50%;
+  width: 45%;
 }
 .weekly-p2-delta-tbl thead th {
   background: #f1f5f9;
@@ -734,7 +741,7 @@ body {
   max-width: 52ch;
 }
 .weekly-cw-lede {
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 400;
   line-height: 1.6;
   color: var(--ink-mid);
@@ -786,7 +793,7 @@ body {
   font-size: 11px;
   font-weight: 400;
   line-height: 1.55;
-  color: var(--ink-mid);
+  color: var(--ink);
   margin: 0 0 12px;
   flex: 1 1 auto;
 }
@@ -849,7 +856,7 @@ body {
   font-size: 11px;
   font-weight: 400;
   line-height: 1.6;
-  color: var(--ink-mid);
+  color: var(--ink);
   margin: 0 0 12px;
 }
 .weekly-cw-foot-subhd {
@@ -869,20 +876,21 @@ body {
   padding: 0;
   font-size: 10px;
   line-height: 1.5;
-  color: var(--ink-mid);
+  color: var(--ink);
 }
 .weekly-cw-foot-ul--muted {
   color: var(--ink-muted);
 }
 .weekly-cw-foot-ul li {
   margin-bottom: 3px;
+  color: var(--ink);
 }
 .weekly-cw-foot-note {
   font-size: 10px;
   font-style: italic;
   font-weight: 500;
   line-height: 1.5;
-  color: var(--ink-muted);
+  color: var(--ink);
   margin: 10px 0 0;
 }
 
