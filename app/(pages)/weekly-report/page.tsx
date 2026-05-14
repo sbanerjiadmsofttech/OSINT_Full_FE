@@ -1,4 +1,4 @@
-﻿import { cookies } from "next/headers";
+import { cookies } from "next/headers";
 import React from "react";
 import reportData from "./report-new.json";
 import Link from "next/link";
@@ -27,35 +27,35 @@ async function fetchHorizonReport(
   }
 
   try {
-    const response = await fetch(`${apiBase}/fetchWeeklyExternalThreatReportJson`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Cookie: accessToken
-          ? `accessToken=${encodeURIComponent(accessToken)}`
-          : "",
-      },
-      body: JSON.stringify({
-        currentSessionMapperId: "2e182b52b6074467958bc01296751431",
-        previousSessionMapperId: "d43e22cffc0847a0be1a5d2dc3394a6c"
-      }),
-      cache: "no-store",
-    });
+    // const response = await fetch(`${apiBase}/fetchWeeklyExternalThreatReportJson`, {
+    //   method: "POST",
+    //   headers: {
+    //     "Content-Type": "application/json",
+    //     Cookie: accessToken
+    //       ? `accessToken=${encodeURIComponent(accessToken)}`
+    //       : "",
+    //   },
+    //   body: JSON.stringify({
+    //     currentSessionMapperId: "2e182b52b6074467958bc01296751431",
+    //     previousSessionMapperId: "d43e22cffc0847a0be1a5d2dc3394a6c"
+    //   }),
+    //   cache: "no-store",
+    // });
 
-    if (!response.ok) {
-      const errorData = await response.json().catch(() => ({}));
-      console.error(
-        "fetchHorizonReportJson failed:",
-        response.status,
-        errorData?.error?.code,
-        errorData?.error?.error,
-      );
-      return null;
-    }
-    // return reportData
-    const data = await response.json();
-    console.log("fetchWeeklyReportJson data", data);
-    return data;
+    // if (!response.ok) {
+    //   const errorData = await response.json().catch(() => ({}));
+    //   console.error(
+    //     "fetchHorizonReportJson failed:",
+    //     response.status,
+    //     errorData?.error?.code,
+    //     errorData?.error?.error,
+    //   );
+    //   return null;
+    // }
+    // const data = await response.json();
+    // console.log("fetchWeeklyReportJson data", data);
+    // return data;
+    return reportData
   } catch (error) {
     console.error("fetchHorizonReportJson error:", error);
     return null;
@@ -109,8 +109,10 @@ function formatHorizonDeltaLine(
   const stripped = deltaText
     .replace(/^(\u0394|Δ|△)\s*/, "")
     .trim();
-  const sym = (d as number) < 0 ? "▼" : "▲";
-  return `${sym} ${stripped}`;
+  // ASCII arrows: headless Chromium PDFs on Linux often drop geometric glyphs
+  // (▲▼→) if the primary webfont subset is not fully embedded in time.
+  const sym = (d as number) < 0 ? "v " : "^ ";
+  return `${sym}${stripped}`;
 }
 
 const Page = async ({
@@ -323,7 +325,9 @@ const Page = async ({
                             {layer.name}
                           </td>
                           <td className="weekly-p2-layer-score">
-                            {layer.previous} → {layer.current}
+                            <span>{layer.previous}</span>
+                            {" -> "}
+                            <span>{layer.current}</span>
                           </td>
                           <td className="weekly-p2-layer-status">
                             <span

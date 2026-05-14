@@ -133,14 +133,16 @@ export async function POST(req) {
     // and any final paints before printing.
     try {
       await page.evaluate(async () => {
-        if (document.fonts && document.fonts.ready) {
-          await document.fonts.ready;
-        }
+        if (!document.fonts) return;
+        await document.fonts.ready;
+        // Extra frames: layout + @font-face decode before printToPDF (Vercel).
+        await new Promise((r) => requestAnimationFrame(r));
+        await new Promise((r) => requestAnimationFrame(r));
       });
     } catch {
       // ignore — fonts API not available
     }
-    await new Promise((resolve) => setTimeout(resolve, 300));
+    await new Promise((resolve) => setTimeout(resolve, isVercel ? 900 : 400));
 
     await page.emulateMediaType("print");
     await page.addStyleTag({
