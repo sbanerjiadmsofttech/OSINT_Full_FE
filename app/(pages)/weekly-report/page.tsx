@@ -27,33 +27,35 @@ async function fetchHorizonReport(
   }
 
   try {
-    // const response = await fetch(`${apiBase}/fetchWeeklyReportJson`, {
-    //   method: "POST",
-    //   headers: {
-    //     "Content-Type": "application/json",
-    //     Cookie: accessToken
-    //       ? `accessToken=${encodeURIComponent(accessToken)}`
-    //       : "",
-    //   },
-    //   body: JSON.stringify({
-    //     currentSessionMapperId: "2e182b52b6074467958bc01296751431",
-    //     previousSessionMapperId: "d43e22cffc0847a0be1a5d2dc3394a6c"
-    //   }),
-    //   cache: "no-store",
-    // });
+    const response = await fetch(`${apiBase}/fetchWeeklyExternalThreatReportJson`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Cookie: accessToken
+          ? `accessToken=${encodeURIComponent(accessToken)}`
+          : "",
+      },
+      body: JSON.stringify({
+        currentSessionMapperId: "2e182b52b6074467958bc01296751431",
+        previousSessionMapperId: "d43e22cffc0847a0be1a5d2dc3394a6c"
+      }),
+      cache: "no-store",
+    });
 
-    // if (!response.ok) {
-    //   const errorData = await response.json().catch(() => ({}));
-    //   console.error(
-    //     "fetchHorizonReportJson failed:",
-    //     response.status,
-    //     errorData?.error?.code,
-    //     errorData?.error?.error,
-    //   );
-    //   return null;
-    // }
-    return reportData
-    // return await response.json();
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({}));
+      console.error(
+        "fetchHorizonReportJson failed:",
+        response.status,
+        errorData?.error?.code,
+        errorData?.error?.error,
+      );
+      return null;
+    }
+    // return reportData
+    const data = await response.json();
+    console.log("fetchWeeklyReportJson data", data);
+    return data;
   } catch (error) {
     console.error("fetchHorizonReportJson error:", error);
     return null;
@@ -122,7 +124,7 @@ const Page = async ({
   const report = await fetchHorizonReport(sessionId, useCases);
   // const report = {}
 
-  console.log("testing", report?.appendixF?.matrixNarrative);
+  // console.log("testing", report?.appendixF?.matrixNarrative);
 
   return (
     <>
@@ -488,7 +490,7 @@ const Page = async ({
             </div>
           </div>
 
-          <div className="weekly-cw-foot weekly-cw-foot--teal weekly-cw-foot--first">
+          <div className="weekly-cw-foot weekly-cw-foot--teal weekly-cw-foot--first avoid-page-break">
             <div className="weekly-cw-foot-bar" aria-hidden />
             <div className="weekly-cw-foot-inner">
               <div className="weekly-cw-foot-title">

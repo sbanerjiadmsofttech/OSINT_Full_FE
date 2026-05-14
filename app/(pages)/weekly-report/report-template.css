@@ -1721,6 +1721,10 @@ body {
   break-inside: avoid;
   page-break-inside: avoid;
 }
+.avoid-page-break {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
 .block.surface {
   background: var(--surface);
 }
