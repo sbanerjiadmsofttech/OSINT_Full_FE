@@ -48,6 +48,69 @@ const CommonDashboard = () => {
     }
   };
 
+  //weekly pdf generation for test
+  const downloadWeeklyPDF = async () => {
+    setIsDownloading(true);
+    try {
+      const res = await fetch("/api/generate-pdf-report", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          sessionId,
+          searchQuery,
+          inputType,
+          useCases,
+          date: new Date().toLocaleString("en-GB", {
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+            hour: "2-digit",
+            minute: "2-digit",
+          }),
+          isWeekly: true,
+
+        }),
+      });
+
+      if (!res.ok) {
+        let message = "Failed to generate PDF";
+        try {
+          const errData = await res.json();
+          message = errData?.error || message;
+        } catch {
+          // keep fallback message
+        }
+        throw new Error(message);
+      }
+
+      const blob = await res.blob();
+      if (!blob || blob.size === 0) {
+        throw new Error("Received empty PDF response");
+      }
+
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      const safeQuery = String(searchQuery || "report")
+        .replace(/[^\w.-]+/g, "-")
+        .replace(/-+/g, "-");
+      link.href = url;
+      link.download = `report-${safeQuery}-${new Date()
+        .toISOString()
+        .replace(/[:.]/g, "-")}.pdf`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    } catch (e) {
+      console.error("Error while downloading PDF", e);
+    } finally {
+      // router.push("/report?sessionId=" + sessionId + "&searchQuery=" + searchQuery + "&inputType=" + inputType + "&useCases=" + useCases);
+      setIsDownloading(false);
+    }
+  };
+
   //old pdf generation
   const downloadPDF = async () => {
     setIsDownloading(true);
@@ -312,6 +375,20 @@ const CommonDashboard = () => {
           >
             <Download className="w-5 h-5 bg-white rounded-full p-1 text-[--theme-color]" />
             {isDownloading ? "Downloading..." : "Download Report"}
+          </button>
+          <button
+            disabled={userType === 0}
+            className={`text-[12px] bg-[--theme-color] text-white  rounded-full flex items-center gap-1 p-1 pr-2 mt-3
+               ${userType === 0 ? "opacity-50 cursor-not-allowed" : ""}`}
+            title={
+              userType === 0
+                ? "Download report is available for premium users only"
+                : ""
+            }
+            onClick={downloadWeeklyPDF}
+          >
+            <Download className="w-5 h-5 bg-white rounded-full p-1 text-[--theme-color]" />
+            {isDownloading ? "Downloading ... Weekly Report" : "Download Weekly Report"}
           </button>
         </div>
         <div className="overlay-bubbles">

@@ -66,7 +66,7 @@ function buildReportUrl(origin, body) {
   if (body?.reportUrl && typeof body.reportUrl === "string") {
     return body.reportUrl;
   }
-  const url = new URL("/report", origin);
+  const url = new URL(body?.isWeekly ? "/weekly-report" : "/report", origin);
   if (body?.sessionId)
     url.searchParams.set("sessionId", String(body.sessionId));
   if (body?.searchQuery)
