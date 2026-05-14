@@ -155,10 +155,10 @@ function MITRESightVisual() {
                     <div key={tactic.name} className="space-y-1.5">
                         <div
                             className={`h-1.5 rounded-full ${tactic.priority === "critical"
-                                    ? "bg-[#e70000]"
-                                    : tactic.priority === "high"
-                                        ? "bg-[#e78300]"
-                                        : "bg-[#e6d96b]"
+                                ? "bg-[#e70000]"
+                                : tactic.priority === "high"
+                                    ? "bg-[#e78300]"
+                                    : "bg-[#e6d96b]"
                                 }`}
                         />
                         <div className="text-[10px] text-[#ffffffb6] truncate">{tactic.name}</div>
@@ -170,10 +170,10 @@ function MITRESightVisual() {
                                 viewport={{ once: true }}
                                 transition={{ delay: 0.05 * i }}
                                 className={`h-5 rounded-sm ${tactic.priority === "critical"
-                                        ? "bg-[#e70000]/30 border border-[#e70000]/50"
-                                        : tactic.priority === "high"
-                                            ? "bg-[#e78300]/30 border border-[#e78300]/50"
-                                            : "bg-[#e6d96b]/20 border border-[#e6d96b]/30"
+                                    ? "bg-[#e70000]/30 border border-[#e70000]/50"
+                                    : tactic.priority === "high"
+                                        ? "bg-[#e78300]/30 border border-[#e78300]/50"
+                                        : "bg-[#e6d96b]/20 border border-[#e6d96b]/30"
                                     }`}
                             />
                         ))}
@@ -230,17 +230,17 @@ function FrameworkCard({ name, shortDesc, keyPoints, value, visual, icon: Icon }
                         <div className="w-8 h-8 rounded-lg bg-[#7748ff]/10 flex items-center justify-center">
                             <Icon className="w-4 h-4 text-[#7748ff]" />
                         </div>
-                        <span className="text-[10px] uppercase tracking-wider text-[#7748ff] font-medium">
-                            Proprietary Framework
+                        <span className="text-lg font-bold uppercase tracking-wider text-[#7748ff]">
+                            {name}
                         </span>
                     </div>
 
-                    <h3 className="text-xl font-bold text-white mb-3">{name}</h3>
+                    {/* <h3 className="text-xl font-bold text-white mb-3">{name}</h3> */}
                     <p className="text-sm text-[#ffffffb6] leading-relaxed">{shortDesc}</p>
                 </div>
 
                 {/* Visual */}
-                <div className="px-6 py-4 border-y border-[#333333]/50 bg-[#0e0e11]/50 h-[280px] flex items-center">
+                <div className="px-6 py-4  h-[280px] flex items-center">
                     <div className="w-full">
                         {visual}
                     </div>
@@ -383,7 +383,7 @@ export function FrameworksSection() {
                 </motion.div>
 
                 {/* Highlight Banner */}
-                <motion.div
+                {/* <motion.div
                     initial={{ opacity: 0 }}
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true }}
@@ -396,12 +396,12 @@ export function FrameworksSection() {
                             Not just more OSINT data — a defensible way to interpret it.
                         </p>
                     </div>
-                </motion.div>
+                </motion.div> */}
 
                 {/* Legal Microcopy */}
-                <p className="mt-8 text-[10px] text-[#ffffff40] text-center max-w-4xl mx-auto leading-relaxed">
+                {/* <p className="mt-8 text-[10px] text-[#ffffff40] text-center max-w-4xl mx-auto leading-relaxed">
                     K2K HORIZON™, HIRR™, and MITRESight™ are proprietary to Infosec K2K Ltd. HORIZON Index is the customer-facing label for the HORIZON Intelligence Risk Rating (HIRR™). MITRE ATT&CK® and MITRE D3FEND™ are MITRE projects; MITRESight™ is an Infosec K2K proprietary framework aligned to them.
-                </p>
+                </p> */}
             </div>
         </section>
     );
