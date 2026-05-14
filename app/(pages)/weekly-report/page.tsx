@@ -258,7 +258,7 @@ const Page = async ({
                         )}
                       </td>
                     </tr>
-                    <tr className="h-[100px]">
+                    <tr className="h-[138px]">
                       <td className="weekly-p2-sg-score weekly-p2-sg-score--prev">
                         {report?.horizonIndex?.previousScore?.value}
                       </td>
