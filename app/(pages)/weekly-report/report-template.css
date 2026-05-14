@@ -2,7 +2,7 @@
   /* Brand: Infosec K2K */
   --navy: #13294b;
   --green: #009f4d;
-  --cyan: #00b5e2;
+  --cyan: #00a7d1;
   --cyan-text: #0490d1;
   --cyan-bg: #e6f7fc;
 
@@ -310,7 +310,7 @@ body {
   color: var(--cyan-text);
   text-transform: uppercase;
   margin-bottom: 22px;
-  font-weight: 500;
+  font-weight: 600;
 }
 .weekly-cover .cmg-cell {
   padding: 12px 14px;
