@@ -154,6 +154,7 @@ import { CTASection } from "@/components/landing/cta-section";
 import { FAQSection } from "@/components/landing/faq-section";
 import { Footer } from "@/components/landing/footer";
 import { BookDemoModal } from "@/components/landing/book-demo-modal";
+import { FrameworksSection } from "@/components/landing/frameworks-section";
 
 export default function LandingPage() {
   return (
@@ -161,6 +162,7 @@ export default function LandingPage() {
       <Navbar />
       <Hero />
       <TrustBar />
+      <FrameworksSection />
       <FeaturesSection />
       <HowItWorks />
       <DataSources />
