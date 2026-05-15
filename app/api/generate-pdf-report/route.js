@@ -33,10 +33,14 @@
 
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { encryptPDF } from "@pdfsmaller/pdf-encrypt";
 import chromium from "@sparticuz/chromium";
 import puppeteer from "puppeteer-core";
 import puppeteerLocal from "puppeteer";
 import { PDFDocument } from "pdf-lib";
+
+const DEFAULT_REPORT_PDF_PASSWORD =
+  process.env.REPORT_PDF_PASSWORD ?? "48155";
 
 const STANDARD_PDF_FOOTER_TEXT =
   "© 2026 Infosec K2K Ltd. K2K HORIZON™, HIRR™, MITRESight™ are proprietary to Infosec K2K Ltd. All rights reserved";
@@ -229,7 +233,19 @@ export async function POST(req) {
 
     const pdfDoc = await PDFDocument.load(pdfBuffer);
     trimTrailingBlankPage(pdfDoc);
-    const finalPdfBytes = await pdfDoc.save();
+    let finalPdfBytes = await pdfDoc.save();
+
+    const shouldEncryptPdf = requestBody?.encryptPdf !== false;
+    const pdfPassword =
+      requestBody?.pdfPassword ??
+      requestBody?.password ??
+      DEFAULT_REPORT_PDF_PASSWORD;
+
+    if (shouldEncryptPdf && pdfPassword) {
+      finalPdfBytes = Buffer.from(
+        await encryptPdfBuffer(finalPdfBytes, String(pdfPassword)),
+      );
+    }
 
     const filename = `report-${Date.now()}.pdf`;
     return new Response(finalPdfBytes, {
