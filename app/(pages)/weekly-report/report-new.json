@@ -11,11 +11,11 @@
     "shortPageHeader": "WESTFALEN.COM · W20 · 14 MAY 2026 · CONFIDENTIAL",
     "passwordProtected": true,
     "password": "48155",
-    "generatedAtUtc": "2026-05-14T13:02:11.273569Z"
+    "generatedAtUtc": "2026-05-15T08:20:34.031002Z"
   },
   "cover": {
     "title": "External Threat Intelligence Weekly Update",
-    "subtitle": "Week-over-week change report comparing mapper d43e22cffc0847a0be1a5d2dc3394a6c and 2e182b52b6074467958bc01296751431. Highlights movement in HORIZON layers, findings counts, and campaign watch status.",
+    "subtitle": "Week 20 external-attack-surface delta for westfalen.com covering 5 May to 14 May 2026. HORIZON moves -2.0 to 74.0 (Elevated / 65-79); net findings change +0.",
     "logo": {
       "path": "assets/k2k_logo.png",
       "altText": "Infosec K2K"
@@ -27,7 +27,7 @@
       },
       {
         "label": "Reporting Window",
-        "value": "5 May → 14 May 2026"
+        "value": "5 May to 14 May 2026"
       },
       {
         "label": "Document Reference",
@@ -55,18 +55,20 @@
       "label": "UPDATE DATE",
       "value": "14 May 2026",
       "style": "accent"
-    }
+    },
+    "aiGenerated": false
   },
   "executiveNote": {
     "sectionNumber": "01",
     "sectionTitle": "Executive Note",
-    "headline": "Exposure reduced versus last week.",
-    "body": "This weekly report compares westfalen.com across baseline (d43e22cffc0847a0be1a5d2dc3394a6c) and update (2e182b52b6074467958bc01296751431). Net findings change is -7, with HORIZON score change -2.0.",
+    "headline": "Exposure reduced: HORIZON 74.0 (Elevated / 65-79) on -2.0, net findings +0.",
+    "body": "Coverage spans 5 May to 14 May 2026 for westfalen.com. HORIZON Index sits at 74.0 (Elevated / 65-79), fell 2.0 points versus the prior baseline of 76.0. Largest layer movement is Intent-signal (I), fell 20 points. No findings category moved against the baseline.",
     "verdict": {
       "label": "VERDICT",
-      "text": "Use this delta as directional intelligence. Counts represent net movement by finding group and should be reviewed with underlying scan evidence before prioritization decisions.",
+      "text": "Validate the 0 resolved findings against underlying scan evidence before closing tickets; do not treat the reduction as remediation without analyst sign-off.",
       "tone": "accent"
-    }
+    },
+    "aiGenerated": false
   },
   "horizonIndex": {
     "sectionNumber": "02",
@@ -172,65 +174,77 @@
     "rows": [
       {
         "category": "Credential Exposure",
+        "categoryKey": "credentialExposure",
+        "previousCount": 33,
+        "currentCount": 33,
         "newCount": 0,
-        "existing": 5,
+        "existing": 33,
         "resolved": 0,
         "escalated": 0,
-        "notes": "Previous=5, Current=5.",
-        "isTotal": false
+        "notes": "Credential Exposure: count holds at 33 — credential exposure remains unchanged against the monitored account corpus; no triage action implied by the delta alone.",
+        "isTotal": false,
+        "aiGenerated": false
       },
       {
         "category": "Spoofed Domains",
+        "categoryKey": "spoofedDomainsSentiment",
+        "previousCount": 4,
+        "currentCount": 4,
         "newCount": 0,
-        "existing": 0,
-        "resolved": 6,
+        "existing": 4,
+        "resolved": 0,
         "escalated": 0,
-        "notes": "Previous=6, Current=0.",
-        "isTotal": false
+        "notes": "Spoofed Domains: count holds at 4 — lookalike domain inventory is steady; no triage action implied by the delta alone.",
+        "isTotal": false,
+        "aiGenerated": false
       },
       {
         "category": "DNS & Email Security",
+        "categoryKey": "dnsEmailSecurity",
+        "previousCount": 16,
+        "currentCount": 16,
         "newCount": 0,
         "existing": 16,
         "resolved": 0,
         "escalated": 0,
-        "notes": "Previous=16, Current=16.",
-        "isTotal": false
+        "notes": "DNS & Email Security: count holds at 16 — DNS and email-authentication posture is unchanged; no triage action implied by the delta alone.",
+        "isTotal": false,
+        "aiGenerated": false
       },
       {
         "category": "Infrastructure",
+        "categoryKey": "infrastructure",
+        "previousCount": 151,
+        "currentCount": 151,
         "newCount": 0,
-        "existing": 0,
+        "existing": 151,
         "resolved": 0,
         "escalated": 0,
-        "notes": "Previous=0, Current=0.",
-        "isTotal": false
+        "notes": "Infrastructure: count holds at 151 — internet-exposed infrastructure surface is unchanged; no triage action implied by the delta alone.",
+        "isTotal": false,
+        "aiGenerated": false
       },
       {
         "category": "MITRE ATT&CK",
+        "categoryKey": "mitreSightAttack",
+        "previousCount": 11,
+        "currentCount": 11,
         "newCount": 0,
-        "existing": 10,
-        "resolved": 1,
-        "escalated": 0,
-        "notes": "Previous=11, Current=10.",
-        "isTotal": false
-      },
-      {
-        "category": "Compliance & Reputation",
-        "newCount": 0,
-        "existing": 0,
+        "existing": 11,
         "resolved": 0,
         "escalated": 0,
-        "notes": "Previous=0, Current=0.",
-        "isTotal": false
+        "notes": "MITRE ATT&CK: count holds at 11 — ATT&CK-aligned telemetry is unchanged; no triage action implied by the delta alone.",
+        "isTotal": false,
+        "aiGenerated": false
       },
       {
         "category": "Totals · Week 20",
+        "categoryKey": "_totals",
         "newCount": 0,
-        "existing": 31,
-        "resolved": 7,
+        "existing": 215,
+        "resolved": 0,
         "escalated": 0,
-        "notes": "Aggregate net change -7. Risk trend: DOWN",
+        "notes": "Aggregate net change +0. Risk trend: FLAT",
         "isTotal": true
       }
     ]
@@ -333,7 +347,7 @@
   },
   "sourceCoverage": {
     "title": "SOURCE COVERAGE NOTE · THIS WEEK",
-    "windowLabel": "5 May → 14 May 2026",
+    "windowLabel": "5 May to 14 May 2026",
     "summary": "This update is based on passive open-source review against the Week 19 baseline.",
     "performed": [
       "Open-web ransomware tracker review",
