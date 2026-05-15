@@ -53,7 +53,7 @@ async function fetchHorizonReport(
       return null;
     }
     const data = await response.json();
-    // console.log("fetchWeeklyReportJson data", data);
+    console.log("fetchWeeklyReportJson data", data);
     return data;
     // return reportData
   } catch (error) {
@@ -138,7 +138,7 @@ const Page = async ({
             {/* <br /> */}
             <span className="accent"> Weekly Update</span>
           </h1>
-          <p className="lede break-all w-full">{report?.cover?.subtitle}</p>
+          <p className="lede w-full">{report?.cover?.subtitle}</p>
           <div className="cover-meta-grid">
             {report?.cover?.facts?.map(
               (fact: { label: string; value: string }, index: number) => (
