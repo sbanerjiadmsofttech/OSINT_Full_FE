@@ -37,6 +37,12 @@ import chromium from "@sparticuz/chromium";
 import puppeteer from "puppeteer-core";
 import puppeteerLocal from "puppeteer";
 import { PDFDocument } from "pdf-lib";
+import { encryptPDF } from "@pdfsmaller/pdf-encrypt";
+
+/** Vercel Pro: extend if PDF generation times out. Hobby max is 10s. */
+export const maxDuration = 60;
+
+const DEFAULT_REPORT_PDF_PASSWORD = "48155";
 
 const STANDARD_PDF_FOOTER_TEXT =
   "© 2026 Infosec K2K Ltd. K2K HORIZON™, HIRR™, MITRESight™ are proprietary to Infosec K2K Ltd. All rights reserved";
@@ -89,6 +95,44 @@ async function countPagesAfterTrim(pdfBuffer) {
   const doc = await PDFDocument.load(pdfBuffer);
   trimTrailingBlankPage(doc);
   return doc.getPageCount();
+}
+
+function resolvePdfPassword(body) {
+  const fromBody = body?.pdfPassword ?? body?.password;
+  if (typeof fromBody === "string" && fromBody.trim()) return fromBody.trim();
+  const fromEnv = process.env.REPORT_PDF_PASSWORD;
+  if (typeof fromEnv === "string" && fromEnv.trim()) return fromEnv.trim();
+  return DEFAULT_REPORT_PDF_PASSWORD;
+}
+
+function shouldEncryptPdf(body) {
+  if (body?.encryptPdf === false || body?.passwordProtected === false) {
+    return false;
+  }
+  return true;
+}
+
+/**
+ * Encrypt the raw Chromium PDF once (library loads with pdf-lib internally).
+ * RC4 maximizes Acrobat / legacy reader compatibility vs AES-256.
+ * Do not run pdf-lib trim/save on the buffer before this — that double rewrite
+ * corrupts print streams and triggers Acrobat "error on this page".
+ */
+async function encryptPdfBuffer(pdfBytes, userPassword) {
+  const input =
+    pdfBytes instanceof Uint8Array ? pdfBytes : new Uint8Array(pdfBytes);
+  return encryptPDF(input, userPassword, {
+    ownerPassword: userPassword,
+    algorithm: "RC4",
+    allowPrinting: true,
+    allowCopying: true,
+    allowModifying: false,
+    allowAnnotating: true,
+    allowFillingForms: true,
+    allowExtraction: true,
+    allowAssembly: true,
+    allowHighQualityPrint: true,
+  });
 }
 
 export async function POST(req) {
@@ -188,6 +232,7 @@ export async function POST(req) {
     // .page count != printed pages (overflow). Probe with same margins, trim blank
     // trailing sheet, then bake that total into the footer (avoids "Page 4 / 3").
     let footerPageTotalMarkup = '<span class="totalPages"></span>';
+    let pageRangesForPrint;
     if (shouldUseHeaderFooter) {
       const probeBuffer = await page.pdf({
         ...pdfBaseOptions,
@@ -196,11 +241,15 @@ export async function POST(req) {
         footerTemplate: emptyChromeTemplate,
       });
       const pageTotalAfterTrim = await countPagesAfterTrim(probeBuffer);
-      footerPageTotalMarkup = String(Math.max(1, pageTotalAfterTrim));
+      const pageTotal = Math.max(1, pageTotalAfterTrim);
+      footerPageTotalMarkup = String(pageTotal);
+      // Drop Chromium's trailing blank sheet without a pdf-lib rewrite before encrypt.
+      pageRangesForPrint = `1-${pageTotal}`;
     }
 
     const pdfBuffer = await page.pdf({
       ...pdfBaseOptions,
+      ...(pageRangesForPrint ? { pageRanges: pageRangesForPrint } : {}),
       displayHeaderFooter: shouldUseHeaderFooter,
       headerTemplate: shouldUseHeaderFooter
         ? `
@@ -227,9 +276,15 @@ export async function POST(req) {
         : emptyChromeTemplate,
     });
 
-    const pdfDoc = await PDFDocument.load(pdfBuffer);
-    trimTrailingBlankPage(pdfDoc);
-    const finalPdfBytes = await pdfDoc.save();
+    let finalPdfBytes;
+    if (shouldEncryptPdf(requestBody)) {
+      const password = resolvePdfPassword(requestBody);
+      finalPdfBytes = await encryptPdfBuffer(pdfBuffer, password);
+    } else {
+      const pdfDoc = await PDFDocument.load(pdfBuffer);
+      trimTrailingBlankPage(pdfDoc);
+      finalPdfBytes = await pdfDoc.save();
+    }
 
     const filename = `report-${Date.now()}.pdf`;
     return new Response(finalPdfBytes, {
