@@ -44,9 +44,7 @@ html {
   scroll-behavior: smooth;
 }
 body {
-  font-family:
-    "Manrope", "DejaVu Sans", "Liberation Sans", "Segoe UI", system-ui,
-    sans-serif;
+  font-family: "Manrope", Arial, Helvetica, sans-serif;
   background: var(--surface);
   color: var(--ink);
   font-weight: 400;

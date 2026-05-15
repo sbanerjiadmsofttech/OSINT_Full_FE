@@ -106,7 +106,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistMono.className} ${poppins.className} ${montserrat.className} ${plusJakartaSans.className} ${manrope.className}  antialiased`}
+        className={`${geistMono.className} ${poppins.className} ${montserrat.className} ${plusJakartaSans.className} ${manrope.variable} antialiased`}
       >
         <Providers>{children}</Providers>
         {/* <Toaster

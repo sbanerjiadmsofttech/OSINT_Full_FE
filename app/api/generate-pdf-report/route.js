@@ -118,6 +118,89 @@ function shouldEncryptPdf(body) {
  * Do not run pdf-lib trim/save on the buffer before this — that double rewrite
  * corrupts print streams and triggers Acrobat "error on this page".
  */
+const REPORT_FONT_FILES = [
+  "Manrope-Regular.woff2",
+  "Manrope-Medium.woff2",
+  "Manrope-SemiBold.woff2",
+  "Manrope-Bold.woff2",
+];
+
+/** Remove next/font and Google CDN Manrope faces so Chromium embeds only /public/fonts. */
+async function stripNonLocalManropeFaces(page) {
+  await page.evaluate(() => {
+    document.querySelectorAll("style").forEach((el) => {
+      const text = el.textContent || "";
+      if (
+        text.includes("@font-face") &&
+        /manrope/i.test(text) &&
+        !text.includes("/fonts/Manrope")
+      ) {
+        el.remove();
+      }
+    });
+
+    document.querySelectorAll('link[rel="stylesheet"]').forEach((link) => {
+      const href = link.getAttribute("href") || "";
+      if (
+        href.includes("fonts.googleapis.com") ||
+        href.includes("fonts.gstatic.com")
+      ) {
+        link.remove();
+      }
+    });
+
+    document.body.style.fontFamily = '"Manrope", Arial, Helvetica, sans-serif';
+  });
+}
+
+/** Ensure self-hosted /fonts/* are fetched and active before printToPDF. */
+async function waitForReportFonts(page, pageOrigin) {
+  await stripNonLocalManropeFaces(page);
+
+  await page.evaluate(async (origin) => {
+    const fontUrls = [
+      "Manrope-Regular.woff2",
+      "Manrope-Medium.woff2",
+      "Manrope-SemiBold.woff2",
+      "Manrope-Bold.woff2",
+    ].map((file) => `${origin}/fonts/${file}`);
+
+    await Promise.all(
+      fontUrls.map(async (url) => {
+        const res = await fetch(url, { cache: "force-cache" });
+        if (!res.ok) {
+          throw new Error(`Report font failed to load: ${url} (${res.status})`);
+        }
+        await res.arrayBuffer();
+      }),
+    );
+
+    if (document.fonts) {
+      await Promise.all([
+        document.fonts.load('400 16px "Manrope"'),
+        document.fonts.load('500 16px "Manrope"'),
+        document.fonts.load('600 16px "Manrope"'),
+        document.fonts.load('700 16px "Manrope"'),
+      ]);
+      await document.fonts.ready;
+    }
+
+    await new Promise((resolve) => {
+      requestAnimationFrame(() => requestAnimationFrame(resolve));
+    });
+  }, pageOrigin);
+
+  // Verify files exist on disk in dev (fail fast if assets missing from deploy).
+  if (!process.env.VERCEL) {
+    await Promise.all(
+      REPORT_FONT_FILES.map(async (file) => {
+        const fontPath = path.join(process.cwd(), "public", "fonts", file);
+        await readFile(fontPath);
+      }),
+    );
+  }
+}
+
 async function encryptPdfBuffer(pdfBytes, userPassword) {
   const input =
     pdfBytes instanceof Uint8Array ? pdfBytes : new Uint8Array(pdfBytes);
@@ -186,30 +269,25 @@ export async function POST(req) {
       timeout: 120000,
     });
 
-    // The report page is now an async Server Component, so the HTML is already
-    // fully populated by the time it reaches Puppeteer. We just wait for fonts
-    // and any final paints before printing.
-    try {
-      await page.evaluate(async () => {
-        if (!document.fonts) return;
-        await document.fonts.ready;
-        // Extra frames: layout + @font-face decode before printToPDF (Vercel).
-        await new Promise((r) => requestAnimationFrame(r));
-        await new Promise((r) => requestAnimationFrame(r));
-      });
-    } catch {
-      // ignore — fonts API not available
-    }
-    await new Promise((resolve) => setTimeout(resolve, isVercel ? 900 : 400));
+    const pageOrigin = new URL(reportUrl).origin;
+    await waitForReportFonts(page, pageOrigin);
+    await new Promise((resolve) => setTimeout(resolve, isVercel ? 500 : 200));
 
     await page.emulateMediaType("print");
     await page.addStyleTag({
       content: `
-        @page { size: A4; }
+        @page { size: A4; margin: 0; }
         html, body {
+          margin: 0;
+          padding: 0;
           background-color: #fff !important;
+          font-family: "Manrope", Arial, Helvetica, sans-serif !important;
           -webkit-print-color-adjust: exact !important;
           print-color-adjust: exact !important;
+        }
+        * {
+          font-feature-settings: normal !important;
+          -webkit-font-smoothing: auto !important;
         }
       `,
     });
@@ -286,12 +364,17 @@ export async function POST(req) {
       finalPdfBytes = await pdfDoc.save();
     }
 
+    const pdfBody =
+      finalPdfBytes instanceof Uint8Array
+        ? finalPdfBytes
+        : new Uint8Array(finalPdfBytes);
     const filename = `report-${Date.now()}.pdf`;
-    return new Response(finalPdfBytes, {
+    return new Response(pdfBody, {
       status: 200,
       headers: {
         "Content-Type": "application/pdf",
         "Content-Disposition": `attachment; filename="${filename}"`,
+        "Content-Length": String(pdfBody.byteLength),
         "Cache-Control": "no-store",
       },
     });
