@@ -27,35 +27,35 @@ async function fetchHorizonReport(
   }
 
   try {
-    // const response = await fetch(`${apiBase}/fetchWeeklyExternalThreatReportJson`, {
-    //   method: "POST",
-    //   headers: {
-    //     "Content-Type": "application/json",
-    //     Cookie: accessToken
-    //       ? `accessToken=${encodeURIComponent(accessToken)}`
-    //       : "",
-    //   },
-    //   body: JSON.stringify({
-    //     currentSessionMapperId: "2e182b52b6074467958bc01296751431",
-    //     previousSessionMapperId: "d43e22cffc0847a0be1a5d2dc3394a6c"
-    //   }),
-    //   cache: "no-store",
-    // });
+    const response = await fetch(`${apiBase}/fetchWeeklyExternalThreatReportJson`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Cookie: accessToken
+          ? `accessToken=${encodeURIComponent(accessToken)}`
+          : "",
+      },
+      body: JSON.stringify({
+        currentSessionMapperId: "2e182b52b6074467958bc01296751431",
+        previousSessionMapperId: "d43e22cffc0847a0be1a5d2dc3394a6c"
+      }),
+      cache: "no-store",
+    });
 
-    // if (!response.ok) {
-    //   const errorData = await response.json().catch(() => ({}));
-    //   console.error(
-    //     "fetchHorizonReportJson failed:",
-    //     response.status,
-    //     errorData?.error?.code,
-    //     errorData?.error?.error,
-    //   );
-    //   return null;
-    // }
-    // const data = await response.json();
-    // console.log("fetchWeeklyReportJson data", data);
-    // return data;
-    return reportData
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({}));
+      console.error(
+        "fetchHorizonReportJson failed:",
+        response.status,
+        errorData?.error?.code,
+        errorData?.error?.error,
+      );
+      return null;
+    }
+    const data = await response.json();
+    console.log("fetchWeeklyReportJson data", data);
+    return data;
+    // return reportData
   } catch (error) {
     console.error("fetchHorizonReportJson error:", error);
     return null;
