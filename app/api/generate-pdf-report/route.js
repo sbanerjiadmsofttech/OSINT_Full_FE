@@ -156,7 +156,18 @@ export async function POST(req) {
       `,
     });
 
+    // Chromium footer <span class="totalPages"> counts every printed sheet, including
+    // the empty trailing page we drop with pdf-lib. Use DOM .page count instead.
+    const contentPageCount = await page.evaluate(
+      () => document.querySelectorAll(".page").length,
+    );
+
     const shouldUseHeaderFooter = requestBody?.headerFooter !== false;
+    const footerPageTotalMarkup =
+      contentPageCount > 0
+        ? String(contentPageCount)
+        : '<span class="totalPages"></span>';
+
     const pdfBuffer = await page.pdf({
       format: "A4",
       printBackground: true,
@@ -180,7 +191,7 @@ export async function POST(req) {
         <div style="width:100%;padding:0 16px 4px;font-size:7px;color:#555;box-sizing:border-box;">
           <div style="display:flex;justify-content:space-between;align-items:center;width:100%;">
             <div> </div>
-            <div><span style="font-weight: 500;">Page</span> <span class="pageNumber"></span> / <span class="totalPages"></span></div>
+            <div><span style="font-weight: 500;">Page</span> <span class="pageNumber"></span> / ${footerPageTotalMarkup}</div>
           </div>
           <div style="margin-top:2px;text-align:center;">${STANDARD_PDF_FOOTER_TEXT}</div>
         </div>`
