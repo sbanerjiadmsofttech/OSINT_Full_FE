@@ -77,6 +77,20 @@ function buildReportUrl(origin, body) {
   return url.toString();
 }
 
+/** Drop the empty trailing sheet Chromium often adds after the last .page section. */
+function trimTrailingBlankPage(pdfDoc) {
+  if (pdfDoc.getPageCount() > 1) {
+    pdfDoc.removePage(pdfDoc.getPageCount() - 1);
+  }
+  return pdfDoc;
+}
+
+async function countPagesAfterTrim(pdfBuffer) {
+  const doc = await PDFDocument.load(pdfBuffer);
+  trimTrailingBlankPage(doc);
+  return doc.getPageCount();
+}
+
 export async function POST(req) {
   let browser;
   try {
@@ -156,22 +170,37 @@ export async function POST(req) {
       `,
     });
 
-    // Chromium footer <span class="totalPages"> counts every printed sheet, including
-    // the empty trailing page we drop with pdf-lib. Use DOM .page count instead.
-    const contentPageCount = await page.evaluate(
-      () => document.querySelectorAll(".page").length,
-    );
-
     const shouldUseHeaderFooter = requestBody?.headerFooter !== false;
-    const footerPageTotalMarkup =
-      contentPageCount > 0
-        ? String(contentPageCount)
-        : '<span class="totalPages"></span>';
+    const pdfMargins = shouldUseHeaderFooter
+      ? { top: "56px", bottom: "46px", left: "12mm", right: "12mm" }
+      : { top: "10mm", bottom: "12mm", left: "10mm", right: "10mm" };
 
-    const pdfBuffer = await page.pdf({
+    const pdfBaseOptions = {
       format: "A4",
       printBackground: true,
       preferCSSPageSize: true,
+      margin: pdfMargins,
+      timeout: 120000,
+    };
+
+    const emptyChromeTemplate = "<div></div>";
+
+    // .page count != printed pages (overflow). Probe with same margins, trim blank
+    // trailing sheet, then bake that total into the footer (avoids "Page 4 / 3").
+    let footerPageTotalMarkup = '<span class="totalPages"></span>';
+    if (shouldUseHeaderFooter) {
+      const probeBuffer = await page.pdf({
+        ...pdfBaseOptions,
+        displayHeaderFooter: true,
+        headerTemplate: emptyChromeTemplate,
+        footerTemplate: emptyChromeTemplate,
+      });
+      const pageTotalAfterTrim = await countPagesAfterTrim(probeBuffer);
+      footerPageTotalMarkup = String(Math.max(1, pageTotalAfterTrim));
+    }
+
+    const pdfBuffer = await page.pdf({
+      ...pdfBaseOptions,
       displayHeaderFooter: shouldUseHeaderFooter,
       headerTemplate: shouldUseHeaderFooter
         ? `
@@ -185,7 +214,7 @@ export async function POST(req) {
           </div>
           <div style="font-size:8px;letter-spacing:0.2px;">${targetDomain} · ${reportDate} · Confidential</div>
         </div>`
-        : "<div></div>",
+        : emptyChromeTemplate,
       footerTemplate: shouldUseHeaderFooter
         ? `
         <div style="width:100%;padding:0 16px 4px;font-size:7px;color:#555;box-sizing:border-box;">
@@ -195,19 +224,11 @@ export async function POST(req) {
           </div>
           <div style="margin-top:2px;text-align:center;">${STANDARD_PDF_FOOTER_TEXT}</div>
         </div>`
-        : "<div></div>",
-      margin: shouldUseHeaderFooter
-        ? { top: "56px", bottom: "46px", left: "12mm", right: "12mm" }
-        : { top: "10mm", bottom: "12mm", left: "10mm", right: "10mm" },
-      timeout: 120000,
+        : emptyChromeTemplate,
     });
 
-    // The current report render consistently appends an empty trailing page.
-    // Trim the last page before returning the final PDF to the UI.
     const pdfDoc = await PDFDocument.load(pdfBuffer);
-    if (pdfDoc.getPageCount() > 1) {
-      pdfDoc.removePage(pdfDoc.getPageCount() - 1);
-    }
+    trimTrailingBlankPage(pdfDoc);
     const finalPdfBytes = await pdfDoc.save();
 
     const filename = `report-${Date.now()}.pdf`;
