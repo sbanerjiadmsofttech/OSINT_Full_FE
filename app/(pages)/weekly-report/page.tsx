@@ -37,7 +37,7 @@ async function fetchHorizonReport(
       },
       body: JSON.stringify({
         currentSessionMapperId: "2e182b52b6074467958bc01296751431",
-        previousSessionMapperId: "d43e22cffc0847a0be1a5d2dc3394a6c"
+        previousSessionMapperId: "2e182b52b6074467958bc01296751431"
       }),
       cache: "no-store",
     });
@@ -53,7 +53,7 @@ async function fetchHorizonReport(
       return null;
     }
     const data = await response.json();
-    console.log("fetchWeeklyReportJson data", data);
+    // console.log("fetchWeeklyReportJson data", data);
     return data;
     // return reportData
   } catch (error) {
