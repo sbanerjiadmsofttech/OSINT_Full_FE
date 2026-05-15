@@ -39,8 +39,7 @@ import puppeteer from "puppeteer-core";
 import puppeteerLocal from "puppeteer";
 import { PDFDocument } from "pdf-lib";
 
-const DEFAULT_REPORT_PDF_PASSWORD =
-  process.env.REPORT_PDF_PASSWORD ?? "48155";
+const DEFAULT_REPORT_PDF_PASSWORD = process.env.REPORT_PDF_PASSWORD ?? "48155";
 
 const STANDARD_PDF_FOOTER_TEXT =
   "© 2026 Infosec K2K Ltd. K2K HORIZON™, HIRR™, MITRESight™ are proprietary to Infosec K2K Ltd. All rights reserved";
@@ -93,6 +92,16 @@ async function countPagesAfterTrim(pdfBuffer) {
   const doc = await PDFDocument.load(pdfBuffer);
   trimTrailingBlankPage(doc);
   return doc.getPageCount();
+}
+
+async function encryptPdfBuffer(pdfBytes, userPassword) {
+  return encryptPDF(new Uint8Array(pdfBytes), userPassword, {
+    ownerPassword: userPassword,
+    algorithm: "AES-256",
+    allowPrinting: true,
+    allowCopying: true,
+    allowModifying: false,
+  });
 }
 
 export async function POST(req) {
