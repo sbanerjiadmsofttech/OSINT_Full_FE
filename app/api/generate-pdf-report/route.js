@@ -33,13 +33,10 @@
 
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { encryptPDF } from "@pdfsmaller/pdf-encrypt";
 import chromium from "@sparticuz/chromium";
 import puppeteer from "puppeteer-core";
 import puppeteerLocal from "puppeteer";
 import { PDFDocument } from "pdf-lib";
-
-const DEFAULT_REPORT_PDF_PASSWORD = process.env.REPORT_PDF_PASSWORD ?? "48155";
 
 const STANDARD_PDF_FOOTER_TEXT =
   "© 2026 Infosec K2K Ltd. K2K HORIZON™, HIRR™, MITRESight™ are proprietary to Infosec K2K Ltd. All rights reserved";
@@ -80,51 +77,18 @@ function buildReportUrl(origin, body) {
   return url.toString();
 }
 
-const PDF_SAVE_OPTIONS = {
-  useObjectStreams: false,
-  addDefaultPage: false,
-};
-
-/**
- * Copy all pages except the last into a new doc. Safer than removePage() for
- * Chromium printToPDF output (header/footer); in-place removal + encrypt
- * often triggers Acrobat "error on this page".
- */
-async function trimTrailingBlankPageBytes(pdfBuffer) {
-  const src = await PDFDocument.load(pdfBuffer, { updateMetadata: false });
-  const pageCount = src.getPageCount();
-  if (pageCount <= 1) {
-    return Buffer.from(await src.save(PDF_SAVE_OPTIONS));
+/** Drop the empty trailing sheet Chromium often adds after the last .page section. */
+function trimTrailingBlankPage(pdfDoc) {
+  if (pdfDoc.getPageCount() > 1) {
+    pdfDoc.removePage(pdfDoc.getPageCount() - 1);
   }
-
-  const dst = await PDFDocument.create();
-  const indices = Array.from({ length: pageCount - 1 }, (_, i) => i);
-  const pages = await dst.copyPages(src, indices);
-  for (const page of pages) {
-    dst.addPage(page);
-  }
-  return Buffer.from(await dst.save(PDF_SAVE_OPTIONS));
+  return pdfDoc;
 }
 
-/** Page count for footer markup (Chromium often adds one blank sheet at the end). */
-async function countPagesForFooter(pdfBuffer) {
-  const doc = await PDFDocument.load(pdfBuffer, { updateMetadata: false });
-  const n = doc.getPageCount();
-  return n > 1 ? n - 1 : n;
-}
-
-async function encryptPdfBuffer(pdfBytes, userPassword) {
-  // RC4 is far more reliable with Acrobat for Puppeteer printToPDF output.
-  // AES-256 rewrites to PDF 2.0 and double pdf-lib passes often break page streams.
-  const algorithm =
-    process.env.REPORT_PDF_ENCRYPTION === "AES-256" ? "AES-256" : "RC4";
-  return encryptPDF(new Uint8Array(pdfBytes), userPassword, {
-    ownerPassword: userPassword,
-    algorithm,
-    allowPrinting: true,
-    allowCopying: true,
-    allowModifying: false,
-  });
+async function countPagesAfterTrim(pdfBuffer) {
+  const doc = await PDFDocument.load(pdfBuffer);
+  trimTrailingBlankPage(doc);
+  return doc.getPageCount();
 }
 
 export async function POST(req) {
@@ -221,8 +185,8 @@ export async function POST(req) {
 
     const emptyChromeTemplate = "<div></div>";
 
-    // Footer total: assume last Chromium sheet is blank when count > 1 (do not
-    // pdf-lib-trim the probe — encrypt path must not pre-process with pdf-lib).
+    // .page count != printed pages (overflow). Probe with same margins, trim blank
+    // trailing sheet, then bake that total into the footer (avoids "Page 4 / 3").
     let footerPageTotalMarkup = '<span class="totalPages"></span>';
     if (shouldUseHeaderFooter) {
       const probeBuffer = await page.pdf({
@@ -231,8 +195,8 @@ export async function POST(req) {
         headerTemplate: emptyChromeTemplate,
         footerTemplate: emptyChromeTemplate,
       });
-      const pageTotalForFooter = await countPagesForFooter(probeBuffer);
-      footerPageTotalMarkup = String(Math.max(1, pageTotalForFooter));
+      const pageTotalAfterTrim = await countPagesAfterTrim(probeBuffer);
+      footerPageTotalMarkup = String(Math.max(1, pageTotalAfterTrim));
     }
 
     const pdfBuffer = await page.pdf({
@@ -263,23 +227,9 @@ export async function POST(req) {
         : emptyChromeTemplate,
     });
 
-    const shouldEncryptPdf = requestBody?.encryptPdf !== false;
-    const pdfPassword =
-      requestBody?.pdfPassword ??
-      requestBody?.password ??
-      DEFAULT_REPORT_PDF_PASSWORD;
-
-    let finalPdfBytes;
-
-    if (shouldEncryptPdf && pdfPassword) {
-      // encryptPDF already loads/saves via pdf-lib — do NOT trim first or Acrobat
-      // reports "An error exists on this page" on Chromium-generated PDFs.
-      finalPdfBytes = Buffer.from(
-        await encryptPdfBuffer(pdfBuffer, String(pdfPassword)),
-      );
-    } else {
-      finalPdfBytes = await trimTrailingBlankPageBytes(pdfBuffer);
-    }
+    const pdfDoc = await PDFDocument.load(pdfBuffer);
+    trimTrailingBlankPage(pdfDoc);
+    const finalPdfBytes = await pdfDoc.save();
 
     const filename = `report-${Date.now()}.pdf`;
     return new Response(finalPdfBytes, {
