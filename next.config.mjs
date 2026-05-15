@@ -1,12 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   experimental: {
-    serverComponentsExternalPackages: [
-      "@sparticuz/chromium",
-      "puppeteer-core",
-      "@pdfsmaller/pdf-encrypt",
-      "pdf-lib",
-    ],
+    serverComponentsExternalPackages: ["@sparticuz/chromium", "puppeteer-core"],
   },
   images: {
     domains: ["*"],

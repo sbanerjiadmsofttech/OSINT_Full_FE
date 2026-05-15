@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import Countdown from "../countdown";
 import { Spinner } from "../ui/spinner";
+import { PDFDocument } from "pdf-lib";
 import { useTheme } from "next-themes";
 import { useRouter } from "next/navigation";
 
@@ -47,24 +48,12 @@ const CommonDashboard = () => {
     }
   };
 
-  const reportPdfDateLabel = () =>
-    new Date().toLocaleString("en-GB", {
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-    });
-
-  /** Server returns password-protected PDF bytes — do not parse with pdf-lib on the client. */
-  const downloadReportPdfFromApi = async (
-    extraBody: Record<string, unknown> = {},
-  ) => {
+  //weekly pdf generation for test
+  const downloadWeeklyPDF = async () => {
     setIsDownloading(true);
     try {
       const res = await fetch("/api/generate-pdf-report", {
         method: "POST",
-        credentials: "include",
         headers: {
           "Content-Type": "application/json",
         },
@@ -73,25 +62,20 @@ const CommonDashboard = () => {
           searchQuery,
           inputType,
           useCases,
-          date: reportPdfDateLabel(),
-          ...extraBody,
+          date: new Date().toLocaleString("en-GB", {
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+            hour: "2-digit",
+            minute: "2-digit",
+          }),
+          isWeekly: true,
+
         }),
       });
 
-      const contentType = res.headers.get("content-type") ?? "";
       if (!res.ok) {
         let message = "Failed to generate PDF";
-        try {
-          const errData = await res.json();
-          message = errData?.error || message;
-        } catch {
-          // keep fallback message
-        }
-        throw new Error(message);
-      }
-
-      if (!contentType.includes("application/pdf")) {
-        let message = "Server did not return a PDF file";
         try {
           const errData = await res.json();
           message = errData?.error || message;
@@ -111,9 +95,8 @@ const CommonDashboard = () => {
       const safeQuery = String(searchQuery || "report")
         .replace(/[^\w.-]+/g, "-")
         .replace(/-+/g, "-");
-      const prefix = extraBody.isWeekly ? "weekly-report" : "report";
       link.href = url;
-      link.download = `${prefix}-${safeQuery}-${new Date()
+      link.download = `report-${safeQuery}-${new Date()
         .toISOString()
         .replace(/[:.]/g, "-")}.pdf`;
       document.body.appendChild(link);
@@ -123,14 +106,72 @@ const CommonDashboard = () => {
     } catch (e) {
       console.error("Error while downloading PDF", e);
     } finally {
+      // router.push("/report?sessionId=" + sessionId + "&searchQuery=" + searchQuery + "&inputType=" + inputType + "&useCases=" + useCases);
       setIsDownloading(false);
     }
   };
 
-  const downloadWeeklyPDF = () =>
-    downloadReportPdfFromApi({ isWeekly: true });
+  //old pdf generation
+  const downloadPDF = async () => {
+    setIsDownloading(true);
+    try {
+      const res = await fetch("/api/generate-pdf-report", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          sessionId,
+          searchQuery,
+          inputType,
+          useCases,
+          date: new Date().toLocaleString("en-GB", {
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+            hour: "2-digit",
+            minute: "2-digit",
+          }),
 
-  const downloadPDF = () => downloadReportPdfFromApi();
+        }),
+      });
+
+      if (!res.ok) {
+        let message = "Failed to generate PDF";
+        try {
+          const errData = await res.json();
+          message = errData?.error || message;
+        } catch {
+          // keep fallback message
+        }
+        throw new Error(message);
+      }
+
+      const blob = await res.blob();
+      if (!blob || blob.size === 0) {
+        throw new Error("Received empty PDF response");
+      }
+
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      const safeQuery = String(searchQuery || "report")
+        .replace(/[^\w.-]+/g, "-")
+        .replace(/-+/g, "-");
+      link.href = url;
+      link.download = `report-${safeQuery}-${new Date()
+        .toISOString()
+        .replace(/[:.]/g, "-")}.pdf`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    } catch (e) {
+      console.error("Error while downloading PDF", e);
+    } finally {
+      // router.push("/report?sessionId=" + sessionId + "&searchQuery=" + searchQuery + "&inputType=" + inputType + "&useCases=" + useCases);
+      setIsDownloading(false);
+    }
+  };
 
   // Modified to allow download of encrypted PDF without using pdf-lib manipulations.
   // const downloadPDF = async () => {
