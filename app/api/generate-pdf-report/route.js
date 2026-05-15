@@ -180,7 +180,29 @@ export async function POST(req) {
         <div style="width:100%;padding:0 16px 4px;font-size:7px;color:#555;box-sizing:border-box;">
           <div style="display:flex;justify-content:space-between;align-items:center;width:100%;">
             <div> </div>
-            <div><span style="font-weight: 500;">Page</span> <span class="pageNumber"></span> / <span class="totalPages"></span></div>
+            <div>
+              <span style="font-weight: 500;">Page</span> <span class="pageNumber"></span> / <span id="customTotalPages"></span>
+              <script>
+                (function() {
+                  // Wait until totalPages is available, then set the customTotalPages to totalPages - 1 (minimum 1)
+                  try {
+                    var totalPagesEl = document.querySelector(".totalPages");
+                    var customTotalPagesEl = document.getElementById("customTotalPages");
+                    var trySet = function() {
+                      if (totalPagesEl && customTotalPagesEl && totalPagesEl.textContent) {
+                        var val = parseInt(totalPagesEl.textContent, 10) - 1;
+                        customTotalPagesEl.textContent = val > 0 ? val : 1;
+                      } else {
+                        setTimeout(trySet, 20);
+                      }
+                    };
+                    trySet();
+                  } catch (e) {}
+                })();
+              </script>
+              <span class="totalPages" style="display:none"></span>
+            </div>
+    
           </div>
           <div style="margin-top:2px;text-align:center;">${STANDARD_PDF_FOOTER_TEXT}</div>
         </div>`
