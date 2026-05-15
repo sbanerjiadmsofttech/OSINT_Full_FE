@@ -80,24 +80,44 @@ function buildReportUrl(origin, body) {
   return url.toString();
 }
 
-/** Drop the empty trailing sheet Chromium often adds after the last .page section. */
-function trimTrailingBlankPage(pdfDoc) {
-  if (pdfDoc.getPageCount() > 1) {
-    pdfDoc.removePage(pdfDoc.getPageCount() - 1);
+const PDF_SAVE_OPTIONS = {
+  useObjectStreams: false,
+  addDefaultPage: false,
+};
+
+/**
+ * Copy all pages except the last into a new doc. Safer than removePage() for
+ * Chromium printToPDF output (header/footer); in-place removal + encrypt
+ * often triggers Acrobat "error on this page".
+ */
+async function trimTrailingBlankPageBytes(pdfBuffer) {
+  const src = await PDFDocument.load(pdfBuffer, { updateMetadata: false });
+  const pageCount = src.getPageCount();
+  if (pageCount <= 1) {
+    return Buffer.from(await src.save(PDF_SAVE_OPTIONS));
   }
-  return pdfDoc;
+
+  const dst = await PDFDocument.create();
+  const indices = Array.from({ length: pageCount - 1 }, (_, i) => i);
+  const pages = await dst.copyPages(src, indices);
+  for (const page of pages) {
+    dst.addPage(page);
+  }
+  return Buffer.from(await dst.save(PDF_SAVE_OPTIONS));
 }
 
 async function countPagesAfterTrim(pdfBuffer) {
-  const doc = await PDFDocument.load(pdfBuffer);
-  trimTrailingBlankPage(doc);
+  const trimmed = await trimTrailingBlankPageBytes(pdfBuffer);
+  const doc = await PDFDocument.load(trimmed, { updateMetadata: false });
   return doc.getPageCount();
 }
 
 async function encryptPdfBuffer(pdfBytes, userPassword) {
+  const algorithm =
+    process.env.REPORT_PDF_ENCRYPTION === "RC4" ? "RC4" : "AES-256";
   return encryptPDF(new Uint8Array(pdfBytes), userPassword, {
     ownerPassword: userPassword,
-    algorithm: "AES-256",
+    algorithm,
     allowPrinting: true,
     allowCopying: true,
     allowModifying: false,
@@ -240,20 +260,30 @@ export async function POST(req) {
         : emptyChromeTemplate,
     });
 
-    const pdfDoc = await PDFDocument.load(pdfBuffer);
-    trimTrailingBlankPage(pdfDoc);
-    let finalPdfBytes = await pdfDoc.save();
-
     const shouldEncryptPdf = requestBody?.encryptPdf !== false;
     const pdfPassword =
       requestBody?.pdfPassword ??
       requestBody?.password ??
       DEFAULT_REPORT_PDF_PASSWORD;
 
+    // Trim first, then encrypt. Never encrypt then edit with pdf-lib.
+    let finalPdfBytes = await trimTrailingBlankPageBytes(pdfBuffer);
+
     if (shouldEncryptPdf && pdfPassword) {
-      finalPdfBytes = Buffer.from(
-        await encryptPdfBuffer(finalPdfBytes, String(pdfPassword)),
-      );
+      try {
+        finalPdfBytes = Buffer.from(
+          await encryptPdfBuffer(finalPdfBytes, String(pdfPassword)),
+        );
+      } catch (encryptErr) {
+        // If encrypt fails on trimmed bytes, try raw Chromium output (extra page).
+        console.warn(
+          "PDF encrypt failed on trimmed document, retrying on raw print output:",
+          encryptErr,
+        );
+        finalPdfBytes = Buffer.from(
+          await encryptPdfBuffer(pdfBuffer, String(pdfPassword)),
+        );
+      }
     }
 
     const filename = `report-${Date.now()}.pdf`;
