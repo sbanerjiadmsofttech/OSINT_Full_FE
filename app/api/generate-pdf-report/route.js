@@ -106,15 +106,18 @@ async function trimTrailingBlankPageBytes(pdfBuffer) {
   return Buffer.from(await dst.save(PDF_SAVE_OPTIONS));
 }
 
-async function countPagesAfterTrim(pdfBuffer) {
-  const trimmed = await trimTrailingBlankPageBytes(pdfBuffer);
-  const doc = await PDFDocument.load(trimmed, { updateMetadata: false });
-  return doc.getPageCount();
+/** Page count for footer markup (Chromium often adds one blank sheet at the end). */
+async function countPagesForFooter(pdfBuffer) {
+  const doc = await PDFDocument.load(pdfBuffer, { updateMetadata: false });
+  const n = doc.getPageCount();
+  return n > 1 ? n - 1 : n;
 }
 
 async function encryptPdfBuffer(pdfBytes, userPassword) {
+  // RC4 is far more reliable with Acrobat for Puppeteer printToPDF output.
+  // AES-256 rewrites to PDF 2.0 and double pdf-lib passes often break page streams.
   const algorithm =
-    process.env.REPORT_PDF_ENCRYPTION === "RC4" ? "RC4" : "AES-256";
+    process.env.REPORT_PDF_ENCRYPTION === "AES-256" ? "AES-256" : "RC4";
   return encryptPDF(new Uint8Array(pdfBytes), userPassword, {
     ownerPassword: userPassword,
     algorithm,
@@ -218,8 +221,8 @@ export async function POST(req) {
 
     const emptyChromeTemplate = "<div></div>";
 
-    // .page count != printed pages (overflow). Probe with same margins, trim blank
-    // trailing sheet, then bake that total into the footer (avoids "Page 4 / 3").
+    // Footer total: assume last Chromium sheet is blank when count > 1 (do not
+    // pdf-lib-trim the probe — encrypt path must not pre-process with pdf-lib).
     let footerPageTotalMarkup = '<span class="totalPages"></span>';
     if (shouldUseHeaderFooter) {
       const probeBuffer = await page.pdf({
@@ -228,8 +231,8 @@ export async function POST(req) {
         headerTemplate: emptyChromeTemplate,
         footerTemplate: emptyChromeTemplate,
       });
-      const pageTotalAfterTrim = await countPagesAfterTrim(probeBuffer);
-      footerPageTotalMarkup = String(Math.max(1, pageTotalAfterTrim));
+      const pageTotalForFooter = await countPagesForFooter(probeBuffer);
+      footerPageTotalMarkup = String(Math.max(1, pageTotalForFooter));
     }
 
     const pdfBuffer = await page.pdf({
@@ -266,24 +269,16 @@ export async function POST(req) {
       requestBody?.password ??
       DEFAULT_REPORT_PDF_PASSWORD;
 
-    // Trim first, then encrypt. Never encrypt then edit with pdf-lib.
-    let finalPdfBytes = await trimTrailingBlankPageBytes(pdfBuffer);
+    let finalPdfBytes;
 
     if (shouldEncryptPdf && pdfPassword) {
-      try {
-        finalPdfBytes = Buffer.from(
-          await encryptPdfBuffer(finalPdfBytes, String(pdfPassword)),
-        );
-      } catch (encryptErr) {
-        // If encrypt fails on trimmed bytes, try raw Chromium output (extra page).
-        console.warn(
-          "PDF encrypt failed on trimmed document, retrying on raw print output:",
-          encryptErr,
-        );
-        finalPdfBytes = Buffer.from(
-          await encryptPdfBuffer(pdfBuffer, String(pdfPassword)),
-        );
-      }
+      // encryptPDF already loads/saves via pdf-lib — do NOT trim first or Acrobat
+      // reports "An error exists on this page" on Chromium-generated PDFs.
+      finalPdfBytes = Buffer.from(
+        await encryptPdfBuffer(pdfBuffer, String(pdfPassword)),
+      );
+    } else {
+      finalPdfBytes = await trimTrailingBlankPageBytes(pdfBuffer);
     }
 
     const filename = `report-${Date.now()}.pdf`;
