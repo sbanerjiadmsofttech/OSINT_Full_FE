@@ -36,9 +36,12 @@ import path from "node:path";
 import chromium from "@sparticuz/chromium";
 import puppeteer from "puppeteer-core";
 import puppeteerLocal from "puppeteer";
+import { encryptPdfWithQpdf } from "../../../lib/encrypt-pdf-qpdf.js";
 
 /** Vercel Pro: extend if PDF generation times out. Hobby max is 10s. */
 export const maxDuration = 60;
+
+const DEFAULT_REPORT_PDF_PASSWORD = "48155";
 
 const STANDARD_PDF_FOOTER_TEXT =
   "© 2026 Infosec K2K Ltd. K2K HORIZON™, HIRR™, MITRESight™ are proprietary to Infosec K2K Ltd. All rights reserved";
@@ -87,16 +90,16 @@ const REPORT_MANROPE_FILES = {
   700: "Manrope-Bold.ttf",
 };
 
-/** Remove next/font and Google CDN Manrope so Chromium embeds only /fonts/*.ttf. */
-async function stripNonLocalManropeFaces(page) {
+/**
+ * Strip dashboard next/font + Google fonts so Chromium embeds only /fonts/*.ttf.
+ * Root layout applies Poppins/Montserrat classNames on body → Type3 glyphs that
+ * break in Acrobat after pdf-lib re-serializes during encryption.
+ */
+async function preparePageForPdfExport(page) {
   await page.evaluate(() => {
     document.querySelectorAll("style").forEach((el) => {
       const text = el.textContent || "";
-      if (
-        text.includes("@font-face") &&
-        /manrope/i.test(text) &&
-        !text.includes("/fonts/Manrope")
-      ) {
+      if (text.includes("@font-face") && !text.includes("/fonts/Manrope")) {
         el.remove();
       }
     });
@@ -111,8 +114,62 @@ async function stripNonLocalManropeFaces(page) {
       }
     });
 
-    document.body.style.fontFamily = '"Manrope", system-ui, sans-serif';
+    const body = document.body;
+    if (body) {
+      [...body.classList].forEach((cls) => {
+        if (cls.startsWith("__") || cls.includes("font")) {
+          body.classList.remove(cls);
+        }
+      });
+      body.classList.add("pdf-print-root");
+      body.style.fontFamily = '"Manrope", system-ui, sans-serif';
+    }
+
+    document.documentElement.style.setProperty(
+      "--font-manrope",
+      '"Manrope", system-ui, sans-serif',
+    );
+
+    document.querySelectorAll("*").forEach((el) => {
+      const style = window.getComputedStyle(el);
+      if (style.backdropFilter && style.backdropFilter !== "none") {
+        el.style.backdropFilter = "none";
+        el.style.webkitBackdropFilter = "none";
+      }
+    });
   });
+
+  await page.addStyleTag({
+    content: `
+      html, body, body.pdf-print-root, body.pdf-print-root * {
+        font-family: "Manrope", system-ui, sans-serif !important;
+      }
+      * {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+    `,
+  });
+}
+
+function resolvePdfPassword(body) {
+  const fromBody = body?.pdfPassword ?? body?.password;
+  if (typeof fromBody === "string" && fromBody.trim()) return fromBody.trim();
+  const fromEnv = process.env.REPORT_PDF_PASSWORD;
+  if (typeof fromEnv === "string" && fromEnv.trim()) return fromEnv.trim();
+  return DEFAULT_REPORT_PDF_PASSWORD;
+}
+
+function shouldEncryptPdf(body) {
+  if (body?.encryptPdf === false || body?.passwordProtected === false) {
+    return false;
+  }
+  return true;
+}
+
+/** QPDF WASM encrypts without pdf-lib rewrite (Acrobat-safe). */
+async function encryptPdfBuffer(pdfBytes, userPassword) {
+  return encryptPdfWithQpdf(pdfBytes, userPassword, userPassword);
 }
 
 /** Preload local Manrope TTF and verify only those faces (ignore dashboard next/fonts on body). */
@@ -168,7 +225,6 @@ export async function POST(req) {
     const targetDomain = requestBody.searchQuery;
     const reportDate = requestBody.date;
     const logoDataUri = await getLogoDataUri();
-
     const isVercel = !!process.env.VERCEL;
 
     if (isVercel) {
@@ -217,7 +273,7 @@ export async function POST(req) {
       timeout: 120000,
     });
 
-    await stripNonLocalManropeFaces(page);
+    await preparePageForPdfExport(page);
 
     const pageOrigin = new URL(reportUrl).origin;
     try {
@@ -252,6 +308,7 @@ export async function POST(req) {
       preferCSSPageSize: false,
       margin: pdfMargins,
       timeout: 120000,
+      tagged: false,
     };
 
     const emptyChromeTemplate = "<div></div>";
@@ -262,12 +319,12 @@ export async function POST(req) {
       displayHeaderFooter: shouldUseHeaderFooter,
       headerTemplate: shouldUseHeaderFooter
         ? `
-        <div style="width:100%;padding:0 16px;font-size:8px;color:#444;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;">
+        <div style="width:100%;padding:0 16px;font-family:Arial,sans-serif;font-size:8px;color:#444;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;">
           <div style="display:flex;align-items:center;gap:8px;">
             ${
               logoDataUri
                 ? `<img src="${logoDataUri}" alt="K2K Horizon" style="height:20px;width:auto;display:block;" />`
-                : ""
+                : `<span style="font-weight:700;letter-spacing:0.04em;">K2K HORIZON</span>`
             }
           </div>
           <div style="font-size:8px;letter-spacing:0.2px;">${targetDomain} · ${reportDate} · Confidential</div>
@@ -275,7 +332,7 @@ export async function POST(req) {
         : emptyChromeTemplate,
       footerTemplate: shouldUseHeaderFooter
         ? `
-        <div style="width:100%;padding:0 16px;font-size:7px;color:#555;box-sizing:border-box;">
+        <div style="width:100%;padding:0 16px;font-family:Arial,sans-serif;font-size:7px;color:#555;box-sizing:border-box;">
           <div style="display:flex;justify-content:space-between;align-items:center;width:100%;">
             <div> </div>
             <div><span style="font-weight: 500;">Page</span> <span class="pageNumber"></span> / ${footerPageTotalMarkup}</div>
@@ -287,8 +344,11 @@ export async function POST(req) {
 
     let finalPdfBuffer = Buffer.from(pdfBuffer);
 
-    // Phase 2: qpdf encryption when REPORT_PDF_ENCRYPT_URL is available.
-    // finalPdfBuffer = await encryptWithQpdfService(finalPdfBuffer, password);
+    if (shouldEncryptPdf(requestBody)) {
+      const password = resolvePdfPassword(requestBody);
+      const encryptedBytes = await encryptPdfBuffer(finalPdfBuffer, password);
+      finalPdfBuffer = Buffer.from(encryptedBytes);
+    }
 
     const filename = `report-${Date.now()}.pdf`;
     return new Response(finalPdfBuffer, {

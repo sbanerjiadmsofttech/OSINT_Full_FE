@@ -31,7 +31,9 @@ export default withAuth(
       return NextResponse.redirect(new URL("/verify-email", req.url));
     }
 
-    return NextResponse.next();
+    const res = NextResponse.next();
+    res.headers.set("x-pathname", pathname);
+    return res;
   },
   {
     callbacks: {
@@ -49,5 +51,11 @@ export default withAuth(
 );
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/search/:path*", "/scanning/:path*"],
+  matcher: [
+    "/dashboard/:path*",
+    "/search/:path*",
+    "/scanning/:path*",
+    "/weekly-report",
+    "/report",
+  ],
 };

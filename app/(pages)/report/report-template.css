@@ -1398,8 +1398,16 @@ body {
     margin: 0;
     padding: 0;
     background: var(--white);
+    font-family: "Manrope", system-ui, sans-serif !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
+  }
+  *,
+  *::before,
+  *::after {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    font-family: "Manrope", system-ui, sans-serif !important;
   }
   .page {
     margin: 0;

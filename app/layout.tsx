@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import localFont from "next/font/local";
 import "./globals.css";
 import Providers from "../components/providers";
@@ -98,16 +99,24 @@ export const metadata: Metadata = {
   },
 };
 
+function isPdfReportPath(pathname: string) {
+  return pathname === "/weekly-report" || pathname === "/report";
+}
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const pathname = headers().get("x-pathname") ?? "";
+  const isPdfReport = isPdfReportPath(pathname);
+  const bodyClass = isPdfReport
+    ? "antialiased pdf-print-root"
+    : `${geistMono.className} ${poppins.className} ${montserrat.className} ${plusJakartaSans.className} ${manrope.variable} antialiased`;
+
   return (
     <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${geistMono.className} ${poppins.className} ${montserrat.className} ${plusJakartaSans.className} ${manrope.variable} antialiased`}
-      >
+      <body className={bodyClass}>
         <Providers>{children}</Providers>
         {/* <Toaster
           toastOptions={{
