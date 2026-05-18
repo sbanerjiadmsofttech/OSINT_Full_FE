@@ -137,6 +137,14 @@ async function preparePageForPdfExport(page) {
         el.style.webkitBackdropFilter = "none";
       }
     });
+
+    // Avoid trailing blank sheet from page-break-after on the final .page section.
+    const reportPages = document.querySelectorAll(".page");
+    const lastPage = reportPages[reportPages.length - 1];
+    if (lastPage) {
+      lastPage.style.pageBreakAfter = "avoid";
+      lastPage.style.breakAfter = "auto";
+    }
   });
 
   await page.addStyleTag({
@@ -147,6 +155,12 @@ async function preparePageForPdfExport(page) {
       * {
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
+      }
+      @media print {
+        .page:last-child {
+          page-break-after: avoid !important;
+          break-after: auto !important;
+        }
       }
     `,
   });
@@ -291,6 +305,12 @@ export async function POST(req) {
           background-color: #fff !important;
           -webkit-print-color-adjust: exact !important;
           print-color-adjust: exact !important;
+        }
+        @media print {
+          .page:last-child {
+            page-break-after: avoid !important;
+            break-after: auto !important;
+          }
         }
       `,
     });
