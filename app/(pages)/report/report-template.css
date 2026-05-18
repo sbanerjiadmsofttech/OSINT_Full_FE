@@ -1,3 +1,35 @@
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/Manrope-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/Manrope-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/Manrope-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/Manrope-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+
 :root {
   /* Brand: Infosec K2K */
   --navy: #13294b;
@@ -1361,8 +1393,13 @@ body {
 }
 
 @media print {
+  html,
   body {
+    margin: 0;
+    padding: 0;
     background: var(--white);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
   .page {
     margin: 0;
@@ -1370,7 +1407,13 @@ body {
     border: none;
     border-radius: 0;
     page-break-after: always;
+    break-after: page;
   }
+}
+
+.avoid-break {
+  break-inside: avoid;
+  page-break-inside: avoid;
 }
 
 /* Enhanced transitions */

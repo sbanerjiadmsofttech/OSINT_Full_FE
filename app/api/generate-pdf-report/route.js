@@ -36,7 +36,9 @@ import path from "node:path";
 import chromium from "@sparticuz/chromium";
 import puppeteer from "puppeteer-core";
 import puppeteerLocal from "puppeteer";
-import { PDFDocument } from "pdf-lib";
+
+/** Vercel Pro: extend if PDF generation times out. Hobby max is 10s. */
+export const maxDuration = 60;
 
 const STANDARD_PDF_FOOTER_TEXT =
   "© 2026 Infosec K2K Ltd. K2K HORIZON™, HIRR™, MITRESight™ are proprietary to Infosec K2K Ltd. All rights reserved";
@@ -77,18 +79,85 @@ function buildReportUrl(origin, body) {
   return url.toString();
 }
 
-/** Drop the empty trailing sheet Chromium often adds after the last .page section. */
-function trimTrailingBlankPage(pdfDoc) {
-  if (pdfDoc.getPageCount() > 1) {
-    pdfDoc.removePage(pdfDoc.getPageCount() - 1);
-  }
-  return pdfDoc;
+const REPORT_MANROPE_WEIGHTS = [400, 500, 600, 700];
+const REPORT_MANROPE_FILES = {
+  400: "Manrope-Regular.ttf",
+  500: "Manrope-Medium.ttf",
+  600: "Manrope-SemiBold.ttf",
+  700: "Manrope-Bold.ttf",
+};
+
+/** Remove next/font and Google CDN Manrope so Chromium embeds only /fonts/*.ttf. */
+async function stripNonLocalManropeFaces(page) {
+  await page.evaluate(() => {
+    document.querySelectorAll("style").forEach((el) => {
+      const text = el.textContent || "";
+      if (
+        text.includes("@font-face") &&
+        /manrope/i.test(text) &&
+        !text.includes("/fonts/Manrope")
+      ) {
+        el.remove();
+      }
+    });
+
+    document.querySelectorAll('link[rel="stylesheet"]').forEach((link) => {
+      const href = link.getAttribute("href") || "";
+      if (
+        href.includes("fonts.googleapis.com") ||
+        href.includes("fonts.gstatic.com")
+      ) {
+        link.remove();
+      }
+    });
+
+    document.body.style.fontFamily = '"Manrope", system-ui, sans-serif';
+  });
 }
 
-async function countPagesAfterTrim(pdfBuffer) {
-  const doc = await PDFDocument.load(pdfBuffer);
-  trimTrailingBlankPage(doc);
-  return doc.getPageCount();
+/** Preload local Manrope TTF and verify only those faces (ignore dashboard next/fonts on body). */
+async function waitForReportFonts(page, pageOrigin) {
+  await page.evaluate(
+    async (origin, weights, filesByWeight) => {
+      await Promise.all(
+        weights.map(async (weight) => {
+          const url = `${origin}/fonts/${filesByWeight[weight]}`;
+          const res = await fetch(url, { cache: "force-cache" });
+          if (!res.ok) {
+            throw new Error(
+              `Report font failed to load: ${url} (${res.status})`,
+            );
+          }
+          await res.arrayBuffer();
+        }),
+      );
+
+      if (!document.fonts) {
+        return;
+      }
+
+      const loadedFaces = await Promise.all(
+        weights.map((weight) =>
+          document.fonts.load(`${weight} 16px "Manrope"`),
+        ),
+      );
+
+      const errored = loadedFaces.filter((face) => face.status === "error");
+      if (errored.length > 0) {
+        throw new Error(
+          `Manrope font load failed for weights: ${errored.map((f) => f.weight).join(", ")}`,
+        );
+      }
+
+      await document.fonts.ready;
+
+      await new Promise((resolve) => requestAnimationFrame(resolve));
+      await new Promise((resolve) => requestAnimationFrame(resolve));
+    },
+    pageOrigin,
+    REPORT_MANROPE_WEIGHTS,
+    REPORT_MANROPE_FILES,
+  );
 }
 
 export async function POST(req) {
@@ -104,7 +173,13 @@ export async function POST(req) {
 
     if (isVercel) {
       browser = await puppeteer.launch({
-        args: [...chromium.args, "--hide-scrollbars", "--disable-web-security"],
+        args: [
+          ...chromium.args,
+          "--hide-scrollbars",
+          "--no-sandbox",
+          "--disable-setuid-sandbox",
+          "--font-render-hinting=none",
+        ],
         defaultViewport: chromium.defaultViewport,
         executablePath: await chromium.executablePath(),
         headless: true,
@@ -142,21 +217,15 @@ export async function POST(req) {
       timeout: 120000,
     });
 
-    // The report page is now an async Server Component, so the HTML is already
-    // fully populated by the time it reaches Puppeteer. We just wait for fonts
-    // and any final paints before printing.
+    await stripNonLocalManropeFaces(page);
+
+    const pageOrigin = new URL(reportUrl).origin;
     try {
-      await page.evaluate(async () => {
-        if (!document.fonts) return;
-        await document.fonts.ready;
-        // Extra frames: layout + @font-face decode before printToPDF (Vercel).
-        await new Promise((r) => requestAnimationFrame(r));
-        await new Promise((r) => requestAnimationFrame(r));
-      });
-    } catch {
-      // ignore — fonts API not available
+      await waitForReportFonts(page, pageOrigin);
+    } catch (fontErr) {
+      console.error("PDF font loading failed:", fontErr);
+      throw fontErr;
     }
-    await new Promise((resolve) => setTimeout(resolve, isVercel ? 900 : 400));
 
     await page.emulateMediaType("print");
     await page.addStyleTag({
@@ -172,32 +241,21 @@ export async function POST(req) {
 
     const shouldUseHeaderFooter = requestBody?.headerFooter !== false;
     const pdfMargins = shouldUseHeaderFooter
-      ? { top: "56px", bottom: "46px", left: "12mm", right: "12mm" }
-      : { top: "10mm", bottom: "12mm", left: "10mm", right: "10mm" };
+      ? { top: "28px", bottom: "23px", left: "0mm", right: "0mm" }
+      : { top: "5mm", bottom: "0mm", left: "0mm", right: "0mm" };
 
     const pdfBaseOptions = {
       format: "A4",
       printBackground: true,
-      preferCSSPageSize: true,
+      // Let Puppeteer margin options apply (header/footer + side insets).
+      // preferCSSPageSize + @page { margin: 0 } in CSS zeroes printable margins.
+      preferCSSPageSize: false,
       margin: pdfMargins,
       timeout: 120000,
     };
 
     const emptyChromeTemplate = "<div></div>";
-
-    // .page count != printed pages (overflow). Probe with same margins, trim blank
-    // trailing sheet, then bake that total into the footer (avoids "Page 4 / 3").
-    let footerPageTotalMarkup = '<span class="totalPages"></span>';
-    if (shouldUseHeaderFooter) {
-      const probeBuffer = await page.pdf({
-        ...pdfBaseOptions,
-        displayHeaderFooter: true,
-        headerTemplate: emptyChromeTemplate,
-        footerTemplate: emptyChromeTemplate,
-      });
-      const pageTotalAfterTrim = await countPagesAfterTrim(probeBuffer);
-      footerPageTotalMarkup = String(Math.max(1, pageTotalAfterTrim));
-    }
+    const footerPageTotalMarkup = '<span class="totalPages"></span>';
 
     const pdfBuffer = await page.pdf({
       ...pdfBaseOptions,
@@ -217,7 +275,7 @@ export async function POST(req) {
         : emptyChromeTemplate,
       footerTemplate: shouldUseHeaderFooter
         ? `
-        <div style="width:100%;padding:0 16px 4px;font-size:7px;color:#555;box-sizing:border-box;">
+        <div style="width:100%;padding:0 16px;font-size:7px;color:#555;box-sizing:border-box;">
           <div style="display:flex;justify-content:space-between;align-items:center;width:100%;">
             <div> </div>
             <div><span style="font-weight: 500;">Page</span> <span class="pageNumber"></span> / ${footerPageTotalMarkup}</div>
@@ -227,17 +285,20 @@ export async function POST(req) {
         : emptyChromeTemplate,
     });
 
-    const pdfDoc = await PDFDocument.load(pdfBuffer);
-    trimTrailingBlankPage(pdfDoc);
-    const finalPdfBytes = await pdfDoc.save();
+    let finalPdfBuffer = Buffer.from(pdfBuffer);
+
+    // Phase 2: qpdf encryption when REPORT_PDF_ENCRYPT_URL is available.
+    // finalPdfBuffer = await encryptWithQpdfService(finalPdfBuffer, password);
 
     const filename = `report-${Date.now()}.pdf`;
-    return new Response(finalPdfBytes, {
+    return new Response(finalPdfBuffer, {
       status: 200,
       headers: {
         "Content-Type": "application/pdf",
         "Content-Disposition": `attachment; filename="${filename}"`,
+        "Content-Length": String(finalPdfBuffer.length),
         "Cache-Control": "no-store",
+        "X-Content-Type-Options": "nosniff",
       },
     });
   } catch (error) {
