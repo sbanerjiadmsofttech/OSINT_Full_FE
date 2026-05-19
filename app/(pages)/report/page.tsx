@@ -1,4 +1,4 @@
-﻿import Image from "next/image";
+import Image from "next/image";
 import { cookies } from "next/headers";
 import React from "react";
 import reportData from "./report-new.json";
@@ -5019,14 +5019,7 @@ const Page = async ({
       </section>
       {/* ============ CONTACT &amp; SUPPORT ============ */}
       <section className="page" data-screen-label="32 Contact & Support">
-        {/* <div className="page-header">
-          <img
-            src="/img/k2k-horizon-logo-dark.svg"
-            className="logo-mini"
-            alt="Infosec K2K"
-          />
-          
-        </div> */}
+
         <div className="page-body">
           <div className="app-head">
             <div>
@@ -5089,9 +5082,9 @@ const Page = async ({
               >
                 <a
                   className="contact-link"
-                  href="mailto:info@infoseck2k.com?subject=K2K-HZR-WESTFALEN-V1"
+                  href="mailto:support@infoseck2k.com?subject=K2K-HZR-WESTFALEN-V1"
                 >
-                  info@infoseck2k.com
+                  support@infoseck2k.com
                 </a>
               </div>
               <div
@@ -5218,54 +5211,36 @@ const Page = async ({
           <table className="tbl">
             <thead>
               <tr>
-                <th style={{ width: "24%" }}>Tier</th>
-                <th style={{ width: "24%" }}>Channel</th>
-                <th>Use for</th>
+                <th style={{ width: "28%" }}>Channel</th>
+                <th>Escalation contact</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td>
-                  <strong>Tier 1.</strong> Routine
+                  <strong>Email</strong>
                 </td>
                 <td>
                   <a
                     className="contact-link"
-                    href="mailto:info@infoseck2k.com?subject=K2K-HZR-WESTFALEN-V1"
+                    href="mailto:support@infoseck2k.com?subject=K2K-HZR-WESTFALEN-V1"
                   >
-                    Engagement lead via email
+                    support@infoseck2k.com
                   </a>
-                </td>
-                <td>
-                  Clarifications, additional evidence requests, scheduling.
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <strong>Tier 2.</strong> Priority
-                </td>
-                <td>
-                  <a className="contact-link" href="tel:+442045835454">
-                    +44 (0)20 4583 5454
-                  </a>
-                </td>
-                <td>
-                  New finding observed by recipient, urgent verification,
-                  time-sensitive validation.
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <strong>Tier 3.</strong> Active incident
-                </td>
-                <td>
-                  <a className="contact-link" href="tel:+442045835454">
-                    24/7 hotline
-                  </a>
-                </td>
-                <td>
-                  Suspected active compromise, ransom note, leak-site listing
-                  referencing recipient brand.
+                  <div
+                    style={{
+                      marginTop: 8,
+                      fontSize: 11,
+                      color: "var(--ink-mid)",
+                      lineHeight: 1.55,
+                    }}
+                  >
+                    All escalations for this engagement—routine clarifications,
+                    urgent findings, time-sensitive validation, and suspected
+                    active incidents—should be sent to this address. Quote
+                    engagement reference{" "}
+                    <code className="mono">{report?.meta?.engagementRef}</code>.
+                  </div>
                 </td>
               </tr>
             </tbody>
