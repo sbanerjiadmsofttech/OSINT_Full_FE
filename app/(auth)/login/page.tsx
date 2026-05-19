@@ -2,10 +2,10 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { signOut, useSession, signIn } from "next-auth/react";
 
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { showToast } from "@/components/customComponents/toast";
 import {
   IoCheckmarkCircleOutline,
@@ -18,10 +18,28 @@ export default function SignIn() {
   const [emailId, setEmailId] = useState("");
   const [password, setPassword] = useState("");
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const handledSessionErrorRef = useRef(false);
   // const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
   const callbackUrl = "/search";
+
+  const isSessionError = (message?: string | null) => {
+    if (!message) return false;
+
+    return (
+      message === "SessionRequired" ||
+      message === "SessionExpired" ||
+      message === "RefreshAccessTokenError" ||
+      message.includes("SessionRequired") ||
+      message.includes("SessionExpired") ||
+      message.includes("RefreshAccessTokenError")
+    );
+  };
+
+  const sessionExpiredMessage =
+    "Your previous session expired. Please log in again.";
 
   const handleGoogleSignIn = async () => {
     setIsLoading(true);
@@ -60,6 +78,13 @@ export default function SignIn() {
     setIsLoading(true);
     setError("");
 
+    const authError = searchParams.get("error");
+
+    if (isSessionError(authError)) {
+      await signOut({ redirect: false });
+      router.replace("/login");
+    }
+
     try {
       if (validateInputs()) {
         try {
@@ -72,8 +97,16 @@ export default function SignIn() {
             }),
           });
           if (!response.ok) {
-            const errorData = await response.json();
-            throw new Error(errorData.error || "Login failed");
+            const errorData = await response.json().catch(() => null);
+            const backendError =
+              errorData?.error || errorData?.message || "Login failed";
+
+            if (isSessionError(String(backendError))) {
+              await signOut({ redirect: false });
+              throw new Error(sessionExpiredMessage);
+            }
+
+            throw new Error(backendError);
           }
           const userData = await response.json();
           console.log("userData", userData);
@@ -87,11 +120,22 @@ export default function SignIn() {
           console.log("result from next-auth", result);
 
           if (result?.error) {
-            setError(result.error || "Invalid credentials. Please try again.");
-            showToast(`Login failed: ${result.error}`, {
+            const message = isSessionError(result.error)
+              ? sessionExpiredMessage
+              : result.error || "Invalid credentials. Please try again.";
+
+            if (isSessionError(result.error)) {
+              await signOut({ redirect: false });
+            }
+
+            setError(message);
+
+            showToast(`Login failed: ${message}`, {
               type: "error",
               icon: <IoCloseCircleOutline className="text-2xl text-red-500" />,
             });
+
+            return;
           } else if (result?.ok) {
             showToast("Login successful", {
               type: "success",
@@ -129,19 +173,33 @@ export default function SignIn() {
   };
 
   useEffect(() => {
-    if (status !== "authenticated" || !session?.user?.email) return;
+    const authError = searchParams.get("error");
 
+    if (!isSessionError(authError)) return;
+    if (handledSessionErrorRef.current) return;
 
+    handledSessionErrorRef.current = true;
 
-    if (status === "authenticated") {
-      router.replace(callbackUrl);
+    setError(sessionExpiredMessage);
+
+    // Remove ?error=SessionExpired without calling signOut again.
+    router.replace("/login");
+  }, [searchParams, router]);
+
+  useEffect(() => {
+    if (status !== "authenticated") return;
+
+    if ((session as any)?.error === "SessionExpired") {
+      setError(sessionExpiredMessage);
       return;
     }
 
-    // Silent sign out: clear session without redirecting/reloading.
-    void signOut({ redirect: false });
-    // setError("You have been signed out.");
+    if (session?.user?.email) {
+      router.replace(callbackUrl);
+    }
   }, [status, session, callbackUrl, router]);
+
+
 
   return (
     <main className="login-bg">

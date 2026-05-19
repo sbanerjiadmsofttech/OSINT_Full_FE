@@ -94,14 +94,14 @@ export const setBrowserCookie = (setCookie: string) => {
     cookies().set(
       "accessToken",
       accessTokenCookie.value,
-      parseCookieOptions(accessTokenCookie.attrs)
+      parseCookieOptions(accessTokenCookie.attrs),
     );
   }
   if (refreshTokenCookie) {
     cookies().set(
       "refreshToken",
       refreshTokenCookie.value,
-      parseCookieOptions(refreshTokenCookie.attrs)
+      parseCookieOptions(refreshTokenCookie.attrs),
     );
   }
 };
@@ -145,14 +145,14 @@ export const parseBackendExpiryFromSetCookie = (setCookieHeader: string) => {
     //   return Math.floor(new Date(access.expires).getTime() / 1000);
     // }
     if (typeof access.maxAge !== "undefined") {
-      return Number(access.maxAge);
+      return Math.floor(Date.now() / 1000) + Number(access.maxAge);
     }
     // Fallback: if cookie value is a JWT, decode `exp`
     if (access.value && access.value.includes(".")) {
       try {
         const payloadJson = Buffer.from(
           access.value.split(".")[1],
-          "base64"
+          "base64",
         ).toString("utf8");
         const payload = JSON.parse(payloadJson);
         if (typeof payload.exp === "number") return payload.exp;
