@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import React from "react";
 import reportData from "./report-new.json";
 import Link from "next/link";
+import { MarkdownText } from "@/components/report/MarkdownText";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -261,7 +262,7 @@ const Page = async ({
                   lineHeight: "1.55",
                 }}
               >
-                <strong style={{ color: "#fff" }}>Verdict:</strong> {report?.horizonIndex?.verdict}
+                <strong style={{ color: "#fff" }}>Verdict:</strong> <MarkdownText>{report?.horizonIndex?.verdict}</MarkdownText>
               </div>
             </div>
             <div className="block">
@@ -354,7 +355,7 @@ const Page = async ({
                       <strong style={{ color: "var(--ink)" }}>
                         {index + 1}. {risk?.title}
                       </strong>{" "}
-                      {risk?.detail}
+                      <MarkdownText>{risk?.detail}</MarkdownText>
                     </li>))
                 }
               </ul>
@@ -422,7 +423,7 @@ const Page = async ({
                   Confidence
                 </div>
                 <div style={{ color: "var(--ink-mid)", lineHeight: "1.55" }}>
-                  {report?.executiveSummary?.narrative?.confidence}
+                  <MarkdownText>{report?.executiveSummary?.narrative?.confidence}</MarkdownText>
                 </div>
               </div>
               <div>
@@ -440,7 +441,7 @@ const Page = async ({
                   90-Day Path to B
                 </div>
                 <div style={{ color: "var(--ink-mid)", lineHeight: "1.55" }}>
-                  {report?.executiveSummary?.narrative?.pathToB}
+                  <MarkdownText>{report?.executiveSummary?.narrative?.pathToB}</MarkdownText>
                 </div>
               </div>
               <div>
@@ -458,7 +459,7 @@ const Page = async ({
                   Sector Match
                 </div>
                 <div style={{ color: "var(--ink-mid)", lineHeight: "1.55" }}>
-                  {report?.executiveSummary?.narrative?.sectorMatch}
+                  <MarkdownText>{report?.executiveSummary?.narrative?.sectorMatch}</MarkdownText>
                 </div>
               </div>
             </div>
@@ -471,16 +472,6 @@ const Page = async ({
       </section>
       {/* ============ PAGE 3 · TABLE OF CONTENTS ============ */}
       <section className="page" data-screen-label="03 Table of Contents">
-        {/* <div className="page-header">
-          <img
-            src="/img/k2k-horizon-logo-dark.svg"
-            className="logo-mini"
-            alt="Infosec K2K"
-          />
-          <div className="hdr-meta">
-            Westfalen · 2026.04.28 · Confidential
-          </div>
-        </div> */}
         <div className="page-body">
           <div className="sec-head">
             <div className="sec-num">
@@ -533,56 +524,22 @@ const Page = async ({
                     <td style={{ padding: "5px 0", color: "var(--ink-mid)" }}>
                       Cover
                     </td>
-                    <td
-                      style={{
-                        textAlign: "right",
-                        fontWeight: 500,
-                        color: "var(--ink)",
-                      }}
-                    >
-                      01
-                    </td>
+
                   </tr>
                   <tr>
                     <td style={{ padding: "5px 0", color: "var(--ink)" }}>
                       <strong>Executive Summary</strong>
                     </td>
-                    <td
-                      style={{
-                        textAlign: "right",
-                        fontWeight: 500,
-                        color: "var(--ink)",
-                      }}
-                    >
-                      02
-                    </td>
+
                   </tr>
                   <tr>
                     <td style={{ padding: "5px 0", color: "var(--ink-mid)" }}>
                       Table of Contents
                     </td>
-                    <td
-                      style={{
-                        textAlign: "right",
-                        fontWeight: 500,
-                        color: "var(--ink)",
-                      }}
-                    >
-                      03
-                    </td>
                   </tr>
                   <tr style={{ borderTop: "1px solid var(--border)" }}>
                     <td style={{ padding: "8px 0 4px", color: "var(--ink)" }}>
                       <strong>1. Executive Briefing</strong>
-                    </td>
-                    <td
-                      style={{
-                        textAlign: "right",
-                        fontWeight: 500,
-                        color: "var(--ink)",
-                      }}
-                    >
-                      04
                     </td>
                   </tr>
                   <tr>
@@ -595,15 +552,6 @@ const Page = async ({
                     >
                       1.1 Business Impact Overview
                     </td>
-                    <td
-                      style={{
-                        textAlign: "right",
-                        color: "var(--ink-muted)",
-                        fontSize: "10.5px",
-                      }}
-                    >
-                      04
-                    </td>
                   </tr>
                   <tr>
                     <td
@@ -614,15 +562,6 @@ const Page = async ({
                       }}
                     >
                       1.2 Potential Attack Scenarios
-                    </td>
-                    <td
-                      style={{
-                        textAlign: "right",
-                        color: "var(--ink-muted)",
-                        fontSize: "10.5px",
-                      }}
-                    >
-                      04
                     </td>
                   </tr>
                   <tr>
@@ -635,28 +574,10 @@ const Page = async ({
                     >
                       1.3 Severity Scale (A–F)
                     </td>
-                    <td
-                      style={{
-                        textAlign: "right",
-                        color: "var(--ink-muted)",
-                        fontSize: "10.5px",
-                      }}
-                    >
-                      04
-                    </td>
                   </tr>
                   <tr style={{ borderTop: "1px solid var(--border)" }}>
                     <td style={{ padding: "8px 0 4px", color: "var(--ink)" }}>
                       <strong>2. HORIZON Index</strong>
-                    </td>
-                    <td
-                      style={{
-                        textAlign: "right",
-                        fontWeight: 500,
-                        color: "var(--ink)",
-                      }}
-                    >
-                      05
                     </td>
                   </tr>
                   <tr>
@@ -669,15 +590,6 @@ const Page = async ({
                     >
                       2.1 Five-layer Decomposition
                     </td>
-                    <td
-                      style={{
-                        textAlign: "right",
-                        color: "var(--ink-muted)",
-                        fontSize: "10.5px",
-                      }}
-                    >
-                      05
-                    </td>
                   </tr>
                   <tr>
                     <td
@@ -689,28 +601,10 @@ const Page = async ({
                     >
                       2.2 HIRR Formula
                     </td>
-                    <td
-                      style={{
-                        textAlign: "right",
-                        color: "var(--ink-muted)",
-                        fontSize: "10.5px",
-                      }}
-                    >
-                      05
-                    </td>
                   </tr>
                   <tr style={{ borderTop: "1px solid var(--border)" }}>
                     <td style={{ padding: "8px 0 4px", color: "var(--ink)" }}>
                       <strong>3. Findings Register (58)</strong>
-                    </td>
-                    <td
-                      style={{
-                        textAlign: "right",
-                        fontWeight: 500,
-                        color: "var(--ink)",
-                      }}
-                    >
-                      06
                     </td>
                   </tr>
                   <tr>
@@ -723,15 +617,6 @@ const Page = async ({
                     >
                       3.1 Credential + Spoofed Domains
                     </td>
-                    <td
-                      style={{
-                        textAlign: "right",
-                        color: "var(--ink-muted)",
-                        fontSize: "10.5px",
-                      }}
-                    >
-                      06
-                    </td>
                   </tr>
                   <tr>
                     <td
@@ -742,15 +627,6 @@ const Page = async ({
                       }}
                     >
                       3.2 DNS &amp; Email
-                    </td>
-                    <td
-                      style={{
-                        textAlign: "right",
-                        color: "var(--ink-muted)",
-                        fontSize: "10.5px",
-                      }}
-                    >
-                      07
                     </td>
                   </tr>
                   <tr>
@@ -763,15 +639,6 @@ const Page = async ({
                     >
                       3.3 Infrastructure
                     </td>
-                    <td
-                      style={{
-                        textAlign: "right",
-                        color: "var(--ink-muted)",
-                        fontSize: "10.5px",
-                      }}
-                    >
-                      08
-                    </td>
                   </tr>
                   <tr>
                     <td
@@ -783,42 +650,15 @@ const Page = async ({
                     >
                       3.4 MITRESight + Compliance
                     </td>
-                    <td
-                      style={{
-                        textAlign: "right",
-                        color: "var(--ink-muted)",
-                        fontSize: "10.5px",
-                      }}
-                    >
-                      09
-                    </td>
                   </tr>
                   <tr style={{ borderTop: "1px solid var(--border)" }}>
                     <td style={{ padding: "8px 0 4px", color: "var(--ink)" }}>
                       <strong>4. Sector Threat Intelligence</strong>
                     </td>
-                    <td
-                      style={{
-                        textAlign: "right",
-                        fontWeight: 500,
-                        color: "var(--ink)",
-                      }}
-                    >
-                      10
-                    </td>
                   </tr>
                   <tr style={{ borderTop: "1px solid var(--border)" }}>
                     <td style={{ padding: "8px 0 4px", color: "var(--ink)" }}>
                       <strong>5. 90-Day Action Roadmap</strong>
-                    </td>
-                    <td
-                      style={{
-                        textAlign: "right",
-                        fontWeight: 500,
-                        color: "var(--ink)",
-                      }}
-                    >
-                      11
                     </td>
                   </tr>
                   <tr>
@@ -831,15 +671,6 @@ const Page = async ({
                     >
                       5.1 Now · 0–72 hours
                     </td>
-                    <td
-                      style={{
-                        textAlign: "right",
-                        color: "var(--ink-muted)",
-                        fontSize: "10.5px",
-                      }}
-                    >
-                      11
-                    </td>
                   </tr>
                   <tr>
                     <td
@@ -851,15 +682,6 @@ const Page = async ({
                     >
                       5.2 Short-term · 30 days
                     </td>
-                    <td
-                      style={{
-                        textAlign: "right",
-                        color: "var(--ink-muted)",
-                        fontSize: "10.5px",
-                      }}
-                    >
-                      11
-                    </td>
                   </tr>
                   <tr>
                     <td
@@ -870,15 +692,6 @@ const Page = async ({
                       }}
                     >
                       5.3 Strategic · 90 days
-                    </td>
-                    <td
-                      style={{
-                        textAlign: "right",
-                        color: "var(--ink-muted)",
-                        fontSize: "10.5px",
-                      }}
-                    >
-                      11
                     </td>
                   </tr>
                 </tbody>
@@ -912,43 +725,19 @@ const Page = async ({
                     <td style={{ padding: "5px 0", color: "var(--ink-mid)" }}>
                       Technical Appendices Divider
                     </td>
-                    <td
-                      style={{
-                        textAlign: "right",
-                        fontWeight: 500,
-                        color: "var(--ink)",
-                      }}
-                    >
-                      12
-                    </td>
+
                   </tr>
                   <tr style={{ borderTop: "1px solid var(--border)" }}>
                     <td style={{ padding: "8px 0 4px", color: "var(--ink)" }}>
                       <strong>A. HORIZON Sub-Factor Rubric</strong>
                     </td>
-                    <td
-                      style={{
-                        textAlign: "right",
-                        fontWeight: 500,
-                        color: "var(--ink)",
-                      }}
-                    >
-                      13
-                    </td>
+
                   </tr>
                   <tr style={{ borderTop: "1px solid var(--border)" }}>
                     <td style={{ padding: "8px 0 4px", color: "var(--ink)" }}>
                       <strong>B. Credential Exposure</strong>
                     </td>
-                    <td
-                      style={{
-                        textAlign: "right",
-                        fontWeight: 500,
-                        color: "var(--ink)",
-                      }}
-                    >
-                      14
-                    </td>
+
                   </tr>
                   <tr>
                     <td
@@ -958,17 +747,9 @@ const Page = async ({
                         fontSize: "10.5px",
                       }}
                     >
-                      B.1 Exposed Accounts (17)
+                      B.1 Exposed Accounts
                     </td>
-                    <td
-                      style={{
-                        textAlign: "right",
-                        color: "var(--ink-muted)",
-                        fontSize: "10.5px",
-                      }}
-                    >
-                      14
-                    </td>
+
                   </tr>
                   <tr>
                     <td
@@ -978,45 +759,21 @@ const Page = async ({
                         fontSize: "10.5px",
                       }}
                     >
-                      B.2 Accounts with Passwords (11)
+                      B.2 Accounts with Passwords
                     </td>
-                    <td
-                      style={{
-                        textAlign: "right",
-                        color: "var(--ink-muted)",
-                        fontSize: "10.5px",
-                      }}
-                    >
-                      15
-                    </td>
+
                   </tr>
                   <tr style={{ borderTop: "1px solid var(--border)" }}>
                     <td style={{ padding: "8px 0 4px", color: "var(--ink)" }}>
                       <strong>C. Domain Intelligence</strong>
                     </td>
-                    <td
-                      style={{
-                        textAlign: "right",
-                        fontWeight: 500,
-                        color: "var(--ink)",
-                      }}
-                    >
-                      16
-                    </td>
+
                   </tr>
                   <tr style={{ borderTop: "1px solid var(--border)" }}>
                     <td style={{ padding: "8px 0 4px", color: "var(--ink)" }}>
                       <strong>D. Infrastructure Evidence</strong>
                     </td>
-                    <td
-                      style={{
-                        textAlign: "right",
-                        fontWeight: 500,
-                        color: "var(--ink)",
-                      }}
-                    >
-                      17
-                    </td>
+
                   </tr>
                   <tr>
                     <td
@@ -1026,85 +783,23 @@ const Page = async ({
                         fontSize: "10.5px",
                       }}
                     >
-                      D.1 Subdomain Register 1/3
+                      D.1 Subdomain Register
                     </td>
-                    <td
-                      style={{
-                        textAlign: "right",
-                        color: "var(--ink-muted)",
-                        fontSize: "10.5px",
-                      }}
-                    >
-                      18
-                    </td>
+
                   </tr>
-                  <tr>
-                    <td
-                      style={{
-                        padding: "2px 0 2px 14px",
-                        color: "var(--ink-muted)",
-                        fontSize: "10.5px",
-                      }}
-                    >
-                      D.2 Subdomain Register 2/3
-                    </td>
-                    <td
-                      style={{
-                        textAlign: "right",
-                        color: "var(--ink-muted)",
-                        fontSize: "10.5px",
-                      }}
-                    >
-                      19
-                    </td>
-                  </tr>
-                  <tr>
-                    <td
-                      style={{
-                        padding: "2px 0 2px 14px",
-                        color: "var(--ink-muted)",
-                        fontSize: "10.5px",
-                      }}
-                    >
-                      D.3 Subdomain Register 3/3
-                    </td>
-                    <td
-                      style={{
-                        textAlign: "right",
-                        color: "var(--ink-muted)",
-                        fontSize: "10.5px",
-                      }}
-                    >
-                      20
-                    </td>
-                  </tr>
+
+
                   <tr style={{ borderTop: "1px solid var(--border)" }}>
                     <td style={{ padding: "8px 0 4px", color: "var(--ink)" }}>
                       <strong>E. DNS Security Audit</strong>
                     </td>
-                    <td
-                      style={{
-                        textAlign: "right",
-                        fontWeight: 500,
-                        color: "var(--ink)",
-                      }}
-                    >
-                      21
-                    </td>
+
                   </tr>
                   <tr style={{ borderTop: "1px solid var(--border)" }}>
                     <td style={{ padding: "8px 0 4px", color: "var(--ink)" }}>
                       <strong>F. MITRESight (ATT&amp;CK / D3FEND)</strong>
                     </td>
-                    <td
-                      style={{
-                        textAlign: "right",
-                        fontWeight: 500,
-                        color: "var(--ink)",
-                      }}
-                    >
-                      22
-                    </td>
+
                   </tr>
                   <tr>
                     <td
@@ -1116,141 +811,61 @@ const Page = async ({
                     >
                       F.3–F.5 Compliance Mapping
                     </td>
-                    <td
-                      style={{
-                        textAlign: "right",
-                        color: "var(--ink-muted)",
-                        fontSize: "10.5px",
-                      }}
-                    >
-                      23
-                    </td>
+
                   </tr>
                   <tr style={{ borderTop: "1px solid var(--border)" }}>
                     <td style={{ padding: "8px 0 4px", color: "var(--ink)" }}>
                       <strong>G. Defensive Coverage Map (D3FEND)</strong>
                     </td>
-                    <td
-                      style={{
-                        textAlign: "right",
-                        fontWeight: 500,
-                        color: "var(--ink)",
-                      }}
-                    >
-                      24
-                    </td>
+
                   </tr>
                   <tr style={{ borderTop: "1px solid var(--border)" }}>
                     <td style={{ padding: "8px 0 4px", color: "var(--ink)" }}>
                       <strong>H. Credential Exposure Timeline</strong>
                     </td>
-                    <td
-                      style={{
-                        textAlign: "right",
-                        fontWeight: 500,
-                        color: "var(--ink)",
-                      }}
-                    >
-                      25
-                    </td>
+
                   </tr>
                   <tr style={{ borderTop: "1px solid var(--border)" }}>
                     <td style={{ padding: "8px 0 4px", color: "var(--ink)" }}>
                       <strong>I. Brand &amp; Identity Footprint</strong>
                     </td>
-                    <td
-                      style={{
-                        textAlign: "right",
-                        fontWeight: 500,
-                        color: "var(--ink)",
-                      }}
-                    >
-                      26
-                    </td>
+
                   </tr>
                   <tr style={{ borderTop: "1px solid var(--border)" }}>
                     <td style={{ padding: "8px 0 4px", color: "var(--ink)" }}>
                       <strong>J. Source Confidence &amp; Coverage</strong>
                     </td>
-                    <td
-                      style={{
-                        textAlign: "right",
-                        fontWeight: 500,
-                        color: "var(--ink)",
-                      }}
-                    >
-                      27
-                    </td>
+
                   </tr>
                   <tr style={{ borderTop: "1px solid var(--border)" }}>
                     <td style={{ padding: "8px 0 4px", color: "var(--ink)" }}>
                       <strong>K. Indicators of Compromise (IOC)</strong>
                     </td>
-                    <td
-                      style={{
-                        textAlign: "right",
-                        fontWeight: 500,
-                        color: "var(--ink)",
-                      }}
-                    >
-                      28
-                    </td>
+
                   </tr>
                   <tr style={{ borderTop: "1px solid var(--border)" }}>
                     <td style={{ padding: "8px 0 4px", color: "var(--ink)" }}>
                       <strong>L. Glossary &amp; Acronyms</strong>
                     </td>
-                    <td
-                      style={{
-                        textAlign: "right",
-                        fontWeight: 500,
-                        color: "var(--ink)",
-                      }}
-                    >
-                      29
-                    </td>
+
                   </tr>
                   <tr style={{ borderTop: "1px solid var(--border)" }}>
                     <td style={{ padding: "8px 0 4px", color: "var(--ink)" }}>
                       <strong>M. Methodology &amp; Limits</strong>
                     </td>
-                    <td
-                      style={{
-                        textAlign: "right",
-                        fontWeight: 500,
-                        color: "var(--ink)",
-                      }}
-                    >
-                      30
-                    </td>
+
                   </tr>
                   <tr style={{ borderTop: "1px solid var(--border)" }}>
                     <td style={{ padding: "8px 0 4px", color: "var(--ink)" }}>
                       <strong>Legal Notices &amp; Use Restrictions</strong>
                     </td>
-                    <td
-                      style={{
-                        textAlign: "right",
-                        fontWeight: 500,
-                        color: "var(--ink)",
-                      }}
-                    >
-                      31
-                    </td>
+
                   </tr>
                   <tr style={{ borderTop: "1px solid var(--border)" }}>
                     <td style={{ padding: "8px 0 4px", color: "var(--ink)" }}>
                       <strong>Contact &amp; Support</strong>
                     </td>
-                    <td
-                      style={{
-                        textAlign: "right",
-                        fontWeight: 500,
-                        color: "var(--ink)",
-                      }}
-                    >
-                      32
-                    </td>
+
                   </tr>
                 </tbody>
               </table>
@@ -1345,7 +960,7 @@ const Page = async ({
                     <span className="scn-refs">{scenario?.findingRefs?.join(" · ")}</span>
                   </div>
                   <div className="scn-body">
-                    {scenario?.narrative}
+                    <MarkdownText>{scenario?.narrative}</MarkdownText>
                     <strong>Average loss: {scenario?.impactRange?.low} - {scenario?.impactRange?.high} {scenario?.impactRange?.currency}</strong>
                   </div>
                 </div>
@@ -1364,7 +979,7 @@ const Page = async ({
                 <div key={index} className={`sev sev-${scale?.grade?.toLowerCase()}`}>
                   <div className="sev-letter">{scale?.grade}</div>
                   <div className="sev-name">{scale?.label}</div>
-                  <div className="sev-def">{scale?.definition}</div>
+                  <div className="sev-def"><MarkdownText>{scale?.definition}</MarkdownText></div>
                   <div className="sev-foot"><span className="sev-band">{scale?.band}</span></div>
                 </div>
               ))
@@ -1488,13 +1103,13 @@ const Page = async ({
                   lineHeight: "1.55",
                 }}
               >
-                <strong style={{ color: "#fff" }}>Verdict:</strong> {report?.horizonIndex?.verdict}
+                <strong style={{ color: "#fff" }}>Verdict:</strong> <MarkdownText>{report?.horizonIndex?.verdict}</MarkdownText>
               </div>
             </div>
             <div className="block"
             >
               <div className="block-l">
-                {report?.horizonIndex?.executiveCallout?.headline}
+                <MarkdownText>{report?.horizonIndex?.executiveCallout?.headline}</MarkdownText>
               </div>
               <p
                 style={{
@@ -1503,7 +1118,7 @@ const Page = async ({
                   lineHeight: "1.6",
                 }}
               >
-                {report?.horizonIndex?.executiveCallout?.body}
+                <MarkdownText>{report?.horizonIndex?.executiveCallout?.body}</MarkdownText>
               </p>
               <div
                 style={{
@@ -1550,7 +1165,7 @@ const Page = async ({
                   <h2 className="h-letter">{layer?.code}</h2>
                   <p className="h-word">{layer?.name}</p>
                   <p className="h-desc">
-                    {layer?.whatItMeasures}
+                    <MarkdownText>{layer?.whatItMeasures}</MarkdownText>
                   </p>
                   <p className="h-score">
                     <span className="n crit">{layer?.score}</span>
@@ -1574,7 +1189,7 @@ const Page = async ({
                 report?.horizonIndex?.layers?.map((layer: any, index: number) => (
                   <tr key={index}>
                     <td>{layer?.name}</td>
-                    <td>{layer?.whatItMeasures}</td>
+                    <td><MarkdownText>{layer?.whatItMeasures}</MarkdownText></td>
                     <td>{layer?.score} / 100</td>
                     <td><span className={`pill ${layer?.status.toLowerCase() === "critical" ? "text-[--critical] bg-[--crit-bg]"
                       : layer?.status.toLowerCase() === "high" ? "text-[--high] bg-[--high-bg]"
@@ -1648,7 +1263,7 @@ const Page = async ({
                                 : "text-[--low] bg-[--low-bg]"}`}>{finding?.severity}</span></td>
                           <td className="fr-find">
                             <strong>{finding?.title}. </strong>
-                            {finding?.description}</td>
+                            <MarkdownText>{finding?.description}</MarkdownText></td>
                           <td className="fr-layer">{finding?.layer?.join(" + ")}</td>
                           <td className="fr-adm">{finding?.admiralty}</td>
                           <td className="fr-tier">{finding?.tier}</td>
@@ -1690,7 +1305,7 @@ const Page = async ({
                                 : "text-[--low] bg-[--low-bg]"}`}>{finding?.severity}</span></td>
                           <td className="fr-find">
                             <strong>{finding?.title}. </strong>
-                            {finding?.description}</td>
+                            <MarkdownText>{finding?.description}</MarkdownText></td>
                           <td className="fr-layer">{finding?.layer?.join(" + ")}</td>
                           <td className="fr-adm">{finding?.admiralty}</td>
                           <td className="fr-tier">{finding?.tier}</td>
@@ -1732,7 +1347,7 @@ const Page = async ({
                                 : "text-[--low] bg-[--low-bg]"}`}>{finding?.severity}</span></td>
                           <td className="fr-find">
                             <strong>{finding?.title}. </strong>
-                            {finding?.description}</td>
+                            <MarkdownText>{finding?.description}</MarkdownText></td>
                           <td className="fr-layer">{finding?.layer?.join(" + ")}</td>
                           <td className="fr-adm">{finding?.admiralty}</td>
                           <td className="fr-tier">{finding?.tier}</td>
@@ -1774,7 +1389,7 @@ const Page = async ({
                                 : "text-[--low] bg-[--low-bg]"}`}>{finding?.severity}</span></td>
                           <td className="fr-find">
                             <strong>{finding?.title}. </strong>
-                            {finding?.description}</td>
+                            <MarkdownText>{finding?.description}</MarkdownText></td>
                           <td className="fr-layer">{finding?.layer?.join(" + ")}</td>
                           <td className="fr-adm">{finding?.admiralty}</td>
                           <td className="fr-tier">{finding?.tier}</td>
@@ -1816,7 +1431,7 @@ const Page = async ({
                                 : "text-[--low] bg-[--low-bg]"}`}>{finding?.severity}</span></td>
                           <td className="fr-find">
                             <strong>{finding?.title}. </strong>
-                            {finding?.description}</td>
+                            <MarkdownText>{finding?.description}</MarkdownText></td>
                           <td className="fr-layer">{finding?.layer?.join(" + ")}</td>
                           <td className="fr-adm">{finding?.admiralty}</td>
                           <td className="fr-tier">{finding?.tier}</td>
@@ -1858,7 +1473,7 @@ const Page = async ({
                                 : "text-[--low] bg-[--low-bg]"}`}>{finding?.severity}</span></td>
                           <td className="fr-find">
                             <strong>{finding?.title}. </strong>
-                            {finding?.description}</td>
+                            <MarkdownText>{finding?.description}</MarkdownText></td>
                           <td className="fr-layer">{finding?.layer?.join(" + ")}</td>
                           <td className="fr-adm">{finding?.admiralty}</td>
                           <td className="fr-tier">{finding?.tier}</td>
@@ -1928,7 +1543,7 @@ const Page = async ({
                     {campaign?.title}
                   </div>
                   <div className="peer-desc">
-                    {campaign?.description}
+                    <MarkdownText>{campaign?.description}</MarkdownText>
                   </div>
                   <div className="peer-foot">
                     <span>
@@ -1970,7 +1585,7 @@ const Page = async ({
               <div className="sec-lede">
                 Every action is cross-referenced to a finding number. The
                 0–72h column addresses Tier 1 findings directly; subsequent
-                columns close out medium-severity gaps and move the program
+                columns close out medium-severity gaps and move the programme
                 onto continuous monitoring.
               </div>
             </div>
@@ -1987,7 +1602,7 @@ const Page = async ({
                         <li key={actionIndex}>
                           <span className="n">{action?.id}</span>
                           <span>
-                            <strong>{action?.title}</strong> {action?.desc}
+                            <strong>{action?.title}</strong> <MarkdownText>{action?.desc}</MarkdownText>
                             <span className="ref">{action?.findingRefs?.join(" · ")}</span>
                             <span className="eff s">{action?.effort}</span>
                           </span>
@@ -2010,7 +1625,7 @@ const Page = async ({
                     <div
                       className="text-[9px] font-bold uppercase tracking-[0.18em] text-[--cyan]"
                     >
-                      {owner?.label}
+                      <MarkdownText>{owner?.label}</MarkdownText>
                     </div>
                     <div className="text-[--ink-mid] leading-[1.55] text-[12px]">
                       Actions {owner?.actions?.join(", ")}. <br /> Owner:{" "}
@@ -2664,8 +2279,8 @@ const Page = async ({
                     <td>
                       <span className={`pill ${record?.level?.toLowerCase() === "critical" ? "crit" : record?.level?.toLowerCase() === "high" ? "high" : "med"}`}>{record?.level}</span>
                     </td>
-                    <td>{record?.title}</td>
-                    <td>{record?.reason}</td>
+                    <td><MarkdownText>{record?.title}</MarkdownText></td>
+                    <td><MarkdownText>{record?.reason}</MarkdownText></td>
                   </tr>
                 ))
               }
@@ -2856,7 +2471,7 @@ const Page = async ({
                 lineHeight: "1.55",
               }}
             >
-              {report?.appendixD?.subdomainRegisterInfo}
+              <MarkdownText>{report?.appendixD?.subdomainRegisterInfo}</MarkdownText>
             </p>
           </div>
         </div>
@@ -2987,7 +2602,7 @@ const Page = async ({
                 lineHeight: "1.6",
               }}
             >
-              {report?.dnsSecurityAudit?.summaryNarrative}
+              <MarkdownText>{report?.dnsSecurityAudit?.summaryNarrative}</MarkdownText>
             </p>
           </div>
         </div>
@@ -3052,7 +2667,7 @@ const Page = async ({
               report?.appendixF?.hypotheses?.map((hypothesis: any, index: number) => (
                 <tr key={index}>
                   <td>{hypothesis?.rank}</td>
-                  <td>{hypothesis?.hypothesis}</td>
+                  <td><MarkdownText>{hypothesis?.hypothesis}</MarkdownText></td>
                   <td>
                     <span className={`pill ${hypothesis?.severity?.toLowerCase() === "high" ? "high" : hypothesis?.severity?.toLowerCase() === "medium" ? "med" : "low"}`}>{hypothesis?.severity}</span>
                   </td>
@@ -3074,13 +2689,24 @@ const Page = async ({
                         {hypothesis.actors.map((actor: any, idx: number) => (
                           <li key={actor.id || idx} style={{ marginBottom: 2, lineHeight: 1.3 }}>
                             <span style={{ fontWeight: 600, color: "var(--ink)" }}>{actor.name}</span>
-                            {actor.description &&
-                              <span style={{ fontSize: 11, color: "var(--ink-mid)", marginLeft: 6, fontStyle: "italic" }}>
-                                {actor.description.length > 180
-                                  ? actor.description.slice(0, 180).replace(/\s+\S*$/, "") + "…"
-                                  : actor.description}
+                            {actor.description && (
+                              <span
+                                style={{
+                                  fontSize: 11,
+                                  color: "var(--ink-mid)",
+                                  marginLeft: 6,
+                                  fontStyle: "italic",
+                                }}
+                              >
+                                <MarkdownText>
+                                  {actor.description.length > 180
+                                    ? actor.description
+                                      .slice(0, 180)
+                                      .replace(/\s+\S*$/, "") + "…"
+                                    : actor.description}
+                                </MarkdownText>
                               </span>
-                            }
+                            )}
                           </li>
                         ))}
                       </ul>
@@ -3100,7 +2726,7 @@ const Page = async ({
                 <th>Technique</th>
                 <th style={{ width: 74 }}>Severity</th>
                 <th>Evidence</th>
-                <th>D3FEND Defenses</th>
+                <th>D3FEND Defences</th>
               </tr>
             </thead>
             <tbody>
@@ -3111,7 +2737,7 @@ const Page = async ({
                     <td>
                       <span className={`pill ${technique?.severity?.toLowerCase() === "high" ? "high" : technique?.severity?.toLowerCase() === "medium" ? "med" : "low"}`}>{technique?.severity}</span>
                     </td>
-                    <td>{technique?.evidence}</td>
+                    <td><MarkdownText>{technique?.evidence}</MarkdownText></td>
                     <td className="mono-cell">{technique?.d3fend?.join(", ")}</td>
                   </tr>
                 ))
@@ -3163,7 +2789,7 @@ const Page = async ({
                     <td>
                       <span className="pill navy">{complianceMapping?.framework}</span>
                     </td>
-                    <td>{complianceMapping?.control}</td>
+                    <td><MarkdownText>{complianceMapping?.control}</MarkdownText></td>
                     <td>
                       <strong style={{ color: "var(--poor-text)" }}>{complianceMapping?.mappedHypothesesCount}</strong>
                     </td>
@@ -3266,7 +2892,7 @@ const Page = async ({
               <p
                 className="mt-2 text-[var(--ink-muted)] text-xs p-2"
               >
-                {report?.appendixF?.matrixNarrative?.body}
+                <MarkdownText>{report?.appendixF?.matrixNarrative?.body}</MarkdownText>
               </p>
             </div>
           </div>
@@ -3317,11 +2943,11 @@ const Page = async ({
 
                         <tr key={index}>
                           <td className="mono-cell">{row?.techniqueId}</td>
-                          <td>{row?.techniqueName}</td>
+                          <td><MarkdownText>{row?.techniqueName}</MarkdownText></td>
                           <td>
                             <span className={`pill ${row?.severity?.toLowerCase() === "high" ? "high" : row?.severity?.toLowerCase() === "medium" ? "med" : "low"}`}>{row?.severity}</span>
                           </td>
-                          <td>{row?.evidence}</td>
+                          <td><MarkdownText>{row?.evidence}</MarkdownText></td>
                           <td>
                             {row?.d3fendControls?.join(", ")}
                           </td>
@@ -3550,7 +3176,7 @@ const Page = async ({
                   lineHeight: "1.6",
                 }}
               >
-                {report?.appendixH?.narratives?.readingTheCurve}
+                <MarkdownText>{report?.appendixH?.narratives?.readingTheCurve}</MarkdownText>
               </p>
             </div>
             <div className="block " >
@@ -3562,7 +3188,7 @@ const Page = async ({
                   lineHeight: "1.6",
                 }}
               >
-                {report?.appendixH?.narratives?.implicationForResponse}
+                <MarkdownText>{report?.appendixH?.narratives?.implicationForResponse}</MarkdownText>
               </p>
             </div>
           </div>
@@ -3675,7 +3301,7 @@ const Page = async ({
                       <span className={`pill ${surface?.riskTag?.toLowerCase() === "high" ? "high" : surface?.riskTag?.toLowerCase() === "medium" ? "med" : "low"}`}>{surface?.riskTag}</span>
                     </td>
                     <td>
-                      {surface?.sampleObservation}
+                      <MarkdownText>{surface?.sampleObservation}</MarkdownText>
                     </td>
                   </tr>
                 ))
@@ -3703,7 +3329,7 @@ const Page = async ({
               <ul className="list-none p-0 mt-2">
                 {
                   report?.appendixI?.collectionGaps?.recommended?.map((gap: any, index: number) => (
-                    <li key={index} className="py-1">{index + 1}. {gap}</li>
+                    <li key={index} className="py-1">{index + 1}. <MarkdownText>{gap}</MarkdownText></li>
                   ))
                 }
               </ul>
@@ -3715,7 +3341,7 @@ const Page = async ({
               <ul className="list-none p-0 mt-2">
                 {
                   report?.appendixI?.collectionGaps?.checkedNoSignal?.map((gap: any, index: number) => (
-                    <li key={index} className="py-1">{index + 1}. {gap}</li>
+                    <li key={index} className="py-1">{index + 1}. <MarkdownText>{gap}</MarkdownText></li>
                   ))
                 }
 
@@ -3773,7 +3399,7 @@ const Page = async ({
                   <tr key={index}>
                     <td>{reliability?.code}</td>
                     <td>{reliability?.reliability}</td>
-                    <td>{reliability?.definition}</td>
+                    <td><MarkdownText>{reliability?.definition}</MarkdownText></td>
                   </tr>
                 ))
               }
@@ -3797,7 +3423,7 @@ const Page = async ({
                   <tr key={index}>
                     <td>{credibility?.code}</td>
                     <td>{credibility?.credibility}</td>
-                    <td>{credibility?.definition}</td>
+                    <td><MarkdownText>{credibility?.definition}</MarkdownText></td>
                   </tr>
                 ))
               }
@@ -3817,7 +3443,7 @@ const Page = async ({
               }}
             >
               <strong style={{ color: "var(--ink)" }}>
-                {report?.appendixJ?.tier2Coverage?.headline}
+                <MarkdownText>{report?.appendixJ?.tier2Coverage?.headline}</MarkdownText>
               </strong>
             </p>
 
@@ -3893,7 +3519,7 @@ const Page = async ({
                 marginTop: 10,
               }}
             >
-              <strong>Important caveat:</strong> {report?.appendixJ?.tier2Coverage?.caveat}
+              <strong>Important caveat:</strong> <MarkdownText>{report?.appendixJ?.tier2Coverage?.caveat}</MarkdownText>
             </p>
           </div>
           <div className="subhead">
@@ -4007,7 +3633,7 @@ const Page = async ({
                     <td>{domain?.technique}</td>
                     <td><span className="pill high">{domain?.risk}</span></td>
                     <td>{domain?.mx}</td>
-                    <td>{domain?.notes}</td>
+                    <td><MarkdownText>{domain?.notes}</MarkdownText></td>
                     <td>
                       <span className="pill crit">{domain?.action}</span>
                     </td>
@@ -4038,7 +3664,7 @@ const Page = async ({
                     <td className="mono-cell">{service?.ip}</td>
                     <td>{service?.hosting}</td>
                     <td><span className="pill high">{service?.status}</span></td>
-                    <td>{service?.recommendation}</td>
+                    <td><MarkdownText>{service?.recommendation}</MarkdownText></td>
                   </tr>
                 ))
               }
@@ -4225,7 +3851,7 @@ const Page = async ({
                 }}
               >
                 <strong style={{ color: "var(--ink)" }}>BSI.</strong>{" "}
-                Bundesamt fur Sicherheit in der Informationstechnik. The
+                Bundesamt für Sicherheit in der Informationstechnik. The
                 German Federal Office for Information Security.
               </p>
               <p
@@ -4236,7 +3862,7 @@ const Page = async ({
                 }}
               >
                 <strong style={{ color: "var(--ink)" }}>CAA.</strong>{" "}
-                Certification Authority Authorization. DNS record that
+                Certification Authority Authorisation. DNS record that
                 restricts which CAs are permitted to issue TLS certificates
                 for a domain.
               </p>
@@ -4871,7 +4497,7 @@ const Page = async ({
                 </td>
                 <td>
                   All findings are derived from passive collection against
-                  publicly available, commercially licensed, or partner-shared
+                  publicly available, commercially licenced, or partner-shared
                   sources. No tenant logins were attempted, no credentials
                   were purchased, and no penetration testing was performed.
                 </td>
