@@ -41,11 +41,19 @@ import { MdOutlineDelete } from "react-icons/md";
 import ClassicLoader from "@/components/loader";
 import UpgradeToPremiumBtn from "@/components/customComponents/UpgradeToPremiumBtn";
 import { IdCard } from "lucide-react";
-import { CircleAlert, Globe } from "lucide-react";
+import { CalendarClock, CircleAlert, Globe, Zap } from "lucide-react";
 import { DropdownMenu, DropdownMenuLabel, DropdownMenuContent, DropdownMenuGroup, DropdownMenuTrigger, DropdownMenuItem, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
 import Header from "@/components/search/layout/Header";
 import { useTheme } from "next-themes";
 import SearchHistory from "@/components/search/SearchHistory";
+import ScheduleSearchModal from "@/components/search/ScheduleSearchModal";
+import { partitionScanHistory } from "@/lib/scan-history-utils";
+import {
+  formatDomain,
+  sanitizeDomainInput,
+  isValidDomain,
+  validateSearchQuery,
+} from "@/lib/domain-utils";
 
 
 // const uniqueCategories = [
@@ -251,11 +259,7 @@ const useCasesList = [
   },
 ];
 
-// Updated regex to allow subdomains such as app.infoseck2k.com and similar patterns
-const DOMAIN_REGEX = /^(?!:\/\/)(?=.{1,253}$)(([a-zA-Z0-9-]{1,63}\.)+([a-zA-Z]{2,}))$/;
 const COMMON_TLDS = [".com", ".org", ".net", ".io", ".co", ".ai", ".dev", ".in"];
-const sanitizeDomainInput = (value: string) => value.trim().toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/.*$/, "");
-const isValidDomain = (value: string) => DOMAIN_REGEX.test(value);
 const isProbablyDomainCandidate = (value: string) => /^[a-z0-9-]+(\.[a-z0-9-]+)*$/i.test(value);
 type DomainLiveStatus = "checking" | "live" | "not_live" | "unknown";
 
@@ -266,7 +270,8 @@ const SearchPage = () => {
   const [inputType, setInputType] = useState<string>("domain");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [useCasesList, setUseCasesList] = useState<any[]>([]);
-  const [scanHistory, setScanHistory] = useState<any[]>([]);
+  const [instantScans, setInstantScans] = useState<any[]>([]);
+  const [scheduledScans, setScheduledScans] = useState<any[]>([]);
   const { data: session } = useSession({ required: true });
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [historyLoading, setHistoryLoading] = useState<boolean>(true);
@@ -275,13 +280,15 @@ const SearchPage = () => {
   const [activeSuggestionIndex, setActiveSuggestionIndex] = useState<number>(-1);
   const [suggestionLiveStatus, setSuggestionLiveStatus] = useState<Record<string, DomainLiveStatus>>({});
   const [debouncedSearchQuery, setDebouncedSearchQuery] = useState<string>("");
+  const [scheduleModalOpen, setScheduleModalOpen] = useState<boolean>(false);
+  const [searchMode, setSearchMode] = useState<"now" | "schedule">("now");
   const suggestionContainerRef = useRef<HTMLDivElement>(null);
   const { theme, setTheme, resolvedTheme } = useTheme();
   const router = useRouter();
 
   const historyDomainSuggestions = useMemo(() => {
     const extracted = new Set<string>();
-    scanHistory.forEach((item) => {
+    [...instantScans, ...scheduledScans].forEach((item) => {
       const possibleValues = [item?.searchQuery, item?.query, item?.domain, item?.target];
       possibleValues.forEach((candidate) => {
         if (typeof candidate === "string") {
@@ -293,7 +300,7 @@ const SearchPage = () => {
       });
     });
     return Array.from(extracted);
-  }, [scanHistory]);
+  }, [instantScans, scheduledScans]);
 
   const domainSuggestions = useMemo(() => {
     if (inputType !== "domain") return [];
@@ -322,12 +329,28 @@ const SearchPage = () => {
 
   const getScanHistory = async () => {
     try {
-      const response = await fetch("/api/getScanHistory");
-      const data = await response.json();
-      if (response.ok) {
-        setScanHistory(data?.data || []);
+      const [historyRes, scheduledRes] = await Promise.all([
+        fetch("/api/getScanHistory"),
+        fetch("/api/getScheduledScans"),
+      ]);
+
+      const historyData = await historyRes.json();
+      let scheduledList: any[] = [];
+
+      if (scheduledRes.ok) {
+        const scheduledData = await scheduledRes.json();
+        scheduledList = scheduledData?.data ?? [];
+      }
+
+      if (historyRes.ok) {
+        const all = historyData?.data ?? [];
+        const { instant, scheduled: fromHistory } = partitionScanHistory(all);
+        setInstantScans(instant);
+        setScheduledScans(
+          scheduledList.length > 0 ? scheduledList : fromHistory
+        );
       } else {
-        console.error(data.error);
+        console.error(historyData.error);
       }
     } catch (error) {
       console.error(error);
@@ -350,82 +373,11 @@ const SearchPage = () => {
     }
   };
 
-  const validateSearchQuery = (query: string) => {
-    let valid = true;
-    let message = "Invalid search query";
-    if (inputType === "domain") {
-      // Only allow "domain.com" format (no subdomains, no protocols)
-      const value = formatDomain(query.trim());
-      // console.log("value", value);
-      // Reject if contains protocol or subdomains
-      // if (
-      //   value.startsWith("http://") ||
-      //   value.startsWith("https://") ||
-      //   value.toLowerCase().startsWith("www.")
-      // ) {
-      //   valid = false;
-      // }
-      if (!DOMAIN_REGEX.test(value)) {
-        valid = false;
-        message = "Please enter a valid domain in format example.com";
-      }
-    } else if (inputType === "username") {
-      if (query.trim().length > 0 && query.includes("@")) {
-        valid = false;
-        message = "Invalid username format";
-      }
-    } else if (inputType === "email") {
-      if (query.trim().length > 0 && query.includes("@")) {
-        valid = false;
-        message = "Invalid email format";
-      }
-    }
-
-    return {
-      valid,
-      message,
-    };
-  };
-
-  const formatDomain = (domain: string) => {
-    // Handles all kinds of URLs and extracts the domain name from them.
-    try {
-      // If already a bare domain (no protocol, slashes, etc.)
-      if (/^[a-zA-Z0-9.-]+$/.test(domain)) {
-        return domain.replace(/^www\./, "");
-      }
-
-      let urlString = domain.trim();
-
-      // Prefix protocol if none present for proper parsing
-      if (!/^([a-z][a-z0-9+\-.]*:)?\/\//i.test(urlString)) {
-        urlString = 'http://' + urlString;
-      }
-
-      let urlObj;
-      try {
-        urlObj = new URL(urlString);
-      } catch {
-        // fallback: try to extract domain-like substring for malformed input
-        const match = urlString.match(/([a-zA-Z0-9\-\.]+\.[a-zA-Z]{2,})/);
-        if (match) {
-          return match[1].replace(/^www\./, "");
-        }
-        return domain; // unable to extract, return as-is
-      }
-
-      let host = urlObj.hostname;
-      // Remove www.
-      return host.replace(/^www\./, "");
-    } catch {
-      return domain;
-    }
-  };
   const startSearch = async () => {
     try {
       setIsLoading(true);
       const formattedQuery = formatDomain(searchQuery);
-      const { valid, message } = validateSearchQuery(formattedQuery);
+      const { valid, message } = validateSearchQuery(formattedQuery, inputType);
       if (!valid) {
         showToast(message, {
           type: "custom",
@@ -508,6 +460,38 @@ const SearchPage = () => {
     }
   };
 
+  const cancelScheduledScan = async (scheduledTaskId: string) => {
+    // console.log("scheduledTaskId", scheduledTaskId);
+    try {
+      const response = await fetch("/api/cancelScheduledScan", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ scheduledTaskId }),
+      });
+      const data = await response.json();
+      if (response.ok) {
+        console.log("data", data);
+        getScanHistory();
+        showToast("Scheduled scan cancelled successfully", {
+          type: "success",
+          icon: (
+            <IoCheckmarkCircleOutline className="text-2xl text-green-500" />
+          ),
+        });
+      } else {
+        showToast("Failed to cancel scheduled scan", {
+          type: "error",
+          icon: <IoCloseCircleOutline className="text-2xl text-red-500" />,
+        });
+      }
+    } catch (error) {
+      showToast("Error cancelling scheduled scan", {
+        type: "error",
+        icon: <IoCloseCircleOutline className="text-2xl text-red-500" />,
+      });
+    }
+  };
+
   useEffect(() => {
     if (session && session.user?.name) {
       getScanHistory();
@@ -524,10 +508,10 @@ const SearchPage = () => {
   }, []);
 
   useEffect(() => {
-    if (session && session.user?.userType === 0 && scanHistory.length >= 3) {
+    if (session && session.user?.userType === 0 && instantScans.length >= 3) {
       setFreeLimitExceeded(true)
     }
-  }, [session, scanHistory]);
+  }, [session, instantScans]);
 
   const handleInputTypeChange = (value: string) => {
     setInputType(value);
@@ -755,7 +739,34 @@ const SearchPage = () => {
                   </h4>
                 </div>
 
-                <div className="flex justify-between items-center gap-3 mt-5">
+                <div
+                  className="search-mode-toggle"
+                  role="tablist"
+                  aria-label="How to run this scan"
+                >
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={searchMode === "now"}
+                    className={`search-mode-option ${searchMode === "now" ? "active" : ""}`}
+                    onClick={() => setSearchMode("now")}
+                  >
+                    <Zap size={15} aria-hidden />
+                    Run now
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={searchMode === "schedule"}
+                    className={`search-mode-option ${searchMode === "schedule" ? "active" : ""}`}
+                    onClick={() => setSearchMode("schedule")}
+                  >
+                    <CalendarClock size={15} aria-hidden />
+                    Schedule
+                  </button>
+                </div>
+
+                <div className="search-input-row flex justify-between items-center gap-3">
                   <Select
                     defaultValue="domain"
                     onValueChange={(value) => handleInputTypeChange(value)}
@@ -827,7 +838,11 @@ const SearchPage = () => {
                         }
                         if (e.key === "Enter") {
                           e.preventDefault();
-                          startSearch();
+                          if (searchMode === "schedule") {
+                            setScheduleModalOpen(true);
+                          } else {
+                            startSearch();
+                          }
                         }
                       }}
                     />
@@ -862,14 +877,60 @@ const SearchPage = () => {
                     )}
                   </div>
 
-                  <button
-                    className={`search-btn`}
-                    onClick={startSearch}
-                    disabled={isLoading || freeLimitExceeded}
-                  >
-                    Search
-                  </button>
+                  <div className="search-actions flex shrink-0">
+                    <button
+                      type="button"
+                      className={`search-btn ${searchMode === "schedule" ? "search-btn-schedule-mode" : ""}`}
+                      onClick={
+                        searchMode === "schedule"
+                          ? () => setScheduleModalOpen(true)
+                          : startSearch
+                      }
+                      disabled={isLoading || freeLimitExceeded}
+                      aria-label={
+                        searchMode === "schedule"
+                          ? "Open schedule options"
+                          : "Run search now"
+                      }
+                    >
+                      {searchMode === "schedule" ? (
+                        <>
+                          <CalendarClock size={17} aria-hidden />
+                          Schedule search
+                        </>
+                      ) : (
+                        "Search"
+                      )}
+                    </button>
+                  </div>
                 </div>
+
+                <p className="search-mode-hint">
+                  {searchMode === "now" ? (
+                    <>
+                      Starts your scan immediately. Need a future run?{" "}
+                      <button
+                        type="button"
+                        className="search-mode-hint-link"
+                        onClick={() => setSearchMode("schedule")}
+                      >
+                        Switch to Schedule
+                      </button>
+                    </>
+                  ) : (
+                    "Choose a date and optional recurrence — the scan runs automatically at that time."
+                  )}
+                </p>
+
+                <ScheduleSearchModal
+                  open={scheduleModalOpen}
+                  onOpenChange={setScheduleModalOpen}
+                  initialDomain={searchQuery}
+                  inputType={inputType}
+                  useCases={selectedUsecases}
+                  onScheduled={getScanHistory}
+                />
+
                 {freeLimitExceeded && (
                   <div className=" text-sm flex gap-2 mt-2 pl-2 w-full text-left">
                     <CircleAlert size={16} className="mt-[2px]" />
@@ -878,7 +939,13 @@ const SearchPage = () => {
                 )}
               </div>
             )}
-            <SearchHistory historyLoading={historyLoading} scanHistory={scanHistory} deleteSearchHistory={deleteSearchHistory} />
+            <SearchHistory
+              historyLoading={historyLoading}
+              instantScans={instantScans}
+              scheduledScans={scheduledScans}
+              deleteSearchHistory={deleteSearchHistory}
+              cancelScheduledScan={cancelScheduledScan}
+            />
           </div>
         </div>
       </div>
