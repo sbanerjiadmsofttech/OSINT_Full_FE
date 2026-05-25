@@ -15,7 +15,7 @@ export function computeScheduledDates(
   startDate: Date,
   recurring: boolean,
   count: number,
-  interval: RecurrenceInterval
+  interval: RecurrenceInterval,
 ): Date[] {
   if (!recurring) {
     return [startDate];
@@ -45,7 +45,7 @@ export function formatSchedulePreview(dates: Date[]): string {
       d.toLocaleString(undefined, {
         dateStyle: "medium",
         timeStyle: "short",
-      })
+      }),
     )
     .join(" · ");
 }

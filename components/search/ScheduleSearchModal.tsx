@@ -56,6 +56,7 @@ const ScheduleSearchModal = ({
   const [recurrenceInterval, setRecurrenceInterval] =
     useState<RecurrenceInterval>("week");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [untilDate, setUntilDate] = useState("");
 
   useEffect(() => {
     if (open) {
@@ -93,7 +94,6 @@ const ScheduleSearchModal = ({
       });
       return;
     }
-
     const startDate = parseDateTimeLocal(scheduleAt);
     if (!startDate) {
       showToast("Please select a date and time to schedule", {
@@ -130,20 +130,22 @@ const ScheduleSearchModal = ({
       searchQuery: formattedQuery,
       searchType: inputType,
       useCases,
-      scheduledAt: dates[0].toISOString(),
-      scheduledDates: dates.map((d) => d.toISOString()),
+      // scheduledAt: dates[0].toISOString(),
+      // scheduledDates: dates.map((d) => d.toISOString()),
       startDate: dates[0].toISOString(),
-      frequency: recurrenceCount,
-      frequencyUnit: recurrenceInterval,
-
-      recurring,
-      ...(recurring
-        ? {
-          recurrenceCount,
-          recurrenceInterval,
-        }
-        : {}),
+      repeatCount: recurrenceCount,
+      repeatUnit: recurrenceInterval,
+      untilDate: untilDate ? new Date(untilDate).toISOString() : null,
+      // recurring,
+      // ...(recurring
+      //   ? {
+      //     recurrenceCount,
+      //     recurrenceInterval,
+      //   }
+      //   : {}),
     };
+    console.log(typeof scheduleAt, typeof untilDate)
+    console.log(payload)
 
     try {
       setIsSubmitting(true);
@@ -189,7 +191,7 @@ const ScheduleSearchModal = ({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="schedule-search-dialog sm:max-w-[480px] border border-[var(--table-border)] bg-[var(--theme-card-bg)] text-[var(--theme-text)]">
+      <DialogContent className="schedule-search-dialog sm:max-w-[480px] md:max-w-[580px] border border-[var(--table-border)] bg-[var(--theme-card-bg)] text-[var(--theme-text)]">
         <DialogHeader>
           <DialogTitle className="text-[var(--theme-text)]">
             Schedule search
@@ -219,7 +221,7 @@ const ScheduleSearchModal = ({
 
           <div className="grid gap-2">
             <Label htmlFor="schedule-at" className="text-[var(--theme-text)]">
-              Date & time
+              Start Date & Time
             </Label>
             <input
               id="schedule-at"
@@ -249,49 +251,72 @@ const ScheduleSearchModal = ({
           </div>
 
           {recurring && (
-            <div className="grid grid-cols-2 gap-3">
-              <div className="grid gap-2">
-                <Label
-                  htmlFor="recurrence-count"
-                  className="text-[var(--theme-text)]"
-                >
-                  Number of times
-                </Label>
-                <input
-                  id="recurrence-count"
-                  type="number"
-                  min={1}
-                  max={365}
-                  className="schedule-modal-input"
-                  value={recurrenceCount}
-                  onChange={(e) =>
-                    setRecurrenceCount(
-                      Math.max(1, parseInt(e.target.value, 10) || 1)
-                    )
-                  }
-                  disabled={isSubmitting}
-                />
-              </div>
-              <div className="grid gap-2">
-                <Label className="text-[var(--theme-text)]">Every</Label>
-                <Select
-                  value={recurrenceInterval}
-                  onValueChange={(v) =>
-                    setRecurrenceInterval(v as RecurrenceInterval)
-                  }
-                  disabled={isSubmitting}
-                >
-                  <SelectTrigger className="schedule-modal-input h-auto py-3 rounded-full border border-[var(--table-border)] bg-[var(--table-header-bg)]">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent className="bg-[var(--theme-card-bg)] text-[var(--theme-text)] border border-[var(--table-border)]">
-                    <SelectItem value="day">Day</SelectItem>
-                    <SelectItem value="week">Week</SelectItem>
-                    <SelectItem value="month">Month</SelectItem>
-                  </SelectContent>
-                </Select>
+            <div>
+              <div className="grid grid-cols-2 gap-3">
+                <div className="grid gap-2">
+                  <Label
+                    htmlFor="recurrence-count"
+                    className="text-[var(--theme-text)]"
+                  >
+                    Repeat every
+                  </Label>
+                  <input
+                    id="recurrence-count"
+                    type="number"
+                    min={1}
+                    max={365}
+                    className="schedule-modal-input"
+                    value={recurrenceCount}
+                    onChange={(e) =>
+                      setRecurrenceCount(
+                        Math.max(1, parseInt(e.target.value, 10) || 1)
+                      )
+                    }
+                    disabled={isSubmitting}
+                  />
+                </div>
+                <div className="grid gap-2">
+                  <Label className="text-[var(--theme-text)] mb-3"></Label>
+                  <Select
+                    value={recurrenceInterval}
+                    onValueChange={(v) =>
+                      setRecurrenceInterval(v as RecurrenceInterval)
+                    }
+                    disabled={isSubmitting}
+                  >
+                    <SelectTrigger className="schedule-modal-input h-auto py-3 rounded-full border border-[var(--table-border)] bg-[var(--table-header-bg)]">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent className="bg-[var(--theme-card-bg)] text-[var(--theme-text)] border border-[var(--table-border)]">
+                      <SelectItem value="day">Days</SelectItem>
+                      <SelectItem value="week">Weeks</SelectItem>
+                      <SelectItem value="month">Months</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="grid gap-2">
+                  <Label
+                    htmlFor="recurrence-count"
+                    className="text-[var(--theme-text)]"
+                  >
+                    Until (optional)
+                  </Label>
+                  <input
+                    id="until-date"
+                    type="datetime-local"
+                    className="schedule-modal-input"
+                    value={untilDate}
+                    min={scheduleAt}
+                    placeholder="YYYY-MM-DDTHH:mm:ss.sssZ"
+                    pattern="\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z"
+                    onChange={(e) => setUntilDate(e.target.value)}
+                    disabled={isSubmitting}
+                  />
+
+                </div>
               </div>
             </div>
+
           )}
 
           {scheduledDates.length > 0 && (
