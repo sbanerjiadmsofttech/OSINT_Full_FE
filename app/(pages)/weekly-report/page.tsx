@@ -50,14 +50,11 @@ async function fetchHorizonReport(
         errorData?.message,
       );
       throw new Error(errorData?.message || "Failed to fetch report data via external API");
-      return null;
     }
     const data = await response.json();
-    console.log("fetchWeeklyReportJson data", data);
     return data;
     // return reportData
   } catch (error) {
-    console.error("fetchHorizonReportJson error:", error);
     return null;
   }
 }

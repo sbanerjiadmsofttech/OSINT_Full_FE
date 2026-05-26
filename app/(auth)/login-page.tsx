@@ -106,7 +106,7 @@ export default function SignIn() {
             throw new Error(backendError);
           }
           const userData = await response.json();
-          console.log("userData", userData);
+          // console.log("userData", userData);
 
           const result = await signIn("credentials", {
             name: userData.name,
@@ -114,7 +114,7 @@ export default function SignIn() {
             userType: userData.userType,
             redirect: false,
           });
-          console.log("result from next-auth", result);
+          // console.log("result from next-auth", result);
 
           if (result?.error) {
             const message = isSessionError(result.error)

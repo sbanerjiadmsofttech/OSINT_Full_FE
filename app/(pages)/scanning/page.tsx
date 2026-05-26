@@ -130,7 +130,7 @@ const ScanningPage = () => {
 
   useEffect(() => {
     let intervalId: NodeJS.Timeout;
-    console.log(scanProgress.status);
+    // console.log(scanProgress.status);
 
     if (scanProgress?.status === "COMPLETED") {
       navigateToDashboard();

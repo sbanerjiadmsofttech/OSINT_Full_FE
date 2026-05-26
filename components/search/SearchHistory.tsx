@@ -24,6 +24,7 @@ import {
   getScheduleSummary,
   type ScanHistoryTab,
 } from "@/lib/scan-history-utils";
+import ScheduledScans from "./ScheduledScans";
 
 function getScoreColor(score: number) {
   if (score >= 80) return "text-emerald-400";
@@ -347,83 +348,7 @@ const SearchHistory = ({
       ) : scheduledScans.length === 0 ? (
         emptyState("scheduled")
       ) : (
-        <Table
-          className="dashboard-table"
-          containerClassName="max-h-[400px] overflow-y-auto mt-3"
-        >
-          <TableHeader>
-            <TableRow>
-              <TableHead className="w-[20%]">Domain</TableHead>
-              <TableHead className="w-[10%]">Status</TableHead>
-              <TableHead className="w-[32%]">Schedule</TableHead>
-              <TableHead className="w-[28%]">Usecases</TableHead>
-              <TableHead className="w-[12%] text-center">Actions</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {scheduledScans.map((item: any, index: number) => {
-              const query =
-                item.searchQuery ?? item.domain ?? item.query ?? "—";
-              const usecases =
-                item.usecases ??
-                item.useCases?.map((id: string) => ({
-                  usecaseId: id,
-                  name: id.replace(/_/g, " "),
-                }));
-
-              return (
-                <TableRow
-                  key={getDeleteId(item) || `scheduled-${index}`}
-                >
-                  <TableCell className="w-[20%]">
-                    {renderDomainCell(
-                      query,
-                      item.recurring ? "Recurring scan" : "One-off scan"
-                    )}
-                  </TableCell>
-                  <TableCell className="w-[10%]">
-                    <p className="text-sm font-thin text-[var(--theme-text-secondary)]">
-                      {item.status}
-                    </p>
-                  </TableCell>
-                  <TableCell className="w-[32%]">
-                    <p className="text-sm font-medium text-[var(--theme-text)]">
-                      {getScheduleSummary(item)}
-                    </p>
-                    {Array.isArray(item.scheduledDates) &&
-                      item.scheduledDates.length > 1 && (
-                        <p className="text-xs text-[var(--theme-text-secondary)] mt-1 line-clamp-2">
-                          {item.scheduledDates
-                            .slice(0, 3)
-                            .map((d: string) => formatHistoryDate(d))
-                            .join(" · ")}
-                          {item.scheduledDates.length > 3
-                            ? ` · +${item.scheduledDates.length - 3} more`
-                            : ""}
-                        </p>
-                      )}
-                  </TableCell>
-                  <TableCell className="w-[28%]">
-                    {renderUsecaseTags(usecases)}
-                  </TableCell>
-                  <TableCell className="w-[12%]">
-                    {
-                      item.status === "CANCELLED" ? null : <button
-                        type="button"
-                        className="text-[var(--critical)] hover:underline flex items-center"
-                        onClick={() => cancelScheduledScan(item.scheduledTaskId)}
-                        aria-label="Remove scheduled scan"
-                      >
-                        <MdClose size={24} className="text-[var(--critical)]" />
-                      </button>
-                    }
-
-                  </TableCell>
-                </TableRow>
-              );
-            })}
-          </TableBody>
-        </Table>
+        <ScheduledScans scheduledScans={scheduledScans} />
       )}
     </div>
   );

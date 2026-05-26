@@ -98,7 +98,6 @@ const IdentityOverviewKpi = ({
         "/api/dashboard/breaches-by-email?sessionId=" + sessionId
       );
       const data = await response.json();
-      console.log("data", data);
       if (filter === "Total Exposures") {
         setBreachesByEmailData(data);
       } else if (filter === "Password Exposures") {
@@ -138,7 +137,6 @@ const IdentityOverviewKpi = ({
 
   const toggleBreachResolved = async (breach: any) => {
     // console.log("sessionId", sessionId);
-    console.log("breach", breach);
     const options = {
       method: "POST",
       headers: {
@@ -159,7 +157,6 @@ const IdentityOverviewKpi = ({
     updateBreachesByEmailData(data?.data);
   };
   const updateBreachesByEmailData = (updatedBreach: any) => {
-    console.log("updatedBreach", updatedBreach);
     const updatedData =
       breachesByEmailData?.map((item: any) => {
         if (item.email === updatedBreach.email) {
@@ -184,8 +181,6 @@ const IdentityOverviewKpi = ({
   };
 
   const handleToggleBreachResolved = (breach: any, value: string) => {
-    console.log("breach", breach);
-    console.log("value", value);
     const newBreach = {
       ...breach,
       resolved_status: value.includes("unresolved") ? 0 : value.includes("resolved") ? 1 : value.includes("risk_accepted") ? 2 : 0,

@@ -144,8 +144,6 @@ const ScheduleSearchModal = ({
       //   }
       //   : {}),
     };
-    console.log(typeof scheduleAt, typeof untilDate)
-    console.log(payload)
 
     try {
       setIsSubmitting(true);

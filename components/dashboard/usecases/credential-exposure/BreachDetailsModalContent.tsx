@@ -33,7 +33,6 @@ import { GoPasskeyFill } from "react-icons/go";
 //     });
 //   };
 
-//   console.log("breachData", breachData, "breach", breach);
 
 //   if (breach) {
 //     return (

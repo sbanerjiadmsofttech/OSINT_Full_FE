@@ -22,7 +22,6 @@ export async function POST(request: Request) {
       },
     );
     const data = await resultResponse.json();
-    console.log("fetchWeeklyReportJson data", data);
 
     if (!resultResponse.ok) {
       return NextResponse.json(

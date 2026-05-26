@@ -391,7 +391,6 @@ const SearchPage = () => {
         searchType: inputType,
         useCases: selectedUsecases,
       };
-      console.log("payload", payload);
       const response = await fetch("/api/startSearch", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -438,7 +437,6 @@ const SearchPage = () => {
       });
       const data = await response.json();
       if (response.ok) {
-        console.log("data", data);
         getScanHistory();
         showToast("Scan deleted successfully", {
           type: "success",
@@ -470,7 +468,6 @@ const SearchPage = () => {
       });
       const data = await response.json();
       if (response.ok) {
-        console.log("data", data);
         getScanHistory();
         showToast("Scheduled scan cancelled successfully", {
           type: "success",

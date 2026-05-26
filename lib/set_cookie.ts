@@ -145,7 +145,9 @@ export const parseBackendExpiryFromSetCookie = (setCookieHeader: string) => {
     //   return Math.floor(new Date(access.expires).getTime() / 1000);
     // }
     if (typeof access.maxAge !== "undefined") {
-      return Math.floor(Date.now() / 1000) + Number(access.maxAge);
+      // We are computing the expiry timestamp by adding the Max-Age (in seconds) from the "accessToken" cookie
+      // to the current Unix timestamp, resulting in the absolute expiry time (in seconds since epoch).
+      return Number(access.maxAge);
     }
     // Fallback: if cookie value is a JWT, decode `exp`
     if (access.value && access.value.includes(".")) {

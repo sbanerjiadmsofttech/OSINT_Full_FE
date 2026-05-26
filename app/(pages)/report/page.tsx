@@ -70,7 +70,7 @@ const Page = async ({
   const report = await fetchHorizonReport(sessionId, useCases)
   // const report = {}
 
-  console.log("testing", report?.appendixF?.matrixNarrative);
+  // console.log("testing", report?.appendixF?.matrixNarrative);
 
   return (
     <>
