@@ -489,11 +489,9 @@ const SearchHistory = ({
               </Table>
             </div>
           )
-        ) : scheduledScans.length === 0 ? (
-          emptyState("scheduled")
         ) : (
           <div className="bg-[var(--theme-card-bg)] p-2 mt-0  rounded-md rounded-tl-none">
-            <ScheduledScans scheduledScans={scheduledScans} />
+            <ScheduledScans />
           </div>
         )
       }

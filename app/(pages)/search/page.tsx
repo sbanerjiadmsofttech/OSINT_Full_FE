@@ -329,26 +329,18 @@ const SearchPage = () => {
 
   const getScanHistory = async () => {
     try {
-      const [historyRes, scheduledRes] = await Promise.all([
-        fetch("/api/getScanHistory"),
-        fetch("/api/getScheduledScans"),
-      ]);
-
+      // const [historyRes, scheduledRes] = await Promise.all([
+      //   fetch("/api/getScanHistory"),
+      //   fetch("/api/getScheduledScans"),
+      // ]);
+      const historyRes = await fetch("/api/getScanHistory");
       const historyData = await historyRes.json();
-      let scheduledList: any[] = [];
-
-      if (scheduledRes.ok) {
-        const scheduledData = await scheduledRes.json();
-        scheduledList = scheduledData?.data ?? [];
-      }
 
       if (historyRes.ok) {
         const all = historyData?.data ?? [];
         const { instant, scheduled: fromHistory } = partitionScanHistory(all);
         setInstantScans(instant);
-        setScheduledScans(
-          scheduledList.length > 0 ? scheduledList : fromHistory
-        );
+        // setScheduledScans(fromHistory);
       } else {
         console.error(historyData.error);
       }

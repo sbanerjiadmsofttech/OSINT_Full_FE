@@ -6,6 +6,8 @@ import { TbShieldCog } from "react-icons/tb";
 import { LuIdCard } from "react-icons/lu";
 import { MdOutlineDelete } from "react-icons/md";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
+import { FaEye } from "react-icons/fa";
 
 type ScheduledScanItem = {
   id: string;
@@ -299,18 +301,40 @@ function getFaviconUrl(domain: string) {
   return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=64`;
 }
 
-const ScheduledScans = ({ scheduledScans }: { scheduledScans: any[] }) => {
+const ScheduledScans = () => {
   // const data: ScheduledScanItem[] = DUMMY_DATA;
   const [selectedId, setSelectedId] = useState<string>("");
+  const [scheduledScans, setScheduledScans] = useState<any[]>([]);
+  const router = useRouter();
 
+  const getScheduledScans = async () => {
+    try {
+      const scheduledRes = await fetch("/api/getScheduledScans");
+      const scheduledData = await scheduledRes.json();
 
-  if (scheduledScans.length === 0) return null;
-
-  const selected = scheduledScans.find((s) => s.scheduledTaskId === selectedId) ?? scheduledScans[0];
+      if (scheduledRes.ok) {
+        setScheduledScans(scheduledData?.data ?? []);
+      } else {
+        console.error(scheduledData?.error || "Failed to get scheduled scans");
+      }
+    } catch (error) {
+      console.error(error || "Failed to get scheduled scans");
+    } finally {
+      // setHistoryLoading(false);
+    }
+  };
 
   useEffect(() => {
     setSelectedId(scheduledScans[0]?.scheduledTaskId ?? "");
   }, [scheduledScans]);
+
+  useEffect(() => {
+    getScheduledScans();
+  }, []);
+
+  if (scheduledScans.length === 0) return null;
+
+  const selected = scheduledScans.find((s) => s.scheduledTaskId === selectedId) ?? scheduledScans[0];
 
   return (
     <div className="scheduled-scans-container">
@@ -397,16 +421,16 @@ const ScheduledScans = ({ scheduledScans }: { scheduledScans: any[] }) => {
           <div className="scheduled-scans-detail-section">
             <h4 className="scheduled-scans-detail-section-title">Use Cases</h4>
             <div className="scheduled-scans-detail-usecases">
-              {selected.useCases.map((uc: { id: string; name: string }) => (
-                <span key={uc.id} className="scheduled-scans-detail-usecase-tag">
-                  {uc.id === "spoofed_domains" ? (
+              {selected.useCases.map((uc: string) => (
+                <span key={uc} className="scheduled-scans-detail-usecase-tag">
+                  {uc === "spoofed_domains" ? (
                     <Globe size={14} className="text-[#dd8b47]" />
-                  ) : uc.id === "threat_actor_infrastructure_mapping" ? (
+                  ) : uc === "threat_actor_infrastructure_mapping" ? (
                     <TbShieldCog size={14} className="text-[#5e68f0]" />
                   ) : (
                     <LuIdCard size={14} className="text-[var(--theme-color)]" />
                   )}
-                  {uc.name}
+                  {uc === "spoofed_domains" ? "Spoofed Domain & Brand Impersonation Risk" : uc === "infrastructure" ? "Threat Actor Infrastructure Mapping" : uc === "credential_exposure" ? "Credential Exposure & Identity Leakage" : "Unknown"}
                 </span>
               ))}
             </div>
@@ -416,14 +440,28 @@ const ScheduledScans = ({ scheduledScans }: { scheduledScans: any[] }) => {
           <div className="scheduled-scans-detail-section">
             <h4 className="scheduled-scans-detail-section-title">Run History</h4>
             <div className="scheduled-scans-runs-list">
-              {selected.runHistory.map((run: any, idx: number) => (
+              {
+                selected?.runHistory?.length === 0 && (
+                  <div className="scheduled-scans-run-item">
+                    Runs will appear here after the first run.
+                  </div>
+                )
+              }
+              {selected?.runHistory?.map((run: any, idx: number) => (
                 <div key={idx} className="scheduled-scans-run-item">
-                  <span className="flex items-center gap-2">
+                  <span className="flex items-center gap-2 flex-1">
                     {getRunStatusIcon(run.status)}
                     <span className="scheduled-scans-run-date">{formatDateTime(run.triggeredAt)}</span>
                   </span>
-                  <span className={`scheduled-scans-run-status scheduled-scans-run-status--${run.status}`}>
-                    {run.status}
+                  <span>
+                    <button type="button" className="scheduled-scans-run-view-button text-[var(--theme-color)] hover:underline flex items-center gap-1"
+                      onClick={() => router.push(`/dashboard?sessionId=${run.sessionMapperId}&inputType=domain&searchQuery=${selected.searchQuery}&useCases=${selected.useCases.map((uc: string) => uc).join(",")}`)}>
+                      <FaEye size={16} />
+                      <span className="text-[12px]">Dashboard</span>
+                    </button>
+                  </span>
+                  <span className={`scheduled-scans-run-status scheduled-scans-run-status--${run?.status?.toLowerCase()}`}>
+                    {run.status === "COMPLETED" ? "Completed" : run.status === "RUNNING" ? "Running" : run.status === "FAILED" ? "Failed" : "Pending"}
                   </span>
                 </div>
               ))}

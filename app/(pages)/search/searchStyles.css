@@ -966,7 +966,8 @@
 
 .scheduled-scans-run-item {
   display: flex;
-  justify-content: space-between;
+  /* justify-content: space-between; */
+  gap: 10px;
   align-items: center;
   padding: 10px 14px;
   border-bottom: 1px solid var(--table-border);
