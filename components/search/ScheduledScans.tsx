@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { CalendarClock, Globe, RotateCw, CheckCircle2, Clock, XCircle } from "lucide-react";
 import { TbShieldCog } from "react-icons/tb";
 import { LuIdCard } from "react-icons/lu";
@@ -11,7 +11,7 @@ type ScheduledScanItem = {
   id: string;
   title: string;
   domain: string;
-  status: "active" | "paused" | "completed" | "cancelled";
+  status: "ACTIVE" | "PAUSED" | "COMPLETED" | "CANCELLED";
   scheduledAt: string;
   recurring: boolean;
   recurrenceInterval?: "day" | "week" | "month";
@@ -27,7 +27,7 @@ const DUMMY_DATA: ScheduledScanItem[] = [
     id: "sched-1",
     title: "Weekly Infoseck2k Scan",
     domain: "infoseck2k.com",
-    status: "active",
+    status: "ACTIVE",
     scheduledAt: "2026-05-26T09:00:00Z",
     recurring: true,
     recurrenceInterval: "week",
@@ -49,7 +49,7 @@ const DUMMY_DATA: ScheduledScanItem[] = [
     id: "sched-2",
     title: "Daily Sclowy Check",
     domain: "sclowy.com",
-    status: "active",
+    status: "ACTIVE",
     scheduledAt: "2026-05-25T06:00:00Z",
     recurring: true,
     recurrenceInterval: "day",
@@ -73,7 +73,7 @@ const DUMMY_DATA: ScheduledScanItem[] = [
     id: "sched-3",
     title: "Monthly HKJC Audit",
     domain: "hkjc.com",
-    status: "completed",
+    status: "COMPLETED",
     scheduledAt: "2026-04-01T10:00:00Z",
     recurring: true,
     recurrenceInterval: "month",
@@ -93,7 +93,7 @@ const DUMMY_DATA: ScheduledScanItem[] = [
     id: "sched-4",
     title: "One-time Google Scan",
     domain: "google.com",
-    status: "completed",
+    status: "COMPLETED",
     scheduledAt: "2026-05-20T14:00:00Z",
     recurring: false,
     totalRuns: 1,
@@ -108,7 +108,7 @@ const DUMMY_DATA: ScheduledScanItem[] = [
     id: "sched-5",
     title: "Bi-weekly Example Corp",
     domain: "example-corp.io",
-    status: "cancelled",
+    status: "CANCELLED",
     scheduledAt: "2026-05-18T08:30:00Z",
     recurring: true,
     recurrenceInterval: "week",
@@ -129,12 +129,137 @@ const DUMMY_DATA: ScheduledScanItem[] = [
   },
 ];
 
+const mockData = [
+  {
+    "scheduledTaskId": "2ec2db0f3fbf4cc4852d2a6e69c2eb85",
+    "searchQuery": "infoseck2k.com",
+    "searchType": "domain",
+    "useCases": [
+      "credential_exposure"
+    ],
+    "startDate": 1780384680000,
+    "untilDate": 1780644180000,
+    "repeatCount": 2,
+    "repeatUnit": "week",
+    "frequency": 2,
+    "frequencyUnit": "week",
+    "isRecurring": true,
+    "nextRunAt": 1780384680000,
+    "lastRunAt": null,
+    "runCount": 0,
+    "status": "ACTIVE",
+    "company_logo_url": "https://img.logo.dev/infoseck2k.com?token=pk_TSdhf4CaQqavXK4uq6O4_A&size=64&format=webp&retina=true",
+    "createdAt": 1779867024450,
+    "updatedAt": 1779867024450,
+    "runHistory": [
+      {
+        "id": 1,
+        "scheduledTaskId": "ae3fdb5bd8d74dffa56da614ba155193",
+        "sessionMapperId": "c2590e989823412c9e24b4874c77fa20",
+        "runNumber": 1,
+        "status": "COMPLETED",
+        "triggeredAt": 1779784020011,
+        "completedAt": 1779784231054
+      }
+    ]
+  },
+  {
+    "scheduledTaskId": "5545daf7cb314cf9ab16c254285e8bcc",
+    "searchQuery": "sclowy.com",
+    "searchType": "domain",
+    "useCases": [
+      "credential_exposure"
+    ],
+    "startDate": 1779872460000,
+    "untilDate": 1780736460000,
+    "repeatCount": 2,
+    "repeatUnit": "week",
+    "frequency": 2,
+    "frequencyUnit": "week",
+    "isRecurring": true,
+    "nextRunAt": 1779872460000,
+    "lastRunAt": null,
+    "runCount": 0,
+    "status": "ACTIVE",
+    "company_logo_url": "https://img.logo.dev/sclowy.com?token=pk_TSdhf4CaQqavXK4uq6O4_A&size=64&format=webp&retina=true",
+    "createdAt": 1779786205266,
+    "updatedAt": 1779786205266
+  },
+  {
+    "scheduledTaskId": "ae3fdb5bd8d74dffa56da614ba155193",
+    "searchQuery": "infoseck2k.com",
+    "searchType": "domain",
+    "useCases": [
+      "spoofed_domains"
+    ],
+    "startDate": 1779784020000,
+    "untilDate": 1779870420000,
+    "repeatCount": 2,
+    "repeatUnit": "week",
+    "frequency": 2,
+    "frequencyUnit": "week",
+    "isRecurring": true,
+    "nextRunAt": null,
+    "lastRunAt": 1779784020011,
+    "runCount": 1,
+    "status": "COMPLETED",
+    "company_logo_url": "https://img.logo.dev/infoseck2k.com?token=pk_TSdhf4CaQqavXK4uq6O4_A&size=64&format=webp&retina=true",
+    "createdAt": 1779697797229,
+    "updatedAt": 1779784020040
+  },
+  {
+    "scheduledTaskId": "71a42b59a1d7437c82a2738f727db855",
+    "searchQuery": "sclowy.com",
+    "searchType": "domain",
+    "useCases": [
+      "credential_exposure"
+    ],
+    "startDate": 1779542580000,
+    "untilDate": null,
+    "repeatCount": 2,
+    "repeatUnit": "week",
+    "frequency": 2,
+    "frequencyUnit": "week",
+    "isRecurring": true,
+    "nextRunAt": null,
+    "lastRunAt": null,
+    "runCount": 0,
+    "status": "CANCELLED",
+    "company_logo_url": "https://img.logo.dev/sclowy.com?token=pk_TSdhf4CaQqavXK4uq6O4_A&size=64&format=webp&retina=true",
+    "createdAt": 1779369928400,
+    "updatedAt": 1779373097519
+  },
+  {
+    "scheduledTaskId": "40690b01b1aa491d89a25e2002bfaa0e",
+    "searchQuery": "sclowy.com",
+    "searchType": "domain",
+    "useCases": [
+      "spoofed_domains"
+    ],
+    "startDate": 1779452580000,
+    "untilDate": null,
+    "repeatCount": 2,
+    "repeatUnit": "week",
+    "frequency": 2,
+    "frequencyUnit": "week",
+    "isRecurring": true,
+    "nextRunAt": null,
+    "lastRunAt": null,
+    "runCount": 0,
+    "status": "CANCELLED",
+    "company_logo_url": "https://img.logo.dev/sclowy.com?token=pk_TSdhf4CaQqavXK4uq6O4_A&size=64&format=webp&retina=true",
+    "createdAt": 1779366562511,
+    "updatedAt": 1779370042490
+  }
+]
+
+
 function getStatusBadge(status: ScheduledScanItem["status"]) {
   const map = {
-    active: { label: "Active", cls: "scheduled-badge-active" },
-    paused: { label: "Paused", cls: "scheduled-badge-paused" },
-    completed: { label: "Completed", cls: "scheduled-badge-completed" },
-    cancelled: { label: "Cancelled", cls: "scheduled-badge-cancelled" },
+    ACTIVE: { label: "Active", cls: "scheduled-badge-active" },
+    PAUSED: { label: "Paused", cls: "scheduled-badge-paused" },
+    COMPLETED: { label: "Completed", cls: "scheduled-badge-completed" },
+    CANCELLED: { label: "Cancelled", cls: "scheduled-badge-cancelled" },
   };
   const { label, cls } = map[status];
   return <span className={`scheduled-badge ${cls}`}>{label}</span>;
@@ -142,11 +267,11 @@ function getStatusBadge(status: ScheduledScanItem["status"]) {
 
 function getRunStatusIcon(status: string) {
   switch (status) {
-    case "completed":
+    case "COMPLETED":
       return <CheckCircle2 size={14} className="text-emerald-500" />;
-    case "running":
+    case "RUNNING":
       return <RotateCw size={14} className="text-[var(--theme-color)] animate-spin" />;
-    case "failed":
+    case "FAILED":
       return <XCircle size={14} className="text-[var(--critical)]" />;
     default:
       return <Clock size={14} className="text-[var(--theme-text-secondary)]" />;
@@ -175,27 +300,32 @@ function getFaviconUrl(domain: string) {
 }
 
 const ScheduledScans = ({ scheduledScans }: { scheduledScans: any[] }) => {
-  const data: ScheduledScanItem[] = DUMMY_DATA;
-  const [selectedId, setSelectedId] = useState<string>(data[0]?.id ?? "");
+  // const data: ScheduledScanItem[] = DUMMY_DATA;
+  const [selectedId, setSelectedId] = useState<string>("");
 
-  const selected = data.find((s) => s.id === selectedId) ?? data[0];
 
-  if (data.length === 0) return null;
+  if (scheduledScans.length === 0) return null;
+
+  const selected = scheduledScans.find((s) => s.scheduledTaskId === selectedId) ?? scheduledScans[0];
+
+  useEffect(() => {
+    setSelectedId(scheduledScans[0]?.scheduledTaskId ?? "");
+  }, [scheduledScans]);
 
   return (
     <div className="scheduled-scans-container">
       {/* Left: list */}
       <div className="scheduled-scans-list">
-        {data.map((item) => (
+        {scheduledScans.map((scheduledScan) => (
           <button
-            key={item.id}
+            key={scheduledScan.scheduledTaskId}
             type="button"
-            className={`scheduled-scans-list-item ${item.id === selectedId ? "active" : ""}`}
-            onClick={() => setSelectedId(item.id)}
+            className={`scheduled-scans-list-item ${scheduledScan.scheduledTaskId === selectedId ? "active" : ""}`}
+            onClick={() => setSelectedId(scheduledScan.scheduledTaskId)}
           >
             <span className="scheduled-scans-list-favicon">
               <Image
-                src={getFaviconUrl(item.domain)}
+                src={getFaviconUrl(scheduledScan.searchQuery)}
                 alt=""
                 width={22}
                 height={22}
@@ -207,10 +337,10 @@ const ScheduledScans = ({ scheduledScans }: { scheduledScans: any[] }) => {
               />
             </span>
             <span className="scheduled-scans-list-text">
-              <span className="scheduled-scans-list-title">{item.title}</span>
-              <span className="scheduled-scans-list-domain">{item.domain}</span>
+              <span className="scheduled-scans-list-title">{scheduledScan.searchQuery}</span>
+              <span className="scheduled-scans-list-domain">{scheduledScan.searchQuery}</span>
             </span>
-            {getStatusBadge(item.status)}
+            {getStatusBadge(scheduledScan.status)}
           </button>
         ))}
       </div>
@@ -222,7 +352,7 @@ const ScheduledScans = ({ scheduledScans }: { scheduledScans: any[] }) => {
             <div className="flex items-center gap-3">
               <span className="scheduled-scans-detail-favicon">
                 <Image
-                  src={getFaviconUrl(selected.domain)}
+                  src={getFaviconUrl(selected.searchQuery)}
                   alt=""
                   width={28}
                   height={28}
@@ -234,8 +364,8 @@ const ScheduledScans = ({ scheduledScans }: { scheduledScans: any[] }) => {
                 />
               </span>
               <div>
-                <h3 className="scheduled-scans-detail-title">{selected.title}</h3>
-                <p className="scheduled-scans-detail-domain">{selected.domain}</p>
+                <h3 className="scheduled-scans-detail-title">{selected.searchQuery}</h3>
+                <p className="scheduled-scans-detail-domain">{selected.searchQuery}</p>
               </div>
             </div>
             {getStatusBadge(selected.status)}
@@ -245,20 +375,20 @@ const ScheduledScans = ({ scheduledScans }: { scheduledScans: any[] }) => {
           <div className="scheduled-scans-detail-grid">
             <div className="scheduled-scans-detail-card">
               <span className="scheduled-scans-detail-card-label">Scheduled At</span>
-              <span className="scheduled-scans-detail-card-value">{formatDateTime(selected.scheduledAt)}</span>
+              <span className="scheduled-scans-detail-card-value">{formatDateTime(selected.startDate)}</span>
             </div>
             <div className="scheduled-scans-detail-card">
               <span className="scheduled-scans-detail-card-label">Recurrence</span>
               <span className="scheduled-scans-detail-card-value">
-                {selected.recurring
-                  ? `Every ${selected.recurrenceInterval} × ${selected.recurrenceCount}`
+                {selected.isRecurring
+                  ? `Every ${selected.repeatUnit} × ${selected.repeatCount}`
                   : "One-time"}
               </span>
             </div>
             <div className="scheduled-scans-detail-card">
               <span className="scheduled-scans-detail-card-label">Progress</span>
               <span className="scheduled-scans-detail-card-value">
-                {selected.completedRuns} / {selected.totalRuns} runs
+                {selected.runCount} / {selected.totalRuns} runs
               </span>
             </div>
           </div>
@@ -267,7 +397,7 @@ const ScheduledScans = ({ scheduledScans }: { scheduledScans: any[] }) => {
           <div className="scheduled-scans-detail-section">
             <h4 className="scheduled-scans-detail-section-title">Use Cases</h4>
             <div className="scheduled-scans-detail-usecases">
-              {selected.useCases.map((uc) => (
+              {selected.useCases.map((uc: { id: string; name: string }) => (
                 <span key={uc.id} className="scheduled-scans-detail-usecase-tag">
                   {uc.id === "spoofed_domains" ? (
                     <Globe size={14} className="text-[#dd8b47]" />
@@ -286,14 +416,14 @@ const ScheduledScans = ({ scheduledScans }: { scheduledScans: any[] }) => {
           <div className="scheduled-scans-detail-section">
             <h4 className="scheduled-scans-detail-section-title">Run History</h4>
             <div className="scheduled-scans-runs-list">
-              {selected.runs.map((run, idx) => (
+              {selected.runHistory.map((run: any, idx: number) => (
                 <div key={idx} className="scheduled-scans-run-item">
                   <span className="flex items-center gap-2">
                     {getRunStatusIcon(run.status)}
-                    <span className="scheduled-scans-run-date">{formatDateTime(run.date)}</span>
+                    <span className="scheduled-scans-run-date">{formatDateTime(run.triggeredAt)}</span>
                   </span>
                   <span className={`scheduled-scans-run-status scheduled-scans-run-status--${run.status}`}>
-                    {run.status.charAt(0).toUpperCase() + run.status.slice(1)}
+                    {run.status}
                   </span>
                 </div>
               ))}

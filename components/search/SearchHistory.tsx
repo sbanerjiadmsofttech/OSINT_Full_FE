@@ -9,8 +9,9 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import ClassicLoader from "@/components/loader";
-import { TbLoader, TbShieldCog } from "react-icons/tb";
+import { TbHistory, TbLoader, TbShieldCog } from "react-icons/tb";
 import { MdClose, MdOutlineDelete } from "react-icons/md";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
@@ -206,151 +207,297 @@ const SearchHistory = ({
   return (
     <div className="search-history">
       <div className="search-history-top">
-        <h2>Search History</h2>
-        <div
-          className="search-history-tabs"
-          role="tablist"
-          aria-label="Search history type"
-        >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === "instant"}
-            className={`search-history-tab ${activeTab === "instant" ? "active" : ""}`}
-            onClick={() => setActiveTab("instant")}
-          >
-            <Zap size={14} aria-hidden />
-            Instant scans
-            <span className="search-history-tab-count">{instantScans.length}</span>
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === "scheduled"}
-            className={`search-history-tab ${activeTab === "scheduled" ? "active" : ""}`}
-            onClick={() => setActiveTab("scheduled")}
-          >
-            <CalendarClock size={14} aria-hidden />
-            Scheduled
-            <span className="search-history-tab-count">
-              {scheduledScans.length}
-            </span>
-          </button>
-        </div>
+        <h2 className="flex items-center gap-2 text-xl font-normal">
+          <TbHistory size={24} aria-hidden className="text-[var(--theme-color)]" />
+          Scan History</h2>
+        {/* <Tabs defaultValue="account" className="w-[500px]">
+          <TabsList>
+            <TabsTrigger value="account"> <Zap size={14} aria-hidden />
+              Instant scans
+              <span className="search-history-tab-count">{instantScans.length}</span>
+            </TabsTrigger>
+            <TabsTrigger value="password"> <CalendarClock size={14} aria-hidden />
+              Scheduled
+              <span className="search-history-tab-count">{scheduledScans.length}</span>
+            </TabsTrigger>
+          </TabsList>
+          <TabsContent value="account">Make changes to your account here.</TabsContent>
+          <TabsContent value="password">Change your password here.</TabsContent>
+        </Tabs> */}
+
       </div>
 
-      {historyLoading ? (
+      {/* {historyLoading ? (
         <div className="flex justify-center items-center py-10 min-h-[calc(40vh-120px)]">
           <ClassicLoader />
         </div>
-      ) : activeTab === "instant" ? (
-        instantScans.length === 0 ? (
-          emptyState("instant")
-        ) : (
-          <Table
-            className="dashboard-table"
-            containerClassName="max-h-[400px] overflow-y-auto mt-3"
-          >
-            <TableHeader>
-              <TableRow>
-                <TableHead className="w-[30%]">Domain</TableHead>
-                <TableHead className="w-[10%]">Score</TableHead>
-                <TableHead className="w-[50%]">Usecases</TableHead>
-                <TableHead className="w-[10%] text-center">Actions</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {instantScans.map((history: any) => {
-                const scores = (history.usecases ?? [])
-                  .map((u: any) => u?.riskScore?.overallScore)
-                  .filter(
-                    (s: unknown): s is number =>
-                      typeof s === "number" && !Number.isNaN(s)
-                  );
-                const avg =
-                  scores.length > 0
-                    ? scores.reduce((a: number, b: number) => a + b, 0) /
-                    scores.length
-                    : null;
-
-                return (
-                  <TableRow key={history.sessionId ?? getDeleteId(history)}>
-                    <TableCell className="w-[30%]">
-                      {renderDomainCell(
-                        history.searchQuery,
-                        formatHistoryDate(history.completed_at)
-                      )}
-                    </TableCell>
-                    <TableCell className="w-[10%]">
-                      {avg !== null ? (
-                        <CircularProgress score={avg} size={44} />
-                      ) : (
-                        <span className="text-sm text-[var(--theme-text-secondary)]">
-                          N/A
-                        </span>
-                      )}
-                    </TableCell>
-                    <TableCell className="w-[50%]">
-                      {renderUsecaseTags(history.usecases)}
-                    </TableCell>
-                    <TableCell className="w-[10%]">
-                      <p className="flex items-center gap-2 justify-center">
-                        {history.status !== "COMPLETED" ? (
-                          <button
-                            type="button"
-                            className="text-[var(--theme-text)] hover:underline flex items-center disabled:opacity-50 disabled:cursor-not-allowed"
-                            onClick={() => {
-                              router.push(
-                                `/scanning?sessionId=${history.sessionId}&inputType=${history.inputType}&searchQuery=${history.searchQuery}&useCases=${history.usecases.map((u: any) => u.usecaseId).join(",")}`
-                              );
-                            }}
-                          >
-                            <TbLoader
-                              size={20}
-                              className="mr-1 text-[var(--theme-color)]"
-                            />
-                            Running
-                          </button>
-                        ) : (
-                          <button
-                            type="button"
-                            className="text-[var(--theme-text)] hover:underline flex items-center"
-                            onClick={() => {
-                              router.push(
-                                `/dashboard?sessionId=${history.sessionId}&inputType=${history.inputType}&searchQuery=${history.searchQuery}&useCases=${history.usecases.map((u: any) => u.usecaseId).join(",")}`
-                              );
-                            }}
-                          >
-                            <FaEye
-                              size={20}
-                              className="mr-1 text-[var(--theme-color)]"
-                            />
-                            View
-                          </button>
-                        )}
-                        <button
-                          type="button"
-                          className="text-[var(--critical)] hover:underline flex items-center"
-                          onClick={() =>
-                            deleteSearchHistory(getDeleteId(history))
-                          }
-                        >
-                          <MdOutlineDelete size={24} className="ml-4" />
-                        </button>
-                      </p>
-                    </TableCell>
-                  </TableRow>
-                );
-              })}
-            </TableBody>
-          </Table>
-        )
-      ) : scheduledScans.length === 0 ? (
-        emptyState("scheduled")
       ) : (
-        <ScheduledScans scheduledScans={scheduledScans} />
-      )}
-    </div>
+        < Tabs defaultValue="instant" className="w-full p-0 m-0">
+          <TabsList className="bg-transparent p-0 mb-0 search-history-tabs">
+            <TabsTrigger value="instant"
+              className={`search-history-tab ${activeTab === "instant" ? "active" : ""} rounded-b-none`}
+              onClick={() => setActiveTab("instant")}>
+              <Zap size={14} aria-hidden className="data-[state=active]:text-[var(--theme-color)]" />
+              Instant scans
+              <span className="search-history-tab-count">{instantScans.length}</span>
+            </TabsTrigger>
+            <TabsTrigger value="scheduled"
+              className={`search-history-tab ${activeTab === "scheduled" ? "active" : ""} rounded-b-none`}
+              onClick={() => setActiveTab("scheduled")}>
+              <CalendarClock size={14} aria-hidden />
+              Scheduled
+              <span className="search-history-tab-count">{scheduledScans.length}</span>
+            </TabsTrigger>
+          </TabsList>
+          <TabsContent value="instant" className="bg-[var(--theme-card-bg)] p-2 mt-0 rounded-t-none">
+            <Table
+              className="dashboard-table"
+              containerClassName="max-h-[400px] overflow-y-auto "
+            >
+              <TableHeader>
+                <TableRow>
+                  <TableHead className="w-[30%]">Domain</TableHead>
+                  <TableHead className="w-[10%]">Score</TableHead>
+                  <TableHead className="w-[50%]">Usecases</TableHead>
+                  <TableHead className="w-[10%] text-center">Actions</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {instantScans.map((history: any) => {
+                  const scores = (history.usecases ?? [])
+                    .map((u: any) => u?.riskScore?.overallScore)
+                    .filter(
+                      (s: unknown): s is number =>
+                        typeof s === "number" && !Number.isNaN(s)
+                    );
+                  const avg =
+                    scores.length > 0
+                      ? scores.reduce((a: number, b: number) => a + b, 0) /
+                      scores.length
+                      : null;
+
+                  return (
+                    <TableRow key={history.sessionId ?? getDeleteId(history)}>
+                      <TableCell className="w-[30%]">
+                        {renderDomainCell(
+                          history.searchQuery,
+                          formatHistoryDate(history.completed_at)
+                        )}
+                      </TableCell>
+                      <TableCell className="w-[10%]">
+                        {avg !== null ? (
+                          <CircularProgress score={avg} size={44} />
+                        ) : (
+                          <span className="text-sm text-[var(--theme-text-secondary)]">
+                            N/A
+                          </span>
+                        )}
+                      </TableCell>
+                      <TableCell className="w-[50%]">
+                        {renderUsecaseTags(history.usecases)}
+                      </TableCell>
+                      <TableCell className="w-[10%]">
+                        <p className="flex items-center gap-2 justify-center">
+                          {history.status !== "COMPLETED" ? (
+                            <button
+                              type="button"
+                              className="text-[var(--theme-text)] hover:underline flex items-center disabled:opacity-50 disabled:cursor-not-allowed"
+                              onClick={() => {
+                                router.push(
+                                  `/scanning?sessionId=${history.sessionId}&inputType=${history.inputType}&searchQuery=${history.searchQuery}&useCases=${history.usecases.map((u: any) => u.usecaseId).join(",")}`
+                                );
+                              }}
+                            >
+                              <TbLoader
+                                size={20}
+                                className="mr-1 text-[var(--theme-color)]"
+                              />
+                              Running
+                            </button>
+                          ) : (
+                            <button
+                              type="button"
+                              className="text-[var(--theme-text)] hover:underline flex items-center"
+                              onClick={() => {
+                                router.push(
+                                  `/dashboard?sessionId=${history.sessionId}&inputType=${history.inputType}&searchQuery=${history.searchQuery}&useCases=${history.usecases.map((u: any) => u.usecaseId).join(",")}`
+                                );
+                              }}
+                            >
+                              <FaEye
+                                size={20}
+                                className="mr-1 text-[var(--theme-color)]"
+                              />
+                              View
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            className="text-[var(--critical)] hover:underline flex items-center"
+                            onClick={() =>
+                              deleteSearchHistory(getDeleteId(history))
+                            }
+                          >
+                            <MdOutlineDelete size={24} className="ml-4" />
+                          </button>
+                        </p>
+                      </TableCell>
+                    </TableRow>
+                  );
+                })}
+              </TableBody>
+            </Table></TabsContent>
+          <TabsContent value="scheduled" className="bg-[var(--theme-card-bg)] p-2 mt-0 rounded-t-none"><ScheduledScans scheduledScans={scheduledScans} /></TabsContent>
+        </Tabs>
+      )} */}
+      <div
+        className="search-history-tabs"
+        role="tablist"
+        aria-label="Search history type"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === "instant"}
+          className={`search-history-tab ${activeTab === "instant" ? "active" : ""}`}
+          onClick={() => setActiveTab("instant")}
+        >
+          <Zap size={14} aria-hidden />
+          Instant scans
+          <span className="search-history-tab-count">{instantScans.length}</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === "scheduled"}
+          className={`search-history-tab ${activeTab === "scheduled" ? "active" : ""}`}
+          onClick={() => setActiveTab("scheduled")}
+        >
+          <CalendarClock size={14} aria-hidden />
+          Scheduled
+          <span className="search-history-tab-count">
+            {scheduledScans.length}
+          </span>
+        </button>
+      </div>
+      {
+        historyLoading ? (
+          <div className="flex justify-center items-center py-10 min-h-[calc(40vh-120px)]">
+            <ClassicLoader />
+          </div>
+        ) : activeTab === "instant" ? (
+          instantScans.length === 0 ? (
+            emptyState("instant")
+          ) : (
+            <div className="bg-[var(--theme-card-bg)] p-2 mt-0 rounded-md rounded-tl-none">
+              <Table
+                className="dashboard-table"
+                containerClassName="max-h-[400px] overflow-y-auto mt-1"
+              >
+                <TableHeader>
+                  <TableRow>
+                    <TableHead className="w-[30%]">Domain</TableHead>
+                    <TableHead className="w-[10%]">Score</TableHead>
+                    <TableHead className="w-[50%]">Usecases</TableHead>
+                    <TableHead className="w-[10%] text-center">Actions</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {instantScans.map((history: any) => {
+                    const scores = (history.usecases ?? [])
+                      .map((u: any) => u?.riskScore?.overallScore)
+                      .filter(
+                        (s: unknown): s is number =>
+                          typeof s === "number" && !Number.isNaN(s)
+                      );
+                    const avg =
+                      scores.length > 0
+                        ? scores.reduce((a: number, b: number) => a + b, 0) /
+                        scores.length
+                        : null;
+
+                    return (
+                      <TableRow key={history.sessionId ?? getDeleteId(history)}>
+                        <TableCell className="w-[30%]">
+                          {renderDomainCell(
+                            history.searchQuery,
+                            formatHistoryDate(history.completed_at)
+                          )}
+                        </TableCell>
+                        <TableCell className="w-[10%]">
+                          {avg !== null ? (
+                            <CircularProgress score={avg} size={44} />
+                          ) : (
+                            <span className="text-sm text-[var(--theme-text-secondary)]">
+                              N/A
+                            </span>
+                          )}
+                        </TableCell>
+                        <TableCell className="w-[50%]">
+                          {renderUsecaseTags(history.usecases)}
+                        </TableCell>
+                        <TableCell className="w-[10%]">
+                          <p className="flex items-center gap-2 justify-center">
+                            {history.status !== "COMPLETED" ? (
+                              <button
+                                type="button"
+                                className="text-[var(--theme-text)] hover:underline flex items-center disabled:opacity-50 disabled:cursor-not-allowed"
+                                onClick={() => {
+                                  router.push(
+                                    `/scanning?sessionId=${history.sessionId}&inputType=${history.inputType}&searchQuery=${history.searchQuery}&useCases=${history.usecases.map((u: any) => u.usecaseId).join(",")}`
+                                  );
+                                }}
+                              >
+                                <TbLoader
+                                  size={20}
+                                  className="mr-1 text-[var(--theme-color)]"
+                                />
+                                Running
+                              </button>
+                            ) : (
+                              <button
+                                type="button"
+                                className="text-[var(--theme-text)] hover:underline flex items-center"
+                                onClick={() => {
+                                  router.push(
+                                    `/dashboard?sessionId=${history.sessionId}&inputType=${history.inputType}&searchQuery=${history.searchQuery}&useCases=${history.usecases.map((u: any) => u.usecaseId).join(",")}`
+                                  );
+                                }}
+                              >
+                                <FaEye
+                                  size={20}
+                                  className="mr-1 text-[var(--theme-color)]"
+                                />
+                                View
+                              </button>
+                            )}
+                            <button
+                              type="button"
+                              className="text-[var(--critical)] hover:underline flex items-center"
+                              onClick={() =>
+                                deleteSearchHistory(getDeleteId(history))
+                              }
+                            >
+                              <MdOutlineDelete size={24} className="ml-4" />
+                            </button>
+                          </p>
+                        </TableCell>
+                      </TableRow>
+                    );
+                  })}
+                </TableBody>
+              </Table>
+            </div>
+          )
+        ) : scheduledScans.length === 0 ? (
+          emptyState("scheduled")
+        ) : (
+          <div className="bg-[var(--theme-card-bg)] p-2 mt-0  rounded-md rounded-tl-none">
+            <ScheduledScans scheduledScans={scheduledScans} />
+          </div>
+        )
+      }
+    </div >
   );
 };
 

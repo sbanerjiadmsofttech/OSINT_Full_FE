@@ -558,33 +558,33 @@
 }
 
 .search-page .main .content .search-history h2 {
-  font-size: 24px;
+  font-size: 20px;
   font-weight: 600;
   color: var(--theme-text);
   margin: 0;
+  margin-bottom: 10px;
+  /* letter-spacing: 1px; */
 }
 
 .search-page .main .content .search-history .search-history-tabs {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 4px;
-  background-color: rgba(133, 133, 133, 0.12);
-  border: 1px solid var(--table-border);
-  border-radius: 100px;
+  /* padding: 4px; */
+  background-color: transparent;
 }
 
 .search-page .main .content .search-history .search-history-tab {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   padding: 9px 16px;
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 600;
   color: var(--theme-text-secondary);
   background: transparent;
   border: none;
-  border-radius: 100px;
+  border-radius: 7px 7px 0 0;
   cursor: pointer;
   transition:
     color 0.2s ease,
@@ -599,13 +599,13 @@
   .search-history
   .search-history-tab:hover:not(.active) {
   color: var(--theme-text);
-  background-color: var(--action-btn-bg);
+  background-color: transparent;
 }
 
 .search-page .main .content .search-history .search-history-tab.active {
   color: var(--theme-text);
   background-color: var(--theme-card-bg);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+  /* box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18); */
 }
 
 .search-page .main .content .search-history .search-history-tab-count {

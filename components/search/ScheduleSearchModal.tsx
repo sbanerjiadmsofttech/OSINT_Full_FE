@@ -50,6 +50,7 @@ const ScheduleSearchModal = ({
   onScheduled,
 }: ScheduleSearchModalProps) => {
   const [domain, setDomain] = useState(initialDomain);
+  const [title, setTitle] = useState("");
   const [scheduleAt, setScheduleAt] = useState("");
   const [recurring, setRecurring] = useState(false);
   const [recurrenceCount, setRecurrenceCount] = useState(2);
@@ -61,10 +62,12 @@ const ScheduleSearchModal = ({
   useEffect(() => {
     if (open) {
       setDomain(initialDomain);
+      setTitle("");
       setScheduleAt("");
       setRecurring(false);
       setRecurrenceCount(2);
       setRecurrenceInterval("week");
+      setUntilDate("");
     }
   }, [open, initialDomain]);
 
@@ -127,15 +130,17 @@ const ScheduleSearchModal = ({
     );
 
     const payload = {
+      title: title,
       searchQuery: formattedQuery,
       searchType: inputType,
       useCases,
       // scheduledAt: dates[0].toISOString(),
       // scheduledDates: dates.map((d) => d.toISOString()),
-      startDate: dates[0].toISOString(),
+      startDate: dates[0].getTime(),
+
       repeatCount: recurrenceCount,
       repeatUnit: recurrenceInterval,
-      untilDate: untilDate ? new Date(untilDate).toISOString() : null,
+      untilDate: untilDate ? new Date(untilDate).getTime() : null,
       // recurring,
       // ...(recurring
       //   ? {
@@ -202,6 +207,20 @@ const ScheduleSearchModal = ({
         </DialogHeader>
 
         <div className="grid gap-4 py-2">
+          <div className="grid gap-2">
+            <Label htmlFor="schedule-title" className="text-[var(--theme-text)]">
+              Title
+            </Label>
+            <input
+              id="schedule-title"
+              type="text"
+              className="schedule-modal-input"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              placeholder="Weekly Scan"
+              disabled={isSubmitting}
+            />
+          </div>
           <div className="grid gap-2">
             <Label htmlFor="schedule-domain" className="text-[var(--theme-text)]">
               Domain
@@ -301,7 +320,7 @@ const ScheduleSearchModal = ({
                   </Label>
                   <input
                     id="until-date"
-                    type="datetime-local"
+                    type="datetime-local" //YYYY-MM-DDTHH:mm:ss.sssZ (UTC)
                     className="schedule-modal-input"
                     value={untilDate}
                     min={scheduleAt}
