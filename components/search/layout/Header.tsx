@@ -47,8 +47,14 @@ const Header = ({ view }: { view: string | null }) => {
         setIsThemeMounted(true);
     }, []);
 
-    const searchThemeClass: "dark" | "light" | "unset" =
-        isThemeMounted && resolvedTheme === "dark" ? "dark" : isThemeMounted && resolvedTheme === "light" ? "unset" : "";
+    const searchThemeClass: "unset" | "dark" | "light" =
+        !isThemeMounted
+            ? "unset"
+            : resolvedTheme === "dark"
+                ? "dark"
+                : resolvedTheme === "light"
+                    ? "light"
+                    : "unset";
 
     return (
         <header className="header flex justify-between items-center z-10 border-b border-[var(--separator-color)]">
@@ -59,7 +65,7 @@ const Header = ({ view }: { view: string | null }) => {
                 */}
                 {/* {typeof window !== "undefined" ? ( */}
                 <Image
-                    src={searchThemeClass === "dark" ? "/img/k2k-horizon-logo-light.svg" : searchThemeClass === "light" ? "/img/k2k-horizon-logo-light.svg" : "/img/k2k-labs-logo-small.svg"}
+                    src={searchThemeClass === "dark" ? "/img/k2k-horizon-logo-light.svg" : searchThemeClass === "light" ? "/img/k2k-horizon-logo-dark.svg" : "/img/k2k-labs-logo-small.svg"}
                     alt="logo"
                     width={searchThemeClass === "dark" ? 100 : searchThemeClass === "light" ? 100 : 40}
                     height={40}
