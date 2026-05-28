@@ -337,7 +337,7 @@ const ScheduledScans = () => {
   const selected = scheduledScans.find((s) => s.scheduledTaskId === selectedId) ?? scheduledScans[0];
 
   return (
-    <div className="scheduled-scans-container">
+    <div className="scheduled-scans-container ">
       {/* Left: list */}
       <div className="scheduled-scans-list">
         {scheduledScans.map((scheduledScan) => (

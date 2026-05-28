@@ -490,7 +490,7 @@ const SearchHistory = ({
             </div>
           )
         ) : (
-          <div className="bg-[var(--theme-card-bg)] p-2 mt-0  rounded-md rounded-tl-none">
+          <div className="min-h-[400px] bg-[var(--theme-card-bg)] p-2 mt-0  rounded-md rounded-tl-none">
             <ScheduledScans />
           </div>
         )

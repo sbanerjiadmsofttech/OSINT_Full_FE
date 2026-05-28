@@ -128,11 +128,92 @@ const ScanningPage = () => {
     );
   };
 
+  const reportPdfDateLabel = () =>
+    new Date().toLocaleString("en-GB", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+
+  const generateReportAndStorePdf = async (extraBody: Record<string, unknown> = {}) => {
+    try {
+      const res = await fetch("/api/generate-pdf-report", {
+        method: "POST",
+        credentials: "include",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          sessionId,
+          searchQuery,
+          inputType,
+          useCases,
+          date: reportPdfDateLabel(),
+          // isWeekly: true
+        }),
+      });
+
+      const contentType = res.headers.get("content-type") ?? "";
+      if (!res.ok) {
+        let message = "Failed to generate PDF";
+        try {
+          const errData = await res.json();
+          message = errData?.error || message;
+        } catch {
+          // keep fallback message
+        }
+        throw new Error(message);
+      }
+
+      if (!contentType.includes("application/pdf")) {
+        let message = "Server did not return a PDF file";
+        try {
+          const errData = await res.json();
+          message = errData?.error || message;
+        } catch {
+          // keep fallback message
+        }
+        throw new Error(message);
+      }
+
+      const blob = await res.blob();
+      if (!blob || blob.size === 0) {
+        throw new Error("Received empty PDF response");
+      }
+
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      const safeQuery = String(searchQuery || "report")
+        .replace(/[^\w.-]+/g, "-")
+        .replace(/-+/g, "-");
+      const prefix = extraBody.isWeekly ? "weekly-report" : "report";
+      link.href = url;
+      link.download = `${prefix}-${safeQuery}-${new Date()
+        .toISOString()
+        .replace(/[:.]/g, "-")}.pdf`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    } catch (e) {
+      console.error("Error while downloading PDF", e);
+    } finally {
+      // setIsDownloading(false);
+    }
+  };
+
   useEffect(() => {
     let intervalId: NodeJS.Timeout;
     // console.log(scanProgress.status);
 
     if (scanProgress?.status === "COMPLETED") {
+      // try {
+      //   generateReportAndStorePdf();
+      // } catch (error) {
+      //   console.error(error);
+      // }
       navigateToDashboard();
     }
     if (scanProgress?.status === "FAILED") {

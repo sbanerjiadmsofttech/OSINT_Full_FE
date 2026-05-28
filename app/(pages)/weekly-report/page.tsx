@@ -36,7 +36,7 @@ async function fetchHorizonReport(
           : "",
       },
       body: JSON.stringify({
-        "currentSessionMapperId": "8a12bada7a974c9dad972edb91a0bf63",
+        "currentSessionMapperId": sessionId,
         "previousSessionMapperId": "2e182b52b6074467958bc01296751431"
       }),
       cache: "no-store",

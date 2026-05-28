@@ -382,6 +382,7 @@ const SearchPage = () => {
         searchQuery: formattedQuery,
         searchType: inputType,
         useCases: selectedUsecases,
+        appUrl: process.env.APP_URL || "https://k2k-osint-testing.vercel.app",
       };
       const response = await fetch("/api/startSearch", {
         method: "POST",

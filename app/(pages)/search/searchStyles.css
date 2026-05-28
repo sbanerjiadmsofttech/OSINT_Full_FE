@@ -776,7 +776,7 @@
   overflow: hidden;
   min-height: 380px;
   max-height: 480px;
-  margin-top: 12px;
+  margin-top: 2px;
   background-color: var(--theme-card-bg);
 }
 
