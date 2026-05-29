@@ -12,6 +12,7 @@ function SessionExpiryGuard({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
 
   const isAuthPage =
+    pathname === "/" ||
     pathname === "/login" ||
     pathname === "/signup" ||
     pathname === "/forgot-password" ||

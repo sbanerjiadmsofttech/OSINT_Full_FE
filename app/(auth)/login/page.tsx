@@ -202,9 +202,9 @@ export default function SignIn() {
 
 
   return (
-    <main className="login-bg">
+    <main className="login-bg grid grid-cols-1 lg:grid-cols-6">
 
-      <form onSubmit={submitLoginDetails} className="login-form relative no-visible-scrollbar">
+      <form onSubmit={submitLoginDetails} className="col-span-1 lg:col-span-3 login-form relative no-visible-scrollbar">
         <Link href="/" className="absolute top-5 left-5">
           <Image
             src="/img/k2k-horizon-logo-light.svg"
@@ -279,7 +279,7 @@ export default function SignIn() {
           Don&apos;t have an account? <Link href="/signup">Sign Up</Link>
         </p>
       </form>
-      <div className="login-image-bg">
+      <div className="login-image-bg hidden lg:block col-span-3">
         {/* <Image
         src="/backgrounds/login-dashboard-preview.png"
         alt="Login Image"

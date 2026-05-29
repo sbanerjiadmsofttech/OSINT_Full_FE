@@ -89,6 +89,14 @@ const ScanningPage = () => {
     );
   };
 
+  const cancelScan = () => {
+    router.push("/search");
+    showToast("Scan cancelled", {
+      type: "error",
+      icon: <IoAlertCircleOutline className="text-2xl text-red-500" />,
+    });
+  };
+
   useEffect(() => {
     let intervalId: NodeJS.Timeout;
 
@@ -116,6 +124,7 @@ const ScanningPage = () => {
       }
     };
   }, [scanProgress?.status]);
+
   useEffect(() => {
     if (sessionId) {
       getScanStatus(sessionId);
@@ -210,6 +219,11 @@ const ScanningPage = () => {
                   Opening Dashboard...
                 </button>
               )}
+              <button className="results-btn"
+                onClick={cancelScan}
+              >
+                Cancel Scan
+              </button>
             </div>
           </div>
         </div>

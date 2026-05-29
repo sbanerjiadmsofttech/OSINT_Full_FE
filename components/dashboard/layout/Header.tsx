@@ -25,11 +25,15 @@ import {
 
 const Header = ({ view }: { view: string | null }) => {
   const { data: session } = useSession({ required: true });
-  const { data } = useDashboard();
+  // const { data } = useDashboard();
   const router = useRouter();
   const searchParams = useSearchParams();
+  const searchQuery = searchParams.get("searchQuery") || "";
+  const useCases = searchParams.get("useCases") || "";
+  const inputType = searchParams.get("inputType") || "";
+  const sessionId = searchParams.get("sessionId") || "";
   const activePage = searchParams.get("activePage") || "";
-  const { theme, setTheme, resolvedTheme } = useTheme();
+  const { theme, setTheme } = useTheme();
   const handleLogout = async () => {
     await signOut({ callbackUrl: "/login" });
   };
@@ -51,7 +55,7 @@ const Header = ({ view }: { view: string | null }) => {
           <button onClick={() => router.push("/search")} className="text-[--theme-text-secondary]">
             <Home className="w-4 h-4" />
           </button>
-          /<button onClick={() => router.push("/dashboard")} className="text-[--theme-text]">Dashboard</button>{" "}
+          /<button onClick={() => router.push(`/dashboard?sessionId=${sessionId}&inputType=${inputType}&searchQuery=${searchQuery}&useCases=${useCases}`)} className="text-[--theme-text]">Dashboard</button>{" "}
           /
           <button className="text-[--theme-text]">
             {activePage === "credential_exposure"
@@ -78,9 +82,9 @@ const Header = ({ view }: { view: string | null }) => {
 
         <ThemeToggle className=" border-none" theme={theme} setTheme={setTheme} />
         {/* </button> */}
-        <button className="text-[--theme-text]">
+        {/* <button className="text-[--theme-text]">
           <Bell className="w-4 h-4" />
-        </button>
+        </button> */}
         {session && session.user?.name && (
           <>
             <span className="text-sm  text-[--theme-text]">

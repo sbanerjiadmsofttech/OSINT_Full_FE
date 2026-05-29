@@ -36,7 +36,7 @@ export function Navbar() {
       animate={{ y: 0 }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled
         ? "bg-[#0e0e11]/80 backdrop-blur-xl border-b border-[#333333]/50"
-        : "bg-transparent"
+        : "lg:bg-transparent bg-[#0000009d] backdrop-blur-xl"
         }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -94,7 +94,7 @@ export function Navbar() {
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="lg:hidden py-4 border-t border-[#333333]/50"
+            className={`lg:hidden py-4 border-t border-[#333333]/50 ${isScrolled ? "" : ""}`}
           >
             <div className="flex flex-col gap-4">
               {navLinks.map((link) => (
@@ -107,7 +107,7 @@ export function Navbar() {
                   {link.label}
                 </a>
               ))}
-              <div className="flex flex-col gap-2 mt-4">
+              {/* <div className="flex flex-col gap-2 mt-4">
                 <Button
                   variant="ghost"
                   className="text-[#ffffffb6] hover:text-white hover:bg-white/5 justify-start"
@@ -118,7 +118,7 @@ export function Navbar() {
                 <Button className="bg-[#7748ff] hover:bg-[#6339e0] text-white">
                   Try Now
                 </Button>
-              </div>
+              </div> */}
             </div>
           </motion.div>
         )}

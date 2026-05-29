@@ -26,6 +26,8 @@ const Sidebar = () => {
   const searchQuery = searchParams.get("searchQuery") || "";
   const useCases = searchParams.get("useCases") || "";
   const activePage = searchParams.get("activePage") || "";
+  const [isThemeMounted, setIsThemeMounted] = useState(false);
+
   const setActivePage = (page: string) => {
     const params = new URLSearchParams(Array.from(searchParams.entries()));
     params.set("activePage", page);
@@ -37,33 +39,46 @@ const Sidebar = () => {
     //   setActivePage("credential_exposure");
     // }
   }, [activePage]);
+
+  useEffect(() => {
+    setIsThemeMounted(true);
+  }, []);
+
+  const searchThemeClass: "unset" | "dark" | "light" =
+    !isThemeMounted
+      ? "unset"
+      : resolvedTheme === "dark"
+        ? "dark"
+        : resolvedTheme === "light"
+          ? "light"
+          : "unset";
   return (
     <aside className={`sidebar ${sidebarExpanded ? "expanded" : ""}`}>
       <div className="content">
         <div className="header">
           {sidebarExpanded ? (
 
-            <Link href="/search">
-              {typeof window !== "undefined" && (
-                <Image
-                  src={resolvedTheme === "dark" ? "/img/k2k-horizon-logo-light.svg" : "/img/k2k-horizon-logo-dark.svg"}
-                  alt="logo"
-                  width={100}
-                  height={40}
-                  priority
-                />
-              )}
-            </Link>
+            // <Link href="/search">
+            <Image
+              src={searchThemeClass === "dark" ? "/img/k2k-horizon-logo-light.svg" : searchThemeClass === "light" ? "/img/k2k-horizon-logo-dark.svg" : "/img/k2k-labs-logo-small.svg"}
+              alt="logo"
+              width={searchThemeClass === "dark" ? 100 : searchThemeClass === "light" ? 100 : 40}
+              height={40}
+              priority
+              onClick={() => router.push("/search")}
+              className="cursor-pointer"
+            />
+            // </Link>
           ) : (
-            <Link href="/search" >
-              <Image
-                src={"/img/k2k-labs-logo-small.svg"}
-                alt="logo"
-                width={40}
-                height={45}
-                className="transition-all duration-300 h-[40px]"
-              />
-            </Link>
+            <Image
+              src={"/img/k2k-labs-logo-small.svg"}
+              alt="logo"
+              width={45}
+              height={40}
+              priority
+              onClick={() => router.push("/search")}
+              className="cursor-pointer"
+            />
           )}
 
           {/* <button className="toggle-sidebar" onClick={toggleSidebar}>

@@ -225,11 +225,11 @@ const SignUp = () => {
   }, [searchParams, router]);
 
   return (
-    <main className="login-bg">
+    <main className="login-bg grid grid-cols-1 lg:grid-cols-6">
 
       <form
         onSubmit={onSignUp}
-        className="login-form grid grid-cols-2 relative no-visible-scrollbar"
+        className="col-span-1 lg:col-span-3 login-form grid grid-cols-2 relative no-visible-scrollbar"
       >
         <Link href="/" className="absolute top-5 left-5">
           <Image
@@ -329,7 +329,7 @@ const SignUp = () => {
           Already have an account? <Link href="/login">Login</Link>
         </p>
       </form>
-      <div className="login-image-bg">
+      <div className="login-image-bg hidden lg:block col-span-3">
         {/* <Image
         src="/backgrounds/login-dashboard-preview.png"
         alt="Login Image"
