@@ -1,5 +1,5 @@
 "use client";
-import React, { Suspense, useEffect, useState } from "react";
+import React, { Suspense, useEffect, useRef, useState } from "react";
 import "./styles.css";
 import { IoMdCheckmarkCircle } from "react-icons/io";
 import { IconCloud } from "@/components/ui/icon-cloud";
@@ -67,6 +67,23 @@ const ScanningPage = () => {
   const useCases = searchParams.get("useCases") || "";
   const [overallProgress, setOverallProgress] = useState<number>(0);
 
+
+
+  const navigateToDashboard = () => {
+    router.push(
+      `/dashboard?sessionId=${sessionId}&inputType=${inputType}&searchQuery=${searchQuery}&useCases=${useCases}`
+    );
+  };
+
+  const cancelScan = () => {
+    router.push("/search");
+    showToast("Scan cancelled", {
+      type: "error",
+      icon: <IoAlertCircleOutline className="text-2xl text-red-500" />,
+    });
+  };
+
+
   const getScanStatus = async (id: string) => {
     const response = await fetch(`/api/getScanStatus`, {
       method: "POST",
@@ -81,20 +98,6 @@ const ScanningPage = () => {
       });
       setOverallProgress(Math.round(percentage / data?.steps?.length));
     }
-  };
-
-  const navigateToDashboard = () => {
-    router.push(
-      `/dashboard?sessionId=${sessionId}&inputType=${inputType}&searchQuery=${searchQuery}&useCases=${useCases}`
-    );
-  };
-
-  const cancelScan = () => {
-    router.push("/search");
-    showToast("Scan cancelled", {
-      type: "error",
-      icon: <IoAlertCircleOutline className="text-2xl text-red-500" />,
-    });
   };
 
   useEffect(() => {
@@ -130,6 +133,86 @@ const ScanningPage = () => {
       getScanStatus(sessionId);
     }
   }, [sessionId]);
+
+  const hasRedirectedRef = useRef(false);
+
+  const updateScanProgress = (data: any) => {
+    setScanProgress(data);
+
+    const steps = data?.steps || [];
+
+    if (steps.length > 0) {
+      const totalProgress = steps.reduce((sum: number, step: any) => {
+        return sum + (step.progress || 0);
+      }, 0);
+
+      setOverallProgress(Math.round(totalProgress / steps.length));
+    } else {
+      setOverallProgress(0);
+    }
+  };
+
+
+  // useEffect(() => {
+  //   if (!sessionId) return;
+
+  //   const eventSource = new EventSource(
+  //     `/api/scan-status-stream?sessionId=${encodeURIComponent(sessionId)}`
+  //   );
+
+  //   eventSource.onmessage = (event) => {
+  //     try {
+  //       const data = JSON.parse(event.data);
+  //       console.log(data)
+  //       setScanProgress(data);
+
+  //       const steps = data?.steps || [];
+
+  //       if (steps.length > 0) {
+  //         const totalProgress = steps.reduce((sum: number, step: any) => {
+  //           return sum + (step.progress || 0);
+  //         }, 0);
+
+  //         setOverallProgress(Math.round(totalProgress / steps.length));
+  //       } else {
+  //         setOverallProgress(0);
+  //       }
+
+  //       if (data?.status === "COMPLETED") {
+  //         eventSource.close();
+  //         navigateToDashboard();
+  //       }
+
+  //       if (data?.status === "FAILED") {
+  //         eventSource.close();
+
+  //         router.replace("/search");
+
+  //         showToast(data?.error || "Scan failed", {
+  //           type: "error",
+  //           icon: <IoAlertCircleOutline className="text-2xl text-red-500" />,
+  //         });
+  //       }
+  //     } catch (error) {
+  //       console.error("Failed to parse SSE scan status:", error);
+  //     }
+  //   };
+
+  //   eventSource.onerror = (error) => {
+  //     console.error("SSE error:", error);
+
+  //     eventSource.close();
+
+  //     showToast("Unable to receive scan progress updates", {
+  //       type: "error",
+  //       icon: <IoAlertCircleOutline className="text-2xl text-red-500" />,
+  //     });
+  //   };
+
+  //   return () => {
+  //     eventSource.close();
+  //   };
+  // }, [sessionId]);
 
   const images = icons.map((icon) => `/icon/custom/${icon}.svg`);
   return (
