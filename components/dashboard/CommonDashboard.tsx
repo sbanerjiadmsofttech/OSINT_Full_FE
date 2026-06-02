@@ -8,26 +8,183 @@ import Header from "./layout/Header";
 import { useDashboard } from "./DashboardProvider";
 import { useSearchParams } from "next/navigation";
 import {
+  Download,
   Globe,
-  Globe2,
   IdCard,
   KeyRound,
   ShieldAlert,
   VenetianMaskIcon,
-  WholeWordIcon,
 } from "lucide-react";
 import Countdown from "../countdown";
 import { Spinner } from "../ui/spinner";
+import { useTheme } from "next-themes";
+import { useRouter } from "next/navigation";
 
 const CommonDashboard = () => {
   const { sessionId, data, updateData } = useDashboard();
+  const { theme, setTheme, resolvedTheme } = useTheme();
+  const [isThemeMounted, setIsThemeMounted] = useState(false);
   const [dashboard, setDashboard] = useState<any>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [userType, setUserType] = useState<number>(0);
   const searchParams = useSearchParams();
+  const useCases = searchParams.get("useCases") || "";
   const searchQuery = searchParams.get("searchQuery");
   const inputType = searchParams.get("inputType") || "";
   const [overallScore, setOverallScore] = useState<number>(0);
+  const [domainLogo, setDomainLogo] = useState<string>("/icon/globe-search.svg");
+  const [isDownloading, setIsDownloading] = useState(false);
+  const router = useRouter();
+  const getFaviconUrl = (query: string) => {
+    if (!query?.trim()) return "/icon/globe-search.svg";
+
+    try {
+      const normalizedUrl = /^https?:\/\//i.test(query) ? query : `https://${query}`;
+      const hostname = new URL(normalizedUrl).hostname;
+      return `https://www.google.com/s2/favicons?domain=${hostname}&sz=64`;
+    } catch {
+      return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(query)}&sz=64`;
+    }
+  };
+
+  const reportPdfDateLabel = () =>
+    new Date().toLocaleString("en-GB", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+
+  const downloadReportPdfFromApi = async (
+    extraBody: Record<string, unknown> = {},
+  ) => {
+    setIsDownloading(true);
+    try {
+      const res = await fetch("/api/generate-pdf-report", {
+        method: "POST",
+        credentials: "include",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          sessionId,
+          searchQuery,
+          inputType,
+          useCases,
+          date: reportPdfDateLabel(),
+          ...extraBody,
+        }),
+      });
+
+      const contentType = res.headers.get("content-type") ?? "";
+      if (!res.ok) {
+        let message = "Failed to generate PDF";
+        try {
+          const errData = await res.json();
+          message = errData?.error || message;
+        } catch {
+          // keep fallback message
+        }
+        throw new Error(message);
+      }
+
+      if (!contentType.includes("application/pdf")) {
+        let message = "Server did not return a PDF file";
+        try {
+          const errData = await res.json();
+          message = errData?.error || message;
+        } catch {
+          // keep fallback message
+        }
+        throw new Error(message);
+      }
+
+      const blob = await res.blob();
+      if (!blob || blob.size === 0) {
+        throw new Error("Received empty PDF response");
+      }
+
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      const safeQuery = String(searchQuery || "report")
+        .replace(/[^\w.-]+/g, "-")
+        .replace(/-+/g, "-");
+      const prefix = extraBody.isWeekly ? "weekly-report" : "report";
+      link.href = url;
+      link.download = `${prefix}-${safeQuery}-${new Date()
+        .toISOString()
+        .replace(/[:.]/g, "-")}.pdf`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    } catch (e) {
+      console.error("Error while downloading PDF", e);
+    } finally {
+      setIsDownloading(false);
+    }
+  };
+
+  const downloadWeeklyPDF = () =>
+    downloadReportPdfFromApi({ isWeekly: true });
+
+  const downloadPDF = () => downloadReportPdfFromApi();
+
+  // Modified to allow download of encrypted PDF without using pdf-lib manipulations.
+  // const downloadPDF = async () => {
+  //   setIsDownloading(true);
+  //   try {
+  //     const res = await fetch("/api/generateDashboardPdf", {
+  //       method: "POST",
+  //       headers: {
+  //         "Content-Type": "application/json",
+  //       },
+  //       body: JSON.stringify({ sessionId, usecases: useCases.split(",") }),
+  //     });
+
+  //     if (res.ok) {
+  //       const data = await res.json();
+  //       if (data.status && data.pdfBase64) {
+  //         // Decode base64 to Uint8Array
+  //         const pdfData = data.pdfBase64;
+  //         const byteArray = Uint8Array.from(atob(pdfData), (char) =>
+  //           char.charCodeAt(0)
+  //         );
+
+  //         // Simply create the Blob and download, skipping pdf-lib because the pdf could be encrypted.
+  //         const blob = new Blob([byteArray], { type: "application/pdf" });
+  //         const url = URL.createObjectURL(blob);
+  //         const link = document.createElement("a");
+  //         link.href = url;
+  //         link.download =
+  //           "report-" +
+  //           searchQuery +
+  //           "-" +
+  //           new Date().toLocaleString("en-US", {
+  //             year: "numeric",
+  //             month: "short",
+  //             day: "numeric",
+  //             hour: "2-digit",
+  //             minute: "2-digit",
+  //             second: "2-digit",
+  //           }) +
+  //           ".pdf";
+  //         document.body.appendChild(link);
+  //         link.click();
+  //         document.body.removeChild(link);
+  //         URL.revokeObjectURL(url);
+  //       } else {
+  //         console.error("Failed to generate PDF");
+  //       }
+  //     } else {
+  //       console.error("Failed to generate PDF");
+  //     }
+  //   } catch (e) {
+  //     console.error("Error while downloading PDF", e);
+  //   }
+  //   setIsDownloading(false);
+  // };
 
   useEffect(() => {
     // console.log("data", data);
@@ -38,6 +195,8 @@ const CommonDashboard = () => {
       sessionId
     ) {
       setDashboard(data);
+      // console.log("data", data);
+      // setDomainLogo(data?.company_logo_url);
       setUserType(data?.userType);
       if (data?.spoofed_domains?.riskScore?.overallScore) {
         setOverallScore(data?.spoofed_domains?.riskScore?.overallScore);
@@ -59,14 +218,30 @@ const CommonDashboard = () => {
       setLoading(false);
     }
   }, [dashboard, loading]);
+
+  useEffect(() => {
+    setDomainLogo(getFaviconUrl(searchQuery || ""));
+  }, [searchQuery]);
+
+  useEffect(() => {
+    setIsThemeMounted(true);
+  }, []);
+
+  const dashboardThemeClass =
+    isThemeMounted && resolvedTheme === "dark" ? "dark" : isThemeMounted && resolvedTheme === "light" ? "light" : "";
+
   return (
-    <div className="content common-dashboard">
+    <div className={`content common-dashboard ${dashboardThemeClass}`} style={{
+      backgroundSize: "90% 145%",
+      backgroundPosition: "center -50px",
+      backgroundRepeat: "no-repeat",
+    }}>
       <Header view="common" />
 
       <div className="flex-grow">
         <div className="w-[558px] h-[513px] absolute top-[-60px] left-[calc(50%-0px)] transform -translate-x-1/2">
           <Image
-            src="/backgrounds/vector-1.png"
+            src={resolvedTheme == "dark" ? "/backgrounds/vector-1.png" : "/backgrounds/vector-light-1.png"}
             alt="Scanning bg"
             fill
             className="object-cover"
@@ -91,7 +266,7 @@ const CommonDashboard = () => {
                 </div>
               ) : (
                 <Countdown
-                  className="text-4xl font-bold"
+                  className="text-4xl font-bold text-[var(--theme-text)]"
                   style={{ fontFamily: "var(--font-plus-jakarta-sans)" }}
                   value={overallScore}
                 />
@@ -103,7 +278,7 @@ const CommonDashboard = () => {
                   value={dashboard?.spoofed_domains?.riskScore?.overallScore}
                 />
               )} */}
-              <p className="text-white/50 text-sm font-medium">Risk Score</p>
+              <p className="text-[var(--theme-text-secondary)] text-sm font-medium">Risk Score</p>
             </div>
           </div>
         </div>
@@ -113,12 +288,12 @@ const CommonDashboard = () => {
               {overallScore >= 75
                 ? "A"
                 : overallScore >= 50
-                ? "B"
-                : overallScore >= 25
-                ? "C"
-                : overallScore >= 10
-                ? "D"
-                : "F"}
+                  ? "B"
+                  : overallScore >= 25
+                    ? "C"
+                    : overallScore >= 10
+                      ? "D"
+                      : "F"}
             </span>
             <p className="colors-progress">
               <span className=""></span>
@@ -127,66 +302,93 @@ const CommonDashboard = () => {
               <span className=""></span>
               <span className=""></span>
               <span
-                className={`p-0 m-0 flex items-center justify-end ${
-                  overallScore <= 10
-                    ? "col-span-5"
-                    : overallScore <= 25
+                className={`p-0 m-0 flex items-center justify-end ${overallScore <= 10
+                  ? "col-span-5"
+                  : overallScore <= 25
                     ? "col-span-4"
                     : overallScore <= 50
-                    ? "col-span-3"
-                    : overallScore <= 75
-                    ? "col-span-2"
-                    : "col-span-1"
-                }`}
+                      ? "col-span-3"
+                      : overallScore <= 75
+                        ? "col-span-2"
+                        : "col-span-1"
+                  }`}
               >
                 <IoMdArrowDropup className="text-lg text-[#bebebe] mr-[4px]" />
               </span>
             </p>
           </div>
-          <p className="text-[14px] font-normal text-[#A3A3A3] mt-2 flex items-center gap-3">
+          <p className="text-[14px] font-normal text-[--theme-text-secondary] mt-2 flex items-center gap-3">
             Security Score <AiOutlineQuestionCircle className="text-lg" />
           </p>
+          <button
+            disabled={userType === 0}
+            className={`text-[12px] bg-[--theme-color] text-white  rounded-full flex items-center gap-1 p-1 pr-2 mt-3
+               ${userType === 0 ? "opacity-50 cursor-not-allowed" : ""}`}
+            title={
+              userType === 0
+                ? "Download report is available for premium users only"
+                : ""
+            }
+            onClick={downloadPDF}
+          >
+            <Download className="w-5 h-5 bg-white rounded-full p-1 text-[--theme-color]" />
+            {isDownloading ? "Downloading..." : "Download Report"}
+          </button>
+          <button
+            disabled={userType === 0}
+            className={`text-[12px] bg-[--theme-color] text-white  rounded-full flex items-center gap-1 p-1 pr-2 mt-3
+               ${userType === 0 ? "opacity-50 cursor-not-allowed" : ""}`}
+            title={
+              userType === 0
+                ? "Download report is available for premium users only"
+                : ""
+            }
+            onClick={downloadWeeklyPDF}
+          >
+            <Download className="w-5 h-5 bg-white rounded-full p-1 text-[--theme-color]" />
+            {isDownloading ? "Downloading ... Weekly Report" : "Download Weekly Report"}
+          </button>
         </div>
         <div className="overlay-bubbles">
           {dashboard?.infrastructure?.subdomains?.length > 0 && (
-            <div className="bubble bubble-1  w-[9svw] h-[9svw]">
-              <h4 className="text-white text-2xl font-bold">
+            <div className={`bubble bubble-1 w-[9svw] h-[9svw] ${dashboardThemeClass}`}>
+              <h4 className="text-[var(--theme-text)] text-3xl font-bold">
                 {dashboard?.infrastructure?.subdomains?.length}
               </h4>
-              <p className="text-white/60 text-xs">Subdomains</p>
+              <p className="text-white/70 text-xs">Subdomains</p>
               <span className="icon">
                 <Globe />
               </span>
             </div>
           )}
           {dashboard?.spoofed_domains?.spoofedDomains?.data?.length > 0 && (
-            <div className="bubble bubble-2 w-[13svw] h-[13svw]">
-              <h4 className="text-white text-2xl font-bold">
+            <div className={`bubble bubble-2 w-[13svw] h-[13svw] ${dashboardThemeClass}`}>
+              <h4 className="text-[var(--theme-text)] text-3xl font-bold">
                 {dashboard?.spoofed_domains?.spoofedDomains?.data?.length}
               </h4>
-              <p className="text-white/60 text-xs">Spoofed Domains</p>
+              <p className="text-white/70 text-sm">Spoofed Domains</p>
               <span className="icon">
                 <VenetianMaskIcon />
               </span>
             </div>
           )}
           {dashboard?.spoofed_domains?.kpiCards[3]?.value > 0 && (
-            <div className="bubble bubble-3 w-[10svw] h-[10svw]">
-              <h4 className="text-white text-2xl font-bold">
+            <div className={`bubble bubble-3 w-[10svw] h-[10svw] ${dashboardThemeClass}`}>
+              <h4 className="text-[var(--theme-text)] text-3xl font-bold">
                 {dashboard?.spoofed_domains?.kpiCards[3]?.value}
               </h4>
-              <p className="text-white/60 text-[11px]">Spoofing Techniques</p>
+              <p className="text-white/70 text-xs">Applicable Spoofing Techniques</p>
               <span className="icon">
                 <ShieldAlert />
               </span>
             </div>
           )}
           {dashboard?.credential_exposure?.kpiCards[3]?.value > 0 && (
-            <div className="bubble bubble-4 w-[10svw] h-[10svw]">
-              <h4 className="text-white text-2xl font-bold">
+            <div className={`bubble bubble-4 w-[10svw] h-[10svw] ${dashboardThemeClass}`}>
+              <h4 className="text-[var(--theme-text)] text-3xl font-bold">
                 {dashboard?.credential_exposure?.kpiCards[3]?.value}
               </h4>
-              <p className="text-white/60 text-sm">
+              <p className="text-white/70 text-xs">
                 Leaked <br /> Passwords
               </p>
               <span className="icon">
@@ -195,11 +397,11 @@ const CommonDashboard = () => {
             </div>
           )}
           {dashboard?.credential_exposure?.kpiCards[0]?.value > 0 && (
-            <div className="bubble bubble-5 w-[13svw] h-[13svw]">
-              <h4 className="text-white text-2xl font-bold">
+            <div className={`bubble bubble-5 w-[13svw] h-[13svw] ${dashboardThemeClass}`}>
+              <h4 className="text-[var(--theme-text)] text-3xl font-bold">
                 {dashboard?.credential_exposure?.kpiCards[0]?.value}
               </h4>
-              <p className="text-white/60 text-xs">Breached Accounts</p>
+              <p className="text-white/70 text-xs">Breached Accounts</p>
               <span className="icon">
                 <IdCard />
               </span>
@@ -213,13 +415,29 @@ const CommonDashboard = () => {
               <IdCard />
             </span>
           </div> */}
+          <div className={`bubble bubble-7 w-[8svw] h-[8svw] ${dashboardThemeClass}`}>
+            <Image
+              src={domainLogo}
+              alt="domain-logo"
+              width={45}
+              height={45}
+              unoptimized
+              onError={(e) => {
+                if (domainLogo !== "/icon/globe-search.svg") {
+                  setDomainLogo("/icon/globe-search.svg");
+                }
+              }}
+            />
+
+            <p className="text-white/80 text-xs">{searchQuery}</p>
+          </div>
         </div>
         {/* <div className=" absolute top-[800px] left-[calc(50%-25px)] transform -translate-x-1/2 bg-black/70 text-white p-3 rounded-lg flex items-center justify-center gap-2">
             <FaRegCircleCheck className="text-green-400 text-xl" />
             <p className="text-sm font-medium">Starting reconnaissance...</p>
           </div> */}
       </div>
-    </div>
+    </div >
   );
 };
 

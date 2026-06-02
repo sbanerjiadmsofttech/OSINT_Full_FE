@@ -1,5 +1,5 @@
 "use client";
-import { useSearchParams } from "next/navigation";
+import { useSearchParams, useRouter } from "next/navigation";
 import React, {
   createContext,
   useContext,
@@ -7,7 +7,9 @@ import React, {
   ReactNode,
   Suspense,
   useEffect,
+  useRef,
 } from "react";
+import { signOut } from "next-auth/react";
 import ClassicLoader from "../loader";
 import { TooltipProvider } from "../ui/tooltip";
 
@@ -15,7 +17,8 @@ type UsecaseKey =
   | "credential_exposure"
   | "spoofed_domains"
   | "infrastructure"
-  | "userType";
+  | "userType"
+  | "company_logo_url";
 
 type DataObject = {
   [key in UsecaseKey]: any; // You can replace 'any' with a more specific type if known
@@ -27,7 +30,8 @@ type DashboardContextType = {
   updateData: (
     usecase: UsecaseKey,
     newData: any,
-    userType: string | null
+    userType: string | null,
+    company_logo_url: string | null
   ) => void;
 };
 
@@ -36,12 +40,13 @@ const defaultData: DataObject = {
   spoofed_domains: null,
   infrastructure: null,
   userType: null,
+  company_logo_url: "",
 };
 
 const DashboardContext = createContext<DashboardContextType>({
   sessionId: null,
   data: defaultData,
-  updateData: () => {},
+  updateData: () => { },
 });
 
 export const useDashboard = () => useContext(DashboardContext);
@@ -53,15 +58,25 @@ type DashboardProviderProps = {
 const DashboardProvider: React.FC<DashboardProviderProps> = ({ children }) => {
   const [data, setData] = useState<DataObject>(defaultData);
   const searchParams = useSearchParams();
+  const router = useRouter();
+  const sessionExpiryHandledRef = useRef(false);
   const sessionId = searchParams.get("sessionId") || "";
   const inputType = searchParams.get("inputType") || "";
   const searchQuery = searchParams.get("searchQuery") || "";
   const useCases = searchParams.get("useCases") || "";
 
+  const handleSessionExpired = async () => {
+    if (sessionExpiryHandledRef.current) return;
+    sessionExpiryHandledRef.current = true;
+    await signOut({ redirect: false });
+    router.replace("/login?error=SessionExpired");
+  };
+
   const updateData = (
     usecase: UsecaseKey,
     newData: any,
-    userType: string | null
+    userType: string | null,
+    company_logo_url: string | null
   ) => {
     setData((prevData) => ({
       ...prevData,
@@ -70,6 +85,7 @@ const DashboardProvider: React.FC<DashboardProviderProps> = ({ children }) => {
         ...newData,
       },
       userType: userType,
+      company_logo_url: company_logo_url,
     }));
   };
 
@@ -86,12 +102,19 @@ const DashboardProvider: React.FC<DashboardProviderProps> = ({ children }) => {
         }),
       });
       const data = await response.json();
+      if (
+        response.status === 401 &&
+        (data?.code === "TOKEN_EXPIRED" || data?.error === "SessionExpired")
+      ) {
+        await handleSessionExpired();
+        return null;
+      }
       if (response.ok) {
         return data;
       } else {
         throw new Error(
           data?.error ||
-            "Failed to fetch dashboard data for usecase: " + usecaseId
+          "Failed to fetch dashboard data for usecase: " + usecaseId
         );
       }
     } catch (error) {
@@ -107,19 +130,19 @@ const DashboardProvider: React.FC<DashboardProviderProps> = ({ children }) => {
   const getCredentialExposureData = async () => {
     const data = await getDashboardData("credential_exposure");
     if (data) {
-      updateData("credential_exposure", data?.data, data?.userType);
+      updateData("credential_exposure", data?.data, data?.userType, data?.company_logo_url);
     }
   };
   const getSpoofedDomainsData = async () => {
     const data = await getDashboardData("spoofed_domains");
     if (data) {
-      updateData("spoofed_domains", data?.data, data?.userType);
+      updateData("spoofed_domains", data?.data, data?.userType, data?.company_logo_url);
     }
   };
   const getInfrastructureData = async () => {
     const data = await getDashboardData("infrastructure");
     if (data) {
-      updateData("infrastructure", data?.data, data?.userType);
+      updateData("infrastructure", data?.data, data?.userType, data?.company_logo_url);
     }
   };
 

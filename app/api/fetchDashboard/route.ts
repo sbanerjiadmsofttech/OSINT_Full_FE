@@ -1,4 +1,8 @@
 import { NextResponse } from "next/server";
+import {
+  isTokenExpiredApiError,
+  tokenExpiredResponse,
+} from "@/lib/token-expired";
 
 export async function POST(request: Request) {
   try {
@@ -19,9 +23,13 @@ export async function POST(request: Request) {
             : "",
         },
         body: JSON.stringify(payload),
-      }
+      },
     );
     const data = await resultResponse.json();
+
+    if (isTokenExpiredApiError(data)) {
+      return tokenExpiredResponse();
+    }
 
     if (!resultResponse.ok) {
       return NextResponse.json(
@@ -29,11 +37,10 @@ export async function POST(request: Request) {
           error:
             data?.error || "Failed to fetch dashboard data via external API",
         },
-        { status: resultResponse.status }
+        { status: resultResponse.status },
       );
     }
 
-    // Forward any set-cookie headers from the API response to the frontend
     const response = NextResponse.json(data, { status: resultResponse.status });
 
     return response;
@@ -42,7 +49,7 @@ export async function POST(request: Request) {
       {
         error: error instanceof Error ? error.message : "Internal server error",
       },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

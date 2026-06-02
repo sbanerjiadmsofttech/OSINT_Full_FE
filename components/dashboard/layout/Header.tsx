@@ -12,18 +12,33 @@ import { useTheme } from "next-themes";
 import { Bell, ChevronLeft, Home, HomeIcon, House } from "lucide-react";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 
+import { Button } from "@/components/ui/button"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+
 const Header = ({ view }: { view: string | null }) => {
   const { data: session } = useSession({ required: true });
-  const { data } = useDashboard();
+  // const { data } = useDashboard();
   const router = useRouter();
   const searchParams = useSearchParams();
+  const searchQuery = searchParams.get("searchQuery") || "";
+  const useCases = searchParams.get("useCases") || "";
+  const inputType = searchParams.get("inputType") || "";
+  const sessionId = searchParams.get("sessionId") || "";
   const activePage = searchParams.get("activePage") || "";
-  const { theme, setTheme, resolvedTheme } = useTheme();
+  const { theme, setTheme } = useTheme();
   const handleLogout = async () => {
     await signOut({ callbackUrl: "/login" });
   };
 
-  if (view !== "common" && !activePage) {
+  if (view !== "common" && view !== "account" && !activePage && view !== "search") {
     return null;
   }
   // console.log("userType", data.userType);
@@ -40,7 +55,7 @@ const Header = ({ view }: { view: string | null }) => {
           <button onClick={() => router.push("/search")} className="text-[--theme-text-secondary]">
             <Home className="w-4 h-4" />
           </button>
-          /<button onClick={() => router.push("/dashboard")} className="text-[--theme-text]">Dashboard</button>{" "}
+          /<button onClick={() => router.push(`/dashboard?sessionId=${sessionId}&inputType=${inputType}&searchQuery=${searchQuery}&useCases=${useCases}`)} className="text-[--theme-text]">Dashboard</button>{" "}
           /
           <button className="text-[--theme-text]">
             {activePage === "credential_exposure"
@@ -49,13 +64,15 @@ const Header = ({ view }: { view: string | null }) => {
                 ? "Brand Reputation"
                 : activePage === "infrastructure"
                   ? "Infrastructure"
-                  : ""}
+                  : activePage === "account"
+                    ? "Account"
+                    : ""}
           </button>
         </div>
       </div>
       <div className="flex items-center gap-4 px-5">
         {/* <button>Dark Mode</button> */}
-        {data.userType === 0 ? (
+        {session?.user?.userType === 0 ? (
           <UpgradeToPremiumBtn className="text-[14px]" />
         ) : null}
 
@@ -65,13 +82,26 @@ const Header = ({ view }: { view: string | null }) => {
 
         <ThemeToggle className=" border-none" theme={theme} setTheme={setTheme} />
         {/* </button> */}
-        <button className="text-[--theme-text]">
+        {/* <button className="text-[--theme-text]">
           <Bell className="w-4 h-4" />
-        </button>
+        </button> */}
         {session && session.user?.name && (
           <>
-            <span className="text-sm pointer-events-none text-[--theme-text]">
+            <span className="text-sm  text-[--theme-text]">
               {session.user?.name}
+              {/* <DropdownMenu >
+                <DropdownMenuTrigger asChild>
+                  <button className="text-sm text-[--theme-text]">{session.user?.name}</button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent className="w-[200px]">
+                  <DropdownMenuGroup>
+                    <DropdownMenuLabel className="text-[10px] text-[--theme-text-secondary]">MENU</DropdownMenuLabel>
+                    <DropdownMenuItem onClick={() => router.push("/profile")}>Profile</DropdownMenuItem>
+                  </DropdownMenuGroup>
+                  <DropdownMenuSeparator />
+
+                </DropdownMenuContent>
+              </DropdownMenu> */}
             </span>
             <button
               className="text-lg mr-3 text-[--theme-text]"

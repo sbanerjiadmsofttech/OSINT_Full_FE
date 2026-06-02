@@ -1,0 +1,4941 @@
+import Image from "next/image";
+import { cookies } from "next/headers";
+import React from "react";
+import reportData from "./report-new.json";
+import Link from "next/link";
+import { MarkdownText } from "@/components/report/MarkdownText";
+
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
+type ReportSearchParams = {
+  sessionId?: string;
+  useCases?: string;
+};
+
+async function fetchHorizonReport(
+  sessionId: string | undefined,
+  useCases: string[],
+): Promise<any | null> {
+  if (!sessionId) return null;
+
+  const cookieStore = cookies();
+  const accessToken = cookieStore.get("accessToken")?.value;
+
+  const apiBase = process.env.REPORT_API;
+  if (!apiBase) {
+    console.error("REPORT_API env var is not set");
+    return null;
+  }
+
+  try {
+    const response = await fetch(`${apiBase}/fetchHorizonReportJson`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Cookie: accessToken
+          ? `accessToken=${encodeURIComponent(accessToken)}`
+          : "",
+      },
+      body: JSON.stringify({ sessionId, usecases: useCases }),
+      cache: "no-store",
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({}));
+      console.error(
+        "fetchHorizonReportJson failed:",
+        response.status,
+        errorData?.error?.code,
+        errorData?.error?.error,
+      );
+      return null;
+    }
+    // return reportData
+    return await response.json();
+  } catch (error) {
+    console.error("fetchHorizonReportJson error:", error);
+    return null;
+  }
+}
+
+const Page = async ({
+  searchParams,
+}: {
+  searchParams: ReportSearchParams;
+}) => {
+  const sessionId = searchParams?.sessionId;
+  const useCases = searchParams?.useCases?.split(",") || [];
+
+  const report = await fetchHorizonReport(sessionId, useCases)
+  // const report = {}
+
+  // console.log("testing", report?.appendixF?.matrixNarrative);
+
+  return (
+    <>
+      <section className="page cover" data-screen-label="01 Cover">
+        {/* <div className="page-header">
+          <Image src="/img/k2k-horizon-logo-dark.svg" alt="K2K" width={60} height={100} />
+          <div className="hdr-meta">Threat Intelligence · Confidential</div>
+        </div> */}
+        <div className="page-body">
+
+          <div className="cover-eyebrow">
+            K2K HORIZON · {report?.meta?.domain} · {report?.meta?.country}
+          </div>
+          <h1>
+            External <span className="accent">Threat Intelligence</span>
+            <br />
+            Review
+          </h1>
+          <p className="lede">
+            Executive security assessment across identity, domain,
+            infrastructure, and ATT&amp;CK signals, enriched with
+            sector-specific threat intelligence for European energy,
+            industrial gases, and mobility operators.
+          </p>
+          <div className="cover-meta-grid">
+            <div className="cmg-cell">
+              <div className="cmg-l">Target</div>
+              <div className="cmg-v featured flex items-center">
+                <Image src={report?.meta?.clientLogoUrl} alt="logo" width={24} height={24} className="rounded-sm mr-2 w-5 h-5" />
+                <Link href={`https://${report?.meta?.domain}`} target="_blank">{report?.meta?.domain}</Link>
+              </div>
+            </div>
+            <div className="cmg-cell">
+              <div className="cmg-l">Assessment Type</div>
+              <div className="cmg-v">{report?.meta?.assessmentType}</div>
+            </div>
+            <div className="cmg-cell">
+              <div className="cmg-l">Generated</div>
+              <div className="cmg-v">{new Date(report?.meta?.scanDate).toLocaleDateString()}</div>
+            </div>
+            <div className="cmg-cell">
+              <div className="cmg-l">Classification</div>
+              <div className="cmg-v">{report?.meta?.classification}</div>
+            </div>
+            <div className="cmg-cell">
+              <div className="cmg-l">Prepared By</div>
+              <div className="cmg-v">{report?.meta?.preparedBy}</div>
+            </div>
+            <div className="cmg-cell">
+              <div className="cmg-l">Scan ID</div>
+              <div className="cmg-v mono">{report?.meta?.engagementRef}</div>
+            </div>
+          </div>
+          {/* <div className="cover-bottom">
+            <div>
+              <div className="cm-l">Prepared for</div>
+              <div className="cm-v">
+                {report?.meta?.preparedFor}
+              </div>
+            </div>
+            <div className="text-right">
+              <div className="cm-l">Document reference</div>
+              <div
+                className="cm-v"
+                style={{ fontFamily: '"Manrope", sans-serif', fontSize: 11 }}
+              >
+                {report?.meta?.documentReference}
+              </div>
+            </div>
+          </div> */}
+        </div>
+        {/* <div className="page-footer">
+          <div>CONFIDENTIAL · AUTHORISED RECIPIENTS ONLY</div>
+          <div>K2K-HZR-WESTFALEN-0428-V1</div>
+        </div> */}
+      </section>
+      {/* ============ PAGE 2 · EXECUTIVE SUMMARY (BOARD ONE-PAGER) ============ */}
+      <section className="page" data-screen-label="02 Executive Summary">
+        {/* <div className="page-header">
+          <img
+            src="/img/k2k-horizon-logo-dark.svg"
+            className="logo-mini"
+            alt="Infosec K2K"
+          />
+          <div className="hdr-meta">
+            Westfalen · 2026.04.28 · Confidential
+          </div>
+        </div> */}
+        <div className="page-body">
+          <div className="sec-head">
+            <div className="sec-num">
+              <strong>00</strong>EXECUTIVE SUMMARY
+            </div>
+            <div>
+              <div className="sec-title">
+                Board One-Pager <em>at a glance</em>
+              </div>
+              <div className="sec-lede">
+                A single-page brief for the CISO, CIO, and Vorstand. Every
+                claim on this page is sourced from the detailed sections that
+                follow.
+              </div>
+            </div>
+          </div>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "1.05fr 1fr",
+              gap: 12,
+              marginBottom: 14,
+            }}
+          >
+            <div
+              className="block"
+              style={{
+                background: "var(--navy)",
+                color: "#fff",
+                border: "none",
+              }}
+            >
+              <div
+                className="block-l"
+                style={{ color: "rgba(255,255,255,0.55)" }}
+              >
+                HORIZON Index · Baseline Scan
+              </div>
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "baseline",
+                  gap: 14,
+                  marginTop: 6,
+                }}
+              >
+                <div
+                  style={{
+                    fontSize: 64,
+                    fontWeight: 600,
+                    color: "var(--cyan)",
+                    letterSpacing: "-0.04em",
+                    lineHeight: "0.9",
+                  }}
+                >
+                  {report?.horizonIndex?.overallScore}
+                </div>
+                <div>
+                  <div
+                    style={{
+                      fontSize: 13,
+                      color: "#fff",
+                      lineHeight: "1.4",
+                      fontWeight: 500,
+                    }}
+                  >
+                    Elevated
+                  </div>
+                  <div
+                    style={{
+                      fontFamily: '"Manrope",sans-serif',
+                      fontSize: 10,
+                      color: "rgba(255,255,255,0.6)",
+                      letterSpacing: "0.15em",
+                      textTransform: "uppercase",
+                      marginTop: 2,
+                      fontWeight: 500,
+                    }}
+                  >
+                    Band {report?.horizonIndex?.band} / 100
+                  </div>
+                  <div
+                    className="pill"
+                    style={{
+                      background: "rgba(0,181,226,0.2)",
+                      color: "var(--cyan)",
+                      marginTop: 8,
+                    }}
+                  >
+                    Initial Access Broker target window
+                  </div>
+                </div>
+              </div>
+              <div
+                style={{
+                  marginTop: 12,
+                  paddingTop: 10,
+                  borderTop: "1px solid rgba(255,255,255,0.12)",
+                  fontSize: 11,
+                  color: "rgba(255,255,255,0.78)",
+                  lineHeight: "1.55",
+                }}
+              >
+                <strong style={{ color: "#fff" }}>Verdict:</strong> <MarkdownText>{report?.horizonIndex?.verdict}</MarkdownText>
+              </div>
+            </div>
+            <div className="block">
+              <div className="block-l">▸ Seven Layer Decomposition</div>
+              <table
+                style={{
+                  width: "100%",
+                  borderCollapse: "collapse",
+                  fontSize: 11,
+                  marginTop: 6,
+                }}
+              >
+                <tbody>
+                  {
+                    report?.horizonIndex?.layers?.map((layer: any, index: number) => (
+                      <tr style={{ borderBottom: "1px solid var(--border)" }} key={index}>
+                        <td style={{ padding: "5px 0" }}>{layer?.name}</td>
+                        <td
+                          style={{
+                            textAlign: "right",
+                            fontWeight: 600,
+                            color: "var(--ink)",
+                          }}
+                        >
+                          {layer?.score}/100
+                        </td>
+                        <td style={{ textAlign: "right", width: 80 }}>
+                          <span
+                            className={`pill 
+                            ${layer?.status.toLowerCase() === "critical" ? "text-[--critical] bg-[--crit-bg]"
+                                : layer?.status.toLowerCase() === "high" ? "text-[--high] bg-[--high-bg]"
+                                  : layer?.status.toLowerCase() === "medium" ? "text-[--medium] bg-[--medium-bg]"
+                                    : layer?.status.toLowerCase() === "low" ? "text-[--low] bg-[--low-bg]" : ""}`}>{layer?.status}</span>
+                        </td>
+                      </tr>
+                    ))
+                  }
+
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div className="grid grid-cols-4 gap-2" style={{ marginBottom: 14 }}>
+            <div className="tile bg-[--critical-bg]">
+              <div className="tile-num text-[--critical]">{report?.kpis?.breachedAccounts}</div>
+              <div className="tile-label">Breached Accounts</div>
+            </div>
+            <div className="tile bg-[--high-bg]">
+              <div className="tile-num text-[--high]">{report?.kpis?.totalExposures}</div>
+              <div className="tile-label">Total Exposures</div>
+            </div>
+            <div className="tile bg-[--high-bg]">
+              <div className="tile-num text-[--high]">{report?.kpis?.lookalikeDomains}</div>
+              <div className="tile-label">Lookalike Domains</div>
+            </div>
+            <div className="tile">
+              <div className="tile-num cyan">{report?.kpis?.subdomains}</div>
+              <div className="tile-label">Subdomains</div>
+            </div>
+          </div>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "1fr 1fr",
+              gap: 12,
+              marginBottom: 12,
+            }}
+          >
+            <div className="block">
+              <div className="block-l">▸ Top Risks</div>
+              <ul
+                style={{
+                  listStyle: "none",
+                  padding: 0,
+                  marginTop: 6,
+                  fontSize: 11,
+                  color: "var(--ink-mid)",
+                  lineHeight: "1.55",
+                }}
+              >
+                {
+                  report?.executiveSummary?.topRisks?.map((risk: any, index: number) => (
+                    <li
+                      key={index}
+                      style={{
+                        padding: "4px 0",
+                        borderBottom: "1px solid var(--border)",
+                      }}
+                    >
+                      <strong style={{ color: "var(--ink)" }}>
+                        {index + 1}. {risk?.title}
+                      </strong>{" "}
+                      <MarkdownText>{risk?.detail}</MarkdownText>
+                    </li>))
+                }
+              </ul>
+            </div>
+            <div className="block">
+              <div className="block-l">
+                ▸ Actions for the Next 72 Hours
+              </div>
+              <ul
+                style={{
+                  listStyle: "none",
+                  padding: 0,
+                  marginTop: 6,
+                  fontSize: 11,
+                  color: "var(--ink-mid)",
+                  lineHeight: "1.55",
+                }}
+              >
+                {
+                  report?.executiveSummary?.next72hActions?.map((action: any, index: number) => (<li
+                    style={{
+                      padding: "4px 0",
+                      borderBottom: "1px solid var(--border)",
+                    }}
+                    key={index}
+                  >
+                    <strong style={{ color: "var(--ink)" }}>
+                      {index + 1}. {action?.title?.split(" ")[0]}
+                    </strong>{" "}
+                    {action?.title?.split(" ").slice(1).join(" ")}
+                  </li>))
+
+                }
+
+              </ul>
+            </div>
+          </div>
+          <div
+            className="block"
+            style={{
+              background: "var(--surface)",
+              borderLeft: "3px solid var(--cyan)",
+            }}
+          >
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(3,1fr)",
+                gap: 14,
+                fontSize: 11,
+              }}
+            >
+              <div>
+                <div
+                  style={{
+                    fontFamily: '"Manrope",sans-serif',
+                    fontSize: 9,
+                    letterSpacing: "0.18em",
+                    color: "var(--cyan)",
+                    textTransform: "uppercase",
+                    marginBottom: 3,
+                    fontWeight: 500,
+                  }}
+                >
+                  Confidence
+                </div>
+                <div style={{ color: "var(--ink-mid)", lineHeight: "1.55" }}>
+                  <MarkdownText>{report?.executiveSummary?.narrative?.confidence}</MarkdownText>
+                </div>
+              </div>
+              <div>
+                <div
+                  style={{
+                    fontFamily: '"Manrope",sans-serif',
+                    fontSize: 9,
+                    letterSpacing: "0.18em",
+                    color: "var(--cyan)",
+                    textTransform: "uppercase",
+                    marginBottom: 3,
+                    fontWeight: 500,
+                  }}
+                >
+                  90-Day Path to B
+                </div>
+                <div style={{ color: "var(--ink-mid)", lineHeight: "1.55" }}>
+                  <MarkdownText>{report?.executiveSummary?.narrative?.pathToB}</MarkdownText>
+                </div>
+              </div>
+              <div>
+                <div
+                  style={{
+                    fontFamily: '"Manrope",sans-serif',
+                    fontSize: 9,
+                    letterSpacing: "0.18em",
+                    color: "var(--cyan)",
+                    textTransform: "uppercase",
+                    marginBottom: 3,
+                    fontWeight: 500,
+                  }}
+                >
+                  Sector Match
+                </div>
+                <div style={{ color: "var(--ink-mid)", lineHeight: "1.55" }}>
+                  <MarkdownText>{report?.executiveSummary?.narrative?.sectorMatch}</MarkdownText>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        {/* <div className="page-footer">
+          <div>Executive Summary</div>
+          <div>02 / 32</div>
+        </div> */}
+      </section>
+      {/* ============ PAGE 3 · TABLE OF CONTENTS ============ */}
+      <section className="page" data-screen-label="03 Table of Contents">
+        <div className="page-body">
+          <div className="sec-head">
+            <div className="sec-num">
+              <strong>00</strong>TABLE OF CONTENTS
+            </div>
+            <div>
+              <div className="sec-title">
+                How to Read <em>this Report</em>
+              </div>
+              <div className="sec-lede">
+                Six chapters cover the assessment; eight appendices provide
+                the underlying evidence. Every finding ID (F-001 onward)
+                traces back to a specific evidence row in the appendices.
+              </div>
+            </div>
+          </div>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "1fr 1fr",
+              gap: 24,
+              marginTop: 8,
+            }}
+          >
+            <div>
+              <div
+                style={{
+                  fontFamily: '"Manrope",sans-serif',
+                  fontSize: "9.5px",
+                  letterSpacing: "0.18em",
+                  color: "var(--cyan-text)",
+                  textTransform: "uppercase",
+                  marginBottom: 10,
+                  fontWeight: 500,
+                  borderBottom: "1px solid var(--cyan)",
+                  paddingBottom: 6,
+                }}
+              >
+                Main Report
+              </div>
+              <table
+                style={{
+                  width: "100%",
+                  borderCollapse: "collapse",
+                  fontSize: "11.5px",
+                }}
+              >
+                <tbody>
+                  <tr>
+                    <td style={{ padding: "5px 0", color: "var(--ink-mid)" }}>
+                      Cover
+                    </td>
+
+                  </tr>
+                  <tr>
+                    <td style={{ padding: "5px 0", color: "var(--ink)" }}>
+                      <strong>Executive Summary</strong>
+                    </td>
+
+                  </tr>
+                  <tr>
+                    <td style={{ padding: "5px 0", color: "var(--ink-mid)" }}>
+                      Table of Contents
+                    </td>
+                  </tr>
+                  <tr style={{ borderTop: "1px solid var(--border)" }}>
+                    <td style={{ padding: "8px 0 4px", color: "var(--ink)" }}>
+                      <strong>1. Executive Briefing</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td
+                      style={{
+                        padding: "2px 0 2px 14px",
+                        color: "var(--ink-muted)",
+                        fontSize: "10.5px",
+                      }}
+                    >
+                      1.1 Business Impact Overview
+                    </td>
+                  </tr>
+                  <tr>
+                    <td
+                      style={{
+                        padding: "2px 0 2px 14px",
+                        color: "var(--ink-muted)",
+                        fontSize: "10.5px",
+                      }}
+                    >
+                      1.2 Potential Attack Scenarios
+                    </td>
+                  </tr>
+                  <tr>
+                    <td
+                      style={{
+                        padding: "2px 0 2px 14px",
+                        color: "var(--ink-muted)",
+                        fontSize: "10.5px",
+                      }}
+                    >
+                      1.3 Severity Scale (A–F)
+                    </td>
+                  </tr>
+                  <tr style={{ borderTop: "1px solid var(--border)" }}>
+                    <td style={{ padding: "8px 0 4px", color: "var(--ink)" }}>
+                      <strong>2. HORIZON Index</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td
+                      style={{
+                        padding: "2px 0 2px 14px",
+                        color: "var(--ink-muted)",
+                        fontSize: "10.5px",
+                      }}
+                    >
+                      2.1 Five-layer Decomposition
+                    </td>
+                  </tr>
+                  <tr>
+                    <td
+                      style={{
+                        padding: "2px 0 2px 14px",
+                        color: "var(--ink-muted)",
+                        fontSize: "10.5px",
+                      }}
+                    >
+                      2.2 HIRR Formula
+                    </td>
+                  </tr>
+                  <tr style={{ borderTop: "1px solid var(--border)" }}>
+                    <td style={{ padding: "8px 0 4px", color: "var(--ink)" }}>
+                      <strong>3. Findings Register (58)</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td
+                      style={{
+                        padding: "2px 0 2px 14px",
+                        color: "var(--ink-muted)",
+                        fontSize: "10.5px",
+                      }}
+                    >
+                      3.1 Credential + Spoofed Domains
+                    </td>
+                  </tr>
+                  <tr>
+                    <td
+                      style={{
+                        padding: "2px 0 2px 14px",
+                        color: "var(--ink-muted)",
+                        fontSize: "10.5px",
+                      }}
+                    >
+                      3.2 DNS &amp; Email
+                    </td>
+                  </tr>
+                  <tr>
+                    <td
+                      style={{
+                        padding: "2px 0 2px 14px",
+                        color: "var(--ink-muted)",
+                        fontSize: "10.5px",
+                      }}
+                    >
+                      3.3 Infrastructure
+                    </td>
+                  </tr>
+                  <tr>
+                    <td
+                      style={{
+                        padding: "2px 0 2px 14px",
+                        color: "var(--ink-muted)",
+                        fontSize: "10.5px",
+                      }}
+                    >
+                      3.4 MITRESight + Compliance
+                    </td>
+                  </tr>
+                  <tr style={{ borderTop: "1px solid var(--border)" }}>
+                    <td style={{ padding: "8px 0 4px", color: "var(--ink)" }}>
+                      <strong>4. Sector Threat Intelligence</strong>
+                    </td>
+                  </tr>
+                  <tr style={{ borderTop: "1px solid var(--border)" }}>
+                    <td style={{ padding: "8px 0 4px", color: "var(--ink)" }}>
+                      <strong>5. 90-Day Action Roadmap</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td
+                      style={{
+                        padding: "2px 0 2px 14px",
+                        color: "var(--ink-muted)",
+                        fontSize: "10.5px",
+                      }}
+                    >
+                      5.1 Now · 0–72 hours
+                    </td>
+                  </tr>
+                  <tr>
+                    <td
+                      style={{
+                        padding: "2px 0 2px 14px",
+                        color: "var(--ink-muted)",
+                        fontSize: "10.5px",
+                      }}
+                    >
+                      5.2 Short-term · 30 days
+                    </td>
+                  </tr>
+                  <tr>
+                    <td
+                      style={{
+                        padding: "2px 0 2px 14px",
+                        color: "var(--ink-muted)",
+                        fontSize: "10.5px",
+                      }}
+                    >
+                      5.3 Strategic · 90 days
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div>
+              <div
+                style={{
+                  fontFamily: '"Manrope",sans-serif',
+                  fontSize: "9.5px",
+                  letterSpacing: "0.18em",
+                  color: "var(--cyan-text)",
+                  textTransform: "uppercase",
+                  marginBottom: 10,
+                  fontWeight: 500,
+                  borderBottom: "1px solid var(--cyan)",
+                  paddingBottom: 6,
+                }}
+              >
+                Appendices
+              </div>
+              <table
+                style={{
+                  width: "100%",
+                  borderCollapse: "collapse",
+                  fontSize: "11.5px",
+                }}
+              >
+                <tbody>
+                  <tr>
+                    <td style={{ padding: "5px 0", color: "var(--ink-mid)" }}>
+                      Technical Appendices Divider
+                    </td>
+
+                  </tr>
+                  <tr style={{ borderTop: "1px solid var(--border)" }}>
+                    <td style={{ padding: "8px 0 4px", color: "var(--ink)" }}>
+                      <strong>A. HORIZON Sub-Factor Rubric</strong>
+                    </td>
+
+                  </tr>
+                  <tr style={{ borderTop: "1px solid var(--border)" }}>
+                    <td style={{ padding: "8px 0 4px", color: "var(--ink)" }}>
+                      <strong>B. Credential Exposure</strong>
+                    </td>
+
+                  </tr>
+                  <tr>
+                    <td
+                      style={{
+                        padding: "2px 0 2px 14px",
+                        color: "var(--ink-muted)",
+                        fontSize: "10.5px",
+                      }}
+                    >
+                      B.1 Exposed Accounts
+                    </td>
+
+                  </tr>
+                  <tr>
+                    <td
+                      style={{
+                        padding: "2px 0 2px 14px",
+                        color: "var(--ink-muted)",
+                        fontSize: "10.5px",
+                      }}
+                    >
+                      B.2 Accounts with Passwords
+                    </td>
+
+                  </tr>
+                  <tr style={{ borderTop: "1px solid var(--border)" }}>
+                    <td style={{ padding: "8px 0 4px", color: "var(--ink)" }}>
+                      <strong>C. Domain Intelligence</strong>
+                    </td>
+
+                  </tr>
+                  <tr style={{ borderTop: "1px solid var(--border)" }}>
+                    <td style={{ padding: "8px 0 4px", color: "var(--ink)" }}>
+                      <strong>D. Infrastructure Evidence</strong>
+                    </td>
+
+                  </tr>
+                  <tr>
+                    <td
+                      style={{
+                        padding: "2px 0 2px 14px",
+                        color: "var(--ink-muted)",
+                        fontSize: "10.5px",
+                      }}
+                    >
+                      D.1 Subdomain Register
+                    </td>
+
+                  </tr>
+
+
+                  <tr style={{ borderTop: "1px solid var(--border)" }}>
+                    <td style={{ padding: "8px 0 4px", color: "var(--ink)" }}>
+                      <strong>E. DNS Security Audit</strong>
+                    </td>
+
+                  </tr>
+                  <tr style={{ borderTop: "1px solid var(--border)" }}>
+                    <td style={{ padding: "8px 0 4px", color: "var(--ink)" }}>
+                      <strong>F. MITRESight (ATT&amp;CK / D3FEND)</strong>
+                    </td>
+
+                  </tr>
+                  <tr>
+                    <td
+                      style={{
+                        padding: "2px 0 2px 14px",
+                        color: "var(--ink-muted)",
+                        fontSize: "10.5px",
+                      }}
+                    >
+                      F.3–F.5 Compliance Mapping
+                    </td>
+
+                  </tr>
+                  <tr style={{ borderTop: "1px solid var(--border)" }}>
+                    <td style={{ padding: "8px 0 4px", color: "var(--ink)" }}>
+                      <strong>G. Defensive Coverage Map (D3FEND)</strong>
+                    </td>
+
+                  </tr>
+                  <tr style={{ borderTop: "1px solid var(--border)" }}>
+                    <td style={{ padding: "8px 0 4px", color: "var(--ink)" }}>
+                      <strong>H. Credential Exposure Timeline</strong>
+                    </td>
+
+                  </tr>
+                  <tr style={{ borderTop: "1px solid var(--border)" }}>
+                    <td style={{ padding: "8px 0 4px", color: "var(--ink)" }}>
+                      <strong>I. Brand &amp; Identity Footprint</strong>
+                    </td>
+
+                  </tr>
+                  <tr style={{ borderTop: "1px solid var(--border)" }}>
+                    <td style={{ padding: "8px 0 4px", color: "var(--ink)" }}>
+                      <strong>J. Source Confidence &amp; Coverage</strong>
+                    </td>
+
+                  </tr>
+                  <tr style={{ borderTop: "1px solid var(--border)" }}>
+                    <td style={{ padding: "8px 0 4px", color: "var(--ink)" }}>
+                      <strong>K. Indicators of Compromise (IOC)</strong>
+                    </td>
+
+                  </tr>
+                  <tr style={{ borderTop: "1px solid var(--border)" }}>
+                    <td style={{ padding: "8px 0 4px", color: "var(--ink)" }}>
+                      <strong>L. Glossary &amp; Acronyms</strong>
+                    </td>
+
+                  </tr>
+                  <tr style={{ borderTop: "1px solid var(--border)" }}>
+                    <td style={{ padding: "8px 0 4px", color: "var(--ink)" }}>
+                      <strong>M. Methodology &amp; Limits</strong>
+                    </td>
+
+                  </tr>
+                  <tr style={{ borderTop: "1px solid var(--border)" }}>
+                    <td style={{ padding: "8px 0 4px", color: "var(--ink)" }}>
+                      <strong>Legal Notices &amp; Use Restrictions</strong>
+                    </td>
+
+                  </tr>
+                  <tr style={{ borderTop: "1px solid var(--border)" }}>
+                    <td style={{ padding: "8px 0 4px", color: "var(--ink)" }}>
+                      <strong>Contact &amp; Support</strong>
+                    </td>
+
+                  </tr>
+                </tbody>
+              </table>
+              <div
+                style={{
+                  marginTop: 14,
+                  padding: "10px 12px",
+                  background: "var(--surface)",
+                  borderLeft: "3px solid var(--cyan)",
+                  fontSize: "10.5px",
+                  color: "var(--ink-mid)",
+                  lineHeight: "1.55",
+                  borderRadius: "0 4px 4px 0",
+                }}
+              >
+                <strong style={{ color: "var(--ink)" }}>Audit trail.</strong>{" "}
+                Every HORIZON layer score and every finding ID can be traced
+                to a sub-factor evidence row in Appendix A or to a raw record
+                in Appendices B–F. If a number does not match the stated
+                observation, the discrepancy is reviewable rather than hidden.
+              </div>
+            </div>
+          </div>
+        </div>
+        {/* <div className="page-footer">
+          <div>Table of Contents</div>
+          <div>03 / 32</div>
+        </div> */}
+      </section>
+      {/* ============ PAGE 2 · EXECUTIVE BRIEFING ============ */}
+      <section className="page" data-screen-label="02 Executive Briefing">
+
+        <div className="page-body">
+          <div className="sec-head">
+            <div className="sec-num">
+              <strong>01</strong>EXECUTIVE BRIEFING
+            </div>
+            <div>
+              <div className="sec-title">
+                Business Impact <em>Overview</em>
+              </div>
+              <div className="sec-lede">
+                What the gathered intelligence means for {report?.target?.name}, and
+                the most plausible ways an attacker could turn it into harm.
+              </div>
+            </div>
+          </div>
+          <div className="verdict">
+            <div className="verdict-l">▸ Insight</div>
+            <div className="verdict-t">
+              <strong>Public exposure is the dominant signal.</strong> Passive
+              collection alone provides sufficient context to plan a targeted
+              intrusion. Operability is elevated: internet-reachable services
+              make the environment usable as-is. Bottom line:{" "}
+              <strong>exposure outpaces controls.</strong> Immediate
+              containment work is warranted.
+            </div>
+          </div>
+          <div className="grid grid-cols-4 gap-2">
+            <div className="tile semantic-poor">
+              <div className="tile-num poor">{report?.kpis?.breachedAccounts}</div>
+              <div className="tile-label">Breached Accounts</div>
+            </div>
+            <div className="tile semantic-med">
+              <div className="tile-num med">{report?.kpis?.totalExposures}</div>
+              <div className="tile-label">Total Exposures</div>
+            </div>
+            <div className="tile semantic-med">
+              <div className="tile-num med">{report?.kpis?.lookalikeDomains}</div>
+              <div className="tile-label">Lookalike Domains</div>
+            </div>
+            <div className="tile">
+              <div className="tile-num cyan">{report?.kpis?.subdomains}</div>
+              <div className="tile-label">Subdomains</div>
+            </div>
+          </div>
+          <div className="subhead">▸ 1.2 Potential Attack Scenarios</div>
+          <div className="scn-stack">
+            {
+              report?.executiveBriefing?.scenarios?.map((scenario: any, index: number) => (
+                <div key={index} className={`scn-card ${scenario?.severity.toLowerCase() === "critical" ? "crit" : scenario?.severity.toLowerCase() === "high" ? "high" : scenario?.severity.toLowerCase() === "medium" ? "med" : "low"}`}>
+                  <div className="scn-head">
+                    <span
+                      className={`pill 
+                    ${scenario?.severity.toLowerCase() === "critical" ? "text-[--critical] bg-[--crit-bg]"
+                          : scenario?.severity.toLowerCase() === "high" ? "text-[--high] bg-[--high-bg]"
+                            : scenario?.severity.toLowerCase() === "medium" ? "text-[--medium] bg-[--medium-bg]"
+                              : "text-[--low] bg-[--low-bg]"}`}>{scenario?.severity}</span>
+                    <span className="scn-title">
+                      {scenario?.title}
+                    </span>
+                    <span className="scn-refs">{scenario?.findingRefs?.join(" · ")}</span>
+                  </div>
+                  <div className="scn-body">
+                    <MarkdownText>{scenario?.narrative}</MarkdownText>
+                    <strong>Average loss: {scenario?.impactRange?.low} - {scenario?.impactRange?.high} {scenario?.impactRange?.currency}</strong>
+                  </div>
+                </div>
+              ))
+            }
+
+
+          </div>
+          <div className="subhead">
+            ▸ Severity &amp; Performance Scale · How to read every grade in
+            this report
+          </div>
+          <div className="grid grid-cols-6 gap-1">
+            {
+              report?.executiveBriefing?.scoringScale?.map((scale: any, index: number) => (
+                <div key={index} className={`sev sev-${scale?.grade?.toLowerCase()}`}>
+                  <div className="sev-letter">{scale?.grade}</div>
+                  <div className="sev-name">{scale?.label}</div>
+                  <div className="sev-def"><MarkdownText>{scale?.definition}</MarkdownText></div>
+                  <div className="sev-foot"><span className="sev-band">{scale?.band}</span></div>
+                </div>
+              ))
+            }
+
+          </div>
+        </div>
+        {/* <div className="page-footer">
+          <div>1 · Executive Briefing</div>
+          <div>04 / 32</div>
+        </div> */}
+      </section>
+      {/* ============ PAGE 3 · EXECUTIVE VERDICT &amp; HORIZON INDEX ============ */}
+      <section className="page" data-screen-label="03 HORIZON Index">
+        {/* <div className="page-header">
+          <img
+            src="/img/k2k-horizon-logo-dark.svg"
+            className="logo-mini"
+            alt="Infosec K2K"
+          />
+          <div className="hdr-meta">Westfalen · 2026.04.28</div>
+        </div> */}
+        <div className="page-body">
+          <div className="sec-head">
+            <div className="sec-num">
+              <strong>02</strong>EXECUTIVE VERDICT &amp; HORIZON INDEX
+            </div>
+            <div>
+              <div className="sec-title">
+                A scanner sees items. We see <em>chains</em>.
+              </div>
+              <div className="sec-lede">
+                Five-layer decomposable model. Every number is auditable from
+                the sub-factor evidence rows. Full rubric in Appendix A.
+              </div>
+            </div>
+          </div>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "1.1fr 1fr",
+              gap: 10,
+              marginBottom: 12,
+            }}
+          >
+            <div
+              className="block"
+              style={{
+                background: "var(--navy)",
+                color: "var(--white)",
+                border: "none",
+              }}
+            >
+              <div
+                className="block-l"
+                style={{ color: "rgba(255,255,255,0.55)" }}
+              >
+                HORIZON Index
+              </div>
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "baseline",
+                  gap: 14,
+                  marginTop: 6,
+                }}
+              >
+                <div
+                  style={{
+                    fontSize: 72,
+                    fontWeight: 600,
+                    color: "var(--cyan)",
+                    letterSpacing: "-0.04em",
+                    lineHeight: "0.9",
+                  }}
+                >
+                  {report?.horizonIndex?.overallScore}
+                </div>
+                <div>
+                  <div
+                    style={{
+                      fontSize: 13,
+                      color: "var(--white)",
+                      lineHeight: "1.4",
+                      fontWeight: 500,
+                    }}
+                  >
+                    Elevated
+                  </div>
+                  <div
+                    style={{
+                      fontFamily: '"Manrope", sans-serif',
+                      fontSize: 10,
+                      color: "rgba(255,255,255,0.6)",
+                      letterSpacing: "0.15em",
+                      textTransform: "uppercase",
+                      marginTop: 2,
+                    }}
+                  >
+                    Band {report?.horizonIndex?.band} / 100
+                  </div>
+                  <div
+                    className="pill"
+                    style={{
+                      background: "rgba(0,181,226,0.2)",
+                      color: "var(--cyan)",
+                      marginTop: 8,
+                    }}
+                  >
+                    Baseline · First scan
+                  </div>
+                </div>
+              </div>
+              <div
+                style={{
+                  marginTop: 12,
+                  paddingTop: 10,
+                  borderTop: "1px solid rgba(255,255,255,0.12)",
+                  fontSize: 11,
+                  color: "rgba(255,255,255,0.78)",
+                  lineHeight: "1.55",
+                }}
+              >
+                <strong style={{ color: "#fff" }}>Verdict:</strong> <MarkdownText>{report?.horizonIndex?.verdict}</MarkdownText>
+              </div>
+            </div>
+            <div className="block"
+            >
+              <div className="block-l">
+                <MarkdownText>{report?.horizonIndex?.executiveCallout?.headline}</MarkdownText>
+              </div>
+              <p
+                style={{
+                  fontSize: 11,
+                  color: "var(--ink-mid)",
+                  lineHeight: "1.6",
+                }}
+              >
+                <MarkdownText>{report?.horizonIndex?.executiveCallout?.body}</MarkdownText>
+              </p>
+              <div
+                style={{
+                  marginTop: 10,
+                  paddingTop: 10,
+                  borderTop: "1px solid var(--border)",
+                  display: "grid",
+                  gridTemplateColumns: "1fr 1fr",
+                  gap: 8,
+                  fontSize: "10.5px",
+                }}
+              >
+                <div>
+                  <span className="pill crit">Critical</span>{" "}
+                  <span style={{ color: "var(--ink-mid)", marginLeft: 4 }}>
+                    {report?.horizonIndex?.executiveCallout?.severityLayerCounts?.CRITICAL} layers
+                  </span>
+                </div>
+                <div>
+                  <span className="pill high">High</span>{" "}
+                  <span style={{ color: "var(--ink-mid)", marginLeft: 4 }}>
+                    {report?.horizonIndex?.executiveCallout?.severityLayerCounts?.HIGH} layers
+                  </span>
+                </div>
+                <div>
+                  <span className="pill med">Moderate</span>{" "}
+                  <span style={{ color: "var(--ink-mid)", marginLeft: 4 }}>
+                    {report?.horizonIndex?.executiveCallout?.severityLayerCounts?.MODERATE} layers
+                  </span>
+                </div>
+                <div>
+                  <span className="pill low">Low</span>{" "}
+                  <span style={{ color: "var(--ink-mid)", marginLeft: 4 }}>
+                    {report?.horizonIndex?.executiveCallout?.severityLayerCounts?.LOW} layers
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="horizon-grid">
+            {
+              report?.horizonIndex?.layers?.map((layer: any, index: number) => (
+                <div key={index} className="h-cell">
+                  <h2 className="h-letter">{layer?.code}</h2>
+                  <p className="h-word">{layer?.name}</p>
+                  <p className="h-desc">
+                    <MarkdownText>{layer?.whatItMeasures}</MarkdownText>
+                  </p>
+                  <p className="h-score">
+                    <span className="n crit">{layer?.score}</span>
+                    <span className="l">{layer?.status}</span>
+                  </p>
+                </div>))
+            }
+
+          </div>
+          <table className="tbl">
+            <thead>
+              <tr>
+                <th style={{ width: "18%" }}>Layer</th>
+                <th>What it measures</th>
+                <th style={{ width: "12%" }}>Score</th>
+                <th style={{ width: "14%" }}>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                report?.horizonIndex?.layers?.map((layer: any, index: number) => (
+                  <tr key={index}>
+                    <td>{layer?.name}</td>
+                    <td><MarkdownText>{layer?.whatItMeasures}</MarkdownText></td>
+                    <td>{layer?.score} / 100</td>
+                    <td><span className={`pill ${layer?.status.toLowerCase() === "critical" ? "text-[--critical] bg-[--crit-bg]"
+                      : layer?.status.toLowerCase() === "high" ? "text-[--high] bg-[--high-bg]"
+                        : layer?.status.toLowerCase() === "medium" ? "text-[--medium] bg-[--medium-bg]"
+                          : "text-[--low] bg-[--low-bg]"}`}>{layer?.status}</span></td>
+                  </tr>
+                ))
+              }
+
+            </tbody>
+          </table>
+        </div>
+        {/* <div className="page-footer">
+          <div>2 · Executive Verdict &amp; HORIZON Index</div>
+          <div>05 / 32</div>
+        </div> */}
+      </section>
+      {/* ============ PAGE 4 · FINDINGS REGISTER (Credential + Spoofed) ============ */}
+      <section className="page" data-screen-label="04 Findings Register I">
+        {/* <div className="page-header">
+          <img
+            src="/img/k2k-horizon-logo-dark.svg"
+            className="logo-mini"
+            alt="Infosec K2K"
+          />
+          <div className="hdr-meta">Westfalen · 2026.04.28</div>
+        </div> */}
+        <div className="page-body">
+          <div className="sec-head">
+            <div className="sec-num">
+              <strong>03</strong>MASTER FINDING REGISTER
+            </div>
+            <div>
+              <div className="sec-title">
+                Complete Finding Register: <em>58 Findings</em>
+              </div>
+              <div className="sec-lede">
+                Every discrete finding from the assessment, numbered F-001
+                through F-058, grouped by domain and ranked by
+                HORIZON-weighted attack-chain proximity within each group.
+                Cross-referenced to Appendix evidence.
+              </div>
+            </div>
+          </div>
+          {
+            report?.findingsRegister?.credentialExposure?.length > 0 && (
+              <>
+                <div className="fr-group-head">
+                  <div className="fr-group-title">3.1 Credential Exposure</div>
+                  <div className="fr-group-count">{report?.findingsRegister?.credentialExposure?.length} findings · F-001 → F-{report?.findingsRegister?.credentialExposure?.length}</div>
+                </div>
+                <table className="fr-tbl">
+                  <thead>
+                    <tr>
+                      <th style={{ width: 42 }}>#</th>
+                      <th style={{ width: 75 }}>Severity</th>
+                      <th>Finding</th>
+                      <th style={{ width: 60 }}>Layer</th>
+                      <th style={{ width: 55 }}>Admiralty</th>
+                      <th style={{ width: 38 }}>Tier</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {
+                      report?.findingsRegister?.credentialExposure?.map((finding: any, index: number) => (
+                        <tr key={index}>
+                          <td className="fr-id">{finding?.id}</td>
+                          <td><span className={`pill ${finding?.severity.toLowerCase() === "critical" ? "text-[--critical] bg-[--crit-bg]"
+                            : finding?.severity.toLowerCase() === "high" ? "text-[--high] bg-[--high-bg]"
+                              : finding?.severity.toLowerCase() === "medium" ? "text-[--medium] bg-[--medium-bg]"
+                                : "text-[--low] bg-[--low-bg]"}`}>{finding?.severity}</span></td>
+                          <td className="fr-find">
+                            <strong>{finding?.title}. </strong>
+                            <MarkdownText>{finding?.description}</MarkdownText></td>
+                          <td className="fr-layer">{finding?.layer?.join(" + ")}</td>
+                          <td className="fr-adm">{finding?.admiralty}</td>
+                          <td className="fr-tier">{finding?.tier}</td>
+                        </tr>
+                      ))
+                    }
+                  </tbody>
+                </table>
+              </>
+            )
+          }
+          {
+            report?.findingsRegister?.spoofedDomainsSentiment?.length > 0 && (
+              <>
+                <div className="fr-group-head">
+                  <div className="fr-group-title">3.2 Spoofed Domains &amp; Sentiment</div>
+                  <div className="fr-group-count">
+                    {report?.findingsRegister?.spoofedDomainsSentiment?.length} findings · F-{report?.findingsRegister?.credentialExposure.length + 1} → F-{report?.findingsRegister?.credentialExposure.length + report?.findingsRegister?.spoofedDomainsSentiment?.length}</div>
+                </div>
+                <table className="fr-tbl">
+                  <thead>
+                    <tr>
+                      <th style={{ width: 42 }}>#</th>
+                      <th style={{ width: 75 }}>Severity</th>
+                      <th>Finding</th>
+                      <th style={{ width: 60 }}>Layer</th>
+                      <th style={{ width: 55 }}>Admiralty</th>
+                      <th style={{ width: 38 }}>Tier</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {
+                      report?.findingsRegister?.spoofedDomainsSentiment?.map((finding: any, index: number) => (
+                        <tr key={index}>
+                          <td className="fr-id">{finding?.id}</td>
+                          <td><span className={`pill ${finding?.severity.toLowerCase() === "critical" ? "text-[--critical] bg-[--crit-bg]"
+                            : finding?.severity.toLowerCase() === "high" ? "text-[--high] bg-[--high-bg]"
+                              : finding?.severity.toLowerCase() === "medium" ? "text-[--medium] bg-[--medium-bg]"
+                                : "text-[--low] bg-[--low-bg]"}`}>{finding?.severity}</span></td>
+                          <td className="fr-find">
+                            <strong>{finding?.title}. </strong>
+                            <MarkdownText>{finding?.description}</MarkdownText></td>
+                          <td className="fr-layer">{finding?.layer?.join(" + ")}</td>
+                          <td className="fr-adm">{finding?.admiralty}</td>
+                          <td className="fr-tier">{finding?.tier}</td>
+                        </tr>
+                      ))
+                    }
+                  </tbody>
+                </table>
+              </>
+            )
+          }
+          {
+            report?.findingsRegister?.dnsEmailSecurity?.length > 0 && (
+              <>
+                <div className="fr-group-head">
+                  <div className="fr-group-title">3.3 DNS &amp; Email Security</div>
+                  <div className="fr-group-count">
+                    {report?.findingsRegister?.dnsEmailSecurity?.length} findings · F-{report?.findingsRegister?.credentialExposure.length + report?.findingsRegister?.spoofedDomainsSentiment?.length + 1} → F-{report?.findingsRegister?.credentialExposure.length + report?.findingsRegister?.spoofedDomainsSentiment?.length + report?.findingsRegister?.dnsEmailSecurity?.length}</div>
+                </div>
+                <table className="fr-tbl">
+                  <thead>
+                    <tr>
+                      <th style={{ width: 42 }}>#</th>
+                      <th style={{ width: 75 }}>Severity</th>
+                      <th>Finding</th>
+                      <th style={{ width: 60 }}>Layer</th>
+                      <th style={{ width: 55 }}>Admiralty</th>
+                      <th style={{ width: 38 }}>Tier</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {
+                      report?.findingsRegister?.dnsEmailSecurity?.map((finding: any, index: number) => (
+                        <tr key={index}>
+                          <td className="fr-id">{finding?.id}</td>
+                          <td><span className={`pill ${finding?.severity.toLowerCase() === "critical" ? "text-[--critical] bg-[--crit-bg]"
+                            : finding?.severity.toLowerCase() === "high" ? "text-[--high] bg-[--high-bg]"
+                              : finding?.severity.toLowerCase() === "medium" ? "text-[--medium] bg-[--medium-bg]"
+                                : "text-[--low] bg-[--low-bg]"}`}>{finding?.severity}</span></td>
+                          <td className="fr-find">
+                            <strong>{finding?.title}. </strong>
+                            <MarkdownText>{finding?.description}</MarkdownText></td>
+                          <td className="fr-layer">{finding?.layer?.join(" + ")}</td>
+                          <td className="fr-adm">{finding?.admiralty}</td>
+                          <td className="fr-tier">{finding?.tier}</td>
+                        </tr>
+                      ))
+                    }
+                  </tbody>
+                </table>
+              </>
+            )
+          }
+          {
+            report?.findingsRegister?.infrastructure?.length > 0 && (
+              <>
+                <div className="fr-group-head">
+                  <div className="fr-group-title">3.4 Infrastructure</div>
+                  <div className="fr-group-count">
+                    {report?.findingsRegister?.infrastructure?.length} findings · F-{report?.findingsRegister?.credentialExposure.length + report?.findingsRegister?.spoofedDomainsSentiment?.length + report?.findingsRegister?.dnsEmailSecurity?.length + 1} → F-{report?.findingsRegister?.credentialExposure.length + report?.findingsRegister?.spoofedDomainsSentiment?.length + report?.findingsRegister?.dnsEmailSecurity?.length + report?.findingsRegister?.infrastructure?.length}</div>
+                </div>
+                <table className="fr-tbl">
+                  <thead>
+                    <tr>
+                      <th style={{ width: 42 }}>#</th>
+                      <th style={{ width: 75 }}>Severity</th>
+                      <th>Finding</th>
+                      <th style={{ width: 60 }}>Layer</th>
+                      <th style={{ width: 55 }}>Admiralty</th>
+                      <th style={{ width: 38 }}>Tier</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {
+                      report?.findingsRegister?.infrastructure?.map((finding: any, index: number) => (
+                        <tr key={index}>
+                          <td className="fr-id">{finding?.id}</td>
+                          <td><span className={`pill ${finding?.severity.toLowerCase() === "critical" ? "text-[--critical] bg-[--crit-bg]"
+                            : finding?.severity.toLowerCase() === "high" ? "text-[--high] bg-[--high-bg]"
+                              : finding?.severity.toLowerCase() === "medium" ? "text-[--medium] bg-[--medium-bg]"
+                                : "text-[--low] bg-[--low-bg]"}`}>{finding?.severity}</span></td>
+                          <td className="fr-find">
+                            <strong>{finding?.title}. </strong>
+                            <MarkdownText>{finding?.description}</MarkdownText></td>
+                          <td className="fr-layer">{finding?.layer?.join(" + ")}</td>
+                          <td className="fr-adm">{finding?.admiralty}</td>
+                          <td className="fr-tier">{finding?.tier}</td>
+                        </tr>
+                      ))
+                    }
+                  </tbody>
+                </table>
+              </>
+            )
+          }
+          {
+            report?.findingsRegister?.mitreSightAttack?.length > 0 && (
+              <>
+                <div className="fr-group-head">
+                  <div className="fr-group-title">3.5 MITRESight ATT&CK</div>
+                  <div className="fr-group-count">
+                    {report?.findingsRegister?.mitreSightAttack?.length} findings · F-{report?.findingsRegister?.credentialExposure.length + report?.findingsRegister?.spoofedDomainsSentiment?.length + report?.findingsRegister?.dnsEmailSecurity?.length + report?.findingsRegister?.infrastructure?.length + 1} → F-{report?.findingsRegister?.credentialExposure.length + report?.findingsRegister?.spoofedDomainsSentiment?.length + report?.findingsRegister?.dnsEmailSecurity?.length + report?.findingsRegister?.infrastructure?.length + report?.findingsRegister?.mitreSightAttack?.length}</div>
+                </div>
+                <table className="fr-tbl">
+                  <thead>
+                    <tr>
+                      <th style={{ width: 42 }}>#</th>
+                      <th style={{ width: 75 }}>Severity</th>
+                      <th>Finding</th>
+                      <th style={{ width: 60 }}>Layer</th>
+                      <th style={{ width: 55 }}>Admiralty</th>
+                      <th style={{ width: 38 }}>Tier</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {
+                      report?.findingsRegister?.mitreSightAttack?.map((finding: any, index: number) => (
+                        <tr key={index}>
+                          <td className="fr-id">{finding?.id}</td>
+                          <td><span className={`pill ${finding?.severity.toLowerCase() === "critical" ? "text-[--critical] bg-[--crit-bg]"
+                            : finding?.severity.toLowerCase() === "high" ? "text-[--high] bg-[--high-bg]"
+                              : finding?.severity.toLowerCase() === "medium" ? "text-[--medium] bg-[--medium-bg]"
+                                : "text-[--low] bg-[--low-bg]"}`}>{finding?.severity}</span></td>
+                          <td className="fr-find">
+                            <strong>{finding?.title}. </strong>
+                            <MarkdownText>{finding?.description}</MarkdownText></td>
+                          <td className="fr-layer">{finding?.layer?.join(" + ")}</td>
+                          <td className="fr-adm">{finding?.admiralty}</td>
+                          <td className="fr-tier">{finding?.tier}</td>
+                        </tr>
+                      ))
+                    }
+                  </tbody>
+                </table>
+              </>
+            )
+          }
+          {
+            report?.findingsRegister?.complianceAndReputation?.length > 0 && (
+              <>
+                <div className="fr-group-head">
+                  <div className="fr-group-title">3.6 Compliance &amp; Reputation</div>
+                  <div className="fr-group-count">
+                    {report?.findingsRegister?.complianceAndReputation?.length} findings · F-{report?.findingsRegister?.credentialExposure.length + report?.findingsRegister?.spoofedDomainsSentiment?.length + report?.findingsRegister?.dnsEmailSecurity?.length + report?.findingsRegister?.infrastructure?.length + report?.findingsRegister?.mitreSightAttack?.length + 1} → F-{report?.findingsRegister?.credentialExposure.length + report?.findingsRegister?.spoofedDomainsSentiment?.length + report?.findingsRegister?.dnsEmailSecurity?.length + report?.findingsRegister?.infrastructure?.length + report?.findingsRegister?.mitreSightAttack?.length + report?.findingsRegister?.complianceAndReputation?.length}</div>
+                </div>
+                <table className="fr-tbl">
+                  <thead>
+                    <tr>
+                      <th style={{ width: 42 }}>#</th>
+                      <th style={{ width: 75 }}>Severity</th>
+                      <th>Finding</th>
+                      <th style={{ width: 60 }}>Layer</th>
+                      <th style={{ width: 55 }}>Admiralty</th>
+                      <th style={{ width: 38 }}>Tier</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {
+                      report?.findingsRegister?.complianceAndReputation?.map((finding: any, index: number) => (
+                        <tr key={index}>
+                          <td className="fr-id">{finding?.id}</td>
+                          <td><span className={`pill ${finding?.severity.toLowerCase() === "critical" ? "text-[--critical] bg-[--crit-bg]"
+                            : finding?.severity.toLowerCase() === "high" ? "text-[--high] bg-[--high-bg]"
+                              : finding?.severity.toLowerCase() === "medium" ? "text-[--medium] bg-[--medium-bg]"
+                                : "text-[--low] bg-[--low-bg]"}`}>{finding?.severity}</span></td>
+                          <td className="fr-find">
+                            <strong>{finding?.title}. </strong>
+                            <MarkdownText>{finding?.description}</MarkdownText></td>
+                          <td className="fr-layer">{finding?.layer?.join(" + ")}</td>
+                          <td className="fr-adm">{finding?.admiralty}</td>
+                          <td className="fr-tier">{finding?.tier}</td>
+                        </tr>
+                      ))
+                    }
+                  </tbody>
+                </table>
+              </>
+            )
+          }
+
+
+        </div>
+        {/* <div className="page-footer">
+          <div>3 · Master Finding Register</div>
+          <div>06 / 32</div>
+        </div> */}
+      </section>
+
+      {/* ============ PAGE 8 · SECTOR THREAT INTELLIGENCE ============ */}
+      <section className="page" data-screen-label="08 Sector Intelligence">
+        {/* <div className="page-header">
+          <img
+            src="/img/k2k-horizon-logo-dark.svg"
+            className="logo-mini"
+            alt="Infosec K2K"
+          />
+          <div className="hdr-meta">Westfalen · 2026.04.28</div>
+        </div> */}
+        <div className="page-body">
+          <div className="sec-head">
+            <div className="sec-num">
+              <strong>04</strong>SECTOR THREAT INTELLIGENCE
+            </div>
+            <div>
+              <div className="sec-title">
+                Active Campaigns Targeting <em>{report?.target?.name}'s Sector Profile</em>
+              </div>
+              <div className="sec-lede">
+                Each card maps to specific findings above. These are observed
+                campaigns, not theoretical risks, drawn from BKA, BSI, ENISA,
+                and partner reporting on European energy, industrial gas, and
+                mobility operators.
+              </div>
+            </div>
+          </div>
+          <div className="peer-grid">
+            {
+              report?.sectorIntelligence?.campaigns?.map((campaign: any, index: number) => (
+                <div className={`py-2 px-4 border-l-2 rounded-md
+                ${campaign?.severity.toLowerCase() === "critical" ? "border-l-[var(--critical)]"
+                    : campaign?.severity.toLowerCase() === "high" ? "border-l-[var(--high)]"
+                      : campaign?.severity.toLowerCase() === "medium" ? "border-l-[var(--medium)]" : "border-l-[var(--table-border)]"
+                  }`}
+                  key={index}
+                >
+                  <div className="peer-tag">
+                    <span className="peer-tag-l">{campaign?.category}</span>
+                    <span className={`pill 
+                      ${campaign?.severity.toLowerCase() === "critical" ? "text-[--critical] bg-[--crit-bg]"
+                        : campaign?.severity.toLowerCase() === "high" ? "text-[--high] bg-[--high-bg]"
+                          : campaign?.severity.toLowerCase() === "medium" ? "text-[--medium] bg-[--medium-bg]"
+                            : "text-[--low] bg-[--low-bg]"}`}>{campaign?.severity}</span>
+                  </div>
+                  <div className="peer-title">
+                    {campaign?.title}
+                  </div>
+                  <div className="peer-desc">
+                    <MarkdownText>{campaign?.description}</MarkdownText>
+                  </div>
+                  <div className="peer-foot">
+                    <span>
+                      Maps to <strong>{campaign?.mappedFindingIds?.join(" · ")}</strong>
+                    </span>
+                    <span>
+                      {campaign?.impactMetricLabel}: <strong>{campaign?.impactMetricValue}</strong>
+                    </span>
+                  </div>
+                </div>))
+            }
+
+          </div>
+        </div>
+        {/* <div className="page-footer">
+          <div>4 · Sector Threat Intelligence</div>
+          <div>10 / 32</div>
+        </div> */}
+      </section>
+      {/* ============ PAGE 9 · 90-DAY ROADMAP ============ */}
+      <section className="page" data-screen-label="09 90-day Roadmap">
+        {/* <div className="page-header">
+          <img
+            src="/img/k2k-horizon-logo-dark.svg"
+            className="logo-mini"
+            alt="Infosec K2K"
+          />
+          <div className="hdr-meta">Westfalen · 2026.04.28</div>
+        </div> */}
+        <div className="page-body">
+          <div className="sec-head">
+            <div className="sec-num">
+              <strong>05</strong>90-DAY ACTION ROADMAP
+            </div>
+            <div>
+              <div className="sec-title">
+                Defender Actions by <em>Execution Horizon</em>
+              </div>
+              <div className="sec-lede">
+                Every action is cross-referenced to a finding number. The
+                0–72h column addresses Tier 1 findings directly; subsequent
+                columns close out medium-severity gaps and move the programme
+                onto continuous monitoring.
+              </div>
+            </div>
+          </div>
+          <div className="roadmap-grid">
+            {
+              report?.roadmap?.columns?.map((column: any, index: number) => (
+                <div key={index} className={`rm-col ${column?.phase.toLowerCase() === "immediate" ? "urgent" : column?.phase.toLowerCase() === "remediation" ? "soon" : "later"}`}>
+                  <p className="rm-when">{column?.window}</p>
+                  <p className="rm-title">{column?.phase}</p>
+                  <ul className="rm-list">
+                    {
+                      column?.actions?.map((action: any, actionIndex: number) => (
+                        <li key={actionIndex}>
+                          <span className="n">{action?.id}</span>
+                          <span>
+                            <strong>{action?.title}</strong> <MarkdownText>{action?.desc}</MarkdownText>
+                            <span className="ref">{action?.findingRefs?.join(" · ")}</span>
+                            <span className="eff s">{action?.effort}</span>
+                          </span>
+                        </li>))
+                    }
+
+                  </ul>
+                </div>
+              ))
+            }
+          </div>
+          <div className="block surface" style={{ marginTop: 14 }}>
+            <div className="block-l">▸ Owner Map · Suggested</div>
+            <div
+              className="grid grid-cols-3 gap-4"
+            >
+              {
+                report?.roadmap?.ownerMap?.map((owner: any, index: number) => (
+                  <div key={index}>
+                    <div
+                      className="text-[9px] font-bold uppercase tracking-[0.18em] text-[--cyan]"
+                    >
+                      <MarkdownText>{owner?.label}</MarkdownText>
+                    </div>
+                    <div className="text-[--ink-mid] leading-[1.55] text-[12px]">
+                      Actions {owner?.actions?.join(", ")}. <br /> Owner:{" "}
+                      <strong className="text-[--ink]">
+                        {owner?.owner}
+                      </strong>
+                      .
+                    </div>
+                  </div>
+                ))
+              }
+
+            </div>
+          </div>
+        </div>
+        {/* <div className="page-footer">
+          <div>5 · 90-Day Action Roadmap</div>
+          <div>11 / 32</div>
+        </div> */}
+      </section>
+      {/* ============ PAGE 10 · TECHNICAL APPENDIX DIVIDER ============ */}
+      <section
+        className="page divider-page"
+        data-screen-label="10 Technical Appendix"
+      >
+        {/* <div className="page-header">
+          <img
+            src="/img/k2k-horizon-logo-dark.svg"
+            className="logo-mini"
+            alt="Infosec K2K"
+            style={{}}
+          />
+          <div className="hdr-meta">Westfalen · 2026.04.28</div>
+        </div> */}
+        <div className="page-body">
+          <div className="divider-eyebrow">Appendices A–G</div>
+          <div className="divider-title">
+            Technical <em>Appendix</em>
+          </div>
+          <div className="divider-lede">
+            Full evidence pack for security operations, IAM, DNS, and
+            infrastructure teams. Cross-referenced to finding numbers in the
+            main report. Every row in this section is auditable from the
+            underlying collection partners.
+          </div>
+          <div className="divider-list">
+            <div className="dl-cell">
+              <div className="dl-l">Appendix A</div>
+              <div className="dl-v">
+                HORIZON Sub-Factor Rubric: Full Evidence
+              </div>
+            </div>
+            <div className="dl-cell">
+              <div className="dl-l">Appendix B</div>
+              <div className="dl-v">Credential Exposure: Full Evidence</div>
+            </div>
+            <div className="dl-cell">
+              <div className="dl-l">Appendix C</div>
+              <div className="dl-v">
+                Domain Intelligence: Spoofing &amp; Sentiment
+              </div>
+            </div>
+            <div className="dl-cell">
+              <div className="dl-l">Appendix D</div>
+              <div className="dl-v">
+                Infrastructure Evidence + Subdomain Register
+              </div>
+            </div>
+            <div className="dl-cell">
+              <div className="dl-l">Appendix E</div>
+              <div className="dl-v">DNS Security Audit: Full Detail</div>
+            </div>
+            <div className="dl-cell">
+              <div className="dl-l">Appendix F</div>
+              <div className="dl-v">
+                MITRESight ATT&amp;CK &amp; D3FEND Intelligence
+              </div>
+            </div>
+            <div className="dl-cell" style={{ gridColumn: "span 2" }}>
+              <div className="dl-l">Appendix G</div>
+              <div className="dl-v">Methodology, Collection &amp; Limits</div>
+            </div>
+          </div>
+        </div>
+        {/* <div className="page-footer">
+          <div>Technical Appendix</div>
+          <div>12 / 32</div>
+        </div> */}
+      </section>
+      {/* ============ PAGE 11 · APPENDIX A · HORIZON RUBRIC ============ */}
+      <section
+        className="page"
+        data-screen-label="11 Appendix A · HORIZON Rubric"
+      >
+        {/* <div className="page-header">
+          <img
+            src="/img/k2k-horizon-logo-dark.svg"
+            className="logo-mini"
+            alt="Infosec K2K"
+          />
+          <div className="hdr-meta">Westfalen · 2026.04.28</div>
+        </div> */}
+        <div className="page-body">
+          <div className="app-head">
+            <div>
+              <div className="app-eyebrow">Appendix A</div>
+              <div className="app-title">
+                HORIZON Sub-Factor Rubric: Full Evidence
+              </div>
+              <div className="app-sub">
+                Complete decomposition of all 25 sub-factors across 5 layers.
+                Each row is auditable from the underlying collection.
+              </div>
+            </div>
+            <div className="app-no">A · 25 sub-factors</div>
+          </div>
+          <table className="rubric-tbl">
+            <thead>
+              <tr>
+                <th style={{ width: 28 }}>Layer</th>
+                <th>Sub-Factor</th>
+                <th style={{ width: 50 }}>Score</th>
+                <th>Evidence</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td className="layer-cell layer-h" rowSpan={5}>
+                  H
+                </td>
+                <td className="sf-name">H1 · Named employee enumeration</td>
+                <td className="sf-score">20/20</td>
+                <td>17 identities in Apollo enrichment</td>
+              </tr>
+              <tr>
+                <td className="sf-name">H2 · Org structure inference</td>
+                <td className="sf-score">20/20</td>
+                <td>
+                  6 senior titles: Head of Legal, Head of Purchasing, Leiter
+                  IT Services, IT Manager, Vorstand P&amp;E, Head of Digital
+                </td>
+              </tr>
+              <tr>
+                <td className="sf-name">H3 · Technology stack disclosure</td>
+                <td className="sf-score">20/20</td>
+                <td>
+                  151 subdomains (SAP: sapb2b1.ms, s4cal; GPT: gpt, qas.gpt,
+                  dev.gpt, alt.gpt; Salesforce: click/view/image.email;
+                  WordPress: wordpress, blog, testblog)
+                </td>
+              </tr>
+              <tr>
+                <td className="sf-name">H4 · Counterparty / peer graph</td>
+                <td className="sf-score">20/20</td>
+                <td>
+                  9 orgs: DELTA Qualitätsstahl, Thermotraffic, Vivawest,
+                  Winkelmann Group, Westfalen Gassen Nederland BV, TOI TOI
+                  &amp; DIXI, GVÖ, QHSE, Westfalen AG
+                </td>
+              </tr>
+              <tr>
+                <td className="sf-name">H5 · Event timeline exposure</td>
+                <td className="sf-score">20/20</td>
+                <td>
+                  Amazon (17), Azure (2), Hetzner (1), OEDIV (1), Salesforce
+                  (3). Domain registered 1996-10-17, expires 2027-10-16.
+                </td>
+              </tr>
+              <tr>
+                <td className="layer-cell layer-o" rowSpan={5}>
+                  O
+                </td>
+                <td className="sf-name">O1 · Recent breach presence</td>
+                <td className="sf-score">20/20</td>
+                <td>
+                  Under Armour (2025), Data Troll Stealer Logs (2025-06-20),
+                  Odido (2025)
+                </td>
+              </tr>
+              <tr>
+                <td className="sf-name">O2 · Exposed credential volume</td>
+                <td className="sf-score">20/20</td>
+                <td>60 records across 25 breach sources</td>
+              </tr>
+              <tr>
+                <td className="sf-name">O3 · Plaintext / weak passwords</td>
+                <td className="sf-score partial">10/20</td>
+                <td>
+                  0 plaintext; 6 weak (66.7%); 3 medium (33.3%); 0 strong (0%)
+                </td>
+              </tr>
+              <tr>
+                <td className="sf-name">O4 · Password reuse</td>
+                <td className="sf-score">20/20</td>
+                <td>
+                  h.beereboom: same password across 8 sources (2023–2025).
+                  j.debnar: same across 2 sources (2019–2020).
+                </td>
+              </tr>
+              <tr>
+                <td className="sf-name">O5 · High severity categories</td>
+                <td className="sf-score">20/20</td>
+                <td>PII (89, Poor), Email (30, Poor), Password (5, Poor)</td>
+              </tr>
+              <tr>
+                <td className="layer-cell layer-r" rowSpan={5}>
+                  R
+                </td>
+                <td className="sf-name">R1 · Active lookalike domains</td>
+                <td className="sf-score zero">0/20</td>
+                <td>
+                  0 confirmed phishing pages. 4 registered/resolving (HTTP
+                  200). Visual analysis failed for all 4.
+                </td>
+              </tr>
+              <tr>
+                <td className="sf-name">
+                  R2 · High risk spoof classification
+                </td>
+                <td className="sf-score zero">0/20</td>
+                <td>
+                  0 critical/high visual classification. Screenshots
+                  unavailable.
+                </td>
+              </tr>
+              <tr>
+                <td className="sf-name">R3 · Spoofing techniques</td>
+                <td className="sf-score partial">10/20</td>
+                <td>
+                  4 techniques: omission (westfale), repetition (westfallen),
+                  subdomain (west.falen), vowel-swap (westfalon)
+                </td>
+              </tr>
+              <tr>
+                <td className="sf-name">R4 · DNS security posture</td>
+                <td className="sf-score">20/20</td>
+                <td>
+                  Grade C, Score 60/100. 8 fail, 8 warn, 24 pass, 6 info
+                  across 46 checks.
+                </td>
+              </tr>
+              <tr>
+                <td className="sf-name">
+                  R5 · Externally reachable services
+                </td>
+                <td className="sf-score">20/20</td>
+                <td>44 services across 43 hosts on 26 IPs</td>
+              </tr>
+              <tr>
+                <td className="layer-cell layer-i" rowSpan={5}>
+                  I
+                </td>
+                <td className="sf-name">I1 · Evidence corpus breadth</td>
+                <td className="sf-score">20/20</td>
+                <td>
+                  331 evidence records (DNS: 151, DNS Record: 92, Service
+                  Banner: 44, Identity: 17, SSL Cert: 17, Lookalike: 8, Legal:
+                  2)
+                </td>
+              </tr>
+              <tr>
+                <td className="sf-name">I2 · Closed channel chatter</td>
+                <td className="sf-score zero">0/20</td>
+                <td>0 observations. Zero observed ≠ proof of absence.</td>
+              </tr>
+              <tr>
+                <td className="sf-name">I3 · High confidence signals</td>
+                <td className="sf-score">20/20</td>
+                <td>
+                  331 records at ≥0.7 confidence. Average confidence: 82%.
+                </td>
+              </tr>
+              <tr>
+                <td className="sf-name">I4 · Sentiment risks</td>
+                <td className="sf-score">20/20</td>
+                <td>
+                  30 raw records → 5 validated after entity filtering (see
+                  Appendix C.3)
+                </td>
+              </tr>
+              <tr>
+                <td className="sf-name">I5 · News volume</td>
+                <td className="sf-score">20/20</td>
+                <td>30 news articles surfaced</td>
+              </tr>
+              <tr>
+                <td className="layer-cell layer-z" rowSpan={5}>
+                  Z
+                </td>
+                <td className="sf-name">Z1 · Senior exec surface</td>
+                <td className="sf-score">20/20</td>
+                <td>
+                  6 senior mailboxes: t.schmeink, t.monschau, c.wrobel,
+                  e.boenisch, m.schaeffler, s.gersmeier
+                </td>
+              </tr>
+              <tr>
+                <td className="sf-name">Z2 · Active lookalike infra</td>
+                <td className="sf-score zero">0/20</td>
+                <td>0 confirmed phishing pages for pretext delivery</td>
+              </tr>
+              <tr>
+                <td className="sf-name">Z3 · Freshness of leaked context</td>
+                <td className="sf-score">20/20</td>
+                <td>
+                  Most recent: 2025-06-20 (Data Troll). h.beereboom
+                  circulating across 8 sources.
+                </td>
+              </tr>
+              <tr>
+                <td className="sf-name">Z4 · Critical findings count</td>
+                <td className="sf-score">20/20</td>
+                <td>4 Tier 1 findings (F-001 through F-004)</td>
+              </tr>
+              <tr>
+                <td className="sf-name">Z5 · Public narrative pressure</td>
+                <td className="sf-score">20/20</td>
+                <td>
+                  EU cartel penalty (T-303/02), DUH v NRW climate case, energy
+                  transition, hydrogen strategy, LPG pricing
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        {/* <div className="page-footer">
+          <div>Appendix A · HORIZON Rubric</div>
+          <div>13 / 32</div>
+        </div> */}
+      </section>
+      {/* ============ PAGE 12 · APPENDIX B · CREDENTIAL EXPOSURE I ============ */}
+      <section
+        className="page"
+        data-screen-label="12 Appendix B · Credentials I"
+      >
+        {/* <div className="page-header">
+          <img
+            src="/img/k2k-horizon-logo-dark.svg"
+            className="logo-mini"
+            alt="Infosec K2K"
+          />
+          <div className="hdr-meta">Westfalen · 2026.04.28</div>
+        </div> */}
+        <div className="page-body">
+          <div className="app-head">
+            <div>
+              <div className="app-eyebrow">Appendix B</div>
+              <div className="app-title">
+                Credential Exposure: Full Evidence
+              </div>
+              <div className="app-sub">
+                Complete identity, source and timeline evidence behind
+                findings F-001 through F-012.
+              </div>
+            </div>
+            <div className="app-no">B · {report?.appendixB?.exposedAccounts?.length} accounts · {report?.appendixB?.breachSources?.length} sources</div>
+          </div>
+          <div className="subhead">B.1 Exposed Accounts (all {report?.appendixB?.exposedAccounts?.length})</div>
+          <table className="tbl">
+            <thead>
+              <tr>
+                <th className="w-[24px]">#</th>
+                <th>Name</th>
+                <th>Title</th>
+                <th>Email</th>
+                <th>Organisation</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                report?.appendixB?.exposedAccounts?.map((account: any, index: number) => (
+                  <tr key={index}>
+                    <td>{index + 1}</td>
+                    <td>{account?.name}</td>
+                    <td>{account?.title}</td>
+                    <td className="mono-cell">
+                      <a href={`mailto:${account?.email}`}>{account?.email}</a></td>
+                    <td>{account?.organization}</td>
+                  </tr>
+                ))
+              }
+
+            </tbody>
+          </table>
+        </div>
+        {/* <div className="page-footer">
+          <div>Appendix B · Credential Exposure</div>
+          <div>14 / 32</div>
+        </div> */}
+      </section>
+      {/* ============ PAGE 13 · APPENDIX B · CREDENTIAL EXPOSURE II ============ */}
+      <section
+        className="page"
+        data-screen-label="13 Appendix B · Credentials II"
+      >
+        {/* <div className="page-header">
+          <img
+            src="/img/k2k-horizon-logo-dark.svg"
+            className="logo-mini"
+            alt="Infosec K2K"
+          />
+          <div className="hdr-meta">Westfalen · 2026.04.28</div>
+        </div> */}
+        <div className="page-body">
+          <div className="subhead">B.2 Breach Sources (all {report?.appendixB?.breachSources?.length})</div>
+          <div
+            className="grid grid-cols-2 gap-4 bg-[#f5f5f5] rounded-md p-2"
+          >
+            <table className="tbl">
+              <thead>
+                <tr>
+                  <th className="w-[24px]">#</th>
+                  <th>Source</th>
+                  <th className="w-[48px]">Count</th>
+                  <th className="w-[46px]">Recent</th>
+                </tr>
+              </thead>
+              <tbody>
+                {
+                  report?.appendixB?.breachSources?.slice(0, Math.ceil(report?.appendixB?.breachSources?.length / 2))?.map((source: any, index: number) => (
+                    <tr key={index}>
+                      <td>{index + 1}</td>
+                      <td>{source?.name}</td>
+                      <td>{source?.count}</td>
+                      <td>
+                        <span className={`pill ${source?.isRecent ? "high" : "info"}`}>{source?.isRecent ? "Yes" : "No"}</span>
+                      </td>
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+            <table className="tbl">
+              <thead>
+                <tr>
+                  <th className="w-[24px]">#</th>
+                  <th>Source</th>
+                  <th className="w-[48px]">Count</th>
+                  <th className="w-[46px]">Recent</th>
+                </tr>
+              </thead>
+              <tbody>
+                {
+                  report?.appendixB?.breachSources?.slice(Math.ceil(report?.appendixB?.breachSources?.length / 2))?.map((source: any, index: number) => (
+                    <tr key={index}>
+                      <td>{Math.ceil(report?.appendixB?.breachSources?.length / 2) + index + 1}</td>
+                      <td>{source?.name}</td>
+                      <td>{source?.count}</td>
+                      <td>
+                        <span className={`pill ${source?.isRecent ? "high" : "info"}`}>{source?.isRecent ? "Yes" : "No"}</span>
+                      </td>
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </div>
+          <div
+            className="grid grid-cols-2 gap-4 mt-2"
+          >
+            <div>
+              <div className="subhead" style={{ marginTop: "10px" }}>
+                B.3 Breach Timeline
+              </div>
+              <table className="tbl">
+                <thead>
+                  <tr>
+                    <th style={{ width: 54 }}>Year</th>
+                    <th style={{ width: 60 }}>Incidents</th>
+                    {/* <th>Notes</th> */}
+                  </tr>
+                </thead>
+                <tbody>
+                  {
+                    report?.appendixB?.timelineByYear?.map((timeline: any, index: number) => (
+                      <tr key={index}>
+                        <td>{timeline?.year}</td>
+                        <td>{timeline?.incidents}</td>
+                        {/* <td>{timeline?.era}</td> */}
+                      </tr>
+                    ))
+                  }
+
+                </tbody>
+              </table>
+            </div>
+            <div>
+              <div className="subhead" style={{ marginTop: 0 }}>
+                B.4 Exposure Categories
+              </div>
+              <table className="tbl">
+                <thead>
+                  <tr>
+                    <th>Category</th>
+                    <th style={{ width: 54 }}>Count</th>
+                    <th style={{ width: 80 }}>Severity</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {
+                    report?.appendixB?.exposureCategories?.map((category: any, index: number) => (
+                      <tr key={index}>
+                        <td>{category?.category}</td>
+                        <td>{category?.count}</td>
+                        <td>
+                          <span className={`pill ${category?.severity?.toLowerCase() === "critical" ? "crit" : category?.severity?.toLowerCase() === "high" ? "high" : "med"}`}>{category?.severity}</span>
+                        </td>
+                      </tr>
+                    ))
+                  }
+
+                </tbody>
+              </table>
+              <div className="subhead">
+                B.5 Credential Risk Score Breakdown
+              </div>
+              <table className="tbl">
+                <thead>
+                  <tr>
+                    <th>Factor</th>
+                    <th style={{ width: 48 }}>Score</th>
+                    <th style={{ width: 54 }}>Weight</th>
+                    <th style={{ width: 74 }}>Contribution</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {
+                    report?.appendixB?.riskScoreBreakdown?.map((row: any, index: number) => (
+                      <tr key={index}>
+                        <td>{row?.factor}</td>
+                        <td>{row?.score}</td>
+                        <td>{row?.weightPct}%</td>
+                        <td>{row?.contribution}</td>
+                      </tr>
+                    ))
+                  }
+
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        {/* <div className="page-footer">
+            <div>Appendix B · Credential Exposure</div>
+            <div>15 / 32</div>
+          </div> */}
+      </section>
+      {/* ============ PAGE 14 · APPENDIX C · DOMAIN INTELLIGENCE ============ */}
+      <section
+        className="page"
+        data-screen-label="14 Appendix C · Domain Intelligence"
+      >
+        {/* <div className="page-header">
+          <img
+            src="/img/k2k-horizon-logo-dark.svg"
+            className="logo-mini"
+            alt="Infosec K2K"
+          />
+          <div className="hdr-meta">Westfalen · 2026.04.28</div>
+        </div> */}
+        <div className="page-body">
+          <div className="app-head">
+            <div>
+              <div className="app-eyebrow">Appendix C</div>
+              <div className="app-title">
+                Domain Intelligence: Spoofing &amp; Sentiment
+              </div>
+              <div className="app-sub">
+                Lookalike domain detail, risk indicators, and sentiment
+                validation behind findings F-013 through F-017.
+              </div>
+            </div>
+            <div className="app-no">
+              C · {report?.appendixC?.lookalikes?.length} lookalikes · {report?.appendixC?.sentimentRecords?.length} sentiment records
+            </div>
+          </div>
+          <div className="subhead">C.1 Spoofed Domain Detail</div>
+          <table className="tbl">
+            <thead>
+              <tr>
+                <th>Domain</th>
+                <th style={{ width: 50 }}>Score</th>
+                <th style={{ width: 80 }}>Level</th>
+                <th>Technique</th>
+                <th style={{ width: 80 }}>Edit Dist.</th>
+                <th style={{ width: 60 }}>A Record</th>
+                <th style={{ width: 48 }}>MX</th>
+                <th style={{ width: 52 }}>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                report?.appendixC?.lookalikes?.map((lookalike: any, index: number) => (
+                  <tr key={index}>
+                    <td className="mono-cell">{lookalike?.domain}</td>
+                    <td>{lookalike?.score}</td>
+                    <td><span className={`pill ${lookalike?.riskLevel?.toLowerCase() === "critical" ? "crit" : lookalike?.riskLevel?.toLowerCase() === "high" ? "high" : "med"}`}>{lookalike?.riskLevel}</span></td>
+                    <td>{lookalike?.technique}</td>
+                    <td>{lookalike?.editDistance}</td>
+                    <td>{lookalike?.aRecord}</td>
+                    <td>{lookalike?.mx}</td>
+                    <td>{lookalike?.httpStatus}</td>
+                  </tr>
+                ))
+              }
+
+            </tbody>
+          </table>
+          <div className="subhead">C.2 Domain Risk Indicators</div>
+          <table className="tbl">
+            <thead>
+              <tr>
+                <th>Indicator</th>
+                <th style={{ width: 80 }}>Risk</th>
+                <th style={{ width: 130 }}>Value</th>
+                <th>Focus</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                report?.appendixC?.domainRiskIndicators?.map((indicator: any, index: number) => (
+                  <tr key={index}>
+                    <td>{indicator?.indicator}</td>
+                    <td><span className={`pill ${indicator?.severity?.toLowerCase() === "critical" ? "crit" : indicator?.severity?.toLowerCase() === "high" ? "high" : "med"}`}>{indicator?.severity}</span></td>
+                    <td>{indicator?.value}</td>
+                    <td>{indicator?.focus}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+          <div className="subhead">
+            C.3 Sentiment Signals: Validated vs Excluded
+          </div>
+          <table className="tbl">
+            <thead>
+              <tr>
+                <th style={{ width: 80 }}>Status</th>
+                <th style={{ width: 80 }}>Level</th>
+                <th>Title</th>
+                <th>Reason</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                report?.appendixC?.sentimentRecords?.map((record: any, index: number) => (
+                  <tr key={index}>
+                    <td>
+                      <span className={`pill ${record?.status?.toLowerCase() === "validated" ? "good" : "poor"}`}>{record?.status}</span>
+                    </td>
+                    <td>
+                      <span className={`pill ${record?.level?.toLowerCase() === "critical" ? "crit" : record?.level?.toLowerCase() === "high" ? "high" : "med"}`}>{record?.level}</span>
+                    </td>
+                    <td><MarkdownText>{record?.title}</MarkdownText></td>
+                    <td><MarkdownText>{record?.reason}</MarkdownText></td>
+                  </tr>
+                ))
+              }
+
+            </tbody>
+          </table>
+          <div className="note" style={{ marginTop: 8 }}>
+            + {report?.appendixC?.excludedRecords?.length} additional excluded records: {report?.appendixC?.excludedRecords?.map((record: any, index: number) => (
+              record?.title
+            )).join(", ")}
+          </div>
+        </div>
+        {/* <div className="page-footer">
+          <div>Appendix C · Domain Intelligence</div>
+          <div>16 / 32</div>
+        </div> */}
+      </section>
+      {/* ============ PAGE 15 · APPENDIX D · INFRASTRUCTURE EVIDENCE ============ */}
+      <section
+        className="page"
+        data-screen-label="15 Appendix D · Infrastructure Evidence"
+      >
+        {/* <div className="page-header">
+          <img
+            src="/img/k2k-horizon-logo-dark.svg"
+            className="logo-mini"
+            alt="Infosec K2K"
+          />
+          <div className="hdr-meta">Westfalen · 2026.04.28</div>
+        </div> */}
+        <div className="page-body">
+          <div className="app-head">
+            <div>
+              <div className="app-eyebrow">Appendix D</div>
+              <div className="app-title">Infrastructure Evidence</div>
+              <div className="app-sub">
+                Risk score breakdown, hosting concentration, geographic
+                distribution, and the complete subdomain register (151
+                entries).
+              </div>
+            </div>
+            <div className="app-no">D · 151 subdomains</div>
+          </div>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "1.4fr 1fr",
+              gap: 10,
+            }}
+          >
+            <div>
+              <div className="subhead" style={{ marginTop: 0 }}>
+                D.1 Infrastructure Risk Score Breakdown
+              </div>
+              <table className="tbl">
+                <thead>
+                  <tr>
+                    <th>Factor</th>
+                    <th style={{ width: 54 }}>Score</th>
+                    <th style={{ width: 60 }}>Weight</th>
+                    <th style={{ width: 80 }}>Contribution</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {
+                    report?.appendixD?.riskScoreBreakdown?.map((row: any, index: number) => (
+                      <tr key={index}>
+                        <td>{row?.factor}</td>
+                        <td>{row?.score}</td>
+                        <td>{row?.weightPct}%</td>
+                        <td>{row?.contribution}</td>
+                      </tr>
+                    ))
+                  }
+                </tbody>
+              </table>
+            </div>
+            <div>
+              <div className="subhead" style={{ marginTop: 0 }}>
+                D.2 Hosting &amp; Cloud Providers
+              </div>
+              <table className="tbl">
+                <thead>
+                  <tr>
+                    <th>Provider</th>
+                    <th style={{ width: 54 }}>Count</th>
+                    <th style={{ width: 74 }}>Share</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {
+                    report?.appendixD?.providers?.map((provider: any, index: number) => (
+                      <tr key={index}>
+                        <td>{provider?.provider}</td>
+                        <td>{provider?.count}</td>
+                        <td>{provider?.sharePct}%</td>
+                      </tr>
+                    ))
+                  }
+                </tbody>
+              </table>
+              <div className="subhead">D.5 Website Reputation</div>
+              <table className="tbl">
+                <thead>
+                  <tr>
+                    <th>Metric</th>
+                    <th style={{ width: 60 }}>Value</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {
+                    report?.appendixD?.reputationMetrics?.map((metric: any, index: number) => (
+                      <tr key={index}>
+                        <td>{metric?.metric}</td>
+                        <td>{metric?.value}</td>
+                      </tr>
+                    ))
+                  }
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "1fr 1fr",
+              gap: 10,
+              marginTop: 10,
+            }}
+          >
+            <div>
+              <div className="subhead" style={{ marginTop: 0 }}>
+                D.3 Geographic Distribution
+              </div>
+              <table className="tbl">
+                <thead>
+                  <tr>
+                    <th>Country</th>
+                    <th style={{ width: 60 }}>Count</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {
+                    report?.appendixD?.geoDistribution?.map((row: any, index: number) => (
+                      <tr key={index}>
+                        <td>{row?.country}</td>
+                        <td>{row?.count}</td>
+                      </tr>
+                    ))
+                  }
+
+                </tbody>
+              </table>
+            </div>
+            <div>
+              <div className="subhead" style={{ marginTop: 0 }}>
+                D.4 Subdomain Categories
+              </div>
+              <table className="tbl">
+                <thead>
+                  <tr>
+                    <th>Category</th>
+                    <th style={{ width: 60 }}>Count</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {
+                    report?.appendixD?.subdomainCategories?.map((category: any, index: number) => (
+                      <tr key={index}>
+                        <td>{category?.category}</td>
+                        <td>{category?.count}</td>
+                      </tr>
+                    ))
+                  }
+
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div className="block surface" style={{ marginTop: 14 }}>
+            <div className="block-l">
+              ▸ D.6 Complete Subdomain Register (preview)
+            </div>
+            <p
+              style={{
+                fontSize: 11,
+                color: "var(--ink-mid)",
+                lineHeight: "1.55",
+              }}
+            >
+              <MarkdownText>{report?.appendixD?.subdomainRegisterInfo}</MarkdownText>
+            </p>
+          </div>
+        </div>
+        {/* <div className="page-footer">
+          <div>Appendix D · Infrastructure Evidence</div>
+          <div>17 / 32</div>
+        </div> */}
+      </section>
+      {/* ============ PAGE 16 · SUBDOMAIN REGISTER 1/3 ============ */}
+      <section className="page" data-screen-label="16 Subdomain Register 1/3">
+
+        <div className="page-body">
+          <div className="app-head">
+            <div>
+              <div className="app-eyebrow">Appendix D.6</div>
+              <div className="app-title">
+                Complete Subdomain Register
+              </div>
+              <div className="app-sub">
+                total {report?.appendixD?.subdomainRegister?.length} subdomains. Cross-reference column for stage/test
+                environments and exposed portals.
+              </div>
+            </div>
+            {/* <div className="app-no">001 → 050</div> */}
+          </div>
+          <table className="sub-tbl">
+            <thead>
+              <tr>
+                <th className="num">#</th>
+                <th>Subdomain</th>
+                <th style={{ width: 130 }}>IP</th>
+                <th className="st">Status</th>
+              </tr>
+            </thead>
+            <tbody id="sub-1">
+              {
+                report?.appendixD?.subdomainRegister?.map((subdomain: any, index: number) => (
+                  <tr key={index}>
+                    <td className="num">{index + 1}</td>
+                    <td className="sub">{subdomain?.subdomain}</td>
+                    <td className="ip">{subdomain?.ip || "----"}</td>
+                    <td className="st"><span className={`pill ${subdomain?.statusCode?.toLowerCase() === "200" ? "good" : subdomain?.statusCode?.toLowerCase() === "401" ? "poor" : "med"}`}>{subdomain?.statusCode}</span></td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+
+      </section>
+
+      {/* ============ PAGE 19 · APPENDIX E · DNS SECURITY AUDIT ============ */}
+      <section
+        className="page"
+        data-screen-label="19 Appendix E · DNS Security Audit"
+      >
+        {/* <div className="page-header">
+          <img
+            src="/img/k2k-horizon-logo-dark.svg"
+            className="logo-mini"
+            alt="Infosec K2K"
+          />
+        </div> */}
+        <div className="page-body">
+          <div className="app-head">
+            <div>
+              <div className="app-eyebrow">Appendix E</div>
+              <div className="app-title">DNS Security Audit: Full Detail</div>
+              <div className="app-sub">
+                Section-wise scorecard from the 46-check DNS audit (Grade {report?.dnsSecurityAudit?.grade},
+                {report?.dnsSecurityAudit?.score}/100). Maps directly to findings F-018 through F-031.
+              </div>
+            </div>
+            <div className="app-no">{report?.dnsSecurityAudit?.grade} Grade  ·  {report?.dnsSecurityAudit?.score}/100</div>
+          </div>
+          <div className="subhead">E.1 Section-wise Scorecard</div>
+          <table className="tbl">
+            <thead>
+              <tr>
+                <th>Section</th>
+                <th style={{ width: 60 }}>Pass</th>
+                <th style={{ width: 60 }}>Fail</th>
+                <th style={{ width: 60 }}>Warn</th>
+                <th style={{ width: 60 }}>Info</th>
+                <th style={{ width: 60 }}>Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                report?.dnsSecurityAudit?.sectionScorecard?.map((section: any, index: number) => (
+                  <tr key={index}>
+                    <td>{section?.section}</td>
+                    <td>{section?.pass}</td>
+                    <td>{section?.fail}</td>
+                    <td>{section?.warn}</td>
+                    <td>{section?.info}</td>
+                    <td>{section?.total}</td>
+                  </tr>
+                ))
+              }
+
+            </tbody>
+          </table>
+          <div className="grid grid-cols-4 gap-2" style={{ marginTop: 14 }}>
+            <div className="tile semantic-good">
+              <div className="tile-num good">{report?.dnsSecurityAudit?.totals?.pass}</div>
+              <div className="tile-label">Pass</div>
+            </div>
+            <div className="tile semantic-poor">
+              <div className="tile-num poor">{report?.dnsSecurityAudit?.totals?.fail}</div>
+              <div className="tile-label">Fail</div>
+            </div>
+            <div className="tile semantic-med">
+              <div className="tile-num med">{report?.dnsSecurityAudit?.totals?.warn}</div>
+              <div className="tile-label">Warn</div>
+            </div>
+            <div className="tile">
+              <div className="tile-num navy">{report?.dnsSecurityAudit?.totals?.info}</div>
+              <div className="tile-label">Info</div>
+            </div>
+          </div>
+          <div className="block surface" style={{ marginTop: 12 }}>
+            <div className="block-l">▸ Audit Summary</div>
+            <p
+              style={{
+                fontSize: 11,
+                color: "var(--ink-mid)",
+                lineHeight: "1.6",
+              }}
+            >
+              <MarkdownText>{report?.dnsSecurityAudit?.summaryNarrative}</MarkdownText>
+            </p>
+          </div>
+        </div>
+        {/* <div className="page-footer">
+          <div>Appendix E · DNS Security Audit</div>
+          <div>21 / 32</div>
+        </div> */}
+      </section>
+      {/* ============ PAGE 20 · APPENDIX F · MITRESIGHT ============ */}
+      <section
+        className="page"
+        data-screen-label="20 Appendix F · MITRESight"
+      >
+
+        <div className="page-body">
+          <div className="app-head">
+            <div>
+              <div className="app-eyebrow">Appendix F</div>
+              <div className="app-title">
+                MITRESight: ATT&amp;CK &amp; D3FEND Intelligence
+              </div>
+              <div className="app-sub">
+                11 threat hypotheses, 8 ATT&amp;CK techniques mapped to 331
+                evidence signals, with corresponding D3FEND defender actions.
+              </div>
+            </div>
+          </div>
+          <div className="grid grid-cols-4 gap-2">
+            <div className="tile bg-[--critical-bg] flex flex-col gap-1">
+              <div className="tile-num poor">{report?.appendixF?.overallSeverity}</div>
+              <div className="tile-label">Overall Severity</div>
+            </div>
+            <div className="tile bg-[--navy-bg] flex flex-col gap-1">
+              <div className="tile-num navy">{report?.appendixF?.hypothesesCount}</div>
+              <div className="tile-label">Hypotheses</div>
+            </div>
+            <div className="tile bg-[--navy-bg] flex flex-col gap-1">
+              <div className="tile-num navy">{report?.appendixF?.defenderActionsCount}</div>
+              <div className="tile-label">Defender Actions</div>
+            </div>
+            <div className="tile bg-[--cyan-bg] flex flex-col gap-1">
+              <div className="tile-num cyan">{report?.appendixF?.evidenceSignals}</div>
+              <div className="tile-label">Evidence Signals</div>
+            </div>
+          </div>
+          <div className="subhead">
+            F.1 Threat Hypotheses (ranked by confidence)
+          </div>
+          <table className="tbl">
+            <thead>
+              <tr>
+                <th style={{ width: 24 }}>#</th>
+                <th>Hypothesis</th>
+                <th style={{ width: 74 }}>Severity</th>
+                <th style={{ width: 78 }}>Technique</th>
+                <th>Tactic</th>
+                <th style={{ width: 60 }}>Conf.</th>
+                <th>Actors</th>
+              </tr>
+            </thead>
+            <tbody> {
+              report?.appendixF?.hypotheses?.map((hypothesis: any, index: number) => (
+                <tr key={index}>
+                  <td>{hypothesis?.rank}</td>
+                  <td><MarkdownText>{hypothesis?.hypothesis}</MarkdownText></td>
+                  <td>
+                    <span className={`pill ${hypothesis?.severity?.toLowerCase() === "high" ? "high" : hypothesis?.severity?.toLowerCase() === "medium" ? "med" : "low"}`}>{hypothesis?.severity}</span>
+                  </td>
+                  <td className="mono-cell">{hypothesis?.technique}</td>
+                  <td>{hypothesis?.tactic}</td>
+                  <td className="">{hypothesis?.confidencePct}%</td>
+                  <td>
+                    {/* {
+  id: "G0129",
+  name: "Mustang Panda",
+  source: "mitre-attack",
+  aliases: [
+  ],
+  is_primary: true,
+  description: "[Mustang Panda](https://attack.mitre.org/groups/G0129) is a China-based cyber espionage threat actor that was first observed in 2017 but may have been conducting operations since at least 2014. [Mustang Panda](https://attack.mitre.org/groups/G0129) has targeted government entities, nonprofits, religious, and other non-governmental organizations in the U.S., Europe, Mongolia, Myanmar, Pakistan, and Vietnam, among others.(Citation: Crowdstrike MUSTANG PANDA June 2018)(Citation: Anomali MUSTANG PAN",
+} */}
+                    {hypothesis?.actors && Array.isArray(hypothesis.actors) && hypothesis.actors.length > 0 ? (
+                      <ul style={{ margin: 0, padding: 0, listStyle: "none" }}>
+                        {hypothesis.actors.map((actor: any, idx: number) => (
+                          <li key={actor.id || idx} style={{ marginBottom: 2, lineHeight: 1.3 }}>
+                            <span style={{ fontWeight: 600, color: "var(--ink)" }}>{actor.name}</span>
+                            {actor.description && (
+                              <span
+                                style={{
+                                  fontSize: 11,
+                                  color: "var(--ink-mid)",
+                                  marginLeft: 6,
+                                  fontStyle: "italic",
+                                }}
+                              >
+                                <MarkdownText>
+                                  {actor.description.length > 180
+                                    ? actor.description
+                                      .slice(0, 180)
+                                      .replace(/\s+\S*$/, "") + "…"
+                                    : actor.description}
+                                </MarkdownText>
+                              </span>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <span style={{ color: "var(--ink-mid)" }}>—</span>
+                    )}
+                  </td>
+
+                </tr>
+              ))
+            }</tbody>
+          </table>
+          <div className="subhead">F.2 ATT&amp;CK Technique Coverage</div>
+          <table className="tbl">
+            <thead>
+              <tr>
+                <th>Technique</th>
+                <th style={{ width: 74 }}>Severity</th>
+                <th>Evidence</th>
+                <th>D3FEND Defences</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                report?.appendixF?.techniqueCoverage?.map((technique: any, index: number) => (
+                  <tr key={index}>
+                    <td className="mono-cell">{technique?.techniqueId}</td>
+                    <td>
+                      <span className={`pill ${technique?.severity?.toLowerCase() === "high" ? "high" : technique?.severity?.toLowerCase() === "medium" ? "med" : "low"}`}>{technique?.severity}</span>
+                    </td>
+                    <td><MarkdownText>{technique?.evidence}</MarkdownText></td>
+                    <td className="mono-cell">{technique?.d3fend?.join(", ")}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+
+      </section>
+      {/* ============ PAGE 21 · APPENDIX F.3-F.5 · COMPLIANCE MAPPING ============ */}
+      <section
+        className="page"
+        data-screen-label="21 Appendix F · Compliance"
+      >
+        {/* <div className="page-header">
+          <img
+            src="/img/k2k-horizon-logo-dark.svg"
+            className="logo-mini"
+            alt="Infosec K2K"
+          />
+        </div> */}
+        <div className="page-body">
+          <div className="app-head">
+            <div>
+              <div className="app-eyebrow">Appendix F · continued</div>
+              <div className="app-title">
+                Compliance Mapping &amp; Provenance
+              </div>
+              <div className="app-sub">
+                DORA, NIS2, NIST CSF and ISO 27001 controls mapped to the {report?.appendixF?.hypothesesCount} threat hypotheses; evidence provenance metadata.
+              </div>
+            </div>
+            <div className="app-no">F.3–F.5</div>
+          </div>
+          <div className="subhead">F.3 Compliance Mapping</div>
+          <table className="tbl">
+            <thead>
+              <tr>
+                <th className="w-24">Framework</th>
+                <th>Control</th>
+                <th className="w-40">Mapped Hypotheses</th>
+                <th className="w-24">Confidence</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                report?.appendixF?.complianceMappings?.map((complianceMapping: any, index: number) => (
+                  <tr key={index}>
+                    <td>
+                      <span className="pill navy">{complianceMapping?.framework}</span>
+                    </td>
+                    <td><MarkdownText>{complianceMapping?.control}</MarkdownText></td>
+                    <td>
+                      <strong style={{ color: "var(--poor-text)" }}>{complianceMapping?.mappedHypothesesCount}</strong>
+                    </td>
+                    <td>
+                      {complianceMapping?.confidencePct}%
+                    </td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+          <div
+            className="grid grid-cols-2 gap-2"
+          >
+            <div className="col-span-1">
+              <div className="subhead">
+                F.4 Evidence Provenance
+              </div>
+              <table className="tbl">
+                <thead>
+                  <tr>
+                    <th>Metric</th>
+                    <th>Value</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Average confidence</td>
+                    <td>
+                      {report?.appendixF?.evidenceProvenance?.averageConfidencePct}%
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Restricted legal-note records</td>
+                    <td>{report?.appendixF?.evidenceProvenance?.restrictedLegalNoteRecords}</td>
+                  </tr>
+                  <tr>
+                    <td>Latest evidence observed</td>
+                    <td className="">{report?.appendixF?.evidenceProvenance?.latestEvidenceObserved}</td>
+                  </tr>
+                  <tr>
+                    <td>Schema version</td>
+                    <td>{report?.appendixF?.evidenceProvenance?.schemaVersion}</td>
+                  </tr>
+                  <tr>
+                    <td>Payload version</td>
+                    <td>{report?.appendixF?.evidenceProvenance?.payloadVersion}</td>
+                  </tr>
+                  <tr>
+                    <td>Phase</td>
+                    <td>{report?.appendixF?.evidenceProvenance?.phase}</td>
+                  </tr>
+                  <tr>
+                    <td>Rationale fallback rate</td>
+                    <td>{report?.appendixF?.evidenceProvenance?.rationaleFallbackRate}%</td>
+                  </tr>
+                  <tr>
+                    <td>LLM model</td>
+                    <td>{report?.appendixF?.evidenceProvenance?.llmModel}</td>
+                  </tr>
+                  <tr>
+                    <td>Checksum</td>
+                    <td className="break-all" style={{ fontSize: "8.5px" }}>
+                      {report?.appendixF?.evidenceProvenance?.checksum}
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div className="col-span-1">
+              <div className="subhead" >
+                F.5 Per-Use-Case Operational Matrix
+              </div>
+              <table className="tbl">
+                <thead>
+                  <tr>
+                    <th>Use Case</th>
+                    <th style={{ width: 90 }}>Mapped/Total</th>
+                    <th style={{ width: 60 }}>Unmapped</th>
+                    <th style={{ width: 60 }}>Hyp.</th>
+                    <th style={{ width: 60 }}>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {
+                    report?.appendixF?.useCaseMatrix?.map((useCase: any, index: number) => (
+                      <tr key={index}>
+                        <td>{useCase?.useCase}</td>
+                        <td>
+                          <strong style={{ color: "var(--good-text)" }}>{useCase?.mapped} / {useCase?.total}</strong>
+                        </td>
+                        <td>{useCase?.unmapped}</td>
+                        <td>{useCase?.hypotheses}</td>
+                        <td>{useCase?.actions}</td>
+                      </tr>
+                    ))
+                  }
+                </tbody>
+              </table>
+              <p
+                className="mt-2 text-[var(--ink-muted)] text-xs p-2"
+              >
+                <MarkdownText>{report?.appendixF?.matrixNarrative?.body}</MarkdownText>
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </section>
+      {/* ============ APPENDIX G2 · DEFENSIVE COVERAGE MAP (D3FEND) ============ */}
+      <section className="page" data-screen-label="Defensive Coverage Map">
+        {/* <div className="page-header">
+          <img
+            src="/img/k2k-horizon-logo-dark.svg"
+            className="logo-mini"
+            alt="Infosec K2K"
+          />
+        </div> */}
+        <div className="page-body">
+          <div className="app-head">
+            <div>
+              <div className="app-eyebrow">Appendix G</div>
+              <div className="app-title">Defensive Coverage Map (D3FEND)</div>
+              <div className="app-sub">
+                For each ATT&amp;CK technique observed in the credential and
+                access surface, the MITRE D3FEND counter-technique that
+                neutralises it. Use this page to map findings to controls
+                already in your stack.
+              </div>
+            </div>
+            <div className="app-no">G · D3FEND</div>
+          </div>
+          {
+            report?.appendixG?.coverageSections?.map((coverageSection: any, index: number) => (
+
+              <>
+                <div className="subhead">G.2.{index + 1} {coverageSection?.tactic}</div>
+                <table className="tbl">
+                  <thead>
+                    <tr>
+                      <th style={{ width: "14%" }}>ATT&amp;CK</th>
+                      <th>Technique</th>
+                      <th style={{ width: "14%" }}>Severity</th>
+                      <th style={{ width: "30%" }}>Evidence</th>
+                      <th style={{ width: "28%" }}>D3FEND counter-techniques</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {
+                      coverageSection?.rows?.map((row: any, index: number) => (
+
+                        <tr key={index}>
+                          <td className="mono-cell">{row?.techniqueId}</td>
+                          <td><MarkdownText>{row?.techniqueName}</MarkdownText></td>
+                          <td>
+                            <span className={`pill ${row?.severity?.toLowerCase() === "high" ? "high" : row?.severity?.toLowerCase() === "medium" ? "med" : "low"}`}>{row?.severity}</span>
+                          </td>
+                          <td><MarkdownText>{row?.evidence}</MarkdownText></td>
+                          <td>
+                            {row?.d3fendControls?.join(", ")}
+                          </td>
+                        </tr>
+                      ))
+                    }
+                  </tbody>
+                </table>
+              </>
+            ))
+
+          }
+
+          <div
+            className="block surface"
+            style={{ borderLeft: "3px solid var(--cyan)", marginTop: 14 }}
+          >
+            <div className="block-l">▸ How to read this page</div>
+            <p
+              style={{
+                fontSize: 11,
+                color: "var(--ink-mid)",
+                lineHeight: "1.6",
+              }}
+            >
+              For each row, ask your security team which of the listed D3FEND
+              defences are already deployed against the customer estate. Where
+              the answer is "yes for some, no for others," that gap is the
+              prioritisation target. Where the answer is "fully deployed," the
+              finding is monitorable rather than urgent. The point is to
+              convert attacker-side intelligence into a defender-side
+              checklist.
+            </p>
+          </div>
+        </div>
+        {/* <div className="page-footer">
+          <div>Appendix G · Defensive Coverage Map</div>
+          <div>24 / 32</div>
+        </div> */}
+      </section>
+      {/* ============ APPENDIX G3 · CREDENTIAL EXPOSURE TIMELINE ============ */}
+      <section className="page" data-screen-label="Credential Timeline">
+        {/* <div className="page-header">
+          <img
+            src="/img/k2k-horizon-logo-dark.svg"
+            className="logo-mini"
+            alt="Infosec K2K"
+          />
+         
+        </div> */}
+        <div className="page-body">
+          <div className="app-head">
+            <div>
+              <div className="app-eyebrow">Appendix H</div>
+              <div className="app-title">Credential Exposure Timeline</div>
+              <div className="app-sub">
+                Year-by-year volume of breach incidents touching westfalen.com
+                identities. Read left to right: legacy reuse risk on the left,
+                infostealer-era exposure on the right.
+              </div>
+            </div>
+            <div className="app-no">H · Timeline</div>
+          </div>
+          <div className="block" style={{ background: "var(--surface)" }}>
+            {(() => {
+              const timeline: Array<{
+                year: number;
+                incidents: number;
+                era: string;
+              }> = report?.appendixH?.timelineByYear ?? [];
+              const eras: Array<{
+                key: string;
+                name: string;
+                range: string;
+                color: string;
+              }> = report?.appendixH?.eras ?? [];
+              const eraMap: Record<string, (typeof eras)[number]> =
+                Object.fromEntries(eras.map((e) => [e.key, e]));
+              const maxCount = Math.max(
+                1,
+                ...timeline.map((t) => Number(t?.incidents) || 0),
+              );
+              const MAX_BAR_PX = 170;
+              const chartTitle: string =
+                report?.appendixH?.chartTitle ?? "Incidents per year";
+
+              return (
+                <>
+                  <div
+                    style={{
+                      fontSize: 10,
+                      fontWeight: 600,
+                      color: "var(--ink-muted)",
+                      letterSpacing: "0.10em",
+                      textTransform: "uppercase",
+                      padding: "2px 8px 10px",
+                    }}
+                  >
+                    {chartTitle}
+                  </div>
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "flex-end",
+                      gap: 10,
+                      height: 200,
+                      padding: "8px 8px 0",
+                      borderBottom: "1px solid var(--border)",
+                    }}
+                  >
+                    {timeline.map((row) => {
+                      const era = eraMap[row.era];
+                      const barPx = Math.max(
+                        2,
+                        (Number(row.incidents) / maxCount) * MAX_BAR_PX,
+                      );
+                      return (
+                        <div
+                          key={`bar-${row.year}`}
+                          style={{
+                            flex: 1,
+                            display: "flex",
+                            flexDirection: "column",
+                            justifyContent: "flex-end",
+                            alignItems: "center",
+                            gap: 4,
+                          }}
+                        >
+                          <div
+                            style={{
+                              fontSize: 11,
+                              fontWeight: 600,
+                              color: "var(--ink)",
+                              lineHeight: 1,
+                            }}
+                          >
+                            {row.incidents}
+                          </div>
+                          <div
+                            style={{
+                              width: "80%",
+                              height: `${barPx}px`,
+                              background: era?.color ?? "var(--ink-muted)",
+                              borderRadius: "3px 3px 0 0",
+                            }}
+                          />
+                        </div>
+                      );
+                    })}
+                  </div>
+                  <div
+                    style={{
+                      display: "flex",
+                      gap: 10,
+                      padding: "8px 8px 0",
+                    }}
+                  >
+                    {timeline.map((row) => (
+                      <div
+                        key={`year-${row.year}`}
+                        style={{ flex: 1, textAlign: "center" }}
+                      >
+                        <div
+                          style={{
+                            fontSize: "9.5px",
+                            color: "var(--ink-muted)",
+                            fontWeight: 500,
+                          }}
+                        >
+                          {row.year}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  <div
+                    style={{
+                      display: "flex",
+                      gap: 18,
+                      fontSize: "10.5px",
+                      color: "var(--ink-mid)",
+                      marginTop: 14,
+                      padding: "0 8px",
+                      flexWrap: "wrap",
+                    }}
+                  >
+                    {eras.map((era) => (
+                      <div
+                        key={`legend-${era.key}`}
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          gap: 6,
+                        }}
+                      >
+                        <span
+                          style={{
+                            width: 10,
+                            height: 10,
+                            background: era.color,
+                            borderRadius: 2,
+                            display: "inline-block",
+                          }}
+                        />
+                        {era.name} ({era.range})
+                      </div>
+                    ))}
+                  </div>
+                </>
+              );
+            })()}
+          </div>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "1fr 1fr",
+              gap: 14,
+              marginTop: 14,
+            }}
+          >
+            <div className="block" >
+              <div className="block-l">▸ Reading the curve</div>
+              <p
+                style={{
+                  fontSize: 11,
+                  color: "var(--ink-mid)",
+                  lineHeight: "1.6",
+                }}
+              >
+                <MarkdownText>{report?.appendixH?.narratives?.readingTheCurve}</MarkdownText>
+              </p>
+            </div>
+            <div className="block " >
+              <div className="block-l">▸ Implication for response</div>
+              <p
+                style={{
+                  fontSize: 11,
+                  color: "var(--ink-mid)",
+                  lineHeight: "1.6",
+                }}
+              >
+                <MarkdownText>{report?.appendixH?.narratives?.implicationForResponse}</MarkdownText>
+              </p>
+            </div>
+          </div>
+          <div
+            className="block surface"
+            style={{ marginTop: 14, borderLeft: "3px solid var(--cyan)" }}
+          >
+            <table className="tbl w-full"
+            >
+              <thead>
+                <tr>
+                  <th
+                    className=" px-2 py-1 text-[10px] font-medium uppercase tracking-[0.10em] text-ink-muted"
+
+                  >
+                    Era
+                  </th>
+                  <th
+                    className=" px-2 py-1 text-[10px] font-medium uppercase tracking-[0.10em] text-ink-muted"
+                  >
+                    Incidents
+                  </th>
+                  <th
+                    className=" px-2 py-1 text-[10px] font-medium uppercase tracking-[0.10em] text-ink-muted"
+                  >
+                    Share
+                  </th>
+                  <th
+                    className=" px-2 py-1 text-[10px] font-medium uppercase tracking-[0.10em] text-ink-muted"
+                  >
+                    Action
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {
+                  report?.appendixH?.eras?.map((year: any, index: number) => (
+                    <tr key={index}>
+                      <td className="px-2 py-1">
+                        {year?.name} ({year?.range})
+                      </td>
+                      <td className=" px-2 py-1">
+                        {year?.incidents}
+                      </td>
+                      <td className=" px-2 py-1">
+                        {year?.sharePct}%
+                      </td>
+                      <td className="px-2 py-1 text-ink">
+                        {year?.action}
+                      </td>
+                    </tr>
+                  ))
+                }
+
+              </tbody>
+            </table>
+          </div>
+        </div>
+        {/* <div className="page-footer">
+          <div>Appendix H · Credential Exposure Timeline</div>
+          <div>25 / 32</div>
+        </div> */}
+      </section>
+      {/* ============ APPENDIX G4 · BRAND &amp; IDENTITY FOOTPRINT ============ */}
+      <section
+        className="page"
+        data-screen-label="Brand & Identity Footprint"
+      >
+        {/* <div className="page-header">
+          <img
+            src="/img/k2k-horizon-logo-dark.svg"
+            className="logo-mini"
+            alt="Infosec K2K"
+          />
+         
+        </div> */}
+        <div className="page-body">
+          <div className="app-head">
+            <div>
+              <div className="app-eyebrow">Appendix I</div>
+              <div className="app-title">
+                Brand &amp; Identity Footprint Beyond DNS
+              </div>
+              <div className="app-sub">
+                Public surfaces where the Westfalen brand can be impersonated
+                or the narrative pretext can be primed. Coverage is broader
+                than DNS lookalikes alone; each category is sourced from the
+                open-collection corpus.
+              </div>
+            </div>
+            <div className="app-no">I · Footprint</div>
+          </div>
+          <div className="subhead">G.4.1 Surfaces Observed</div>
+          <table className="tbl">
+            <thead>
+              <tr>
+                <th style={{ width: "18%" }}>Surface</th>
+                <th style={{ width: "14%" }}>Records</th>
+                <th style={{ width: "18%" }}>Risk Tag</th>
+                <th>Sample observation</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                report?.appendixI?.surfaces?.map((surface: any, index: number) => (
+                  <tr>
+                    <td>{surface?.surface}</td>
+                    <td>{surface?.records}</td>
+                    <td>
+                      <span className={`pill ${surface?.riskTag?.toLowerCase() === "high" ? "high" : surface?.riskTag?.toLowerCase() === "medium" ? "med" : "low"}`}>{surface?.riskTag}</span>
+                    </td>
+                    <td>
+                      <MarkdownText>{surface?.sampleObservation}</MarkdownText>
+                    </td>
+                  </tr>
+                ))
+              }
+
+            </tbody>
+          </table>
+          <p
+            className="text-[10.5px] text-[#5b6478] leading-[1.55] mt-2"
+          >
+            {report?.appendixI?.sentiment?.rawCount} raw records surfaced; {report?.appendixI?.sentiment?.validatedCount} validated as relevant to {report?.target?.name}
+            after entity disambiguation. Remaining {report?.appendixI?.sentiment?.excludedCount} records carried but
+            flagged as noise.
+          </p>
+          <div className="subhead">
+            G.4.2 Surfaces NOT Yet Observed (collection gap)
+          </div>
+          <div
+            className="grid grid-cols-2 gap-4 text-[11px] text-[#5b6478] leading-[1.6]"
+          >
+            <div className="block">
+              <div className="block-l" style={{ color: "var(--ink-mid)" }}>
+                Recommend extending coverage to
+              </div>
+              <ul className="list-none p-0 mt-2">
+                {
+                  report?.appendixI?.collectionGaps?.recommended?.map((gap: any, index: number) => (
+                    <li key={index} className="py-1">{index + 1}. <MarkdownText>{gap}</MarkdownText></li>
+                  ))
+                }
+              </ul>
+            </div>
+            <div className="block">
+              <div className="block-l" style={{ color: "var(--ink-mid)" }}>
+                What we did look at, no signal found
+              </div>
+              <ul className="list-none p-0 mt-2">
+                {
+                  report?.appendixI?.collectionGaps?.checkedNoSignal?.map((gap: any, index: number) => (
+                    <li key={index} className="py-1">{index + 1}. <MarkdownText>{gap}</MarkdownText></li>
+                  ))
+                }
+
+              </ul>
+            </div>
+          </div>
+        </div>
+        {/* <div className="page-footer">
+          <div>Appendix I · Brand &amp; Identity Footprint</div>
+          <div>26 / 32</div>
+        </div> */}
+      </section>
+      {/* ============ APPENDIX G5 · SOURCE CONFIDENCE &amp; COVERAGE ============ */}
+      <section
+        className="page"
+        data-screen-label="Source Confidence & Coverage"
+      >
+        {/* <div className="page-header">
+          <img
+            src="/img/k2k-horizon-logo-dark.svg"
+            className="logo-mini"
+            alt="Infosec K2K"
+          />
+          
+        </div> */}
+        <div className="page-body">
+          <div className="app-head">
+            <div>
+              <div className="app-eyebrow">Appendix J</div>
+              <div className="app-title">
+                Source Confidence &amp; Coverage Decoder
+              </div>
+              <div className="app-sub">
+                Every finding in this report carries an Admiralty rating. This
+                page decodes the rating system and shows what was searched in
+                each tier of source.
+              </div>
+            </div>
+            <div className="app-no">J · Confidence</div>
+          </div>
+          <div className="subhead">
+            G.5.1 Admiralty Code: Source Reliability (letter)
+          </div>
+          <table className="tbl">
+            <thead>
+              <tr>
+                <th style={{ width: "6%" }}>Code</th>
+                <th style={{ width: "24%" }}>Reliability</th>
+                <th>Definition used in this report</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                report?.appendixJ?.admiralty?.sourceReliability?.map((reliability: any, index: number) => (
+                  <tr key={index}>
+                    <td>{reliability?.code}</td>
+                    <td>{reliability?.reliability}</td>
+                    <td><MarkdownText>{reliability?.definition}</MarkdownText></td>
+                  </tr>
+                ))
+              }
+
+            </tbody>
+          </table>
+          <div className="subhead">
+            G.5.2 Admiralty Code: Information Credibility (digit)
+          </div>
+          <table className="tbl">
+            <thead>
+              <tr>
+                <th style={{ width: "6%" }}>Code</th>
+                <th style={{ width: "24%" }}>Credibility</th>
+                <th>Definition used in this report</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                report?.appendixJ?.admiralty?.infoCredibility?.map((credibility: any, index: number) => (
+                  <tr key={index}>
+                    <td>{credibility?.code}</td>
+                    <td>{credibility?.credibility}</td>
+                    <td><MarkdownText>{credibility?.definition}</MarkdownText></td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+          <div className="subhead">G.5.3 Tier-2 Closed-Channel Coverage</div>
+          <div
+            className="block surface"
+            style={{ borderLeft: "3px solid var(--cyan)" }}
+          >
+            <p
+              style={{
+                fontSize: 11,
+                color: "var(--ink-mid)",
+                lineHeight: "1.6",
+                marginBottom: 10,
+              }}
+            >
+              <strong style={{ color: "var(--ink)" }}>
+                <MarkdownText>{report?.appendixJ?.tier2Coverage?.headline}</MarkdownText>
+              </strong>
+            </p>
+
+            <table
+              style={{
+                width: "100%",
+                borderCollapse: "collapse",
+                fontSize: "10.5px",
+              }}
+            >
+              <thead>
+                <tr>
+                  <th
+                    style={{
+                      textAlign: "left",
+                      padding: "5px 8px",
+                      color: "var(--ink-muted)",
+                      fontSize: 10,
+                      letterSpacing: "0.10em",
+                      textTransform: "uppercase",
+                      fontWeight: 500,
+                    }}
+                  >
+                    Channel class
+                  </th>
+                  <th
+                    style={{
+                      textAlign: "left",
+                      padding: "5px 8px",
+                      color: "var(--ink-muted)",
+                      fontSize: 10,
+                      letterSpacing: "0.10em",
+                      textTransform: "uppercase",
+                      fontWeight: 500,
+                    }}
+                  >
+                    Coverage
+                  </th>
+                  <th
+                    style={{
+                      textAlign: "right",
+                      padding: "5px 8px",
+                      color: "var(--ink-muted)",
+                      fontSize: 10,
+                      letterSpacing: "0.10em",
+                      textTransform: "uppercase",
+                      fontWeight: 500,
+                    }}
+                  >
+                    Observations
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {
+                  report?.appendixJ?.tier2Coverage?.rows?.map((channel: any, index: number) => (
+
+                    <tr key={index}>
+                      <td style={{ padding: "5px 8px" }}>{channel?.channelClass}</td>
+                      <td style={{ padding: "5px 8px" }}>{channel?.coverage}</td>
+                      <td style={{ textAlign: "right", padding: "5px 8px" }}>{channel?.observations}</td>
+                    </tr>
+                  ))
+                }
+
+              </tbody>
+            </table>
+            <p
+              style={{
+                fontSize: "10.5px",
+                color: "var(--ink-muted)",
+                lineHeight: "1.55",
+                marginTop: 10,
+              }}
+            >
+              <strong>Important caveat:</strong> <MarkdownText>{report?.appendixJ?.tier2Coverage?.caveat}</MarkdownText>
+            </p>
+          </div>
+          <div className="subhead">
+            G.5.4 Evidence Volume by Confidence Level
+          </div>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(4,1fr)",
+              gap: 8,
+            }}
+          >
+            <div className="tile">
+              <div className="tile-num cyan">{report?.appendixJ?.evidenceVolume?.total}</div>
+              <div className="tile-label">Total evidence records</div>
+            </div>
+            <div className="tile">
+              <div className="tile-num cyan">{report?.appendixJ?.evidenceVolume?.highConfidence}</div>
+              <div className="tile-label">High-confidence (≥0.7)</div>
+            </div>
+            <div className="tile">
+              <div className="tile-num cyan">{report?.appendixJ?.evidenceVolume?.sentimentRiskRecords}</div>
+              <div className="tile-label">Sentiment risk records</div>
+            </div>
+            <div className="tile">
+              <div className="tile-num cyan">{report?.appendixJ?.evidenceVolume?.newsArticles}</div>
+              <div className="tile-label">News articles</div>
+            </div>
+          </div>
+        </div>
+        {/* <div className="page-footer">
+          <div>Appendix J · Source Confidence &amp; Coverage</div>
+          <div>27 / 32</div>
+        </div> */}
+      </section>
+      {/* ============ APPENDIX H · INDICATORS OF COMPROMISE (IOC) ============ */}
+      <section className="page" data-screen-label="25 Appendix H · IOC">
+        {/* <div className="page-header">
+          <img
+            src="/img/k2k-horizon-logo-dark.svg"
+            className="logo-mini"
+            alt="Infosec K2K"
+          />
+         
+        </div> */}
+        <div className="page-body">
+          <div className="app-head">
+            <div>
+              <div className="app-eyebrow">Appendix K</div>
+              <div className="app-title">
+                Indicators of Compromise (IOC) Pack
+              </div>
+              <div className="app-sub">
+                Consolidated, machine-ingestible artefacts. Each row carries
+                type, value, source, confidence, and recommended action.
+                Suitable for SIEM/SOAR import.
+              </div>
+            </div>
+            <div className="app-no">K · IOC</div>
+          </div>
+          <div className="subhead">
+            H.1 Compromised Identities (passwords recovered)
+          </div>
+          <table className="tbl">
+            <thead>
+              <tr>
+                <th style={{ width: "6%" }}>#</th>
+                <th>Email</th>
+                <th style={{ width: "18%" }}>Password (masked)</th>
+                <th style={{ width: "18%" }}>Sources</th>
+                <th style={{ width: "14%" }}>Most recent</th>
+                <th style={{ width: "14%" }}>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                report?.appendixK?.iocs?.identities?.map((identity: any, index: number) => (
+                  <tr key={index}>
+                    <td>{index + 1}</td>
+                    <td className="mono-cell">{identity?.email}</td>
+                    <td className="mono-cell">{identity?.passwordMasked}</td>
+                    <td>{identity?.sources}</td>
+                    <td>{identity?.mostRecentDate}</td>
+                    <td>
+                      <span className="pill crit">{identity?.action}</span>
+                    </td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+          <div className="subhead">
+            H.2 Lookalike Domains (defensive blocklist)
+          </div>
+          <table className="tbl">
+            <thead>
+              <tr>
+                <th style={{ width: "24%" }}>Domain</th>
+                <th style={{ width: "14%" }}>Technique</th>
+                <th style={{ width: "10%" }}>Risk</th>
+                <th style={{ width: "10%" }}>MX</th>
+                <th>Notes</th>
+                <th style={{ width: "14%" }}>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                report?.appendixK?.iocs?.domains?.map((domain: any, index: number) => (
+                  <tr key={index}>
+                    <td className="mono-cell">{domain?.domain}</td>
+                    <td>{domain?.technique}</td>
+                    <td><span className="pill high">{domain?.risk}</span></td>
+                    <td>{domain?.mx}</td>
+                    <td><MarkdownText>{domain?.notes}</MarkdownText></td>
+                    <td>
+                      <span className="pill crit">{domain?.action}</span>
+                    </td>
+                  </tr>
+                ))
+              }
+
+            </tbody>
+          </table>
+          <div className="subhead">
+            H.3 Notable Exposed Services (login + admin surface)
+          </div>
+          <table className="tbl">
+            <thead>
+              <tr>
+                <th style={{ width: "30%" }}>Subdomain</th>
+                <th style={{ width: "18%" }}>IP</th>
+                <th style={{ width: "18%" }}>Hosting</th>
+                <th style={{ width: "10%" }}>Status</th>
+                <th>Recommendation</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                report?.appendixK?.iocs?.services?.map((service: any, index: number) => (
+                  <tr key={index}>
+                    <td className="mono-cell">{service?.subdomain}</td>
+                    <td className="mono-cell">{service?.ip}</td>
+                    <td>{service?.hosting}</td>
+                    <td><span className="pill high">{service?.status}</span></td>
+                    <td><MarkdownText>{service?.recommendation}</MarkdownText></td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+          <div className="subhead">
+            H.4 Breach Sources Observed
+          </div>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "1fr 1fr",
+              gap: 14,
+            }}
+          >
+            <table className="tbl">
+              <thead>
+                <tr>
+                  <th>Source</th>
+                  <th style={{ width: "18%" }}>Records</th>
+                  <th style={{ width: "14%" }}>Recent</th>
+                </tr>
+              </thead>
+              <tbody>
+                {
+                  report?.appendixK?.breachSourcesTop?.slice(0, Math.ceil(report?.appendixK?.breachSourcesTop?.length / 2))?.map((source: any, index: number) => (
+                    <tr key={index}>
+                      <td>{source?.name}</td>
+                      <td>{source?.count}</td>
+                      <td><span className="pill high">{source?.isRecent ? "Yes" : "No"}</span></td>
+                    </tr>
+                  ))
+                }
+
+              </tbody>
+            </table>
+            <table className="tbl">
+              <thead>
+                <tr>
+                  <th>Source</th>
+                  <th style={{ width: "18%" }}>Records</th>
+                  <th style={{ width: "14%" }}>Recent</th>
+                </tr>
+              </thead>
+              <tbody>
+                {
+                  report?.appendixK?.breachSourcesTop?.slice(Math.ceil(report?.appendixK?.breachSourcesTop?.length / 2))?.map((source: any, index: number) => (
+                    <tr key={Math.ceil(report?.appendixK?.breachSourcesTop?.length / 2) + index}>
+                      <td>{source?.name}</td>
+                      <td>{source?.count}</td>
+                      <td><span className="pill high">{source?.isRecent ? "Yes" : "No"}</span></td>
+                    </tr>
+                  ))
+                }
+
+              </tbody>
+            </table>
+          </div>
+          {/* <p
+            className="text-[10.5px] text-ink-muted leading-[1.55] mt-2"
+
+          >
+            Full list ({report?.appendixK?.breachSourcesTop?.length} sources) provided as CSV alongside this report.
+            "Recent" flag indicates exposure within the prior 12 months.
+          </p> */}
+        </div>
+        {/* <div className="page-footer">
+          <div>Appendix K · Indicators of Compromise</div>
+          <div>28 / 32</div>
+        </div> */}
+      </section>
+      {/* ============ APPENDIX I · GLOSSARY &amp; ACRONYMS ============ */}
+      <section className="page" data-screen-label="26 Appendix I · Glossary">
+        {/* <div className="page-header">
+          <img
+            src="/img/k2k-horizon-logo-dark.svg"
+            className="logo-mini"
+            alt="Infosec K2K"
+          />
+         
+        </div> */}
+        <div className="page-body">
+          <div className="app-head">
+            <div>
+              <div className="app-eyebrow">Appendix L</div>
+              <div className="app-title">Glossary &amp; Acronyms</div>
+              <div className="app-sub">
+                Definitions of every technical term used in this report. For
+                wider sharing with non-technical stakeholders.
+              </div>
+            </div>
+            <div className="app-no">L · Glossary</div>
+          </div>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "1fr 1fr",
+              gap: 24,
+              fontSize: 11,
+              lineHeight: "1.55",
+              color: "var(--ink-mid)",
+            }}
+          >
+            <div>
+              <div
+                style={{
+                  fontFamily: '"Manrope",sans-serif',
+                  fontSize: "9.5px",
+                  letterSpacing: "0.18em",
+                  color: "var(--cyan-text)",
+                  textTransform: "uppercase",
+                  marginBottom: 8,
+                  fontWeight: 500,
+                  borderBottom: "1px solid var(--cyan)",
+                  paddingBottom: 5,
+                }}
+              >
+                A–F
+              </div>
+              <p
+                style={{
+                  padding: "5px 0",
+                  borderBottom: "1px solid var(--border)",
+                  margin: 0,
+                }}
+              >
+                <strong style={{ color: "var(--ink)" }}>
+                  Admiralty Code.
+                </strong>{" "}
+                NATO-style confidence rating combining source reliability
+                (A–F) with information credibility (1–6). A1 is the highest
+                grade.
+              </p>
+              <p
+                style={{
+                  padding: "5px 0",
+                  borderBottom: "1px solid var(--border)",
+                  margin: 0,
+                }}
+              >
+                <strong style={{ color: "var(--ink)" }}>ATT&amp;CK.</strong>{" "}
+                MITRE knowledge base of adversary tactics and techniques
+                observed in the wild. Used to map findings to specific
+                techniques (e.g. T1078 Valid Accounts).
+              </p>
+              <p
+                style={{
+                  padding: "5px 0",
+                  borderBottom: "1px solid var(--border)",
+                  margin: 0,
+                }}
+              >
+                <strong style={{ color: "var(--ink)" }}>BEC.</strong> Business
+                Email Compromise. Fraud carried out by impersonating a trusted
+                internal or external party in email.
+              </p>
+              <p
+                style={{
+                  padding: "5px 0",
+                  borderBottom: "1px solid var(--border)",
+                  margin: 0,
+                }}
+              >
+                <strong style={{ color: "var(--ink)" }}>BIMI.</strong> Brand
+                Indicators for Message Identification. DNS-published logo
+                policy that displays a brand logo next to authenticated email;
+                requires DMARC at p=quarantine or stricter.
+              </p>
+              <p
+                style={{
+                  padding: "5px 0",
+                  borderBottom: "1px solid var(--border)",
+                  margin: 0,
+                }}
+              >
+                <strong style={{ color: "var(--ink)" }}>BKA.</strong>{" "}
+                Bundeskriminalamt. The German Federal Criminal Police Office.
+              </p>
+              <p
+                style={{
+                  padding: "5px 0",
+                  borderBottom: "1px solid var(--border)",
+                  margin: 0,
+                }}
+              >
+                <strong style={{ color: "var(--ink)" }}>BSI.</strong>{" "}
+                Bundesamt für Sicherheit in der Informationstechnik. The
+                German Federal Office for Information Security.
+              </p>
+              <p
+                style={{
+                  padding: "5px 0",
+                  borderBottom: "1px solid var(--border)",
+                  margin: 0,
+                }}
+              >
+                <strong style={{ color: "var(--ink)" }}>CAA.</strong>{" "}
+                Certification Authority Authorisation. DNS record that
+                restricts which CAs are permitted to issue TLS certificates
+                for a domain.
+              </p>
+              <p
+                style={{
+                  padding: "5px 0",
+                  borderBottom: "1px solid var(--border)",
+                  margin: 0,
+                }}
+              >
+                <strong style={{ color: "var(--ink)" }}>CT logs.</strong>{" "}
+                Certificate Transparency logs. Append-only public records of
+                every issued TLS certificate; useful for discovering
+                subdomains and impersonation.
+              </p>
+              <p
+                style={{
+                  padding: "5px 0",
+                  borderBottom: "1px solid var(--border)",
+                  margin: 0,
+                }}
+              >
+                <strong style={{ color: "var(--ink)" }}>D3FEND.</strong> MITRE
+                knowledge graph of defensive techniques. Counterpart to
+                ATT&amp;CK; each defence is mapped to the offensive techniques
+                it neutralises.
+              </p>
+              <p
+                style={{
+                  padding: "5px 0",
+                  borderBottom: "1px solid var(--border)",
+                  margin: 0,
+                }}
+              >
+                <strong style={{ color: "var(--ink)" }}>DKIM.</strong>{" "}
+                DomainKeys Identified Mail. Cryptographic signature attached
+                to outbound mail, validated against a DNS-published public
+                key.
+              </p>
+              <p
+                style={{
+                  padding: "5px 0",
+                  borderBottom: "1px solid var(--border)",
+                  margin: 0,
+                }}
+              >
+                <strong style={{ color: "var(--ink)" }}>DMARC.</strong>{" "}
+                Domain-based Message Authentication, Reporting, and
+                Conformance. Email policy combining SPF and DKIM;{" "}
+                <code className="mono">p=none</code> reports only,{" "}
+                <code className="mono">p=quarantine</code> sends suspicious
+                mail to spam, <code className="mono">p=reject</code> blocks
+                it.
+              </p>
+              <p
+                style={{
+                  padding: "5px 0",
+                  borderBottom: "1px solid var(--border)",
+                  margin: 0,
+                }}
+              >
+                <strong style={{ color: "var(--ink)" }}>DNSSEC.</strong> DNS
+                Security Extensions. Cryptographic chain (DS, DNSKEY, RRSIG
+                records) that proves DNS responses have not been tampered
+                with.
+              </p>
+              <p
+                style={{
+                  padding: "5px 0",
+                  borderBottom: "1px solid var(--border)",
+                  margin: 0,
+                }}
+              >
+                <strong style={{ color: "var(--ink)" }}>DORA.</strong> Digital
+                Operational Resilience Act. EU regulation on ICT risk
+                management for financial entities; effective January 2025.
+              </p>
+              <p style={{ padding: "5px 0", margin: 0 }}>
+                <strong style={{ color: "var(--ink)" }}>EDR.</strong> Endpoint
+                Detection and Response. Agent-based defensive software running
+                on workstations and servers.
+              </p>
+            </div>
+            <div>
+              <div
+                style={{
+                  fontFamily: '"Manrope",sans-serif',
+                  fontSize: "9.5px",
+                  letterSpacing: "0.18em",
+                  color: "var(--cyan-text)",
+                  textTransform: "uppercase",
+                  marginBottom: 8,
+                  fontWeight: 500,
+                  borderBottom: "1px solid var(--cyan)",
+                  paddingBottom: 5,
+                }}
+              >
+                G–Z
+              </div>
+              <p
+                style={{
+                  padding: "5px 0",
+                  borderBottom: "1px solid var(--border)",
+                  margin: 0,
+                }}
+              >
+                <strong style={{ color: "var(--ink)" }}>FIDO2.</strong> Open
+                authentication standard combining a hardware security key with
+                the WebAuthn browser API; resistant to phishing and credential
+                stuffing.
+              </p>
+              <p
+                style={{
+                  padding: "5px 0",
+                  borderBottom: "1px solid var(--border)",
+                  margin: 0,
+                }}
+              >
+                <strong style={{ color: "var(--ink)" }}>HIRR.</strong> HORIZON
+                Index Reproducibility and Risk formula. Weighted combination
+                of the five HORIZON layers:{" "}
+                <code className="mono">
+                  Hx0.10 + Ox0.25 + Rx0.30 + Ix0.20 + Zx0.15
+                </code>
+                .
+              </p>
+              <p
+                style={{
+                  padding: "5px 0",
+                  borderBottom: "1px solid var(--border)",
+                  margin: 0,
+                }}
+              >
+                <strong style={{ color: "var(--ink)" }}>HORIZON.</strong>{" "}
+                K2K-proprietary five-layer attack-chain decomposition:
+                Harvestable, Operable, Reproducible, Intent-signal,
+                Zero-friction pretext. Each layer scored 0–100.
+              </p>
+              <p
+                style={{
+                  padding: "5px 0",
+                  borderBottom: "1px solid var(--border)",
+                  margin: 0,
+                }}
+              >
+                <strong style={{ color: "var(--ink)" }}>IAB.</strong> Initial
+                Access Broker. Threat actor that sells access to compromised
+                networks rather than exploiting them directly.
+              </p>
+              <p
+                style={{
+                  padding: "5px 0",
+                  borderBottom: "1px solid var(--border)",
+                  margin: 0,
+                }}
+              >
+                <strong style={{ color: "var(--ink)" }}>IOC.</strong>{" "}
+                Indicator of Compromise. Discrete artefact (IP, domain, hash,
+                email) that signals adversary activity. See Appendix H.
+              </p>
+              <p
+                style={{
+                  padding: "5px 0",
+                  borderBottom: "1px solid var(--border)",
+                  margin: 0,
+                }}
+              >
+                <strong style={{ color: "var(--ink)" }}>KRITIS.</strong>{" "}
+                Kritische Infrastrukturen. German classification of critical
+                infrastructure operators subject to heightened cybersecurity
+                obligations under the BSI-Gesetz.
+              </p>
+              <p
+                style={{
+                  padding: "5px 0",
+                  borderBottom: "1px solid var(--border)",
+                  margin: 0,
+                }}
+              >
+                <strong style={{ color: "var(--ink)" }}>LPG.</strong>{" "}
+                Liquefied Petroleum Gas. Propane and butane delivered in
+                tanks; a Westfalen product line.
+              </p>
+              <p
+                style={{
+                  padding: "5px 0",
+                  borderBottom: "1px solid var(--border)",
+                  margin: 0,
+                }}
+              >
+                <strong style={{ color: "var(--ink)" }}>MFA.</strong>{" "}
+                Multi-Factor Authentication. Login requirement combining
+                something you know, have, and/or are.
+              </p>
+              <p
+                style={{
+                  padding: "5px 0",
+                  borderBottom: "1px solid var(--border)",
+                  margin: 0,
+                }}
+              >
+                <strong style={{ color: "var(--ink)" }}>MTA-STS.</strong> Mail
+                Transfer Agent Strict Transport Security. Policy declaring
+                that inbound mail must be delivered over authenticated TLS.
+              </p>
+              <p
+                style={{
+                  padding: "5px 0",
+                  borderBottom: "1px solid var(--border)",
+                  margin: 0,
+                }}
+              >
+                <strong style={{ color: "var(--ink)" }}>MX record.</strong>{" "}
+                DNS record listing the mail servers that accept email for a
+                domain. Presence indicates the domain is email-capable.
+              </p>
+              <p
+                style={{
+                  padding: "5px 0",
+                  borderBottom: "1px solid var(--border)",
+                  margin: 0,
+                }}
+              >
+                <strong style={{ color: "var(--ink)" }}>NIS2.</strong> Network
+                and Information Security Directive 2. EU directive on
+                cybersecurity for essential and important entities; transposed
+                into national law in 2024.
+              </p>
+              <p
+                style={{
+                  padding: "5px 0",
+                  borderBottom: "1px solid var(--border)",
+                  margin: 0,
+                }}
+              >
+                <strong style={{ color: "var(--ink)" }}>OWA.</strong> Outlook
+                Web Access. The browser interface for Microsoft Exchange
+                mailboxes; a frequent credential-stuffing target.
+              </p>
+              <p
+                style={{
+                  padding: "5px 0",
+                  borderBottom: "1px solid var(--border)",
+                  margin: 0,
+                }}
+              >
+                <strong style={{ color: "var(--ink)" }}>RRSIG.</strong>{" "}
+                Resource Record Signature. Cryptographic signature record in
+                DNSSEC. Absence means zone responses can be forged.
+              </p>
+              <p
+                style={{
+                  padding: "5px 0",
+                  borderBottom: "1px solid var(--border)",
+                  margin: 0,
+                }}
+              >
+                <strong style={{ color: "var(--ink)" }}>
+                  Shodan / Censys.
+                </strong>{" "}
+                Internet-wide scanning services that index every reachable
+                host on the public internet; used here to enumerate exposed
+                services.
+              </p>
+              <p
+                style={{
+                  padding: "5px 0",
+                  borderBottom: "1px solid var(--border)",
+                  margin: 0,
+                }}
+              >
+                <strong style={{ color: "var(--ink)" }}>SOAR.</strong>{" "}
+                Security Orchestration, Automation, and Response. Tooling that
+                consumes IOC feeds and triggers automated containment.
+              </p>
+              <p
+                style={{
+                  padding: "5px 0",
+                  borderBottom: "1px solid var(--border)",
+                  margin: 0,
+                }}
+              >
+                <strong style={{ color: "var(--ink)" }}>SPF.</strong> Sender
+                Policy Framework. DNS record listing IPs authorised to send
+                mail for a domain.
+              </p>
+              <p style={{ padding: "5px 0", margin: 0 }}>
+                <strong style={{ color: "var(--ink)" }}>Stealer log.</strong>{" "}
+                Output from infostealer malware (RedLine, Raccoon, Vidar,
+                etc.) sold on criminal markets; contains saved-browser
+                credentials, cookies, and session tokens harvested from
+                infected endpoints.
+              </p>
+            </div>
+          </div>
+        </div>
+        {/* <div className="page-footer">
+          <div>Appendix L · Glossary &amp; Acronyms</div>
+          <div>29 / 32</div>
+        </div> */}
+      </section>
+      {/* ============ PAGE 22 · APPENDIX G · METHODOLOGY ============ */}
+      <section
+        className="page" data-screen-label="22 Appendix G · Methodology"
+      >
+        {/* <div className="page-header">
+          <img
+            src="/img/k2k-horizon-logo-dark.svg"
+            className="logo-mini"
+            alt="Infosec K2K"
+          />
+          <div className="hdr-meta">Westfalen · 2026.04.28</div>
+        </div> */}
+        <div className="page-body">
+          <div className="app-head">
+            <div>
+              <div className="app-eyebrow">Appendix M</div>
+              <div className="app-title">
+                Methodology, Collection &amp; Limits
+              </div>
+              <div className="app-sub">
+                How HORIZON collects, scores, and what it does not claim. Read
+                alongside the rubric in Appendix A.
+              </div>
+            </div>
+            <div className="app-no">M · Methodology</div>
+          </div>
+          <div className="tile-grid col-2">
+            <div className="tile">
+              <div className="tile-label" style={{ color: "var(--cyan)" }}>
+                ▸ What we collect
+              </div>
+              <p
+                style={{
+                  fontSize: 11,
+                  color: "var(--ink-mid)",
+                  lineHeight: "1.6",
+                  marginTop: 8,
+                }}
+              >
+                <strong style={{ color: "var(--ink)" }}>Tier 1:</strong> DNS,
+                WHOIS, CT logs, Shodan/Censys exposure, public news,
+                breach/stealer-log partners.
+                <br />
+                <strong style={{ color: "var(--ink)" }}>Tier 2:</strong>{" "}
+                Invite-only forums, Telegram, IAB boards (0 observations this
+                scan).
+                <br />
+                <strong style={{ color: "var(--ink)" }}>Tier 3:</strong>{" "}
+                Bespoke collection when scope permits.
+              </p>
+            </div>
+            <div className="tile">
+              <div className="tile-label" style={{ color: "var(--cyan)" }}>
+                ▸ How we score
+              </div>
+              <p
+                style={{
+                  fontSize: 11,
+                  color: "var(--ink-mid)",
+                  lineHeight: "1.6",
+                  marginTop: 8,
+                }}
+              >
+                Each HORIZON layer scores{" "}
+                <strong style={{ color: "var(--ink)" }}>0–100</strong> across
+                5 sub-factors (20 pts each). HIRR formula weighted by attack
+                utility. Findings carry{" "}
+                <strong style={{ color: "var(--ink)" }}>
+                  Admiralty confidence
+                </strong>
+                : source reliability A–F, information credibility 1–6.
+              </p>
+            </div>
+            <div className="tile">
+              <div className="tile-label" style={{ color: "var(--cyan)" }}>
+                ▸ What we don't claim
+              </div>
+              <p
+                style={{
+                  fontSize: 11,
+                  color: "var(--ink-mid)",
+                  lineHeight: "1.6",
+                  marginTop: 8,
+                }}
+              >
+                No tenant logins. No credential purchases. No attribution
+                without corroboration.{" "}
+                <strong style={{ color: "var(--ink)" }}>
+                  External attack-chain intelligence only.
+                </strong>{" "}
+                Not a replacement for SOC telemetry, EDR, pen testing, or
+                legal advice.
+              </p>
+            </div>
+            <div className="tile">
+              <div className="tile-label" style={{ color: "var(--cyan)" }}>
+                ▸ Known limits
+              </div>
+              <p
+                style={{
+                  fontSize: 11,
+                  color: "var(--ink-mid)",
+                  lineHeight: "1.6",
+                  marginTop: 8,
+                }}
+              >
+                H/Z penalise public-facing firms. I-layer: 0 closed-channel =
+                0 observed, not absence. Sentiment needs entity
+                disambiguation. O-layer inferred where tenant data
+                unavailable. Peer normalisation requires comparison set.
+              </p>
+            </div>
+          </div>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "1fr 1fr",
+              gap: 1,
+              background: "var(--border)",
+              border: "1px solid red",
+              borderRadius: 7,
+              overflow: "hidden",
+              marginTop: 14,
+            }}
+          >
+            <div className="tile">
+              <div
+                className="tile-label"
+                style={{ color: "var(--ink-muted)" }}
+              >
+                ▸ Prepared by
+              </div>
+              <div
+                style={{
+                  fontSize: 13,
+                  fontWeight: 600,
+                  color: "var(--ink)",
+                  marginTop: 6,
+                }}
+              >
+                K2K Horizon - Infosec K2K
+              </div>
+              {/* <div
+                style={{
+                  fontSize: 11,
+                  color: "var(--ink-mid)",
+                  lineHeight: "1.55",
+                  marginTop: 4,
+                }}
+              >
+                Horizon Intelligence Unit
+                <br />
+                Hyderabad · London · Singapore
+              </div> */}
+            </div>
+            <div className="tile">
+              <div
+                className="tile-label"
+                style={{ color: "var(--ink-muted)" }}
+              >
+                ▸ Prepared for
+              </div>
+              <div
+                style={{
+                  fontSize: 13,
+                  fontWeight: 600,
+                  color: "var(--ink)",
+                  marginTop: 6,
+                }}
+              >
+                {report?.target?.name}
+              </div>
+              <div
+                style={{
+                  fontSize: 11,
+                  color: "var(--ink-mid)",
+                  lineHeight: "1.55",
+                  marginTop: 4,
+                }}
+              >
+                CISO / CIO / IT Director
+                <br />
+                Classification:{" "}
+                <strong style={{ color: "var(--ink)" }}>Confidential</strong>
+              </div>
+            </div>
+          </div>
+          <div
+            className="block surface"
+            style={{ marginTop: 14, borderLeft: "3px solid var(--navy)" }}
+          >
+            <div className="block-l">▸ Disclaimer</div>
+            <p
+              style={{
+                fontSize: 11,
+                color: "var(--ink-mid)",
+                lineHeight: "1.6",
+              }}
+            >
+              Passive, non-intrusive intelligence only. Findings should be
+              validated internally before action.{" "}
+              <strong style={{ color: "var(--ink)" }}>
+                HORIZON™ is K2K-proprietary.
+              </strong>{" "}
+              Weights calibrated quarterly. This report is prepared for the
+              named recipient and authorised internal staff; redistribution
+              requires written consent from K2K Labs.
+            </p>
+          </div>
+          <div
+            style={{
+              marginTop: "auto",
+              paddingTop: 14,
+              borderTop: "1px solid var(--border)",
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "baseline",
+            }}
+          >
+            <div
+              style={{
+                fontFamily: '"Manrope", sans-serif',
+                fontSize: 9,
+                letterSpacing: "0.22em",
+                color: "var(--ink-muted)",
+                textTransform: "uppercase",
+              }}
+            >
+              © 2026 INFOSEC K2K · K2K HORIZON™
+            </div>
+            <div
+              style={{
+                fontFamily: '"Manrope", sans-serif',
+                fontSize: 9,
+                letterSpacing: "0.18em",
+                color: "var(--ink-muted)",
+              }}
+            >
+              {report?.meta?.documentReference}
+            </div>
+          </div>
+        </div>
+        {/* <div className="page-footer">
+          <div>Appendix M · Methodology</div>
+          <div>30 / 32</div>
+        </div> */}
+      </section>
+      {/* ============ LEGAL NOTICES ============ */}
+      <section className="page" data-screen-label="31 Legal Notices">
+        {/* <div className="page-header">
+          <img
+            src="/img/k2k-horizon-logo-dark.svg"
+            className="logo-mini"
+            alt="Infosec K2K"
+          />
+         
+        </div> */}
+        <div className="page-body">
+          <div className="app-head">
+            <div>
+              <div className="app-eyebrow">Back-matter</div>
+              <div className="app-title">
+                Legal Notices, Liability &amp; Use Restrictions
+              </div>
+              <div className="app-sub">
+                Read before acting on any finding in this report.
+              </div>
+            </div>
+            <div className="app-no">Legal</div>
+          </div>
+          <div className="subhead">
+            L.1 Confidentiality &amp; Distribution
+          </div>
+          <div
+            className="block surface"
+            style={{ borderLeft: "3px solid var(--navy)" }}
+          >
+            <p
+              style={{
+                fontSize: "11.5px",
+                color: "var(--ink)",
+                lineHeight: "1.65",
+              }}
+            >
+              This report is the confidential property of Infosec K2K and is
+              prepared exclusively for the addressed recipient ({report?.meta?.preparedFor}).
+              It is shared under the engagement contract executed between the
+              parties.{" "}
+              <strong>
+                Redistribution, public posting, sharing with third parties, or
+                use beyond the named recipient organisation requires prior
+                written consent from Infosec K2K Ltd.
+              </strong>{" "}
+              Internal sharing is permitted to authorised employees, advisers,
+              and auditors of the recipient on a need-to-know basis.
+            </p>
+          </div>
+          <div className="subhead">L.2 Intellectual Property</div>
+          <p
+            style={{
+              fontSize: "11.5px",
+              color: "var(--ink-mid)",
+              lineHeight: "1.65",
+            }}
+          >
+            The HORIZON™ framework, the HIRR weighted-layer formula, the
+            Admiralty calibration model, and the K2K HORIZON sub-factor rubric
+            are proprietary intellectual property of Infosec K2K Ltd.
+            Sub-factor weights, scoring constants, and methodology are
+            reviewed and recalibrated quarterly. The MITRE ATT&amp;CK® and
+            MITRE D3FEND™ references are property of the MITRE Corporation and
+            are used here under MITRE's terms of use. Third-party brand names
+            appearing in this report (Encevo, Creos, ALPHV/BlackCat, Killnet,
+            etc.) are the property of their respective owners and are
+            referenced for analytical context only.
+          </p>
+          <div className="subhead">
+            L.3 Nature of Findings &amp; Limitation of Liability
+          </div>
+          <table className="tbl">
+            <thead>
+              <tr>
+                <th style={{ width: "30%" }}>Topic</th>
+                <th>Stated position</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <strong>Passive intelligence only.</strong>
+                </td>
+                <td>
+                  All findings are derived from passive collection against
+                  publicly available, commercially licenced, or partner-shared
+                  sources. No tenant logins were attempted, no credentials
+                  were purchased, and no penetration testing was performed.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Point-in-time snapshot.</strong>
+                </td>
+                <td>
+                  Findings reflect the state of public information at the
+                  collection window stated on the cover. External exposure
+                  changes continuously; this report does not warrant accuracy
+                  after the generation timestamp.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>No guarantee of completeness.</strong>
+                </td>
+                <td>
+                  The report does not claim full visibility into closed
+                  channels, encrypted channels, or sources outside the
+                  disclosed Tier&nbsp;1 / Tier&nbsp;2 collection scope. Zero
+                  observations in a category means zero observed in the
+                  channels searched, not proof of absence.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Not a substitute for internal controls.</strong>
+                </td>
+                <td>
+                  This report is external attack-chain intelligence. It is not
+                  a replacement for SOC telemetry, EDR alerting, penetration
+                  testing, vulnerability scanning, or formal legal advice.
+                  Findings should be validated against internal data before
+                  remediation.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Attribution caveats.</strong>
+                </td>
+                <td>
+                  Threat-actor names, campaign references, and
+                  observed-pattern matches are analytical hypotheses, not
+                  legal attributions. Naming a group as a likely actor does
+                  not constitute a finding of fact.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Limitation of liability.</strong>
+                </td>
+                <td>
+                  To the maximum extent permitted by law, Infosec K2K's
+                  liability arising from the use of this report is limited to
+                  the fees paid for the engagement under which it was
+                  produced. Infosec K2K shall not be liable for any indirect,
+                  consequential, or special damages arising from action or
+                  inaction taken on the basis of this report.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div className="subhead">
+            L.4 Data Protection &amp; Personal Data
+          </div>
+          <p
+            style={{
+              fontSize: "11.5px",
+              color: "var(--ink-mid)",
+              lineHeight: "1.65",
+            }}
+          >
+            This report references personal data of identified employees
+            (names, work email addresses, professional titles) sourced from
+            public OSINT and breach-data providers operating under their own
+            legal bases. Processing of this data by Infosec K2K is conducted
+            under <strong>legitimate-interest</strong> grounds (GDPR Article
+            6(1)(f)) for the purpose of cybersecurity intelligence, with
+            appropriate technical safeguards. Recipient is responsible for any
+            onward processing in line with its own data-protection
+            obligations, including any obligation to notify data subjects
+            under GDPR Articles 33 and 34 where applicable.
+          </p>
+          <div className="subhead">L.5 Governing Law &amp; Jurisdiction</div>
+          <p
+            style={{
+              fontSize: "11.5px",
+              color: "var(--ink-mid)",
+              lineHeight: "1.65",
+            }}
+          >
+            This report is delivered under the master services agreement
+            between the parties. Where no such agreement exists, the standard
+            Infosec K2K terms apply. Any dispute arising out of or in
+            connection with this report shall be governed by the laws of
+            England and Wales, with exclusive jurisdiction of the courts of
+            London, unless an alternative forum is specified in the underlying
+            engagement contract.
+          </p>
+          <div
+            className="block"
+            style={{
+              background: "var(--surface)",
+              borderLeft: "3px solid var(--cyan)",
+              marginTop: 14,
+            }}
+          >
+            <div className="block-l">▸ Quick recipient checklist</div>
+            <ul
+              style={{
+                fontSize: 11,
+                color: "var(--ink-mid)",
+                lineHeight: "1.6",
+                paddingLeft: 18,
+                marginTop: 6,
+              }}
+            >
+              <li>Restrict file access to authorised internal personnel.</li>
+              <li>
+                Validate findings against internal telemetry before
+                remediation.
+              </li>
+              <li>
+                Do not forward to external parties without written consent
+                from Infosec K2K.
+              </li>
+              <li>
+                Consult internal counsel before any data-subject notification
+                or third-party disclosure.
+              </li>
+              <li>
+                Treat threat-actor references as analytical context, not legal
+                attribution.
+              </li>
+            </ul>
+          </div>
+        </div>
+        {/* <div className="page-footer">
+          <div>Legal Notices &amp; Use Restrictions</div>
+          <div>31 / 32</div>
+        </div> */}
+      </section>
+      {/* ============ CONTACT &amp; SUPPORT ============ */}
+      <section className="page" data-screen-label="32 Contact & Support">
+
+        <div className="page-body">
+          <div className="app-head">
+            <div>
+              <div className="app-eyebrow">Back-matter</div>
+              <div className="app-title">Contact &amp; Support</div>
+              <div className="app-sub">
+                For questions on this report, validation requests, or to
+                escalate findings, reach the K2K HORIZON team via the channels
+                below.
+              </div>
+            </div>
+            <div className="app-no">Contact</div>
+          </div>
+          <div className="subhead">C.1 Primary Contact (24/7 Support)</div>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "1fr 1fr",
+              gap: 14,
+            }}
+          >
+            <div className="block">
+              <div className="block-l">▸ Direct line</div>
+              <div
+                style={{
+                  fontSize: 18,
+                  fontWeight: 600,
+                  color: "var(--navy)",
+                  marginTop: 6,
+                  letterSpacing: "-0.01em",
+                }}
+              >
+                <a className="contact-link" href="tel:+442045835454">
+                  +44 (0)20 4583 5454
+                </a>
+              </div>
+              <div
+                style={{
+                  fontSize: 11,
+                  color: "var(--ink-mid)",
+                  marginTop: 4,
+                  lineHeight: "1.55",
+                }}
+              >
+                Available 24/7 for active-incident escalation. Quote
+                engagement reference{" "}
+                <code className="mono">{report?.meta?.engagementRef}</code>.
+              </div>
+            </div>
+            <div className="block">
+              <div className="block-l">▸ Email</div>
+              <div
+                style={{
+                  fontSize: 15,
+                  fontWeight: 600,
+                  color: "var(--navy)",
+                  marginTop: 6,
+                  letterSpacing: 0,
+                }}
+              >
+                <a
+                  className="contact-link"
+                  href="mailto:support@infoseck2k.com?subject=K2K-HZR-WESTFALEN-V1"
+                >
+                  support@infoseck2k.com
+                </a>
+              </div>
+              <div
+                style={{
+                  fontSize: 11,
+                  color: "var(--ink-mid)",
+                  marginTop: 4,
+                  lineHeight: "1.55",
+                }}
+              >
+                Routed to the named engagement lead during business hours;
+                out-of-hours messages trigger a 24/7 on-call rotation.
+              </div>
+            </div>
+          </div>
+          <div className="subhead">C.2 Web</div>
+          <div
+            className="block surface"
+            style={{ borderLeft: "3px solid var(--cyan)" }}
+          >
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "1fr 1fr",
+                gap: 14,
+                fontSize: "11.5px",
+                color: "var(--ink)",
+              }}
+            >
+              <div>
+                <div
+                  style={{
+                    fontFamily: '"Manrope",sans-serif',
+                    fontSize: 9,
+                    letterSpacing: "0.18em",
+                    color: "var(--cyan-text)",
+                    textTransform: "uppercase",
+                    fontWeight: 500,
+                    marginBottom: 4,
+                  }}
+                >
+                  Website
+                </div>
+                <div style={{ color: "var(--navy)", fontWeight: 500 }}>
+                  <a
+                    className="contact-link"
+                    href="https://www.infoseck2k.com"
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    www.infoseck2k.com
+                  </a>
+                </div>
+              </div>
+              <div>
+                <div
+                  style={{
+                    fontFamily: '"Manrope",sans-serif',
+                    fontSize: 9,
+                    letterSpacing: "0.18em",
+                    color: "var(--cyan-text)",
+                    textTransform: "uppercase",
+                    fontWeight: 500,
+                    marginBottom: 4,
+                  }}
+                >
+                  Contact form
+                </div>
+                <div style={{ color: "var(--navy)", fontWeight: 500 }}>
+                  <a
+                    className="contact-link"
+                    href="https://www.infoseck2k.com/contact-us/"
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    www.infoseck2k.com/contact-us
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="subhead">C.3 Registered Offices</div>
+          <table className="tbl">
+            <thead>
+              <tr>
+                <th style={{ width: "18%" }}>Region</th>
+                <th style={{ width: "32%" }}>Legal Entity</th>
+                <th>Registered Office</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <strong>United Kingdom</strong>
+                </td>
+                <td>Infosec K2K Ltd</td>
+                <td>71–75 Shelton Street, Covent Garden, London WC2H 9JQ</td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Germany (DACH)</strong>
+                </td>
+                <td>Infosec K2K (DACH) GmbH</td>
+                <td>
+                  c/o HQ SAP Partnerport, Altrottstrasse 31, 69190 Walldorf,
+                  Deutschland
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>India</strong>
+                </td>
+                <td>Infosec K2K (Ind) Pvt Ltd</td>
+                <td>
+                  6-B, 6th Floor, B.D. Patel House, Naranpura Road, Ahmedabad,
+                  Gujarat 380014
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div className="subhead">
+            C.4 Escalation Path for This Engagement
+          </div>
+          <table className="tbl">
+            <thead>
+              <tr>
+                <th style={{ width: "28%" }}>Channel</th>
+                <th>Escalation contact</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <strong>Email</strong>
+                </td>
+                <td>
+                  <a
+                    className="contact-link"
+                    href="mailto:support@infoseck2k.com?subject=K2K-HZR-WESTFALEN-V1"
+                  >
+                    support@infoseck2k.com
+                  </a>
+                  <div
+                    style={{
+                      marginTop: 8,
+                      fontSize: 11,
+                      color: "var(--ink-mid)",
+                      lineHeight: 1.55,
+                    }}
+                  >
+                    All escalations for this engagement—routine clarifications,
+                    urgent findings, time-sensitive validation, and suspected
+                    active incidents—should be sent to this address. Quote
+                    engagement reference{" "}
+                    <code className="mono">{report?.meta?.engagementRef}</code>.
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div className="subhead">C.5 Follow Us</div>
+          <div
+            style={{
+              display: "flex",
+              gap: 10,
+              flexWrap: "wrap",
+              fontSize: 11,
+            }}
+          >
+            <a
+              className="contact-pill"
+              href="https://www.linkedin.com/company/infosec-k2k"
+              target="_blank"
+              rel="noopener"
+            >
+              <span className="pill info">LinkedIn: infosec-k2k</span>
+            </a>
+            <a
+              className="contact-pill"
+              href="https://x.com/InfosecK2K"
+              target="_blank"
+              rel="noopener"
+            >
+              <span className="pill info">X: @InfosecK2K</span>
+            </a>
+            <a
+              className="contact-pill"
+              href="https://www.instagram.com/infoseck2k"
+              target="_blank"
+              rel="noopener"
+            >
+              <span className="pill info">Instagram: @infoseck2k</span>
+            </a>
+            <a
+              className="contact-pill"
+              href="https://www.facebook.com/Infosec-K2K-106655591484385"
+              target="_blank"
+              rel="noopener"
+            >
+              <span className="pill info">Facebook: Infosec K2K</span>
+            </a>
+          </div>
+          <div
+            style={{
+              marginTop: "auto",
+              paddingTop: 18,
+              borderTop: "1px solid var(--border)",
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "baseline",
+              fontSize: 10,
+              color: "var(--ink-mid)",
+              fontWeight: 500,
+              letterSpacing: "0.18em",
+              textTransform: "uppercase",
+            }}
+          >
+            <div>© 2026 Infosec K2K · K2K HORIZON™</div>
+            <div>{report?.meta?.documentReference}</div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+};
+
+export default Page;
+

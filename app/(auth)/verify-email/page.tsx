@@ -68,7 +68,6 @@ const VerifyEmail = () => {
         //   const updatedSession = await update({
         //     user: { ...session?.user, isVerified: true },
         //   });
-        //   console.log("updatedSession", updatedSession);
         //   showToast(
         //     "Email verified successfully!",
         //     "Your email has been verified successfully.",
@@ -79,7 +78,7 @@ const VerifyEmail = () => {
         //   );
         // }
         if (data?.verified) {
-          console.log("Calling update() now...");
+          // console.log("Calling update() now...");
           if (!freshSession || !freshSession?.user) {
             console.warn("Session not ready yet");
             return;
@@ -87,7 +86,7 @@ const VerifyEmail = () => {
           const updated = await update({
             user: { ...freshSession.user, isVerified: true },
           });
-          console.log("Updated session:", updated);
+          // console.log("Updated session:", updated);
 
           router.refresh(); // invalidate the RSC cache
           router.replace("/search");
@@ -116,7 +115,7 @@ const VerifyEmail = () => {
         throw new Error(errorData.message || "Resending email failed");
       }
       const data = await response.json();
-      console.log(data);
+      // console.log(data);
       showToast("Email resend successfully!", {
         type: "success",
         icon: <IoCheckmarkCircleOutline className="text-2xl text-green-500" />,
@@ -130,7 +129,7 @@ const VerifyEmail = () => {
   };
 
   useEffect(() => {
-    console.log("session", session);
+    // console.log("session", session);
     if (session && session.user && session.user.isVerified) {
       // window.location.reload();
       showToast("Email verified successfully!", {
@@ -154,9 +153,9 @@ const VerifyEmail = () => {
         </Link>
         <Link href="/" className="">
           <Image
-            src="/icon/k2k-discovery-temp-logo.svg"
+            src="/img/k2k-horizon-logo-light.svg"
             alt="logo"
-            width={170}
+            width={100}
             height={50}
           />
         </Link>
@@ -198,7 +197,7 @@ const VerifyEmail = () => {
         <p className="text-[14px] text-[#A3A3A3]">
           Didn’t get a code?{" "}
           <span
-            className="text-[#97BBF8] cursor-pointer"
+            className="text-[var(--theme-color)] cursor-pointer"
             onClick={handleResendEmail}
           >
             Click to resend.
@@ -212,7 +211,7 @@ const VerifyEmail = () => {
             Logout
           </button>
           <button
-            className="w-1/2 bg-[#97BBF8] text-black font-semibold text-[15px] p-2 flex items-center justify-center rounded-full"
+            className="w-1/2 bg-[var(--theme-color)] text-[#ffffff] font-semibold text-[15px] p-2 flex items-center justify-center rounded-full"
             onClick={handleVerifyEmail}
           >
             Verify <GrLinkNext className="text-[16px] ml-3" />

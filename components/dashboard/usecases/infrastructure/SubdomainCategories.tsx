@@ -177,7 +177,7 @@ export function SubdomainCategories({
           {chartData.map((item: any, index: number) => (
             <TableRow key={index}>
               <TableCell className="text-[--theme-text] text-[14px] font-normal cursor-pointer hover:text-[--theme-color] hover:underline"
-                onClick={() => handleListDataClick(item.data, "Subdomain Categories")}>{item.category}</TableCell>
+                onClick={() => handleListDataClick(item.list, "Subdomain Categories")}>{item.category}</TableCell>
               <TableCell>{item.count}</TableCell>
             </TableRow>
           ))}

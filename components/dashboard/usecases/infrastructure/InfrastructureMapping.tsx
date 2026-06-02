@@ -45,8 +45,10 @@ import {
   DrawerTitle,
 } from "@/components/ui/drawer";
 import { Button } from "@/components/ui/button";
-import { Download, Eye, X } from "lucide-react";
+import { Download, Eye, FileCode, Globe, TvMinimal, X } from "lucide-react";
 import CloudProviderDistribution from "./CloudProviderDistribution";
+import { PDFDocument } from "pdf-lib";
+import DnsSecurityAudit from "./DnsSecurityAudit";
 
 const InfrastructureMapping = () => {
   const [loading, setLoading] = useState(false);
@@ -64,8 +66,10 @@ const InfrastructureMapping = () => {
     data: [],
     title: "",
   });
-
+  const [isDownloading, setIsDownloading] = useState(false);
   const handleListDataClick = (data: any, title: string) => {
+    // console.log("data", data);
+    // console.log("title", title);
     setListData({ data: data, title: title });
     setListDataOpen(true);
   };
@@ -90,6 +94,60 @@ const InfrastructureMapping = () => {
     } else {
       setDialogOpen(false);
     }
+  };
+
+  const downloadPDF = async () => {
+    setIsDownloading(true);
+    try {
+      const res = await fetch("/api/generateDashboardPdf", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ sessionId, usecases: ["infrastructure"] }),
+      });
+
+      if (res.ok) {
+        const data = await res.json();
+        if (data.status && data.pdfBase64) {
+          // Decode base64 to Uint8Array
+          const pdfData = data.pdfBase64;
+          const byteArray = Uint8Array.from(atob(pdfData), (char) =>
+            char.charCodeAt(0)
+          );
+
+          // Simply create the Blob and download, skipping pdf-lib because the pdf could be encrypted.
+          const blob = new Blob([byteArray], { type: "application/pdf" });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = url;
+          link.download =
+            "report-" +
+            searchQuery +
+            "-" +
+            new Date().toLocaleString("en-US", {
+              year: "numeric",
+              month: "short",
+              day: "numeric",
+              hour: "2-digit",
+              minute: "2-digit",
+              second: "2-digit",
+            }) +
+            ".pdf";
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          URL.revokeObjectURL(url);
+        } else {
+          console.error("Failed to generate PDF");
+        }
+      } else {
+        console.error("Failed to generate PDF");
+      }
+    } catch (e) {
+      console.error("Error while downloading PDF", e);
+    }
+    setIsDownloading(false);
   };
 
   useEffect(() => {
@@ -163,9 +221,18 @@ const InfrastructureMapping = () => {
             <div className="flex-1">
               <h1 className="usecase-heading flex justify-between items-center gap-2 ">
                 <span>Infrastructure Overview</span>
-                <div className="flex items-center gap-2 bg-[--theme-card-bg] rounded-full px-10 py-2 min-w-[150px] justify-center">
-                  <span className="text-[35px] font-bold text-[--Neutral400]">{dashboard?.riskScore?.overallScore}</span>
+                {/* <div className="flex items-center gap-2 bg-[--theme-card-bg] rounded-full px-10 py-2 min-w-[150px] justify-center">
+                  <span className="text-[35px] font-bold text-[--Neutral400]">{dashboard?.riskScore?.overallScore?.toFixed(1)}</span>
                   <span className="text-[16px] font-normal text-[--Neutral400] mt-2">/100</span>
+                </div> */}
+                <div
+                  className={`flex items-center gap-1 rounded-full px-10 py-4 min-w-[150px] justify-center usecase-score-card`}
+                  style={{ "--overall-score": dashboard?.riskScore?.overallScore?.toFixed(0) || 0 } as React.CSSProperties}
+                >
+                  <span className="text-[32px] font-medium text-[--high]">{dashboard?.riskScore?.overallScore?.toFixed(0) || 0}</span>
+                  <span className="text-[12px] font-medium text-[--theme-text] mt-3">/100</span>
+                  <span className="flex items-center gap-1 text-[14px] font-medium bg-[--theme-color] text-white rounded-full px-[20px] py-[5px] ml-3">
+                    <Globe className="w-4 h-4" /><span className="mt-[2px]">{searchQuery}</span></span>
                 </div>
               </h1>
 
@@ -173,15 +240,16 @@ const InfrastructureMapping = () => {
                 Visibility into discovered infrastructure assets, exposed services, and associated security risks.
                 <button
                   disabled={userType === 0}
-                  className="text-[10px] bg-[--theme-color] text-white  rounded-full flex items-center gap-1 p-1 pr-2"
+                  className={`text-[10px] bg-[--theme-color] text-white  rounded-full flex items-center gap-1 p-1 pr-2 ${userType === 0 ? "opacity-50 cursor-not-allowed" : ""}`}
                   title={
                     userType === 0
                       ? "Download report is available for premium users only"
                       : ""
                   }
+                  onClick={downloadPDF}
                 >
                   <Download className="w-5 h-5 bg-white rounded-full p-1 text-[--theme-color]" />
-                  Download Report (Coming Soon)
+                  {isDownloading ? "Downloading..." : "Download Report"}
                 </button>
               </p>
             </div>
@@ -243,46 +311,65 @@ const InfrastructureMapping = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
             {dashboard?.kpiCards.map((kpi: any, kpiIndex: number) => (
               <div className="kpi-card" key={kpiIndex}>
-                <h5 className="value flex items-end gap-3">
+                <h5 className="value flex items-start justify-between gap-3">
                   {kpi.value}
                   {kpi.title === "Total Subdomains" ? (
-                    <span className="symbol">Total Subdomains</span>
+                    <span className="symbol">
+                      <Globe strokeWidth={1.5} absoluteStrokeWidth={true} size={32} className="text-[--theme-text]" />
+                    </span>
                   ) : kpi.title === "Total Hosts Detected" ? (
-                    <span className="symbol ">Total Hosts Detected</span>
+                    <span className="symbol ">
+                      <TvMinimal strokeWidth={1.5} absoluteStrokeWidth={true} size={32} className="text-[--theme-text]" />
+                    </span>
                   ) : kpi.title === "Total Services Discovered" ? (
-                    <span className="symbol ">Total Services Discovered</span>
+                    <span className="symbol ">
+                      <TvMinimal strokeWidth={1.5} absoluteStrokeWidth={true} size={32} className="text-[--theme-text]" />
+                    </span>
                   ) : kpi.title === "SSL Certificates Found" ? (
-                    <span className="symbol ">SSL Certificates Found</span>
+                    <span className="symbol ">
+                      <FileCode strokeWidth={1.5} absoluteStrokeWidth={true} size={32} className="text-[--theme-text]" />
+                    </span>
                   ) : (
                     <span className="symbol"></span>
                   )}
                 </h5>
                 <p className="title flex justify-between items-center gap-2">
                   {kpi.title}
-                  <button
-                    disabled={userType === 0}
-                    className="more-details"
-                    onClick={() =>
-                      handleKPIClick(
-                        kpi.title,
-                        kpi.sidepanel,
-                        kpi.id,
-                        kpi.description
-                      )
-                    }
-                    title={
-                      userType === 0
-                        ? "Show more details is available for premium users only"
-                        : ""
-                    }
-                  >
-                    <Eye className="w-4 h-4" /> View
-                  </button>
+                  {
+                    userType === 0 ? (null) : <button
+                      disabled={userType === 0}
+                      className="more-details"
+                      onClick={() =>
+                        handleKPIClick(
+                          kpi.title,
+                          kpi.sidepanel,
+                          kpi.id,
+                          kpi.description
+                        )
+                      }
+                      title={
+                        userType === 0
+                          ? "Show more details is available for premium users only"
+                          : ""
+                      }
+                    >
+                      <Eye className="w-4 h-4" /> View
+                    </button>
+                  }
+
                 </p>
                 {/* <p className="description h-full">{kpi.description}</p> */}
               </div>
             ))}
           </div>
+
+          {
+            dashboard?.dnsSecurityAudit && (
+              <DnsSecurityAudit data={dashboard?.dnsSecurityAudit || {}} userType={userType} />
+            )
+          }
+
+          {/* Website Security Verdict */}
           <WebsiteSecurityVerdict
             data={dashboard?.websiteSecurity || {}}
             domain={searchQuery || ""}
@@ -589,9 +676,9 @@ const InfrastructureMapping = () => {
                       <CiGlobe className="text-[#77a9ff] " />
                       <Link
                         href={`${selectedDomain.domain
-                            ? "https://" + selectedDomain.domain
-                            : "https://www.google.com/search?q=" +
-                            selectedDomain?.domain?.toLowerCase()
+                          ? "https://" + selectedDomain.domain
+                          : "https://www.google.com/search?q=" +
+                          selectedDomain?.domain?.toLowerCase()
                           }`}
                         target="_blank"
                         className="hover:underline flex items-center gap-3"

@@ -11,12 +11,16 @@ import { MdKey } from "react-icons/md";
 //   InputOTPSlot,
 // } from "@/components/ui/input-otp";
 
+import { showToast } from "@/components/customComponents/toast";
+
+
 import { REGEXP_ONLY_DIGITS_AND_CHARS } from "input-otp";
 import { OTPInput, SlotProps } from "input-otp";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { useRouter, useSearchParams } from "next/navigation";
 import { FiEye, FiEyeOff } from "react-icons/fi";
+import { IoCheckmarkCircleOutline, IoCloseCircleOutline } from "react-icons/io5";
 
 function Slot(props: SlotProps) {
   return (
@@ -30,21 +34,21 @@ function Slot(props: SlotProps) {
   );
 }
 
-const showToast = (
-  title: string,
-  description: string,
-  type: string,
-  action?: () => void
-) => {
-  toast(title, {
-    description: description,
-    duration: 4000,
-    action: {
-      label: "Close",
-      onClick: action ? () => toast.dismiss() : () => {},
-    },
-  });
-};
+// const showToast = (
+//   title: string,
+//   description: string,
+//   type: string,
+//   action?: () => void
+// ) => {
+//   toast(title, {
+//     description: description,
+//     duration: 4000,
+//     action: {
+//       label: "Close",
+//       onClick: action ? () => toast.dismiss() : () => {},
+//     },
+//   });
+// };
 
 const ResetPassword = () => {
   const router = useRouter();
@@ -72,16 +76,16 @@ const ResetPassword = () => {
       });
       if (!response.ok) {
         const errorData = await response.json();
-        throw new Error(errorData.message || "Failed to reset password");
+        // console.log("errorData", errorData);
+        throw new Error(errorData.error || "Failed to reset password");
       }
       const data = await response.json();
       if (data.success) {
         showToast(
           "Password reset successfully!",
-          "Your password has been reset successfully.",
-          "success",
-          () => {
-            // router.push("/login");
+          {
+            type: "success",
+            icon: <IoCheckmarkCircleOutline className="text-2xl text-green-500" />,
           }
         );
         router.push("/login");
@@ -89,10 +93,13 @@ const ResetPassword = () => {
         throw new Error(data.message || "Failed to reset password");
       }
     } catch (error: unknown) {
+      // console.log("error", error);
       showToast(
-        "Error resetting password!",
-        error instanceof Error ? error.message : "Please try again.",
-        "error"
+        error instanceof Error ? error.message : "Failed to reset password",
+        {
+          type: "error",
+          icon: <IoCloseCircleOutline className="text-2xl text-red-500" />,
+        }
       );
     }
   };
@@ -110,9 +117,9 @@ const ResetPassword = () => {
         </Link>
         <Link href="/" className="">
           <Image
-            src="/icon/k2k-discovery-temp-logo.svg"
+            src="/img/k2k-horizon-logo-light.svg"
             alt="logo"
-            width={170}
+            width={100}
             height={50}
           />
         </Link>
@@ -171,7 +178,7 @@ const ResetPassword = () => {
 
         <div className="flex w-[370px]  gap-2 mt-3">
           <button
-            className="w-full bg-[#97BBF8] mt-3 text-black font-semibold text-[15px] p-2 flex items-center justify-center rounded-full"
+            className="w-full bg-[var(--theme-color)] mt-3 text-[#ffffff] font-semibold text-[15px] p-2 flex items-center justify-center rounded-full"
             onClick={resetPassword}
           >
             Reset Password

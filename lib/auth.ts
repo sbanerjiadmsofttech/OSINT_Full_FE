@@ -31,8 +31,8 @@ declare module "next-auth" {
       userType?: number;
       userCookieExpires?: string;
     };
-    // NextAuth v4 keeps expires on Session (not on user)
     expires: string;
+    error?: "SessionExpired";
   }
 
   interface User {
@@ -41,6 +41,7 @@ declare module "next-auth" {
     isVerified?: boolean;
     userCookieExpires?: string;
     userType?: number;
+    backendExp?: number;
   }
 }
 
@@ -54,13 +55,11 @@ declare module "next-auth/jwt" {
     isVerified?: boolean;
     userCookieExpires?: string;
     backendExp?: number;
+    error?: "SessionExpired";
   }
 }
 
-const AUTH_API =
-  process.env.NODE_ENV === "development"
-    ? "http://localhost:4000"
-    : process.env.AUTH_API;
+const AUTH_API = process.env.AUTH_API;
 
 export const authOptions: NextAuthOptions = {
   providers: [
@@ -88,7 +87,7 @@ export const authOptions: NextAuthOptions = {
             const payloadBase64 = accessToken.split(".")[1];
             if (payloadBase64) {
               const payloadJson = Buffer.from(payloadBase64, "base64").toString(
-                "utf8"
+                "utf8",
               );
               const payload = JSON.parse(payloadJson);
               if (payload && typeof payload.exp === "number") {
@@ -155,7 +154,7 @@ export const authOptions: NextAuthOptions = {
           const data = await socialAuthResponse.json();
           if (!socialAuthResponse.ok) {
             throw new Error(
-              data?.error || "Failed to login user via external API"
+              data?.error || "Failed to login user via external API",
             );
           }
           const setCookie = socialAuthResponse.headers.get("set-cookie");
@@ -166,7 +165,7 @@ export const authOptions: NextAuthOptions = {
           if (backendExp) {
             // stash both ISO (for session.expires) and seconds (for middleware)
             (user as any).userCookieExpires = new Date(
-              (backendExp - 60) * 1000
+              (backendExp - 60) * 1000,
             ).toISOString(); // skew
             (user as any).backendExp = backendExp - 60;
           }
@@ -196,31 +195,37 @@ export const authOptions: NextAuthOptions = {
         token.picture = user.image ?? undefined;
         token.isVerified = user.isVerified;
         token.userType = user.userType;
+
         if (user?.userCookieExpires) {
-          token.userCookieExpires = user?.userCookieExpires;
-          token.backendExp = toSeconds(user.userCookieExpires) - 60;
+          token.userCookieExpires = user.userCookieExpires;
+          token.backendExp = toSeconds(user.userCookieExpires);
         }
-        // hard-expire based on backendExp
-        if (
-          typeof token?.backendExp === "number" &&
-          Date.now() / 1000 >= token?.backendExp
-        ) {
-          // Instead of returning null (type-incompatible), mark as expired
-          token.backendExp = Math.floor(Date.now() / 1000) - 1;
+
+        if ((user as any)?.backendExp) {
+          token.backendExp = (user as any).backendExp;
           token.userCookieExpires = new Date(
-            Date.now() - 60 * 1000
+            (user as any).backendExp * 1000,
           ).toISOString();
         }
       }
+
       if (trigger === "update" && session?.user) {
         token.isVerified = session.user.isVerified;
-        // token.userType = session.user.userType;
       }
 
-      // Handle Google OAuth profile data
       if (account?.provider === "google" && profile) {
         token.googleId = profile.sub;
         token.picture = (profile as { picture?: string }).picture;
+      }
+
+      if (
+        typeof token.backendExp === "number" &&
+        Math.floor(Date.now() / 1000) >= token.backendExp
+      ) {
+        token.error = "SessionExpired";
+        token.userCookieExpires = new Date(
+          Date.now() - 60 * 1000,
+        ).toISOString();
       }
 
       return token;
@@ -251,6 +256,9 @@ export const authOptions: NextAuthOptions = {
         if (token.isVerified !== undefined) {
           session.user.isVerified = token.isVerified as boolean;
         }
+      }
+      if (token.error) {
+        session.error = token.error as "SessionExpired";
       }
       return session;
     },

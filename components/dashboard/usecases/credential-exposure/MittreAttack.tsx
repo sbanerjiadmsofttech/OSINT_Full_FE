@@ -92,7 +92,6 @@ const MittreAttack = ({
   };
 
   // const [hovering, setHovering] = useState(false);
-  console.log(activeTab);
   return (
     <>
       <h2 className="dashboard-section-title mt-5">
@@ -163,7 +162,6 @@ const MittreAttack = ({
           </div>
           <div>
             {activeTab.map((technique: any, techIndex: number) => {
-              console.log(technique);
               return <Accordion
                 type="single"
                 collapsible

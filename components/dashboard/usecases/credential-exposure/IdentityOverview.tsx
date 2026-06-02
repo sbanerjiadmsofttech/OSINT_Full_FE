@@ -114,7 +114,6 @@ const IdentityOverview = ({
 
   const toggleBreachResolved = async (breach: any) => {
     // console.log("sessionId", sessionId);
-    console.log("breach", breach);
     const options = {
       method: "POST",
       headers: {
@@ -136,7 +135,6 @@ const IdentityOverview = ({
   };
 
   const updateBreachesByEmailData = (updatedBreach: any) => {
-    console.log("updatedBreach", updatedBreach);
     const updatedData =
       breachesByEmailData?.map((item: any) => {
         if (item.email === updatedBreach.email) {
@@ -161,8 +159,6 @@ const IdentityOverview = ({
   };
 
   const handleToggleBreachResolved = (breach: any, value: string) => {
-    console.log("breach", breach);
-    console.log("value", value);
     const newBreach = {
       ...breach,
       resolved_status: value.includes("unresolved") ? 0 : value.includes("resolved") ? 1 : value.includes("risk_accepted") ? 2 : 0,
@@ -528,7 +524,7 @@ const IdentityOverview = ({
                           {breachesByEmailData[
                             selectedItemIndex
                           ]?.breaches?.map((breach: any, index: number) => (
-                            <TableRow key={index}>
+                            <TableRow key={index} className={`${breach.source === "MASKED_DATA" ? "masked" : ""}`}>
                               <TableCell
                                 className="cursor-pointer hover:underline"
                                 onClick={() => handleBreachDataClick(breach)}

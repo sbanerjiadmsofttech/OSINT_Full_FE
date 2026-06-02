@@ -1,0 +1,423 @@
+{
+  "meta": {
+    "reportId": "WEEKLY-WESTFALEN.COM-W20-2026",
+    "reportType": "weekly_external_threat_intelligence",
+    "weekLabel": "Weekly Delta Update · Week 20 of 2026",
+    "weekNumber": 20,
+    "year": 2026,
+    "documentReference": "WEEKLY-WESTFALEN.COM-W20-2026",
+    "classification": "Confidential — Authorised Recipients",
+    "confidentialBanner": "THREAT INTELLIGENCE · CONFIDENTIAL",
+    "shortPageHeader": "WESTFALEN.COM · W20 · 14 MAY 2026 · CONFIDENTIAL",
+    "passwordProtected": true,
+    "password": "48155",
+    "generatedAtUtc": "2026-05-15T08:20:34.031002Z"
+  },
+  "cover": {
+    "title": "External Threat Intelligence Weekly Update",
+    "subtitle": "Week 20 external-attack-surface delta for westfalen.com covering 5 May to 14 May 2026. HORIZON moves -2.0 to 74.0 (Elevated / 65-79); net findings change +0.",
+    "logo": {
+      "path": "assets/k2k_logo.png",
+      "altText": "Infosec K2K"
+    },
+    "facts": [
+      {
+        "label": "Target",
+        "value": "westfalen.com"
+      },
+      {
+        "label": "Reporting Window",
+        "value": "5 May to 14 May 2026"
+      },
+      {
+        "label": "Document Reference",
+        "value": "WEEKLY-WESTFALEN.COM-W20-2026"
+      },
+      {
+        "label": "Prepared For",
+        "value": "Westfalen AG · CISO / CIO / IT Director"
+      },
+      {
+        "label": "Prepared By",
+        "value": "K2K Labs · Horizon Intelligence Unit"
+      },
+      {
+        "label": "Classification",
+        "value": "Confidential — Authorised Recipients"
+      }
+    ],
+    "baselineCard": {
+      "label": "BASELINE",
+      "value": "5 May 2026",
+      "style": "neutral"
+    },
+    "updateCard": {
+      "label": "UPDATE DATE",
+      "value": "14 May 2026",
+      "style": "accent"
+    },
+    "aiGenerated": false
+  },
+  "executiveNote": {
+    "sectionNumber": "01",
+    "sectionTitle": "Executive Note",
+    "headline": "Exposure reduced: HORIZON 74.0 (Elevated / 65-79) on -2.0, net findings +0.",
+    "body": "Coverage spans 5 May to 14 May 2026 for westfalen.com. HORIZON Index sits at 74.0 (Elevated / 65-79), fell 2.0 points versus the prior baseline of 76.0. Largest layer movement is Intent-signal (I), fell 20 points. No findings category moved against the baseline.",
+    "verdict": {
+      "label": "VERDICT",
+      "text": "Validate the 0 resolved findings against underlying scan evidence before closing tickets; do not treat the reduction as remediation without analyst sign-off.",
+      "tone": "accent"
+    },
+    "aiGenerated": false
+  },
+  "horizonIndex": {
+    "sectionNumber": "02",
+    "sectionTitle": "HORIZON Index Trend",
+    "heading": "Seven-layer movement week over week",
+    "description": "Each HORIZON layer is scored 0-100 from the underlying sub-factor evidence. A change of +/-2 is noise; +/-5 or more is reported as movement and triggers re-rating.",
+    "previousScore": {
+      "value": 76,
+      "label": "LAST WEEK · 14 MAY",
+      "band": "Elevated / 65-79"
+    },
+    "currentScore": {
+      "value": 74,
+      "label": "THIS WEEK · 14 MAY",
+      "band": "Elevated / 65-79",
+      "deltaText": "Δ -2.0 · Stable",
+      "delta": -2,
+      "trend": "stable"
+    },
+    "layers": [
+      {
+        "code": "H",
+        "name": "Harvestable",
+        "previous": 100,
+        "current": 100,
+        "trend": "stable"
+      },
+      {
+        "code": "O",
+        "name": "Operable Access",
+        "previous": 90,
+        "current": 90,
+        "trend": "stable"
+      },
+      {
+        "code": "R",
+        "name": "Reproducible",
+        "previous": 50,
+        "current": 50,
+        "trend": "stable"
+      },
+      {
+        "code": "I",
+        "name": "Intent-signal",
+        "previous": 80,
+        "current": 60,
+        "trend": "down"
+      },
+      {
+        "code": "Z",
+        "name": "Zero-friction Pretext",
+        "previous": 80,
+        "current": 60,
+        "trend": "down"
+      },
+      {
+        "code": "O",
+        "name": "Organisational Leverage",
+        "previous": 60,
+        "current": 80,
+        "trend": "up"
+      },
+      {
+        "code": "N",
+        "name": "Network Reachability",
+        "previous": 90,
+        "current": 90,
+        "trend": "stable"
+      }
+    ]
+  },
+  "weeklyDelta": {
+    "sectionNumber": "03",
+    "sectionTitle": "Weekly Delta",
+    "heading": "Findings movement since 28 April",
+    "description": "All categories from the baseline finding register. Read across: net change in this reporting window, with notes on what triggered any movement.",
+    "columns": [
+      {
+        "key": "category",
+        "label": "Category"
+      },
+      {
+        "key": "newCount",
+        "label": "New"
+      },
+      {
+        "key": "existing",
+        "label": "Existing"
+      },
+      {
+        "key": "resolved",
+        "label": "Resolved"
+      },
+      {
+        "key": "escalated",
+        "label": "Escalated"
+      },
+      {
+        "key": "notes",
+        "label": "Notes"
+      }
+    ],
+    "rows": [
+      {
+        "category": "Credential Exposure",
+        "categoryKey": "credentialExposure",
+        "previousCount": 33,
+        "currentCount": 33,
+        "newCount": 0,
+        "existing": 33,
+        "resolved": 0,
+        "escalated": 0,
+        "notes": "Credential Exposure: count holds at 33 — credential exposure remains unchanged against the monitored account corpus; no triage action implied by the delta alone.",
+        "isTotal": false,
+        "aiGenerated": false
+      },
+      {
+        "category": "Spoofed Domains",
+        "categoryKey": "spoofedDomainsSentiment",
+        "previousCount": 4,
+        "currentCount": 4,
+        "newCount": 0,
+        "existing": 4,
+        "resolved": 0,
+        "escalated": 0,
+        "notes": "Spoofed Domains: count holds at 4 — lookalike domain inventory is steady; no triage action implied by the delta alone.",
+        "isTotal": false,
+        "aiGenerated": false
+      },
+      {
+        "category": "DNS & Email Security",
+        "categoryKey": "dnsEmailSecurity",
+        "previousCount": 16,
+        "currentCount": 16,
+        "newCount": 0,
+        "existing": 16,
+        "resolved": 0,
+        "escalated": 0,
+        "notes": "DNS & Email Security: count holds at 16 — DNS and email-authentication posture is unchanged; no triage action implied by the delta alone.",
+        "isTotal": false,
+        "aiGenerated": false
+      },
+      {
+        "category": "Infrastructure",
+        "categoryKey": "infrastructure",
+        "previousCount": 151,
+        "currentCount": 151,
+        "newCount": 0,
+        "existing": 151,
+        "resolved": 0,
+        "escalated": 0,
+        "notes": "Infrastructure: count holds at 151 — internet-exposed infrastructure surface is unchanged; no triage action implied by the delta alone.",
+        "isTotal": false,
+        "aiGenerated": false
+      },
+      {
+        "category": "MITRE ATT&CK",
+        "categoryKey": "mitreSightAttack",
+        "previousCount": 11,
+        "currentCount": 11,
+        "newCount": 0,
+        "existing": 11,
+        "resolved": 0,
+        "escalated": 0,
+        "notes": "MITRE ATT&CK: count holds at 11 — ATT&CK-aligned telemetry is unchanged; no triage action implied by the delta alone.",
+        "isTotal": false,
+        "aiGenerated": false
+      },
+      {
+        "category": "Totals · Week 20",
+        "categoryKey": "_totals",
+        "newCount": 0,
+        "existing": 215,
+        "resolved": 0,
+        "escalated": 0,
+        "notes": "Aggregate net change +0. Risk trend: FLAT",
+        "isTotal": true
+      }
+    ]
+  },
+  "campaignWatch": {
+    "sectionNumber": "04",
+    "sectionTitle": "Continued Campaign Watch",
+    "heading": "Sector campaigns from the baseline — status this week",
+    "description": "The six campaign clusters identified in the baseline remain active in the broader European ecosystem. None currently lists Westfalen by name in this week's open-source pass. Sector context remains active and materially unchanged versus Week 19.",
+    "layout": {
+      "columns": 2,
+      "cardsPerRow": 2
+    },
+    "cards": [
+      {
+        "id": "CAMP-001",
+        "ribbon": "RANSOMWARE · ENERGY · ADMIRALTY B2",
+        "category": "ransomware",
+        "sector": "energy",
+        "admiralty": "B2",
+        "title": "Encevo / ALPHV-style pattern",
+        "body": "Continuing watch on European energy operators of comparable profile. No new public ransomware leak-source result was observed naming westfalen.com or Westfalen AG in this week's open-source pass. Public trackers (ransomware.live, RansomLook) continue to show active German victim disclosures, so the VPN-credential → AD-compromise chain remains plausible while F-001/F-002 controls are unresolved.",
+        "mapsTo": ["F-001", "F-002"],
+        "status": {
+          "label": "Active sector watch",
+          "tone": "amber"
+        }
+      },
+      {
+        "id": "CAMP-002",
+        "ribbon": "INVOICE FRAUD · ENERGY · ADMIRALTY B2",
+        "category": "invoice_fraud",
+        "sector": "energy_and_german_mittelstand",
+        "admiralty": "B2",
+        "title": "German Mittelstand BEC",
+        "body": "No Westfalen-specific public BEC incident was identified this week. The pattern remains active for invoice-heavy Mittelstand environments: mailbox compromise or direct spoofing can support payment redirection, and F-018 DMARC p=none still leaves direct domain spoofing exposure until quarantine/enforcement is reached. Action 07 of the roadmap (move to p=quarantine) remains the highest-leverage 30-day item.",
+        "mapsTo": ["F-001", "F-018", "F-013"],
+        "status": {
+          "label": "Active sector pattern",
+          "tone": "amber"
+        }
+      },
+      {
+        "id": "CAMP-003",
+        "ribbon": "STEALER CAMPAIGNS · BSI · ADMIRALTY B2",
+        "category": "stealer_campaigns",
+        "sector": "german_corporate",
+        "admiralty": "B2",
+        "title": "Raccoon · RedLine · Vidar / Lumma successors",
+        "body": "No new public Westfalen credential dump was identified in open sources this week. The broader infostealer ecosystem remains active despite the Microsoft / Europol Lumma disruption — successor stealers and session-token theft sustain credential-market risk. Endpoint sweep and token invalidation remain the key controls for F-001/F-005: invalidate sessions and refresh tokens, not just passwords.",
+        "mapsTo": ["F-001", "F-005"],
+        "status": {
+          "label": "Active campaign cluster",
+          "tone": "amber"
+        }
+      },
+      {
+        "id": "CAMP-004",
+        "ribbon": "HACKTIVISM · EU ENERGY · ADMIRALTY C3",
+        "category": "hacktivism_ddos",
+        "sector": "eu_energy_and_germany",
+        "admiralty": "C3",
+        "title": "NoName057(16) / narrative-driven DDoS",
+        "body": "No public DDoS claim against westfalen.com was observed this week. Open public reporting continues to place German organisations inside the active pro-Russia DDoS target space; NoName057(16) tempo is assessed as sustained across Europe via DDoSia infrastructure. The 151-subdomain footprint remains a wide DDoS surface — confirm WAF / DDoS protection on customer-facing and 200-OK services.",
+        "mapsTo": ["F-032", "F-038"],
+        "status": {
+          "label": "Sector-wide active",
+          "tone": "amber"
+        }
+      },
+      {
+        "id": "CAMP-005",
+        "ribbon": "SUPPLY CHAIN · IT · ADMIRALTY C3",
+        "category": "supply_chain",
+        "sector": "it_managed_services_and_saas",
+        "admiralty": "C3",
+        "title": "Managed-IT & SaaS supplier exposure",
+        "body": "No public Westfalen-named supplier compromise was identified this week. ENISA's latest threat landscape continues to treat supply-chain compromise as a material EU cyber risk, so managed IT, identity, file-transfer, hosting, and SaaS dependencies remain a watched class. Third-party structural exposure remains material but unchanged versus the baseline.",
+        "mapsTo": ["F-032", "F-041"],
+        "status": {
+          "label": "Watch",
+          "tone": "neutral"
+        }
+      },
+      {
+        "id": "CAMP-006",
+        "ribbon": "INITIAL ACCESS BROKERS · ADMIRALTY C3",
+        "category": "initial_access_brokers",
+        "sector": "european_energy",
+        "admiralty": "C3",
+        "title": "Stealer-log IAB pipeline",
+        "body": "No public access-broker listing naming Westfalen was found this week. Confidence remains limited without private forum, Telegram, and breach-partner coverage; BKA continues to characterise cybercrime as an industrialised underground economy. The IAB risk logic remains tied to recent stealer-derived identities plus exposed remote-access and mail infrastructure.",
+        "mapsTo": ["F-001", "F-040", "F-029"],
+        "status": {
+          "label": "Watch",
+          "tone": "neutral"
+        }
+      }
+    ]
+  },
+  "sourceCoverage": {
+    "title": "SOURCE COVERAGE NOTE · THIS WEEK",
+    "windowLabel": "5 May to 14 May 2026",
+    "summary": "This update is based on passive open-source review against the Week 19 baseline.",
+    "performed": [
+      "Open-web ransomware tracker review",
+      "Open-web search for Westfalen-specific ransomware and breach mentions",
+      "Open-web review of German cybercrime, BEC, infostealer, DDoS, and EU threat-landscape reporting"
+    ],
+    "notPerformed": [
+      "Credential validation",
+      "Threat-actor interaction",
+      "Purchase or download of stolen data",
+      "Private Telegram/IAB-board monitoring",
+      "Paid breach-partner corpus refresh",
+      "Internal Westfalen telemetry validation"
+    ],
+    "footnote": "Absence of public reporting should be treated as absence of observation, not proof of absence."
+  },
+  "disclaimer": {
+    "title": "STANDARD DARKNET & BREACH-INTELLIGENCE DISCLAIMER",
+    "body": "Darknet and breach-intelligence findings are based on passive, defensive review of available intelligence sources. No unauthorised access, credential validation, interaction with threat actors, purchase of data, or intrusive activity was performed. Findings should be treated as intelligence leads unless independently validated through approved internal security processes. This report is point-in-time and does not warrant accuracy after the generation timestamp. HORIZON™ scoring is K2K proprietary and recalibrated quarterly."
+  },
+  "footer": {
+    "leftLabel": "WEEKLY EXTERNAL THREAT UPDATE",
+    "centerLabel": "© 2026 Infosec K2K Ltd. K2K HORIZON™, HIRR™, MITRESight™ are proprietary to Infosec K2K Ltd.",
+    "rightLabel": "WEEKLY-WESTFALEN.COM-W20-2026",
+    "subRightTemplate": "{documentReference} · {pageNumber} / {totalPages}",
+    "allRightsReserved": "All rights reserved"
+  },
+  "theme": {
+    "palette": {
+      "navy": "#0B1F3A",
+      "navySoft": "#243B5C",
+      "green": "#1FA67A",
+      "greenDark": "#15805E",
+      "amber": "#C77A1C",
+      "red": "#B23A2A",
+      "greyText": "#3C4453",
+      "greyMuted": "#6C7484",
+      "greyLine": "#D7DCE3",
+      "greyBg": "#F4F6F9",
+      "greyCard": "#FAFBFC",
+      "accentBg": "#EAF6F1",
+      "white": "#FFFFFF"
+    },
+    "fonts": {
+      "regular": "Helvetica",
+      "bold": "Helvetica-Bold",
+      "headingSize": 22,
+      "h2Size": 10.5,
+      "bodySize": 8.5,
+      "smallSize": 7
+    },
+    "page": {
+      "size": "A4",
+      "marginMm": 15
+    },
+    "statusToneColors": {
+      "red": "#B23A2A",
+      "amber": "#C77A1C",
+      "green": "#15805E",
+      "neutral": "#6C7484",
+      "accent": "#1FA67A"
+    },
+    "trendIcons": {
+      "stable": "→",
+      "up": "↑",
+      "down": "↓",
+      "escalated": "!"
+    }
+  },
+  "mitresightStatus": "COMPLETED",
+  "isReportReady": true,
+  "statusDetail": "No supplemental session or MITRESight status detail was recorded for this response."
+}

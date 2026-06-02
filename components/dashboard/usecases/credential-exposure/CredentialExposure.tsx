@@ -6,13 +6,17 @@ import { BsPersonFillExclamation } from "react-icons/bs";
 
 import {
   ChevronLeft,
+  CircleUserRound,
   CircleX,
   Clock,
   Download,
   Eye,
   Globe,
+  IdCard,
   Loader2,
   Search,
+  ShieldAlert,
+  SquareAsterisk,
   X,
 } from "lucide-react";
 import { RiErrorWarningFill } from "react-icons/ri";
@@ -53,6 +57,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { PDFDocument } from "pdf-lib";
 
 import GeographicDistribution from "@/components/dashboard/usecases/credential-exposure/GeographicDistribution";
 // import dashboardData from "./data.json";
@@ -63,7 +68,7 @@ import ExposedAccountsTable from "@/components/dashboard/usecases/credential-exp
 import BreachExposureTimeline from "@/components/dashboard/charts/BreachExposureTimeline";
 import SecurityRecommendations from "@/components/dashboard/reusableComponents/SecurityRecommendations";
 import { AnimatedCircularProgressBar } from "@/components/ui/animated-circular-progress-bar";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { PasswordStrengthAnalysisPieChart } from "../../charts/PasswordStrengthAnalysisPieChart";
 import IdentityOverview from "./IdentityOverview";
@@ -82,6 +87,7 @@ import {
 import ShowPassword from "@/components/customComponents/ShowPassword";
 import RiskIndicators from "./RiskIndicators";
 
+
 const CredentialExposure = () => {
   const { sessionId, data, updateData } = useDashboard();
   const [dashboard, setDashboard] = useState<any>(null);
@@ -91,6 +97,8 @@ const CredentialExposure = () => {
   const searchParams = useSearchParams();
   const searchQuery = searchParams.get("searchQuery");
   const inputType = searchParams.get("inputType") || "";
+  const useCases = searchParams.get("useCases") || "";
+  const router = useRouter();
   // const [drawerOpen, setDrawerOpen] = useState(false);
   // const [selectedRecommendation, setSelectedRecommendation] =
   //   useState<any>(null);
@@ -99,6 +107,9 @@ const CredentialExposure = () => {
   const [breachData, setBreachData] = useState<any>(null);
   const [breachDataOpen, setBreachDataOpen] = useState(false);
   const [userType, setUserType] = useState<number>(0);
+
+  const [isDownloading, setIsDownloading] = useState(false);
+
 
   const handleKPIClick = (
     kpiTitle: string,
@@ -127,6 +138,60 @@ const CredentialExposure = () => {
   const handleBreachDataClick = (data: any = {}) => {
     setBreachData(data);
     setBreachDataOpen(true);
+  };
+
+  const downloadPDF = async () => {
+    setIsDownloading(true);
+    try {
+      const res = await fetch("/api/generateDashboardPdf", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ sessionId, usecases: ["credential_exposure"] }),
+      });
+
+      if (res.ok) {
+        const data = await res.json();
+        if (data.status && data.pdfBase64) {
+          // Decode base64 to Uint8Array
+          const pdfData = data.pdfBase64;
+          const byteArray = Uint8Array.from(atob(pdfData), (char) =>
+            char.charCodeAt(0)
+          );
+
+          // Simply create the Blob and download, skipping pdf-lib because the pdf could be encrypted.
+          const blob = new Blob([byteArray], { type: "application/pdf" });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = url;
+          link.download =
+            "report-" +
+            searchQuery +
+            "-" +
+            new Date().toLocaleString("en-US", {
+              year: "numeric",
+              month: "short",
+              day: "numeric",
+              hour: "2-digit",
+              minute: "2-digit",
+              second: "2-digit",
+            }) +
+            ".pdf";
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          URL.revokeObjectURL(url);
+        } else {
+          console.error("Failed to generate PDF");
+        }
+      } else {
+        console.error("Failed to generate PDF");
+      }
+    } catch (e) {
+      console.error("Error while downloading PDF", e);
+    }
+    setIsDownloading(false);
   };
 
   useEffect(() => {
@@ -177,15 +242,16 @@ const CredentialExposure = () => {
                     and exposed user accounts.
                     <button
                       disabled={userType === 0}
-                      className="text-[10px] bg-[--theme-color] text-white  rounded-full flex items-center gap-1 p-1 pr-2"
+                      className={`text-[10px] bg-[--theme-color] text-white  rounded-full flex items-center gap-1 p-1 pr-2 ${userType === 0 ? "opacity-50 cursor-not-allowed" : ""}`}
                       title={
                         userType === 0
                           ? "Download report is available for premium users only"
                           : ""
                       }
+                      onClick={downloadPDF}
                     >
                       <Download className="w-5 h-5 bg-white rounded-full p-1 text-[--theme-color]" />
-                      Download Report (Coming Soon)
+                      {isDownloading ? "Downloading..." : "Download Report"}
                     </button>
                   </p>
                 </div>
@@ -195,46 +261,55 @@ const CredentialExposure = () => {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {dashboard?.kpiCards.map((kpi: any, kpiIndex: number) => (
                     <div className="kpi-card" key={kpiIndex}>
-                      <h5 className="value flex items-end gap-3">
+                      <h5 className="value flex items-start justify-between gap-3">
                         {kpi.value}
                         {kpi.title === "Total Exposures" ? (
-                          <span className="symbol">Total Exposures</span>
+                          <span className="symbol">
+                            <CircleUserRound strokeWidth={1.5} absoluteStrokeWidth={true} size={32} className="text-[--theme-text]" />
+                          </span>
                         ) : kpi.title === "Critical Risk" ? (
-                          <span className="symbol ">Critical Risk</span>
+                          <span className="symbol ">
+                            <SquareAsterisk strokeWidth={1.5} absoluteStrokeWidth={true} size={32} className="text-[--theme-text]" />
+                          </span>
                         ) : kpi.title === "Password Exposures" ? (
-                          <span className="symbol ">Password Exposures</span>
+                          <span className="symbol ">
+                            <ShieldAlert strokeWidth={1.5} absoluteStrokeWidth={true} size={32} className="text-[--theme-text]" />
+                          </span>
                         ) : kpi.title === "Breached Accounts" ? (
-                          <span className="symbol ">Breached Accounts</span>
+                          <span className="symbol "><IdCard strokeWidth={1.5} absoluteStrokeWidth={true} size={32} className="text-[--theme-text]" /></span>
                         ) : (
                           <span className="symbol">Total Exposures</span>
                         )}
                       </h5>
                       <p className="title flex justify-between items-center gap-2">
                         {kpi.title}
-                        <button
-                          disabled={userType === 0}
-                          className="more-details"
-                          onClick={() =>
-                            handleKPIClick(
-                              kpi.title,
-                              kpi.sidepanel,
-                              kpi.id,
-                              kpi.description
-                            )
-                          }
-                          title={
-                            userType === 0
-                              ? "Show more details is available for premium users only"
-                              : ""
-                          }
-                        >
-                          <Eye className="w-4 h-4" /> View
-                        </button>
+                        {
+                          userType === 0 ? (null) : (<button
+
+                            className="more-details"
+                            onClick={() =>
+                              handleKPIClick(
+                                kpi.title,
+                                kpi.sidepanel,
+                                kpi.id,
+                                kpi.description
+                              )
+                            }
+                            title={
+                              userType === 0
+                                ? "Show more details is available for premium users only"
+                                : ""
+                            }
+                          >
+                            <Eye className="w-4 h-4" /> View
+                          </button>)
+                        }
+
                       </p>
-                      {/* <p className="description h-full">{kpi.description}</p> */}
                     </div>
                   ))}
                 </div>
+
                 <BreachExposureTimeline
                   data={dashboard?.breachTimeline?.data}
                   onValueClick={handleBreachExposureTimelineClick}
@@ -252,71 +327,16 @@ const CredentialExposure = () => {
                 <ExposureCategories
                   data={dashboard?.exposureCategories?.data || []}
                 />
-                {/* <div className="p-[24px] bg-[#19191954] rounded-[24px] border border-[#474747a6]">
-                  <h2 className="text-[24px] font-semibold text-[#fff]">
-                    Breach Sources by Recency and Impact
-                  </h2>
-                  <p className="text-[16px] font-normal text-[#A8A8A8] mt-2">
-                    Sources sorted by recency and impact
-                  </p>
-                  <div className="max-h-[300px] overflow-y-auto pr-3">
-                    {dashboard?.overview?.breachSourcesByCriticality?.data?.map(
-                      (source: any, index: number) => (
-                        <div
-                          className="w-full flex flex-col gap-2 mt-4 "
-                          key={index}
-                        >
-                          <p className="flex items-center gap-3 mb-1">
-                            <span
-                              className={`text-[#fff] text-[16px] font-normal ${
-                                source["Breach Name"] === "MASKED_DATA"
-                                  ? "blur-sm"
-                                  : ""
-                              }`}
-                            >
-                              {source["Breach Name"] || "Unknown"}
-                            </span>
-                            {source.Recent &&
-                              source["Breach Name"] !== "MASKED_DATA" && (
-                                <span className="text-[#FFFFFF] text-[14px] font-medium bg-gradient-to-r from-[#ffffff33] to-[#ffffff05] rounded-full px-3 py-1 border border-[#FFFFFF80]">
-                                  Recent
-                                </span>
-                              )}
-
-                            <span
-                              className={`text-[#FFFFFF] text-[14px] font-medium ml-auto ${
-                                source["Breach Name"] === "MASKED_DATA"
-                                  ? "blur-sm"
-                                  : ""
-                              }`}
-                            >
-                              {source["Count"] || 0}
-                            </span>
-                          </p>
-                          <Progress
-                            color="#fff"
-                            gradient="linear-gradient(to right, #FFFFFF, #B2AEAE,#898383)"
-                            value={source["Count"] || 0}
-                            className="h-[8px] w-full bg-[#5c65754b]"
-                          />
-                        </div>
-                      )
-                    )}
-                  </div>
-                </div> */}
               </div>
-
               <IdentityOverview
                 onBreachDataClick={handleBreachDataClick}
                 sessionId={sessionId}
                 apolloData={dashboard?.apolloResponse}
                 userType={userType}
               />
-              {/* Detailed Accounts Section start */}
               <ExposedAccountsSection
                 data={dashboard?.detailedAccounts?.exposedAccounts?.data || []}
               />
-              {/* Breach Sources Analysis Section start */}
               <BreachSourceAnalysisSection
                 data={
                   dashboard?.breachSourcesAnalysis?.breachSourcesAnalysis?.data
@@ -325,81 +345,16 @@ const CredentialExposure = () => {
                   handleBreachSourcesAnalysisClick
                 }
               />
-              {/* Geographic Distribution Section */}
               <GeographicDistribution
                 geographicData={dashboard?.geographicDistribution?.data || []}
               />
-              {/* Critical Findings Section */}
-              {/* <div className="p-[24px]">
-                <h2 className="text-[24px] font-semibold text-[#fff]">
-                  Critical Findings{" "}
-                  <span className="text-[#d4d4d4] text-[20px] font-normal ml-2">
-                    (coming soon)
-                  </span>
-                </h2>
-                <p className="text-[16px] font-normal text-[#A8A8A8] mt-2">
-                  Attention required to address these critical issues
-                </p>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-5">
-                  {dashboard?.overview?.criticalFindings?.attentionRequired?.map(
-                    (item: any, index: number) => (
-                      <div
-                        key={index}
-                        className="flex flex-col  items-center justify-center p-[24px] bg-[#14171bc0] border border-[#2145bba6] rounded-[24px]"
-                      >
-                        <p className="text-[#fff] text-[46px] font-bold mb-2">
-                          {item.value || 0}
-                        </p>
-                        <p className="text-[#fff] text-[16px] font-semibold mb-2 text-center">
-                          {item.title}
-                        </p>
-                        <p className="text-[#A8A8A8] text-[14px] font-normal text-center">
-                          {item.description}
-                        </p>
-                      </div>
-                    )
-                  )}
-                </div>
-              </div> */}
-              {/* Risk Indicators Section */}
-              {/* <>
-                <h2 className="dashboard-section-title mt-5">
-                  Risk Indicators
-                </h2>
-                <p className="dashboard-section-description mb-2">
-                  Potential indicators of ongoing threats
-                </p>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
-                  {dashboard?.overview?.criticalFindings?.riskIndicators?.map(
-                    (indicator: any, index: number) => (
-                      <div
-                        key={index}
-                        className="p-[24px] bg-[var(--theme-card-bg)] border border-[var(--table-border)] rounded-[12px] flex items-center gap-4"
-                      >
-                        <p className="text-[--table-header-text] text-[48px] font-medium w-12">
-                          {indicator?.value}
-                        </p>
-                        <div className="flex-1">
-                          <p className="text-[--table-header-text] text-[16px] font-semibold mb-2">
-                            {indicator?.title || "Unknown"}
-                          </p>
-                          <p className="text-[--table-body-text] text-[14px] font-normal">
-                            {indicator?.description || "Unknown"}
-                          </p>
-                        </div>
-                      </div>
-                    )
-                  )}
-                </div>
-              </> */}
+
               <RiskIndicators data={dashboard?.riskIndicators || []} />
-              {/* Mitre Attack Section */}
 
               <MittreAttack
                 mitreAttackData={dashboard.mitreAttackNew}
                 userType={userType}
               />
-              {/* Recommendations Section */}
               <SecurityRecommendations userType={userType} />
             </>
           )}
