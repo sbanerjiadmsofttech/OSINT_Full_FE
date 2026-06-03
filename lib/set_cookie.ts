@@ -94,14 +94,14 @@ export const setBrowserCookie = (setCookie: string) => {
     cookies().set(
       "accessToken",
       accessTokenCookie.value,
-      parseCookieOptions(accessTokenCookie.attrs)
+      parseCookieOptions(accessTokenCookie.attrs),
     );
   }
   if (refreshTokenCookie) {
     cookies().set(
       "refreshToken",
       refreshTokenCookie.value,
-      parseCookieOptions(refreshTokenCookie.attrs)
+      parseCookieOptions(refreshTokenCookie.attrs),
     );
   }
 };
@@ -145,6 +145,8 @@ export const parseBackendExpiryFromSetCookie = (setCookieHeader: string) => {
     //   return Math.floor(new Date(access.expires).getTime() / 1000);
     // }
     if (typeof access.maxAge !== "undefined") {
+      // We are computing the expiry timestamp by adding the Max-Age (in seconds) from the "accessToken" cookie
+      // to the current Unix timestamp, resulting in the absolute expiry time (in seconds since epoch).
       return Number(access.maxAge);
     }
     // Fallback: if cookie value is a JWT, decode `exp`
@@ -152,7 +154,7 @@ export const parseBackendExpiryFromSetCookie = (setCookieHeader: string) => {
       try {
         const payloadJson = Buffer.from(
           access.value.split(".")[1],
-          "base64"
+          "base64",
         ).toString("utf8");
         const payload = JSON.parse(payloadJson);
         if (typeof payload.exp === "number") return payload.exp;

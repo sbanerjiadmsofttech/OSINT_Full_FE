@@ -19,7 +19,7 @@
 //               <div className="flex items-center z-10">
 //                 {/* <h1 className="text-3xl font-bold text-white">K2K Discovery</h1> */}
 //                 <Image
-//                   src="/img/k2k-labs-logo-light.svg"
+//                   src="/img/k2k-horizon-logo-light.svg"
 //                   alt="logo"
 //                   width={130}
 //                   height={60}
@@ -154,6 +154,7 @@ import { CTASection } from "@/components/landing/cta-section";
 import { FAQSection } from "@/components/landing/faq-section";
 import { Footer } from "@/components/landing/footer";
 import { BookDemoModal } from "@/components/landing/book-demo-modal";
+import { FrameworksSection } from "@/components/landing/frameworks-section";
 
 export default function LandingPage() {
   return (
@@ -161,6 +162,7 @@ export default function LandingPage() {
       <Navbar />
       <Hero />
       <TrustBar />
+      <FrameworksSection />
       <FeaturesSection />
       <HowItWorks />
       <DataSources />

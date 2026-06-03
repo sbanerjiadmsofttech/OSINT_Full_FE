@@ -10,17 +10,15 @@ import { useSearchParams } from "next/navigation";
 import {
   Download,
   Globe,
-  Globe2,
   IdCard,
   KeyRound,
   ShieldAlert,
   VenetianMaskIcon,
-  WholeWordIcon,
 } from "lucide-react";
 import Countdown from "../countdown";
 import { Spinner } from "../ui/spinner";
-import { PDFDocument } from "pdf-lib";
 import { useTheme } from "next-themes";
+import { useRouter } from "next/navigation";
 
 const CommonDashboard = () => {
   const { sessionId, data, updateData } = useDashboard();
@@ -36,6 +34,7 @@ const CommonDashboard = () => {
   const [overallScore, setOverallScore] = useState<number>(0);
   const [domainLogo, setDomainLogo] = useState<string>("/icon/globe-search.svg");
   const [isDownloading, setIsDownloading] = useState(false);
+  const router = useRouter();
   const getFaviconUrl = (query: string) => {
     if (!query?.trim()) return "/icon/globe-search.svg";
 
@@ -48,60 +47,144 @@ const CommonDashboard = () => {
     }
   };
 
-  // Modified to allow download of encrypted PDF without using pdf-lib manipulations.
-  const downloadPDF = async () => {
+  const reportPdfDateLabel = () =>
+    new Date().toLocaleString("en-GB", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+
+  const downloadReportPdfFromApi = async (
+    extraBody: Record<string, unknown> = {},
+  ) => {
     setIsDownloading(true);
     try {
-      const res = await fetch("/api/generateDashboardPdf", {
+      const res = await fetch("/api/generate-pdf-report", {
         method: "POST",
+        credentials: "include",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ sessionId, usecases: useCases.split(",") }),
+        body: JSON.stringify({
+          sessionId,
+          searchQuery,
+          inputType,
+          useCases,
+          date: reportPdfDateLabel(),
+          ...extraBody,
+        }),
       });
 
-      if (res.ok) {
-        const data = await res.json();
-        if (data.status && data.pdfBase64) {
-          // Decode base64 to Uint8Array
-          const pdfData = data.pdfBase64;
-          const byteArray = Uint8Array.from(atob(pdfData), (char) =>
-            char.charCodeAt(0)
-          );
-
-          // Simply create the Blob and download, skipping pdf-lib because the pdf could be encrypted.
-          const blob = new Blob([byteArray], { type: "application/pdf" });
-          const url = URL.createObjectURL(blob);
-          const link = document.createElement("a");
-          link.href = url;
-          link.download =
-            "report-" +
-            searchQuery +
-            "-" +
-            new Date().toLocaleString("en-US", {
-              year: "numeric",
-              month: "short",
-              day: "numeric",
-              hour: "2-digit",
-              minute: "2-digit",
-              second: "2-digit",
-            }) +
-            ".pdf";
-          document.body.appendChild(link);
-          link.click();
-          document.body.removeChild(link);
-          URL.revokeObjectURL(url);
-        } else {
-          console.error("Failed to generate PDF");
+      const contentType = res.headers.get("content-type") ?? "";
+      if (!res.ok) {
+        let message = "Failed to generate PDF";
+        try {
+          const errData = await res.json();
+          message = errData?.error || message;
+        } catch {
+          // keep fallback message
         }
-      } else {
-        console.error("Failed to generate PDF");
+        throw new Error(message);
       }
+
+      if (!contentType.includes("application/pdf")) {
+        let message = "Server did not return a PDF file";
+        try {
+          const errData = await res.json();
+          message = errData?.error || message;
+        } catch {
+          // keep fallback message
+        }
+        throw new Error(message);
+      }
+
+      const blob = await res.blob();
+      if (!blob || blob.size === 0) {
+        throw new Error("Received empty PDF response");
+      }
+
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      const safeQuery = String(searchQuery || "report")
+        .replace(/[^\w.-]+/g, "-")
+        .replace(/-+/g, "-");
+      const prefix = extraBody.isWeekly ? "weekly-report" : "report";
+      link.href = url;
+      link.download = `${prefix}-${safeQuery}-${new Date()
+        .toISOString()
+        .replace(/[:.]/g, "-")}.pdf`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
     } catch (e) {
       console.error("Error while downloading PDF", e);
+    } finally {
+      setIsDownloading(false);
     }
-    setIsDownloading(false);
   };
+
+  const downloadWeeklyPDF = () =>
+    downloadReportPdfFromApi({ isWeekly: true });
+
+  const downloadPDF = () => downloadReportPdfFromApi();
+
+  // Modified to allow download of encrypted PDF without using pdf-lib manipulations.
+  // const downloadPDF = async () => {
+  //   setIsDownloading(true);
+  //   try {
+  //     const res = await fetch("/api/generateDashboardPdf", {
+  //       method: "POST",
+  //       headers: {
+  //         "Content-Type": "application/json",
+  //       },
+  //       body: JSON.stringify({ sessionId, usecases: useCases.split(",") }),
+  //     });
+
+  //     if (res.ok) {
+  //       const data = await res.json();
+  //       if (data.status && data.pdfBase64) {
+  //         // Decode base64 to Uint8Array
+  //         const pdfData = data.pdfBase64;
+  //         const byteArray = Uint8Array.from(atob(pdfData), (char) =>
+  //           char.charCodeAt(0)
+  //         );
+
+  //         // Simply create the Blob and download, skipping pdf-lib because the pdf could be encrypted.
+  //         const blob = new Blob([byteArray], { type: "application/pdf" });
+  //         const url = URL.createObjectURL(blob);
+  //         const link = document.createElement("a");
+  //         link.href = url;
+  //         link.download =
+  //           "report-" +
+  //           searchQuery +
+  //           "-" +
+  //           new Date().toLocaleString("en-US", {
+  //             year: "numeric",
+  //             month: "short",
+  //             day: "numeric",
+  //             hour: "2-digit",
+  //             minute: "2-digit",
+  //             second: "2-digit",
+  //           }) +
+  //           ".pdf";
+  //         document.body.appendChild(link);
+  //         link.click();
+  //         document.body.removeChild(link);
+  //         URL.revokeObjectURL(url);
+  //       } else {
+  //         console.error("Failed to generate PDF");
+  //       }
+  //     } else {
+  //       console.error("Failed to generate PDF");
+  //     }
+  //   } catch (e) {
+  //     console.error("Error while downloading PDF", e);
+  //   }
+  //   setIsDownloading(false);
+  // };
 
   useEffect(() => {
     // console.log("data", data);
@@ -250,6 +333,20 @@ const CommonDashboard = () => {
           >
             <Download className="w-5 h-5 bg-white rounded-full p-1 text-[--theme-color]" />
             {isDownloading ? "Downloading..." : "Download Report"}
+          </button>
+          <button
+            disabled={userType === 0}
+            className={`text-[12px] bg-[--theme-color] text-white  rounded-full flex items-center gap-1 p-1 pr-2 mt-3
+               ${userType === 0 ? "opacity-50 cursor-not-allowed" : ""}`}
+            title={
+              userType === 0
+                ? "Download report is available for premium users only"
+                : ""
+            }
+            onClick={downloadWeeklyPDF}
+          >
+            <Download className="w-5 h-5 bg-white rounded-full p-1 text-[--theme-color]" />
+            {isDownloading ? "Downloading ... Weekly Report" : "Download Weekly Report"}
           </button>
         </div>
         <div className="overlay-bubbles">

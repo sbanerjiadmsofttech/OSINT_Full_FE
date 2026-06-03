@@ -68,7 +68,6 @@ const VerifyEmail = () => {
         //   const updatedSession = await update({
         //     user: { ...session?.user, isVerified: true },
         //   });
-        //   console.log("updatedSession", updatedSession);
         //   showToast(
         //     "Email verified successfully!",
         //     "Your email has been verified successfully.",
@@ -79,7 +78,7 @@ const VerifyEmail = () => {
         //   );
         // }
         if (data?.verified) {
-          console.log("Calling update() now...");
+          // console.log("Calling update() now...");
           if (!freshSession || !freshSession?.user) {
             console.warn("Session not ready yet");
             return;
@@ -87,7 +86,7 @@ const VerifyEmail = () => {
           const updated = await update({
             user: { ...freshSession.user, isVerified: true },
           });
-          console.log("Updated session:", updated);
+          // console.log("Updated session:", updated);
 
           router.refresh(); // invalidate the RSC cache
           router.replace("/search");
@@ -116,7 +115,7 @@ const VerifyEmail = () => {
         throw new Error(errorData.message || "Resending email failed");
       }
       const data = await response.json();
-      console.log(data);
+      // console.log(data);
       showToast("Email resend successfully!", {
         type: "success",
         icon: <IoCheckmarkCircleOutline className="text-2xl text-green-500" />,
@@ -130,7 +129,7 @@ const VerifyEmail = () => {
   };
 
   useEffect(() => {
-    console.log("session", session);
+    // console.log("session", session);
     if (session && session.user && session.user.isVerified) {
       // window.location.reload();
       showToast("Email verified successfully!", {
@@ -154,7 +153,7 @@ const VerifyEmail = () => {
         </Link>
         <Link href="/" className="">
           <Image
-            src="/img/k2k-labs-logo-light.svg"
+            src="/img/k2k-horizon-logo-light.svg"
             alt="logo"
             width={100}
             height={50}

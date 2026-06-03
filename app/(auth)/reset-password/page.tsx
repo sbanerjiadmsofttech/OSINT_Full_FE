@@ -117,7 +117,7 @@ const ResetPassword = () => {
         </Link>
         <Link href="/" className="">
           <Image
-            src="/img/k2k-labs-logo-light.svg"
+            src="/img/k2k-horizon-logo-light.svg"
             alt="logo"
             width={100}
             height={50}

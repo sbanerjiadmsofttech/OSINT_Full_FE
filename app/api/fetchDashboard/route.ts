@@ -1,4 +1,8 @@
 import { NextResponse } from "next/server";
+import {
+  isTokenExpiredApiError,
+  tokenExpiredResponse,
+} from "@/lib/token-expired";
 
 export async function POST(request: Request) {
   try {
@@ -23,6 +27,10 @@ export async function POST(request: Request) {
     );
     const data = await resultResponse.json();
 
+    if (isTokenExpiredApiError(data)) {
+      return tokenExpiredResponse();
+    }
+
     if (!resultResponse.ok) {
       return NextResponse.json(
         {
@@ -33,7 +41,6 @@ export async function POST(request: Request) {
       );
     }
 
-    // Forward any set-cookie headers from the API response to the frontend
     const response = NextResponse.json(data, { status: resultResponse.status });
 
     return response;

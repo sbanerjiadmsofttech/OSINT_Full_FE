@@ -107,7 +107,7 @@ const ProfilePage = () => {
       const response = await fetch("/api/getAccountDetails", options);
       if (response.ok) {
         const data = await response.json();
-        console.log("data", data);
+        // console.log("data", data);
         setAccountData(data);
       } else {
         showToast("Failed to get account data", {
@@ -171,7 +171,7 @@ const ProfilePage = () => {
         to: dateRange.to?.toISOString() || null
       }
     }
-    console.log("filters", filters)
+    // console.log("filters", filters)
     getAccountData(filters);
   }
 

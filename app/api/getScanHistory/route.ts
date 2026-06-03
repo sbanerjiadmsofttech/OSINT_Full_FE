@@ -16,10 +16,9 @@ export async function GET(request: Request) {
           : "",
       },
     };
-    console.log(options);
     const resultResponse = await fetch(
       process.env.DATA_API + "/getScanHistory",
-      options
+      options,
     );
     const data = await resultResponse.json();
 
@@ -28,7 +27,7 @@ export async function GET(request: Request) {
         {
           error: data?.error || "Failed to start search via external API",
         },
-        { status: resultResponse.status }
+        { status: resultResponse.status },
       );
     }
 
@@ -41,7 +40,7 @@ export async function GET(request: Request) {
       {
         error: error instanceof Error ? error.message : "Internal server error",
       },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

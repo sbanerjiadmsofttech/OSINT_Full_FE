@@ -14,10 +14,18 @@ export default withAuth(
 
     // Respect backend expiry we set on the token
     if (token?.backendExp && token.backendExp <= now) {
-      const res = NextResponse.redirect(new URL("/auth/login", req.url));
-      // optional: clear cookies to avoid flicker
-      res.cookies.set("next-auth.session-token", "", { maxAge: 0 });
-      res.cookies.set("__Secure-next-auth.session-token", "", { maxAge: 0 });
+      const res = NextResponse.redirect(
+        new URL("/login?error=SessionExpired", req.url),
+      );
+
+      res.cookies.set("next-auth.session-token", "", { maxAge: 0, path: "/" });
+      res.cookies.set("__Secure-next-auth.session-token", "", {
+        maxAge: 0,
+        path: "/",
+      });
+      res.cookies.set("accessToken", "", { maxAge: 0, path: "/" });
+      res.cookies.set("refreshToken", "", { maxAge: 0, path: "/" });
+
       return res;
     }
 
@@ -31,7 +39,9 @@ export default withAuth(
       return NextResponse.redirect(new URL("/verify-email", req.url));
     }
 
-    return NextResponse.next();
+    const res = NextResponse.next();
+    res.headers.set("x-pathname", pathname);
+    return res;
   },
   {
     callbacks: {
@@ -45,9 +55,15 @@ export default withAuth(
         return true;
       },
     },
-  }
+  },
 );
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/search/:path*", "/scanning/:path*"],
+  matcher: [
+    "/dashboard/:path*",
+    "/search/:path*",
+    "/scanning/:path*",
+    "/weekly-report",
+    "/report",
+  ],
 };

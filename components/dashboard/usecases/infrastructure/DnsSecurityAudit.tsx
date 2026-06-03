@@ -979,9 +979,7 @@ const DnsSecurityAudit = ({ data, userType }: { data: any, userType: number }) =
     };
 
     // const [hovering, setHovering] = useState(false);
-    console.log(activeTab);
     const dnsSummary = data?.summary;
-    console.log(data);
     return (
         <div className="">
             <h2 className="dashboard-section-title mt-5">DNS Security Audit</h2>

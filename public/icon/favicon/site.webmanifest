@@ -1,6 +1,6 @@
 {
-  "name": "K2K Discovery",
-  "short_name": "K2K",
+  "name": "K2K Horizon",
+  "short_name": "Horizon",
   "icons": [
     {
       "src": "/web-app-manifest-192x192.png",
@@ -15,7 +15,7 @@
       "purpose": "maskable"
     }
   ],
-  "theme_color": "#83b2f9",
-  "background_color": "#ffffff",
+  "theme_color": "7748ff",
+  "background_color": "#0b0b0b",
   "display": "standalone"
 }

@@ -1,61 +1,49 @@
 "use client";
-import React from "react";
+
+import React, { useState } from "react";
 import {
   Table,
-  TableCaption,
-  TableHeader,
   TableBody,
   TableCell,
   TableHead,
+  TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import ClassicLoader from "@/components/loader";
-import { IoCheckmarkCircleOutline } from "react-icons/io5";
-import { TbLoader, TbShieldCog } from "react-icons/tb";
-import { MdOutlineDelete } from "react-icons/md";
+import { TbHistory, TbLoader, TbShieldCog } from "react-icons/tb";
+import { MdClose, MdOutlineDelete } from "react-icons/md";
 import { useRouter } from "next/navigation";
-import { useTheme } from "next-themes";
 import Image from "next/image";
-import { cn } from "@/lib/utils"
-import { FaArrowRight, FaEye, FaServer, FaUser, FaUserLock } from "react-icons/fa";
-import { IoIosArrowForward } from "react-icons/io";
-import { BsPersonFillExclamation } from "react-icons/bs";
-import { FiGlobe } from "react-icons/fi";
+import { cn } from "@/lib/utils";
+import { FaEye } from "react-icons/fa";
 import { LuIdCard } from "react-icons/lu";
-import { Globe } from "lucide-react";
+import { CalendarClock, Globe, Zap } from "lucide-react";
+import {
+  formatHistoryDate,
+  getDeleteId,
+  getScheduleSummary,
+  type ScanHistoryTab,
+} from "@/lib/scan-history-utils";
+import ScheduledScans from "./ScheduledScans";
 
 function getScoreColor(score: number) {
-  if (score >= 80) return "text-emerald-400"
-  if (score >= 60) return "text-amber-400"
-  return "text-red-400"
-}
-
-function getScoreBg(score: number) {
-  if (score >= 80) return "bg-emerald-500/10 border-emerald-500/20"
-  if (score >= 60) return "bg-amber-500/10 border-amber-500/20"
-  return "bg-red-500/10 border-red-500/20"
-}
-
-function getScoreBorderColor(score: number) {
-  if (score >= 80) return "border-emerald-500"
-  if (score >= 60) return "border-amber-500"
-  return "border-red-500"
+  if (score >= 80) return "text-emerald-400";
+  if (score >= 60) return "text-amber-400";
+  return "text-red-400";
 }
 
 function getScoreRingColor(score: number) {
-  if (score >= 80) return "stroke-emerald-400"
-  if (score >= 60) return "stroke-amber-400"
-  return "stroke-red-400"
+  if (score >= 80) return "stroke-emerald-400";
+  if (score >= 60) return "stroke-amber-400";
+  return "stroke-red-400";
 }
 
-
-
-// Circular progress component
 function CircularProgress({ score, size = 48 }: { score: number; size?: number }) {
-  const strokeWidth = 3
-  const radius = (size - strokeWidth) / 2
-  const circumference = radius * 2 * Math.PI
-  const offset = circumference - (score / 100) * circumference
+  const strokeWidth = 3;
+  const radius = (size - strokeWidth) / 2;
+  const circumference = radius * 2 * Math.PI;
+  const offset = circumference - (score / 100) * circumference;
 
   return (
     <div className="relative" style={{ width: size, height: size }}>
@@ -83,31 +71,39 @@ function CircularProgress({ score, size = 48 }: { score: number; size?: number }
         />
       </svg>
       <div className="absolute inset-0 flex items-center justify-center">
-        <span className={cn("text-sm font-bold", getScoreColor(score))}>{score.toFixed(1)}</span>
+        <span className={cn("text-sm font-bold", getScoreColor(score))}>
+          {score.toFixed(1)}
+        </span>
       </div>
     </div>
-  )
+  );
 }
 
 type SearchHistoryProps = {
   historyLoading: boolean;
-  scanHistory: any[];
+  instantScans: any[];
+  scheduledScans: any[];
   deleteSearchHistory: (sessionId: string) => void;
+  cancelScheduledScan: (scheduledTaskId: string) => void;
 };
 
 const SearchHistory = ({
   historyLoading,
-  scanHistory,
+  instantScans,
+  scheduledScans,
   deleteSearchHistory,
+  cancelScheduledScan,
 }: SearchHistoryProps) => {
-  const { theme } = useTheme();
   const router = useRouter();
+  const [activeTab, setActiveTab] = useState<ScanHistoryTab>("instant");
 
   const getFaviconUrl = (query: string) => {
     if (!query?.trim()) return "/icon/globe-search.svg";
 
     try {
-      const normalizedUrl = /^https?:\/\//i.test(query) ? query : `https://${query}`;
+      const normalizedUrl = /^https?:\/\//i.test(query)
+        ? query
+        : `https://${query}`;
       const hostname = new URL(normalizedUrl).hostname;
       return `https://www.google.com/s2/favicons?domain=${hostname}&sz=64`;
     } catch {
@@ -115,272 +111,391 @@ const SearchHistory = ({
     }
   };
 
-  //   console.log("scanHistory", scanHistory);
+  const renderDomainCell = (query: string, subtitle: string) => (
+    <p className="flex items-center gap-2">
+      <span className="bg-[var(--table-border)] rounded-md p-1 w-[35px] h-[35px] flex items-center justify-center">
+        <Image
+          src={getFaviconUrl(query)}
+          alt=""
+          width={25}
+          height={25}
+          unoptimized
+          onError={(e) => {
+            e.currentTarget.onerror = null;
+            e.currentTarget.src = "/icon/globe-search.svg";
+          }}
+        />
+      </span>
+      <span className="flex flex-col">
+        <span className="text-sm font-medium">{query}</span>
+        <span className="text-sm text-gray-500">{subtitle}</span>
+      </span>
+    </p>
+  );
+
+  const renderUsecaseTags = (usecases: any[] | undefined) => {
+    if (!usecases?.length) {
+      return (
+        <span className="text-sm text-[var(--theme-text-secondary)]">—</span>
+      );
+    }
+
+    return (
+      <p className="flex flex-col gap-2">
+        {usecases.map((usecase: any) => (
+          <span
+            key={usecase.usecaseId ?? usecase.name}
+            className={`text-sm text-[var(--theme-text-secondary)] flex items-center gap-2 bg-[var(--table-header-bg)] rounded-sm p-1 px-3 border-0 border-l-4 ${usecase.usecaseId === "spoofed_domains"
+              ? "border-l-[#dd8b47]"
+              : usecase.usecaseId === "infrastructure"
+                ? "border-l-[#5e68f0]"
+                : "border-l-[#7737df]"
+              }`}
+          >
+            {usecase.usecaseId === "spoofed_domains" ? (
+              <Globe size={16} className="mr-1 text-[#dd8b47]" />
+            ) : usecase.usecaseId === "infrastructure" ? (
+              <TbShieldCog size={16} className="mr-1 text-[#5e68f0]" />
+            ) : (
+              <LuIdCard size={16} className="mr-1 text-[#7737df]" />
+            )}
+            {usecase.name}
+            <span
+              className={cn(
+                "ml-auto font-bold",
+                getScoreColor(usecase.riskScore?.overallScore ?? 0)
+              )}
+            >
+              {typeof usecase.riskScore?.overallScore === "number"
+                ? usecase.riskScore.overallScore.toFixed(1)
+                : "N/A"}
+            </span>
+          </span>
+        ))}
+      </p>
+    );
+  };
+
+  const emptyState = (tab: ScanHistoryTab) => (
+    <div className="search-history-empty">
+      {tab === "instant" ? (
+        <>
+          <Zap size={22} className="text-[var(--theme-color)]" aria-hidden />
+          <p className="search-history-empty-title">No instant scans yet</p>
+          <p className="search-history-empty-text">
+            Run a search above to start your first scan. Results appear here
+            when the scan completes.
+          </p>
+        </>
+      ) : (
+        <>
+          <CalendarClock
+            size={22}
+            className="text-[var(--theme-color)]"
+            aria-hidden
+          />
+          <p className="search-history-empty-title">No scheduled scans</p>
+          <p className="search-history-empty-text">
+            Switch to Schedule on the search card to plan one-off or recurring
+            scans. They will show up here until they run.
+          </p>
+        </>
+      )}
+    </div>
+  );
 
   return (
-    <>
-      {historyLoading ? (
-        <div className="flex justify-center items-center  py-10 min-h-[calc(60vh-200px)]">
+    <div className="search-history">
+      <div className="search-history-top">
+        <h2 className="flex items-center gap-2 text-xl font-normal">
+          <TbHistory size={24} aria-hidden className="text-[var(--theme-color)]" />
+          Scan History</h2>
+        {/* <Tabs defaultValue="account" className="w-[500px]">
+          <TabsList>
+            <TabsTrigger value="account"> <Zap size={14} aria-hidden />
+              Instant scans
+              <span className="search-history-tab-count">{instantScans.length}</span>
+            </TabsTrigger>
+            <TabsTrigger value="password"> <CalendarClock size={14} aria-hidden />
+              Scheduled
+              <span className="search-history-tab-count">{scheduledScans.length}</span>
+            </TabsTrigger>
+          </TabsList>
+          <TabsContent value="account">Make changes to your account here.</TabsContent>
+          <TabsContent value="password">Change your password here.</TabsContent>
+        </Tabs> */}
+
+      </div>
+
+      {/* {historyLoading ? (
+        <div className="flex justify-center items-center py-10 min-h-[calc(40vh-120px)]">
           <ClassicLoader />
         </div>
       ) : (
-        <div className="search-history">
-          <h2 className="">Search History</h2>
-          {/* <Table className="w-full dashboard-table mt-5" containerClassName="max-h-[400px] overflow-y-auto">
-                  <TableCaption className="text-[var(--theme-text-secondary)]">A list of your recent scans.</TableCaption>
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead className="w-[120px]">Search Query</TableHead>
-                      <TableHead className="w-[120px]">Status</TableHead>
-                      <TableHead className="">Completed At</TableHead>
-                      <TableHead className="w-[350px] ">
-                        <p className="flex w-full justify-between items-center gap-2">
-                          <span>Use Cases</span>
-                          <span>Risk Score</span>
-                        </p>
-                      </TableHead>
-                      <TableHead className="w-[100px] text-center">
-                        Results
-                      </TableHead>
-                      <TableHead className="w-[70px] text-center">
-                        Actions
-                      </TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {scanHistory.map((history) => (
-                      <TableRow key={history.sessionId} className="py-2">
-                        <TableCell className="font-medium text-white">
-                          {history.searchQuery}
-                        </TableCell>
-                        <TableCell className="w-[120px]">
-                          {history.status === "COMPLETED" ? (
-                            <span className="text-green-500">Completed</span>
-                          ) : (
-                            <span className="text-yellow-500">Running</span>
-                          )}
-                        </TableCell>
-                        <TableCell className="w-[200px]">
-                          {history?.completed_at
-                            ? new Date(history.completed_at).toLocaleString(
-                              undefined,
-                              {
-                                year: "numeric",
-                                month: "short",
-                                day: "numeric",
-                                hour: "2-digit",
-                                minute: "2-digit",
-                                second: "2-digit",
-                              }
-                            )
-                            : "-"}
-                        </TableCell>
-                        <TableCell className="max-w-[350px]">
-                          {history?.usecases?.map((usecase: any) => (
-                            <>
-                              <div
-                                className="flex justify-between mb-1 items-center border border-[#cccccc3b] rounded-lg p-2"
-                                key={usecase?.name}
-                              >
-                                <p className="flex items-center gap-2">
-                                  {usecase.status === "COMPLETED" ? (
-                                    <IoCheckmarkCircleOutline
-                                      size={16}
-                                      className="text-green-500"
-                                    />
-                                  ) : (
-                                    <TbLoader
-                                      size={16}
-                                      className="text-slate-300"
-                                    />
-                                  )}
-                                  <span className="text-[var(--theme-text)] text-[10px]">
-                                    {usecase.name}
-                                  </span>
-                                </p>
-                                {usecase?.riskScore?.overallScore && (
-                                  <p className="text-[var(--theme-text-secondary)] text-[10px]">
-                                    {usecase?.riskScore?.overallScore.toFixed(
-                                      0
-                                    )}{" "}
-                                    <span className="text-[var(--theme-text-secondary)]">/ 100</span>
-                                  </p>
-                                )}
-                              </div>
-                            </>
-                          ))}
-                        </TableCell>
-                        <TableCell className="text-right  gap-2 align-middle">
-                          {history.status === "COMPLETED" ? (
+        < Tabs defaultValue="instant" className="w-full p-0 m-0">
+          <TabsList className="bg-transparent p-0 mb-0 search-history-tabs">
+            <TabsTrigger value="instant"
+              className={`search-history-tab ${activeTab === "instant" ? "active" : ""} rounded-b-none`}
+              onClick={() => setActiveTab("instant")}>
+              <Zap size={14} aria-hidden className="data-[state=active]:text-[var(--theme-color)]" />
+              Instant scans
+              <span className="search-history-tab-count">{instantScans.length}</span>
+            </TabsTrigger>
+            <TabsTrigger value="scheduled"
+              className={`search-history-tab ${activeTab === "scheduled" ? "active" : ""} rounded-b-none`}
+              onClick={() => setActiveTab("scheduled")}>
+              <CalendarClock size={14} aria-hidden />
+              Scheduled
+              <span className="search-history-tab-count">{scheduledScans.length}</span>
+            </TabsTrigger>
+          </TabsList>
+          <TabsContent value="instant" className="bg-[var(--theme-card-bg)] p-2 mt-0 rounded-t-none">
+            <Table
+              className="dashboard-table"
+              containerClassName="max-h-[400px] overflow-y-auto "
+            >
+              <TableHeader>
+                <TableRow>
+                  <TableHead className="w-[30%]">Domain</TableHead>
+                  <TableHead className="w-[10%]">Score</TableHead>
+                  <TableHead className="w-[50%]">Usecases</TableHead>
+                  <TableHead className="w-[10%] text-center">Actions</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {instantScans.map((history: any) => {
+                  const scores = (history.usecases ?? [])
+                    .map((u: any) => u?.riskScore?.overallScore)
+                    .filter(
+                      (s: unknown): s is number =>
+                        typeof s === "number" && !Number.isNaN(s)
+                    );
+                  const avg =
+                    scores.length > 0
+                      ? scores.reduce((a: number, b: number) => a + b, 0) /
+                      scores.length
+                      : null;
+
+                  return (
+                    <TableRow key={history.sessionId ?? getDeleteId(history)}>
+                      <TableCell className="w-[30%]">
+                        {renderDomainCell(
+                          history.searchQuery,
+                          formatHistoryDate(history.completed_at)
+                        )}
+                      </TableCell>
+                      <TableCell className="w-[10%]">
+                        {avg !== null ? (
+                          <CircularProgress score={avg} size={44} />
+                        ) : (
+                          <span className="text-sm text-[var(--theme-text-secondary)]">
+                            N/A
+                          </span>
+                        )}
+                      </TableCell>
+                      <TableCell className="w-[50%]">
+                        {renderUsecaseTags(history.usecases)}
+                      </TableCell>
+                      <TableCell className="w-[10%]">
+                        <p className="flex items-center gap-2 justify-center">
+                          {history.status !== "COMPLETED" ? (
                             <button
-                              className="text-blue-400 hover:underline"
+                              type="button"
+                              className="text-[var(--theme-text)] hover:underline flex items-center disabled:opacity-50 disabled:cursor-not-allowed"
                               onClick={() => {
                                 router.push(
-                                  `/dashboard?sessionId=${history.sessionId
-                                  }&inputType=${history.inputType
-                                  }&searchQuery=${history.searchQuery
-                                  }&useCases=${history.usecases
-                                    .map((usecase: any) => usecase.usecaseId)
-                                    .join(",")}`
+                                  `/scanning?sessionId=${history.sessionId}&inputType=${history.inputType}&searchQuery=${history.searchQuery}&useCases=${history.usecases.map((u: any) => u.usecaseId).join(",")}`
                                 );
                               }}
                             >
-                              View Results
+                              <TbLoader
+                                size={20}
+                                className="mr-1 text-[var(--theme-color)]"
+                              />
+                              Running
                             </button>
                           ) : (
-                            <span className="text-slate-400 mx-1">Running</span>
+                            <button
+                              type="button"
+                              className="text-[var(--theme-text)] hover:underline flex items-center"
+                              onClick={() => {
+                                router.push(
+                                  `/dashboard?sessionId=${history.sessionId}&inputType=${history.inputType}&searchQuery=${history.searchQuery}&useCases=${history.usecases.map((u: any) => u.usecaseId).join(",")}`
+                                );
+                              }}
+                            >
+                              <FaEye
+                                size={20}
+                                className="mr-1 text-[var(--theme-color)]"
+                              />
+                              View
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            className="text-[var(--critical)] hover:underline flex items-center"
+                            onClick={() =>
+                              deleteSearchHistory(getDeleteId(history))
+                            }
+                          >
+                            <MdOutlineDelete size={24} className="ml-4" />
+                          </button>
+                        </p>
+                      </TableCell>
+                    </TableRow>
+                  );
+                })}
+              </TableBody>
+            </Table></TabsContent>
+          <TabsContent value="scheduled" className="bg-[var(--theme-card-bg)] p-2 mt-0 rounded-t-none"><ScheduledScans scheduledScans={scheduledScans} /></TabsContent>
+        </Tabs>
+      )} */}
+      <div
+        className="search-history-tabs"
+        role="tablist"
+        aria-label="Search history type"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === "instant"}
+          className={`search-history-tab ${activeTab === "instant" ? "active" : ""}`}
+          onClick={() => setActiveTab("instant")}
+        >
+          <Zap size={14} aria-hidden />
+          Instant scans
+          <span className="search-history-tab-count">{instantScans.length}</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === "scheduled"}
+          className={`search-history-tab ${activeTab === "scheduled" ? "active" : ""}`}
+          onClick={() => setActiveTab("scheduled")}
+        >
+          <CalendarClock size={14} aria-hidden />
+          Scheduled
+          <span className="search-history-tab-count">
+            {scheduledScans.length}
+          </span>
+        </button>
+      </div>
+      {
+        historyLoading ? (
+          <div className="flex justify-center items-center py-10 min-h-[calc(40vh-120px)]">
+            <ClassicLoader />
+          </div>
+        ) : activeTab === "instant" ? (
+          instantScans.length === 0 ? (
+            emptyState("instant")
+          ) : (
+            <div className="bg-[var(--theme-card-bg)] p-2 mt-0 rounded-md rounded-tl-none">
+              <Table
+                className="dashboard-table"
+                containerClassName="max-h-[400px] overflow-y-auto mt-1"
+              >
+                <TableHeader>
+                  <TableRow>
+                    <TableHead className="w-[30%]">Domain</TableHead>
+                    <TableHead className="w-[10%]">Score</TableHead>
+                    <TableHead className="w-[50%]">Usecases</TableHead>
+                    <TableHead className="w-[10%] text-center">Actions</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {instantScans.map((history: any) => {
+                    const scores = (history.usecases ?? [])
+                      .map((u: any) => u?.riskScore?.overallScore)
+                      .filter(
+                        (s: unknown): s is number =>
+                          typeof s === "number" && !Number.isNaN(s)
+                      );
+                    const avg =
+                      scores.length > 0
+                        ? scores.reduce((a: number, b: number) => a + b, 0) /
+                        scores.length
+                        : null;
+
+                    return (
+                      <TableRow key={history.sessionId ?? getDeleteId(history)}>
+                        <TableCell className="w-[30%]">
+                          {renderDomainCell(
+                            history.searchQuery,
+                            formatHistoryDate(history.completed_at)
                           )}
                         </TableCell>
-                        <TableCell className="w-[70px] align-middle">
-                          <span
-                            onClick={() => {
-                              deleteSearchHistory(history.sessionId);
-                            }}
-                            className="cursor-pointer flex justify-center w-full "
-                          >
-                            <MdOutlineDelete
-                              size={20}
-                              className="text-red-500"
-                            />
-                          </span>
+                        <TableCell className="w-[10%]">
+                          {avg !== null ? (
+                            <CircularProgress score={avg} size={44} />
+                          ) : (
+                            <span className="text-sm text-[var(--theme-text-secondary)]">
+                              N/A
+                            </span>
+                          )}
+                        </TableCell>
+                        <TableCell className="w-[50%]">
+                          {renderUsecaseTags(history.usecases)}
+                        </TableCell>
+                        <TableCell className="w-[10%]">
+                          <p className="flex items-center gap-2 justify-center">
+                            {history.status !== "COMPLETED" ? (
+                              <button
+                                type="button"
+                                className="text-[var(--theme-text)] hover:underline flex items-center disabled:opacity-50 disabled:cursor-not-allowed"
+                                onClick={() => {
+                                  router.push(
+                                    `/scanning?sessionId=${history.sessionId}&inputType=${history.inputType}&searchQuery=${history.searchQuery}&useCases=${history.usecases.map((u: any) => u.usecaseId).join(",")}`
+                                  );
+                                }}
+                              >
+                                <TbLoader
+                                  size={20}
+                                  className="mr-1 text-[var(--theme-color)]"
+                                />
+                                Running
+                              </button>
+                            ) : (
+                              <button
+                                type="button"
+                                className="text-[var(--theme-text)] hover:underline flex items-center"
+                                onClick={() => {
+                                  router.push(
+                                    `/dashboard?sessionId=${history.sessionId}&inputType=${history.inputType}&searchQuery=${history.searchQuery}&useCases=${history.usecases.map((u: any) => u.usecaseId).join(",")}`
+                                  );
+                                }}
+                              >
+                                <FaEye
+                                  size={20}
+                                  className="mr-1 text-[var(--theme-color)]"
+                                />
+                                View
+                              </button>
+                            )}
+                            <button
+                              type="button"
+                              className="text-[var(--critical)] hover:underline flex items-center"
+                              onClick={() =>
+                                deleteSearchHistory(getDeleteId(history))
+                              }
+                            >
+                              <MdOutlineDelete size={24} className="ml-4" />
+                            </button>
+                          </p>
                         </TableCell>
                       </TableRow>
-                    ))}
-                  </TableBody>
-                </Table> */}
-          <Table className="dashboard-table" containerClassName="max-h-[400px] overflow-y-auto mt-3">
-            <TableHeader >
-              <TableRow>
-                <TableHead className="w-[30%]">Domain</TableHead>
-                <TableHead className="w-[10%]">Score</TableHead>
-                <TableHead className="w-[50%]">
-                  <p className="flex items-center justify-between gap-2">
-                    <span>Usecases</span>
-                    {/* <span>Risk Score</span> */}
-                  </p>
-                </TableHead>
-                <TableHead className="w-[10%] text-center">Actions</TableHead>
-              </TableRow>
-
-            </TableHeader>
-            <TableBody>
-              {scanHistory.map((history: any) => (
-                <TableRow key={history.sessionId}>
-                  <TableCell className="w-[30%]">
-                    <p className="flex items-center gap-2">
-                      <span className=" bg-[var(--table-border)] rounded-md p-1 w-[35px] h-[35px] flex items-center justify-center">
-                        <Image
-                          src={getFaviconUrl(history.searchQuery)}
-                          alt="domain-logo"
-                          width={25}
-                          height={25}
-                          unoptimized
-                          onError={(e) => {
-                            e.currentTarget.onerror = null;
-                            e.currentTarget.src = "/icon/globe-search.svg";
-                          }}
-                        />
-                      </span>
-                      <span className="flex flex-col">
-                        <span className="text-sm font-medium">{history.searchQuery}</span>
-                        <span className="text-sm text-gray-500">
-                          {(() => {
-                            const raw = history.completed_at;
-                            if (!raw) return "Unknown date";
-                            const dateObj = new Date(raw);
-                            if (isNaN(dateObj.getTime())) return "Invalid date";
-                            return dateObj.toLocaleString("en-US", {
-                              year: "numeric",
-                              month: "short",
-                              day: "2-digit",
-                              hour: "2-digit",
-                              minute: "2-digit",
-                              hour12: true,
-                            }).replace(",", "").replace(/(\d{4}) at/, "$1 at");
-                          })()}
-                        </span>
-
-                      </span>
-
-                    </p>
-                  </TableCell>
-                  <TableCell className="w-[10%]">
-                    {(() => {
-                      const scores = history.usecases.map((usecase: any) => usecase.riskScore.overallScore);
-                      if (scores.length === 0) return "N/A";
-                      const avg = scores.reduce((a: number, b: number) => a + b, 0) / scores.length;
-                      return <CircularProgress score={avg} size={44} />;
-                    })()}
-                  </TableCell>
-
-                  <TableCell className="w-[50%]">
-                    <p className="flex flex-col gap-2">
-                      {history.usecases.map((usecase: any) =>
-                        <span key={usecase.usecaseId}
-                          className={`text-sm text-[var(--theme-text-secondary)] flex items-center gap-2 bg-[var(--table-header-bg)] rounded-sm p-1 px-3 border-0 border-l-4 ${usecase.usecaseId === "spoofed_domains" ? "border-l-[#dd8b47]" : usecase.usecaseId === "infrastructure" ? "border-l-[#5e68f0]" : "border-l-[#7737df]"}`}>
-                          {
-                            usecase.usecaseId === "spoofed_domains" ?
-                              <Globe size={16} className="mr-1 text-[#dd8b47]" /> : usecase.usecaseId === "infrastructure" ?
-                                <TbShieldCog size={16} className="mr-1 text-[#5e68f0]" /> :
-                                <LuIdCard size={16} className="mr-1 text-[#7737df]" />
-                          }
-                          {/* <FaUserLock size={16} className="mr-1 text-[#dd8b47]" /> */}
-                          {usecase.name}
-                          {
-                            <span className={cn("ml-auto font-bold", getScoreColor(usecase.riskScore?.overallScore ?? 0))}>
-                              {typeof usecase.riskScore?.overallScore === "number"
-                                ? usecase.riskScore.overallScore.toFixed(1)
-                                : "N/A"}
-                            </span>
-
-                          }
-                        </span>)}
-                    </p>
-                  </TableCell>
-                  <TableCell className="w-[10%] ">
-                    <p className="flex items-center gap-2 justify-center">
-                      {history.status !== "COMPLETED" ?
-                        <button className="text-[var(--theme-text)] hover:underline flex items-center disabled:opacity-50 disabled:cursor-not-allowed"
-                          onClick={() => {
-                            router.push(`/scanning?sessionId=${history.sessionId}&inputType=${history.inputType}&searchQuery=${history.searchQuery}&useCases=${history.usecases.map((usecase: any) => usecase.usecaseId).join(",")}`);
-                          }}>
-
-                          <TbLoader size={20} className="mr-1 text-[var(--theme-color)]" />
-                          Running
-                        </button> :
-                        <button className="text-[var(--theme-text)] hover:underline flex items-center disabled:opacity-50 disabled:cursor-not-allowed"
-                          onClick={() => {
-                            router.push(`/dashboard?sessionId=${history.sessionId}&inputType=${history.inputType}&searchQuery=${history.searchQuery}&useCases=${history.usecases.map((usecase: any) => usecase.usecaseId).join(",")}`);
-                          }}>
-
-                          <FaEye size={20} className="mr-1 text-[var(--theme-color)]" />
-                          View
-                        </button>
-
-
-                      }
-                      {/* {history.status !== "COMPLETED" ? <TbLoader size={20} className="mr-1 text-[var(--theme-color)]" /> : <FaEye size={20} className="mr-1 text-[var(--theme-color)]" />}
-
-                      <button className="text-[var(--theme-text)] hover:underline flex items-center disabled:opacity-50 disabled:cursor-not-allowed"
-                        disabled={history.status !== "COMPLETED"}
-                        onClick={() => {
-                          router.push(`/dashboard?sessionId=${history.sessionId}&inputType=${history.inputType}&searchQuery=${history.searchQuery}&useCases=${history.usecases.map((usecase: any) => usecase.usecaseId).join(",")}`);
-                        }}>
-
-                        {history.status !== "COMPLETED" ? "Running" : "View"}
-                      </button> */}
-                      <button className="text-[var(--critical)] hover:underline flex items-center" onClick={() => {
-                        deleteSearchHistory(history.sessionId);
-                      }}><MdOutlineDelete size={24} className="ml-4 " /> </button>
-                    </p>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </div>
-      )}
-    </>
+                    );
+                  })}
+                </TableBody>
+              </Table>
+            </div>
+          )
+        ) : (
+          <div className="min-h-[400px] bg-[var(--theme-card-bg)] p-2 mt-0  rounded-md rounded-tl-none">
+            <ScheduledScans />
+          </div>
+        )
+      }
+    </div >
   );
 };
 

@@ -18,7 +18,6 @@ import { authOptions } from "@/lib/auth";
 //         }
 
 //         try {
-//           console.log("Credentials:", credentials);
 //           // For demo purposes, accept any email/password combination
 //           return {
 //             id: "1",
@@ -42,11 +41,6 @@ import { authOptions } from "@/lib/auth";
 //     async signIn({ user, account, profile }) {
 //       if (account?.provider === "google") {
 //         try {
-//           console.log("Google sign-in successful:", {
-//             user: user,
-//             account: account,
-//             profile: profile,
-//           });
 //           // TODO: Replace with your external API call for Google authentication
 //           // Example:
 //           // const response = await fetch('YOUR_API_ENDPOINT/auth/google', {
@@ -68,11 +62,6 @@ import { authOptions } from "@/lib/auth";
 //           // user.name = userData.name
 //           // user.image = userData.image
 
-//           console.log("Google sign-in successful:", {
-//             email: user.email,
-//             name: user.name,
-//             googleId: profile?.sub,
-//           });
 //           return true;
 //         } catch (error) {
 //           console.error("Google auth error:", error);

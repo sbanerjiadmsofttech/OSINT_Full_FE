@@ -28,7 +28,7 @@ export default function Dashboard() {
   if (!session) {
     return null; // Will redirect
   } else {
-    console.log("session", session);
+    // console.log("session", session);
   }
 
   const handleSignOut = async () => {

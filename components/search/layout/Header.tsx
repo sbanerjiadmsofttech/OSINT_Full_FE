@@ -1,5 +1,5 @@
 "use client";
-import React, { Suspense } from "react";
+import React, { Suspense, useEffect, useState } from "react";
 import { IoMdMoon } from "react-icons/io";
 import { FaBell } from "react-icons/fa";
 import { signOut, useSession } from "next-auth/react";
@@ -27,6 +27,9 @@ import Image from "next/image";
 
 const Header = ({ view }: { view: string | null }) => {
     const { data: session } = useSession({ required: true });
+    const [isThemeMounted, setIsThemeMounted] = useState(false);
+
+
     // const { data } = useDashboard();
     const router = useRouter();
 
@@ -39,6 +42,20 @@ const Header = ({ view }: { view: string | null }) => {
     // console.log("theme", theme);
     // console.log("resolvedTheme", resolvedTheme);
     // console.log("--------------------------------");
+
+    useEffect(() => {
+        setIsThemeMounted(true);
+    }, []);
+
+    const searchThemeClass: "unset" | "dark" | "light" =
+        !isThemeMounted
+            ? "unset"
+            : resolvedTheme === "dark"
+                ? "dark"
+                : resolvedTheme === "light"
+                    ? "light"
+                    : "unset";
+
     return (
         <header className="header flex justify-between items-center z-10 border-b border-[var(--separator-color)]">
             <div className="flex items-center gap-3 mx-4">
@@ -46,17 +63,17 @@ const Header = ({ view }: { view: string | null }) => {
                   Prevent hydration mismatch: only show logo after mount in the client.
                   Use useState/useEffect to trigger re-render after hydration (client-side) and select correct logo.
                 */}
-                {typeof window !== "undefined" ? (
-                    <Image
-                        src={resolvedTheme === "dark" ? "/img/k2k-labs-logo-light.svg" : "/img/k2k-labs-logo-dark.svg"}
-                        alt="logo"
-                        width={100}
-                        height={40}
-                        priority
-                        onClick={() => router.push("/")}
-                        className="cursor-pointer"
-                    />
-                ) : null}
+                {/* {typeof window !== "undefined" ? ( */}
+                <Image
+                    src={searchThemeClass === "dark" ? "/img/k2k-horizon-logo-light.svg" : searchThemeClass === "light" ? "/img/k2k-horizon-logo-dark.svg" : "/img/k2k-labs-logo-small.svg"}
+                    alt="logo"
+                    width={searchThemeClass === "dark" ? 100 : searchThemeClass === "light" ? 100 : 40}
+                    height={40}
+                    priority
+                    onClick={() => router.push("/")}
+                    className="cursor-pointer"
+                />
+                {/* ) : null} */}
                 {/* <button className="text-[--theme-text-secondary]">
                     <ChevronLeft className="w-4 h-4" />
                 </button>
@@ -91,14 +108,14 @@ const Header = ({ view }: { view: string | null }) => {
 
                 <ThemeToggle className=" border-none" theme={theme} setTheme={setTheme} />
                 {/* </button> */}
-                <button className="text-[--theme-text]">
+                {/* <button className="text-[--theme-text]">
                     <Bell className="w-4 h-4" />
-                </button>
+                </button> */}
                 {session && session.user?.name && (
                     <>
                         <span className="text-sm  text-[--theme-text]">
-                            {/* {session.user?.name} */}
-                            <DropdownMenu >
+                            {session.user?.name}
+                            {/* <DropdownMenu >
                                 <DropdownMenuTrigger asChild>
                                     <button className="text-sm text-[--theme-text]">{session.user?.name}</button>
                                 </DropdownMenuTrigger>
@@ -106,15 +123,11 @@ const Header = ({ view }: { view: string | null }) => {
                                     <DropdownMenuGroup>
                                         <DropdownMenuLabel className="text-[10px] text-[--theme-text-secondary]">MENU</DropdownMenuLabel>
                                         <DropdownMenuItem onClick={() => router.push("/profile")}>Profile</DropdownMenuItem>
-                                        {/* <DropdownMenuItem>Billing</DropdownMenuItem> */}
                                     </DropdownMenuGroup>
                                     <DropdownMenuSeparator />
-                                    {/* <DropdownMenuGroup>
-                    <DropdownMenuItem>Team</DropdownMenuItem>
-                    <DropdownMenuItem>Subscription</DropdownMenuItem>
-                  </DropdownMenuGroup> */}
+                                    
                                 </DropdownMenuContent>
-                            </DropdownMenu>
+                            </DropdownMenu> */}
                         </span>
                         <button
                             className="text-lg mr-3 text-[--theme-text]"
