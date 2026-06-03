@@ -340,13 +340,13 @@ const CommonDashboard = () => {
                ${userType === 0 ? "opacity-50 cursor-not-allowed" : ""}`}
             title={
               userType === 0
-                ? "Download report is available for premium users only"
+                ? "Download Delta report is available for premium users only"
                 : ""
             }
             onClick={downloadWeeklyPDF}
           >
             <Download className="w-5 h-5 bg-white rounded-full p-1 text-[--theme-color]" />
-            {isDownloading ? "Downloading ... Weekly Report" : "Download Weekly Report"}
+            {isDownloading ? "Downloading ... Delta Report" : "Download Delta Report"}
           </button>
         </div>
         <div className="overlay-bubbles">
