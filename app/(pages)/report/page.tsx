@@ -1754,7 +1754,7 @@ const Page = async ({
                   <>
                     {
                       f?.subFactors?.map((sf: any, indexSF: number) => (
-                        <tr key={indexSF} >
+                        <tr key={indexSF} className="avoid-break">
                           {
                             indexSF === 0 && (
                               <td className={`layer-cell layer-${f?.code?.toLowerCase()}`} rowSpan={5}>
