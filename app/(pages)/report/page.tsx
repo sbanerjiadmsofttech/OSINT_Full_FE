@@ -961,7 +961,10 @@ const Page = async ({
                   </div>
                   <div className="scn-body">
                     <MarkdownText>{scenario?.narrative}</MarkdownText>
-                    <strong>Average loss: {scenario?.impactRange?.low} - {scenario?.impactRange?.high} {scenario?.impactRange?.currency}</strong>
+                    {/* <strong>{scenario?.impactRange?.low} - {scenario?.impactRange?.high} {scenario?.impactRange?.currency}</strong> */}
+                    <br />
+                    <span className="text-[10px] text-gray-900">{scenario?.impactRange}</span>
+
                   </div>
                 </div>
               ))
@@ -3791,7 +3794,7 @@ const Page = async ({
               >
                 ▸ Prepared for
               </div>
-              <div
+              {/* <div
                 style={{
                   fontSize: 13,
                   fontWeight: 600,
@@ -3800,7 +3803,7 @@ const Page = async ({
                 }}
               >
                 {report?.target?.name}
-              </div>
+              </div> */}
               <div
                 style={{
                   fontSize: 11,
@@ -3914,7 +3917,7 @@ const Page = async ({
               }}
             >
               This report is the confidential property of Infosec K2K and is
-              prepared exclusively for the addressed recipient ({report?.meta?.preparedFor}).
+              prepared exclusively for the addressed recipient.
               It is shared under the engagement contract executed between the
               parties.{" "}
               <strong>
