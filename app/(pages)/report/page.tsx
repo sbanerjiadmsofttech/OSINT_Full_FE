@@ -962,7 +962,8 @@ const Page = async ({
                   <div className="scn-body">
                     <MarkdownText>{scenario?.narrative}</MarkdownText>
                     {/* <strong>{scenario?.impactRange?.low} - {scenario?.impactRange?.high} {scenario?.impactRange?.currency}</strong> */}
-                    <strong>{scenario?.impactRange}</strong>
+                    <br />
+                    <span className="text-[10px] text-gray-900">{scenario?.impactRange}</span>
 
                   </div>
                 </div>
