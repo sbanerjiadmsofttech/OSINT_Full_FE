@@ -4,6 +4,7 @@ import React from "react";
 import reportData from "./report-new.json";
 import Link from "next/link";
 import { MarkdownText } from "@/components/report/MarkdownText";
+import { writeFile } from "fs/promises";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -70,7 +71,8 @@ const Page = async ({
   const report = await fetchHorizonReport(sessionId, useCases)
   // const report = {}
 
-  // console.log("testing", report?.appendixF?.matrixNarrative);
+
+  await writeFile("report-new-2.json", JSON.stringify(report, null, 2));
 
   return (
     <>
@@ -1777,7 +1779,7 @@ const Page = async ({
                   WordPress: wordpress, blog, testblog)
                 </td>
               </tr>
-              <tr>
+              {/* <tr>
                 <td className="sf-name">H4 · Counterparty / peer graph</td>
                 <td className="sf-score">20/20</td>
                 <td>
@@ -1785,7 +1787,7 @@ const Page = async ({
                   Winkelmann Group, Westfalen Gassen Nederland BV, TOI TOI
                   &amp; DIXI, GVÖ, QHSE, Westfalen AG
                 </td>
-              </tr>
+              </tr> */}
               <tr>
                 <td className="sf-name">H5 · Event timeline exposure</td>
                 <td className="sf-score">20/20</td>
@@ -3004,7 +3006,7 @@ const Page = async ({
               <div className="app-eyebrow">Appendix H</div>
               <div className="app-title">Credential Exposure Timeline</div>
               <div className="app-sub">
-                Year-by-year volume of breach incidents touching westfalen.com
+                Year-by-year volume of breach incidents touching {report?.meta?.domain}
                 identities. Read left to right: legacy reuse risk on the left,
                 infostealer-era exposure on the right.
               </div>
@@ -3273,7 +3275,7 @@ const Page = async ({
                 Brand &amp; Identity Footprint Beyond DNS
               </div>
               <div className="app-sub">
-                Public surfaces where the Westfalen brand can be impersonated
+                Public surfaces where the {report?.meta?.domain} brand can be impersonated
                 or the narrative pretext can be primed. Coverage is broader
                 than DNS lookalikes alone; each category is sourced from the
                 open-collection corpus.
@@ -4035,7 +4037,7 @@ const Page = async ({
                 infrastructure operators subject to heightened cybersecurity
                 obligations under the BSI-Gesetz.
               </p>
-              <p
+              {/* <p
                 style={{
                   padding: "5px 0",
                   borderBottom: "1px solid var(--border)",
@@ -4045,7 +4047,7 @@ const Page = async ({
                 <strong style={{ color: "var(--ink)" }}>LPG.</strong>{" "}
                 Liquefied Petroleum Gas. Propane and butane delivered in
                 tanks; a Westfalen product line.
-              </p>
+              </p> */}
               <p
                 style={{
                   padding: "5px 0",
@@ -4708,7 +4710,7 @@ const Page = async ({
               >
                 <a
                   className="contact-link"
-                  href="mailto:support@infoseck2k.com?subject=K2K-HZR-WESTFALEN-V1"
+                  href={`mailto:support@infoseck2k.com?subject=${report?.meta?.engagementRef}`}
                 >
                   support@infoseck2k.com
                 </a>
@@ -4849,7 +4851,7 @@ const Page = async ({
                 <td>
                   <a
                     className="contact-link"
-                    href="mailto:support@infoseck2k.com?subject=K2K-HZR-WESTFALEN-V1"
+                    href={`mailto:support@infoseck2k.com?subject=${report?.meta?.engagementRef}`}
                   >
                     support@infoseck2k.com
                   </a>
