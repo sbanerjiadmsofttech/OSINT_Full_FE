@@ -7,7 +7,7 @@
     "country": "",
     "inputType": "domain",
     "scanDate": "2026-06-04T10:08:20.144080",
-    "generatedAt": "2026-06-04T10:28:11.866778+00:00",
+    "generatedAt": "2026-06-04T14:33:11.555487+00:00",
     "reportDate": "2026.06.04",
     "engagementRef": "K2K-HZR-QUANTEXA-20260604",
     "documentReference": "K2K-HZR-QUANTEXA-20260604 · 2026.06.04",
@@ -26,12 +26,16 @@
     "domainCreatedAt": "",
     "domainExpiresAt": "",
     "registrar": "",
-    "assessmentType": "External Threat Intelligence Review"
+    "assessmentType": "External Threat Intelligence Review",
+    "companyName": "Quantexa",
+    "builderVersion": 5,
+    "sectorLabel": "Logistics / Mobility",
+    "sectorDescriptor": "logistics and mobility operators"
   },
   "horizonIndex": {
     "overallScore": 84,
     "band": "Severe / 80-100",
-    "verdict": "The organisation presents a severe external threat posture, scoring 83.5 on the Horizon Index, with 65 breached accounts spanning incidents from 2018 through 2024 and five senior titles — including the CFO and Head of Information Technology — confirmed in breach data. The single most acute exposure is the lookalike domain quantexy.com (risk score 83), registered July 2025, visually classified as a potential typosquat with active MX records, meaning it is capable of sending and receiving email and could be weaponised for spear-phishing against the organisation's own staff or clients. Within 0–72 hours, the CFO and Head of Information Technology mailboxes should be audited for unauthorised access, MFA enforced on all accounts appearing in the DemandScience and LinkedInScrape2023 breaches, and a formal takedown request initiated against quantexy.com.",
+    "verdict": "Quantexa's external attack surface carries a Severe risk rating (HIRR 83.5/100), driven by a broad and persistent credential exposure footprint spanning 65 breached accounts across 13 breach sources from 2018 to 2024, with senior titles including CFO and Head of Information Technology confirmed in breach data. The single most acute exposure is the lookalike domain quantexy.com (risk score 83), classified as a potential typosquat: registered July 2025, MX-capable, and presenting AI-themed branding visually consistent with Quantexa's own, creating a credible phishing pretext against staff and clients. Within 72 hours, the CFO and Head of Information Technology mailboxes should be audited for active session anomalies, MFA enforced on all breached accounts, and a takedown request initiated against quantexy.com.",
     "layers": [
       {
         "code": "H",
@@ -40,7 +44,7 @@
         "status": "CRITICAL",
         "weight": 0.1,
         "whatItMeasures": "Externally enumerable identity and organizational metadata.",
-        "evidence": "71 identities in Apollo enrichment; 32 senior-title records surfaced; 58 subdomains indexed; 12 distinct organizations in enrichment; 2 hosting providers fingerprinted",
+        "evidence": "71 identities in Apollo enrichment; 32 senior-title records surfaced; 58 unique subdomains enumerated; 12 distinct organizations in enrichment; 2 hosting providers fingerprinted",
         "subFactors": [
           {
             "code": "H1",
@@ -61,7 +65,7 @@
             "name": "H3 · Technology stack disclosure",
             "score": 20,
             "maxScore": 20,
-            "evidence": "58 subdomains indexed"
+            "evidence": "58 unique subdomains enumerated"
           },
           {
             "code": "H4",
@@ -322,14 +326,14 @@
         "status": "CRITICAL",
         "weight": 0.15,
         "whatItMeasures": "How directly internet-exposed infrastructure can be reached: subdomains, staging/auth/mail paths, edge-control visibility, and cloud concentration.",
-        "evidence": "58 subdomains enumerated; 1 staging/auth/mail category signals; 22 mail-path findings in DNS checks; 0 WAF/CDN/DDoS edge-control indicators; top provider share 94%",
+        "evidence": "58 unique subdomains enumerated; 1 staging/auth/mail category signals; 22 mail-path findings in DNS checks; 0 WAF/CDN/DDoS edge-control indicators; top provider share 94%",
         "subFactors": [
           {
             "code": "N1",
             "name": "N1 · Public subdomain reachability",
             "score": 20,
             "maxScore": 20,
-            "evidence": "58 subdomains enumerated"
+            "evidence": "58 unique subdomains enumerated"
           },
           {
             "code": "N2",
@@ -392,7 +396,7 @@
         "rank": 1,
         "severity": "HIGH",
         "title": "Recent breach presence: Udemy",
-        "detail": "Credential records linked to the organisation appear across two recent breach sources, including DataTrollStealerLogs, indicating active infostealer collection activity. This belongs in the material tier because operational-layer exposure of valid credentials directly enables account compromise and lateral movement.",
+        "detail": "High-severity observation in HORIZON layer O. Admiralty calibration: B2 · Usually Reliable / Probably True.",
         "refs": [
           "F-001"
         ]
@@ -402,7 +406,7 @@
         "rank": 2,
         "severity": "HIGH",
         "title": "Lookalike domain: quantexai.com",
-        "detail": "The domain quantexai.com is live (HTTP 200) with a risk score of 83, registered via Afternic nameservers consistent with a domain held for resale or future weaponisation. Its single-character edit distance from the target brand and confirmed MX capability place it in the material tier as a ready phishing pretext vehicle.",
+        "detail": "High-severity observation in HORIZON layer R. Admiralty calibration: B2 · Usually Reliable / Probably True.",
         "refs": [
           "F-002"
         ]
@@ -412,7 +416,7 @@
         "rank": 3,
         "severity": "HIGH",
         "title": "Lookalike domain: quantexy.com",
-        "detail": "quantexy.com scored 83 and was registered in July 2025, presenting AI-focused branding that closely mirrors enterprise analytics platforms; visual analysis classified it as a potential typosquat. The combination of active MX records, recent registration, and near-identical brand aesthetics makes this a credible phishing infrastructure candidate warranting material-tier status.",
+        "detail": "High-severity observation in HORIZON layer R. Admiralty calibration: B2 · Usually Reliable / Probably True.",
         "refs": [
           "F-003"
         ]
@@ -422,7 +426,7 @@
         "rank": 4,
         "severity": "HIGH",
         "title": "Lookalike domain: quantexi.com",
-        "detail": "quantexi.com is resolving and active (HTTP 200) with a risk score of 78, registered in October 2025 with MX records configured, indicating mail-sending capability. Its bitsquatting technique and one-character deviation from the target domain create a low-friction pretext for spear-phishing, justifying material-tier classification.",
+        "detail": "High-severity observation in HORIZON layer R. Admiralty calibration: B2 · Usually Reliable / Probably True.",
         "refs": [
           "F-004"
         ]
@@ -497,7 +501,7 @@
     "narrative": {
       "confidence": "395 evidence records collected; Admiralty-graded per finding. Closed-channel chatter: 0 mapped technique(s).",
       "pathToB": "Closing the top material findings below moves the HORIZON Index from 83.5 (Severe / 80-100) when remediation closes the underlying observations.",
-      "sectorMatch": "Five senior identity profiles have been surfaced in breach data, creating material preconditions for business email compromise targeting Logistics / Mobility leadership. Exposed executive mailboxes increase the plausibility of pretexting and impersonation campaigns."
+      "sectorMatch": "65 breached account record(s) 5 exposed senior identity profile(s). Pattern is relevant to Logistics / Mobility and should be prioritised against mapped findings."
     }
   },
   "executiveBriefing": {
@@ -506,49 +510,37 @@
         "id": "SCEN-1",
         "severity": "HIGH",
         "title": "Credential Stuffing via Stealer Log Exposure",
-        "narrative": "A plaintext password for a domain-linked account was captured across four stealer-log breach sources in 2025, including AlienStealerLogs and DataTrollStealerLogs. Combined with 63 additional corporate email addresses exposed in the 2024 DemandScience breach, adversaries hold sufficient material to conduct automated credential-stuffing attacks against internet-facing authentication endpoints such as auth.quantexa.com and sandpit-login.quantexa.com.",
+        "narrative": "A plaintext password for a supplier account (utkarsh.kumar@novelvista.com, password: Novelvista@123) was captured across four stealer-log breach sources in 2025, including AlienStealerLogs and DataTrollStealerLogs. An adversary could replay these credentials against Quantexa-connected portals or VPN endpoints to achieve initial access.",
         "findingRefs": [
           "F-001",
           "F-002",
           "F-003"
         ],
-        "impactRange": {
-          "low": 0,
-          "high": 0,
-          "currency": "EUR"
-        }
+        "impactRange": null
       },
       {
         "id": "SCEN-2",
         "severity": "HIGH",
         "title": "Spear-Phishing of Senior Executives via Lookalike Domains",
-        "narrative": "Five senior personnel including the CFO, SVP Corporate Marketing, and Head of Information Technology have mailboxes present in breach data, providing adversaries with verified contact details and organisational context. Nine lookalike domains carry active MX records—including quantexy.com (risk score 83) and quantexq.com—enabling convincing business email compromise or credential-harvesting campaigns directed at these high-value targets.",
+        "narrative": "Twenty-five active lookalike domains are registered against quantexa.com, with quantexai.com and quantexy.com both scoring risk score 83 and classified as potential typosquats; nine carry live MX records enabling inbound mail. Combined with 32 senior mailboxes present in breach data—including CFO and SVP Corporate Marketing—these assets provide a ready infrastructure for targeted business email compromise.",
         "findingRefs": [
           "F-001",
           "F-002",
           "F-003"
         ],
-        "impactRange": {
-          "low": 0,
-          "high": 0,
-          "currency": "EUR"
-        }
+        "impactRange": null
       },
       {
         "id": "SCEN-3",
-        "severity": "HIGH",
-        "title": "Reconnaissance-Enabled Targeted Attack via Exposed Subdomain Surface",
-        "narrative": "Fifty-eight enumerated subdomains, including opaque labels such as solar-1-styx.quantexa.com and deeply nested paths, expand the reconnaissance surface available to a threat actor. The failed NS-003 DNS check and 71 harvested identities from Apollo enrichment further lower the effort required to map internal service topology and identify unmonitored entry points for initial access.",
+        "severity": "CRITICAL",
+        "title": "Bulk Credential Harvesting Enabling Account Takeover",
+        "narrative": "Sixty-five breached accounts spanning 13 breach sources have been identified for the quantexa.com domain, with the DemandScience breach alone exposing 63 accounts in 2024. The breadth of exposed corporate email addresses, cross-referenced against publicly enumerated subdomains including auth.quantexa.com and sandpit-login.quantexa.com, lowers the effort required for large-scale credential-stuffing campaigns against authentication endpoints.",
         "findingRefs": [
           "F-001",
           "F-002",
           "F-003"
         ],
-        "impactRange": {
-          "low": 0,
-          "high": 0,
-          "currency": "EUR"
-        }
+        "impactRange": null
       }
     ],
     "scoringScale": [
@@ -812,40 +804,45 @@
         "id": "CAMP-1",
         "category": "Identity / Executive Fraud",
         "severity": "HIGH",
-        "title": "Senior Executive Identities Exposed in Breach Data",
-        "description": "Five senior identity profiles have been surfaced in breach data, creating material preconditions for business email compromise targeting Logistics / Mobility leadership. Exposed executive mailboxes increase the plausibility of pretexting and impersonation campaigns.",
+        "title": "BEC pressure against Logistics / Mobility leadership",
+        "description": "65 breached account record(s) 5 exposed senior identity profile(s). Pattern is relevant to Logistics / Mobility and should be prioritised against mapped findings.",
         "mappedFindingIds": [
           "F-001",
           "F-002"
         ],
-        "impactMetricLabel": "Exposed senior profiles",
-        "impactMetricValue": 5,
-        "sources": []
+        "impactMetricLabel": "Breached accounts observed",
+        "impactMetricValue": 65,
+        "sources": [
+          "Udemy",
+          "DataTrollStealerLogs",
+          "DemandScience"
+        ]
       },
       {
         "id": "CAMP-2",
         "category": "Threat Actor / Access Patterns",
         "severity": "HIGH",
-        "title": "Credential Phishing and Portal Exposure Paths Identified",
-        "description": "Five MITRESight hypotheses were generated, spanning credential phishing preparation and exposed portal access patterns. These hypotheses indicate plausible initial-access routes that could be exploited against the organisation's authentication and portal infrastructure.",
+        "title": "Observed initial-access and account-abuse paths",
+        "description": "5 top MITRESight hypothesis row(s) 0 supporting evidence record(s). Pattern is relevant to Logistics / Mobility and should be prioritised against mapped findings.",
         "mappedFindingIds": [
           "F-001",
           "F-002",
           "F-003"
         ],
-        "impactMetricLabel": "MITRESight hypotheses",
-        "impactMetricValue": 5,
+        "impactMetricLabel": "MITRESight evidence count",
+        "impactMetricValue": null,
         "sources": [
           "credential_phishing_preparation",
-          "exposed_portal"
+          "exposed_portal",
+          "credential_phishing_preparation"
         ]
       },
       {
         "id": "CAMP-3",
         "category": "Infrastructure / Reachability",
         "severity": "MEDIUM",
-        "title": "External Service Surface Includes Failed DNS Control",
-        "description": "Five exposed service hosts were identified in the top sample, and one DNS control check (NS-003) has failed. A failed nameserver control check reduces the organisation's ability to detect or respond to DNS-based abuse such as subdomain hijacking or mail-routing manipulation.",
+        "title": "Externally reachable service surface",
+        "description": "5 exposed service host(s) in top sample 1 failed DNS control check(s). Pattern is relevant to Logistics / Mobility and should be prioritised against mapped findings.",
         "mappedFindingIds": [
           "F-001",
           "F-002"
@@ -856,13 +853,20 @@
           "NS-003"
         ]
       }
+    ],
+    "sectorLabel": "Logistics / Mobility",
+    "descriptor": "logistics and mobility operators",
+    "sources": [
+      "ENISA",
+      "National CERT/CSIRT advisories",
+      "Vendor threat intelligence"
     ]
   },
   "roadmap": {
     "columns": [
       {
         "phase": "Immediate",
-        "window": "Now · 0–12h",
+        "window": "Now · 0–72h",
         "actions": [
           {
             "id": "01",
@@ -975,13 +979,13 @@
     ],
     "narrativeKey": {
       "0-72h": {
-        "text": "Both actions address valid-account and credential-stuffing abuse paths (T1078.004, T1110.004) using breach data that is already operationalised: stealer logs from AlienStealerLogs, DataTrollStealerLogs, and SynthientStealerLogThreatData expose one plaintext password dated within the current year. Immediate containment and monitoring limits the window before those credentials are weaponised, enabling executives to decide whether to invoke formal incident response procedures as recommended in the payload."
+        "text": "2 immediate actions selected based on defender-action priority and execution horizon from the MITRESight payload."
       },
       "30d": {
-        "text": "Nine actions spanning identity hardening, infrastructure patching, DNS posture, and external-service reduction are grouped here because they address the structural conditions enabling attack: 96 total exposures across multiple breach sources, 25 active lookalike domains including two rated risk score 83, a failed DNS check (NS-003), 58 enumerated subdomains with privileged-keyword entries such as auth.quantexa.com and sandpit-login.quantexa.com, and a HIRR score of 83.5. Thirty days provides sufficient runway to remediate without emergency change-control, enabling executives to prioritise budget and team allocation across identity and infrastructure owners."
+        "text": "9 short-term actions selected based on defender-action priority and execution horizon from the MITRESight payload."
       },
       "90d": {
-        "text": "Improving visibility into external reconnaissance (T1595) is a longer-horizon initiative because it requires building or procuring ongoing threat-intelligence and monitoring capabilities rather than remediating a discrete finding. The payload records 395 evidence records collected and 32 senior identities surfaced in breach data, indicating sustained adversary interest that warrants a durable detection programme. This tier enables executives to make a strategic decision on whether to establish an internal capability or engage a managed service."
+        "text": "1 strategic action selected based on defender-action priority and execution horizon from the MITRESight payload."
       }
     }
   },
@@ -998,6 +1002,304 @@
     "newsArticles": 27,
     "sentimentRiskRecords": 4,
     "windowDays": 180
+  },
+  "appendixA": {
+    "factors": [
+      {
+        "code": "H",
+        "label": "Harvestable",
+        "color": "#17A2B8",
+        "subFactors": [
+          {
+            "id": "H1",
+            "subFactorName": "Named employee enumeration",
+            "score": 20,
+            "maxScore": 20,
+            "evidence": "71 identities in Apollo enrichment"
+          },
+          {
+            "id": "H2",
+            "subFactorName": "Org structure inference",
+            "score": 20,
+            "maxScore": 20,
+            "evidence": "32 senior-title records surfaced"
+          },
+          {
+            "id": "H3",
+            "subFactorName": "Technology stack disclosure",
+            "score": 20,
+            "maxScore": 20,
+            "evidence": "58 unique subdomains enumerated"
+          },
+          {
+            "id": "H4",
+            "subFactorName": "Counterparty / peer graph",
+            "score": 20,
+            "maxScore": 20,
+            "evidence": "12 distinct organizations in enrichment"
+          },
+          {
+            "id": "H5",
+            "subFactorName": "Event timeline exposure",
+            "score": 20,
+            "maxScore": 20,
+            "evidence": "2 hosting providers fingerprinted"
+          }
+        ]
+      },
+      {
+        "code": "O",
+        "label": "Operable Access",
+        "color": "#D9534F",
+        "subFactors": [
+          {
+            "id": "O1",
+            "subFactorName": "Recent breach presence",
+            "score": 20,
+            "maxScore": 20,
+            "evidence": "2 breach sources flagged recent"
+          },
+          {
+            "id": "O2",
+            "subFactorName": "Exposed credential volume",
+            "score": 20,
+            "maxScore": 20,
+            "evidence": "96 affected credential records"
+          },
+          {
+            "id": "O3",
+            "subFactorName": "Plaintext / weak password disclosure",
+            "score": 10,
+            "maxScore": 20,
+            "evidence": "plaintext=0 weak=2"
+          },
+          {
+            "id": "O4",
+            "subFactorName": "Password reuse / commonality",
+            "score": 10,
+            "maxScore": 20,
+            "evidence": "2 weak-or-reused entries"
+          },
+          {
+            "id": "O5",
+            "subFactorName": "High-severity exposure categories",
+            "score": 20,
+            "maxScore": 20,
+            "evidence": "3 critical/high categories"
+          }
+        ]
+      },
+      {
+        "code": "R",
+        "label": "Reproducible",
+        "color": "#F0AD4E",
+        "subFactors": [
+          {
+            "id": "R1",
+            "subFactorName": "Active lookalike domains",
+            "score": 0,
+            "maxScore": 20,
+            "evidence": "0 live spoofed domains"
+          },
+          {
+            "id": "R2",
+            "subFactorName": "High-risk spoof classification",
+            "score": 20,
+            "maxScore": 20,
+            "evidence": "3 critical/high risk domains"
+          },
+          {
+            "id": "R3",
+            "subFactorName": "Spoofing techniques in play",
+            "score": 20,
+            "maxScore": 20,
+            "evidence": "25 technique occurrences"
+          },
+          {
+            "id": "R4",
+            "subFactorName": "DNS security posture",
+            "score": 20,
+            "maxScore": 20,
+            "evidence": "6 DNS checks failing"
+          },
+          {
+            "id": "R5",
+            "subFactorName": "Externally reachable services",
+            "score": 20,
+            "maxScore": 20,
+            "evidence": "75 discovered services"
+          }
+        ]
+      },
+      {
+        "code": "I",
+        "label": "Intent-signal",
+        "color": "#428BCA",
+        "subFactors": [
+          {
+            "id": "I1",
+            "subFactorName": "Evidence corpus breadth",
+            "score": 20,
+            "maxScore": 20,
+            "evidence": "395 evidence records collected"
+          },
+          {
+            "id": "I2",
+            "subFactorName": "Closed-channel chatter",
+            "score": 0,
+            "maxScore": 20,
+            "evidence": "0 forum/telegram/paste observations"
+          },
+          {
+            "id": "I3",
+            "subFactorName": "High-confidence signal count",
+            "score": 20,
+            "maxScore": 20,
+            "evidence": "395 records at >=0.7 confidence"
+          },
+          {
+            "id": "I4",
+            "subFactorName": "Sentiment / narrative risks",
+            "score": 20,
+            "maxScore": 20,
+            "evidence": "4 validated sentiment risk records"
+          },
+          {
+            "id": "I5",
+            "subFactorName": "News / public-signal volume",
+            "score": 20,
+            "maxScore": 20,
+            "evidence": "27 news items, 4 validated records"
+          }
+        ]
+      },
+      {
+        "code": "Z",
+        "label": "Zero-friction Pretext",
+        "color": "#5CB85C",
+        "subFactors": [
+          {
+            "id": "Z1",
+            "subFactorName": "Senior-exec impersonation surface",
+            "score": 20,
+            "maxScore": 20,
+            "evidence": "32 senior mailboxes in breach data"
+          },
+          {
+            "id": "Z2",
+            "subFactorName": "Active lookalike infrastructure",
+            "score": 0,
+            "maxScore": 20,
+            "evidence": "0 live spoof domains for pretext"
+          },
+          {
+            "id": "Z3",
+            "subFactorName": "Freshness of leaked context",
+            "score": 20,
+            "maxScore": 20,
+            "evidence": "2 recent breach sources"
+          },
+          {
+            "id": "Z4",
+            "subFactorName": "Critical findings count",
+            "score": 20,
+            "maxScore": 20,
+            "evidence": "4 attention-required findings"
+          },
+          {
+            "id": "Z5",
+            "subFactorName": "Public narrative pressure",
+            "score": 20,
+            "maxScore": 20,
+            "evidence": "sentiment risk level: high"
+          }
+        ]
+      },
+      {
+        "code": "O2",
+        "label": "Organisational Leverage",
+        "color": "#9B59B6",
+        "subFactors": [
+          {
+            "id": "O2-1",
+            "subFactorName": "Executive identity exposure",
+            "score": 20,
+            "maxScore": 20,
+            "evidence": "32 senior identities surfaced"
+          },
+          {
+            "id": "O2-2",
+            "subFactorName": "Finance workflow visibility",
+            "score": 0,
+            "maxScore": 20,
+            "evidence": "0 finance-linked critical findings"
+          },
+          {
+            "id": "O2-3",
+            "subFactorName": "Supplier/customer relationship mapping",
+            "score": 20,
+            "maxScore": 20,
+            "evidence": "12 counterparties inferred"
+          },
+          {
+            "id": "O2-4",
+            "subFactorName": "Operational urgency signal",
+            "score": 20,
+            "maxScore": 20,
+            "evidence": "2 urgency-linked narrative signals"
+          },
+          {
+            "id": "O2-5",
+            "subFactorName": "Public org-structure inference",
+            "score": 20,
+            "maxScore": 20,
+            "evidence": "61 structure indicators observed"
+          }
+        ]
+      },
+      {
+        "code": "N",
+        "label": "Network Reachability",
+        "color": "#F7CA18",
+        "subFactors": [
+          {
+            "id": "N1",
+            "subFactorName": "Public subdomain reachability",
+            "score": 20,
+            "maxScore": 20,
+            "evidence": "58 unique subdomains enumerated"
+          },
+          {
+            "id": "N2",
+            "subFactorName": "Staging/auth/mail endpoint exposure",
+            "score": 10,
+            "maxScore": 20,
+            "evidence": "1 staging/auth/mail category signals"
+          },
+          {
+            "id": "N3",
+            "subFactorName": "Mail and discovery endpoint exposure",
+            "score": 20,
+            "maxScore": 20,
+            "evidence": "22 mail-path findings in DNS checks"
+          },
+          {
+            "id": "N4",
+            "subFactorName": "Edge-control/WAF external posture",
+            "score": 20,
+            "maxScore": 20,
+            "evidence": "0 WAF/CDN/DDoS edge-control indicators"
+          },
+          {
+            "id": "N5",
+            "subFactorName": "Cloud concentration risk",
+            "score": 20,
+            "maxScore": 20,
+            "evidence": "top provider share 94%"
+          }
+        ]
+      }
+    ]
   },
   "appendixB": {
     "exposedAccounts": [
@@ -1867,55 +2169,55 @@
       {
         "year": 2018,
         "incidents": 1,
-        "note": "",
+        "note": "Apollo",
         "era": "mass-breach"
       },
       {
         "year": 2019,
         "incidents": 6,
-        "note": "",
+        "note": "PDL, MGM2022Update",
         "era": "mass-breach"
       },
       {
         "year": 2020,
         "incidents": 1,
-        "note": "",
+        "note": "Playbook",
         "era": "combolist"
       },
       {
         "year": 2021,
         "incidents": 6,
-        "note": "",
+        "note": "LinkedInScrape",
         "era": "combolist"
       },
       {
         "year": 2022,
         "incidents": 2,
-        "note": "",
+        "note": "SevenRooms",
         "era": "combolist"
       },
       {
         "year": 2023,
         "incidents": 11,
-        "note": "",
+        "note": "LinkedInScrape2023",
         "era": "combolist"
       },
       {
         "year": 2024,
         "incidents": 63,
-        "note": "",
+        "note": "DemandScience",
         "era": "infostealer"
       },
       {
         "year": 2025,
         "incidents": 4,
-        "note": "",
+        "note": "AlienStealerLogs, DataTrollStealerLogs, SynthientStealerLogThreatData, SynthientCredentialStuffingThreatData",
         "era": "infostealer"
       },
       {
         "year": 2026,
         "incidents": 2,
-        "note": "",
+        "note": "Udemy",
         "era": "infostealer"
       }
     ],
@@ -3100,7 +3402,7 @@
         "provider": null
       }
     ],
-    "subdomainRegisterInfo": "75 exposed service rows summarized; largest subdomain category: Other; primary hosting footprint: Amazon.",
+    "subdomainRegisterInfo": "58 unique subdomains enumerated; 75 exposed service rows summarized; largest subdomain category: Other; primary hosting footprint: Amazon.",
     "services": [
       {
         "subdomain": "",
@@ -7619,7 +7921,7 @@
       }
     ],
     "evidenceProvenance": {
-      "averageConfidencePct": 0,
+      "averageConfidencePct": 84,
       "restrictedLegalNoteRecords": 112,
       "latestEvidenceObserved": "2026-06-04T10:08:20.238350Z",
       "schemaVersion": "1.1",
@@ -7822,47 +8124,56 @@
       {
         "year": 2018,
         "incidents": 1,
-        "era": "mass-breach"
+        "era": "mass-breach",
+        "note": "Apollo"
       },
       {
         "year": 2019,
         "incidents": 6,
-        "era": "mass-breach"
+        "era": "mass-breach",
+        "note": "PDL, MGM2022Update"
       },
       {
         "year": 2020,
         "incidents": 1,
-        "era": "combolist"
+        "era": "combolist",
+        "note": "Playbook"
       },
       {
         "year": 2021,
         "incidents": 6,
-        "era": "combolist"
+        "era": "combolist",
+        "note": "LinkedInScrape"
       },
       {
         "year": 2022,
         "incidents": 2,
-        "era": "combolist"
+        "era": "combolist",
+        "note": "SevenRooms"
       },
       {
         "year": 2023,
         "incidents": 11,
-        "era": "combolist"
+        "era": "combolist",
+        "note": "LinkedInScrape2023"
       },
       {
         "year": 2024,
         "incidents": 63,
-        "era": "infostealer"
+        "era": "infostealer",
+        "note": "DemandScience"
       },
       {
         "year": 2025,
         "incidents": 4,
-        "era": "infostealer"
+        "era": "infostealer",
+        "note": "AlienStealerLogs, DataTrollStealerLogs, SynthientStealerLogThreatData, SynthientCredentialStuffingThreatData"
       },
       {
         "year": 2026,
         "incidents": 2,
-        "era": "infostealer"
+        "era": "infostealer",
+        "note": "Udemy"
       }
     ],
     "peakYear": 2026,
@@ -9436,11 +9747,128 @@
       {
         "name": "Apollo",
         "count": 1
+      },
+      {
+        "name": "MGM2022Update",
+        "count": 1
       }
     ],
     "breachSourcesFullUrlOrAsset": "/api/exports/breach-sources/f35a487cc58b4bc9a3cb4ef1149c891e.csv"
   },
-  "mitresightStatus": "ENABLED",
+  "appendixL": {
+    "title": "Glossary & Acronyms",
+    "entries": [
+      {
+        "term": "Admiralty Code",
+        "definition": "NATO-style confidence rating combining source reliability (A–F) with information credibility (1–6). A1 is the highest grade."
+      },
+      {
+        "term": "ATT&CK",
+        "definition": "MITRE knowledge base of adversary tactics and techniques observed in the wild. Used to map findings to specific techniques (e.g. T1078 Valid Accounts)."
+      },
+      {
+        "term": "BEC",
+        "definition": "Business Email Compromise. Fraud carried out by impersonating a trusted internal or external party in email."
+      },
+      {
+        "term": "BIMI",
+        "definition": "Brand Indicators for Message Identification. DNS-published logo policy that displays a brand logo next to authenticated email; requires DMARC at p=quarantine or stricter."
+      },
+      {
+        "term": "CAA",
+        "definition": "Certification Authority Authorisation. DNS record that restricts which CAs are permitted to issue TLS certificates for a domain."
+      },
+      {
+        "term": "CT logs",
+        "definition": "Certificate Transparency logs. Append-only public records of every issued TLS certificate; useful for discovering subdomains and impersonation."
+      },
+      {
+        "term": "D3FEND",
+        "definition": "MITRE knowledge graph of defensive techniques. Counterpart to ATT&CK; each defence is mapped to the offensive techniques it neutralises."
+      },
+      {
+        "term": "DKIM",
+        "definition": "DomainKeys Identified Mail. Cryptographic signature attached to outbound mail, validated against a DNS-published public key."
+      },
+      {
+        "term": "DMARC",
+        "definition": "Domain-based Message Authentication, Reporting, and Conformance. Email policy combining SPF and DKIM; p=none reports only, p=quarantine sends suspicious mail to spam, p=reject blocks it."
+      },
+      {
+        "term": "DNSSEC",
+        "definition": "DNS Security Extensions. Cryptographic chain (DS, DNSKEY, RRSIG records) that proves DNS responses have not been tampered with."
+      },
+      {
+        "term": "DORA",
+        "definition": "Digital Operational Resilience Act. EU regulation on ICT risk management for financial entities; effective January 2025."
+      },
+      {
+        "term": "EDR",
+        "definition": "Endpoint Detection and Response. Agent-based defensive software running on workstations and servers."
+      },
+      {
+        "term": "FIDO2",
+        "definition": "Open authentication standard combining a hardware security key with the WebAuthn browser API; resistant to phishing and credential stuffing."
+      },
+      {
+        "term": "HIRR",
+        "definition": "HORIZON Index Reproducibility and Risk formula. Weighted combination of the five HORIZON layers: H×0.10 + O×0.25 + R×0.30 + I×0.20 + Z×0.15."
+      },
+      {
+        "term": "HORIZON",
+        "definition": "K2K-proprietary five-layer attack-chain decomposition: Harvestable, Operable, Reproducible, Intent-signal, Zero-friction pretext. Each layer scored 0–100."
+      },
+      {
+        "term": "IAB",
+        "definition": "Initial Access Broker. Threat actor that sells access to compromised networks rather than exploiting them directly."
+      },
+      {
+        "term": "IOC",
+        "definition": "Indicator of Compromise. Discrete artefact (IP, domain, hash, email) that signals adversary activity. See Appendix K."
+      },
+      {
+        "term": "MFA",
+        "definition": "Multi-Factor Authentication. Login requirement combining something you know, have, and/or are."
+      },
+      {
+        "term": "MTA-STS",
+        "definition": "Mail Transfer Agent Strict Transport Security. Policy declaring that inbound mail must be delivered over authenticated TLS."
+      },
+      {
+        "term": "MX record",
+        "definition": "DNS record listing the mail servers that accept email for a domain. Presence indicates the domain is email-capable."
+      },
+      {
+        "term": "NIS2",
+        "definition": "Network and Information Security Directive 2. EU directive on cybersecurity for essential and important entities; transposed into national law in 2024."
+      },
+      {
+        "term": "OWA",
+        "definition": "Outlook Web Access. The browser interface for Microsoft Exchange mailboxes; a frequent credential-stuffing target."
+      },
+      {
+        "term": "RRSIG",
+        "definition": "Resource Record Signature. Cryptographic signature record in DNSSEC. Absence means zone responses can be forged."
+      },
+      {
+        "term": "Shodan / Censys",
+        "definition": "Internet-wide scanning services that index every reachable host on the public internet; used here to enumerate exposed services."
+      },
+      {
+        "term": "SOAR",
+        "definition": "Security Orchestration, Automation, and Response. Tooling that consumes IOC feeds and triggers automated containment."
+      },
+      {
+        "term": "SPF",
+        "definition": "Sender Policy Framework. DNS record listing IPs authorised to send mail for a domain."
+      },
+      {
+        "term": "Stealer log",
+        "definition": "Output from infostealer malware (RedLine, Raccoon, Vidar, etc.) sold on criminal markets; contains saved-browser credentials, cookies, and session tokens harvested from infected endpoints."
+      }
+    ]
+  },
+  "mitresightStatus": "COMPLETED",
   "isReportReady": true,
   "statusDetail": "No supplemental session or MITRESight status detail was recorded for this response."
 }

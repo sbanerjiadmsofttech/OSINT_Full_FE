@@ -9,6 +9,7 @@ import { MarkdownText } from "@/components/report/MarkdownText";
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
+
 type ReportSearchParams = {
   sessionId?: string;
   useCases?: string;
@@ -1748,202 +1749,28 @@ const Page = async ({
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td className="layer-cell layer-h" rowSpan={4}>
-                  H
-                </td>
-                <td className="sf-name">H1 · Named employee enumeration</td>
-                <td className="sf-score">20/20</td>
-                <td>17 identities in Apollo enrichment</td>
-              </tr>
-              <tr>
-                <td className="sf-name">H2 · Org structure inference</td>
-                <td className="sf-score">20/20</td>
-                <td>
-                  6 senior titles: Head of Legal, Head of Purchasing, Leiter
-                  IT Services, IT Manager, Vorstand P&amp;E, Head of Digital
-                </td>
-              </tr>
-              <tr>
-                <td className="sf-name">H3 · Technology stack disclosure</td>
-                <td className="sf-score">20/20</td>
-                <td>
-                  151 subdomains (SAP: sapb2b1.ms, s4cal; GPT: gpt, qas.gpt,
-                  dev.gpt, alt.gpt; Salesforce: click/view/image.email;
-                  WordPress: wordpress, blog, testblog)
-                </td>
-              </tr>
-              {/* <tr>
-                <td className="sf-name">H4 · Counterparty / peer graph</td>
-                <td className="sf-score">20/20</td>
-                <td>
-                  9 orgs: DELTA Qualitätsstahl, Thermotraffic, Vivawest,
-                  Winkelmann Group, Westfalen Gassen Nederland BV, TOI TOI
-                  &amp; DIXI, GVÖ, QHSE, Westfalen AG
-                </td>
-              </tr> */}
-              <tr>
-                <td className="sf-name">H5 · Event timeline exposure</td>
-                <td className="sf-score">20/20</td>
-                <td>
-                  Amazon (17), Azure (2), Hetzner (1), OEDIV (1), Salesforce
-                  (3). Domain registered 1996-10-17, expires 2027-10-16.
-                </td>
-              </tr>
-              <tr>
-                <td className="layer-cell layer-o" rowSpan={5}>
-                  O
-                </td>
-                <td className="sf-name">O1 · Recent breach presence</td>
-                <td className="sf-score">20/20</td>
-                <td>
-                  Under Armour (2025), Data Troll Stealer Logs (2025-06-20),
-                  Odido (2025)
-                </td>
-              </tr>
-              <tr>
-                <td className="sf-name">O2 · Exposed credential volume</td>
-                <td className="sf-score">20/20</td>
-                <td>60 records across 25 breach sources</td>
-              </tr>
-              <tr>
-                <td className="sf-name">O3 · Plaintext / weak passwords</td>
-                <td className="sf-score partial">10/20</td>
-                <td>
-                  0 plaintext; 6 weak (66.7%); 3 medium (33.3%); 0 strong (0%)
-                </td>
-              </tr>
-              <tr>
-                <td className="sf-name">O4 · Password reuse</td>
-                <td className="sf-score">20/20</td>
-                <td>
-                  h.beereboom: same password across 8 sources (2023–2025).
-                  j.debnar: same across 2 sources (2019–2020).
-                </td>
-              </tr>
-              <tr>
-                <td className="sf-name">O5 · High severity categories</td>
-                <td className="sf-score">20/20</td>
-                <td>PII (89, Poor), Email (30, Poor), Password (5, Poor)</td>
-              </tr>
-              <tr>
-                <td className="layer-cell layer-r" rowSpan={5}>
-                  R
-                </td>
-                <td className="sf-name">R1 · Active lookalike domains</td>
-                <td className="sf-score zero">0/20</td>
-                <td>
-                  0 confirmed phishing pages. 4 registered/resolving (HTTP
-                  200). Visual analysis failed for all 4.
-                </td>
-              </tr>
-              <tr>
-                <td className="sf-name">
-                  R2 · High risk spoof classification
-                </td>
-                <td className="sf-score zero">0/20</td>
-                <td>
-                  0 critical/high visual classification. Screenshots
-                  unavailable.
-                </td>
-              </tr>
-              <tr>
-                <td className="sf-name">R3 · Spoofing techniques</td>
-                <td className="sf-score partial">10/20</td>
-                <td>
-                  4 techniques: omission (westfale), repetition (westfallen),
-                  subdomain (west.falen), vowel-swap (westfalon)
-                </td>
-              </tr>
-              <tr>
-                <td className="sf-name">R4 · DNS security posture</td>
-                <td className="sf-score">20/20</td>
-                <td>
-                  Grade C, Score 60/100. 8 fail, 8 warn, 24 pass, 6 info
-                  across 46 checks.
-                </td>
-              </tr>
-              <tr>
-                <td className="sf-name">
-                  R5 · Externally reachable services
-                </td>
-                <td className="sf-score">20/20</td>
-                <td>44 services across 43 hosts on 26 IPs</td>
-              </tr>
-              <tr>
-                <td className="layer-cell layer-i" rowSpan={5}>
-                  I
-                </td>
-                <td className="sf-name">I1 · Evidence corpus breadth</td>
-                <td className="sf-score">20/20</td>
-                <td>
-                  331 evidence records (DNS: 151, DNS Record: 92, Service
-                  Banner: 44, Identity: 17, SSL Cert: 17, Lookalike: 8, Legal:
-                  2)
-                </td>
-              </tr>
-              <tr>
-                <td className="sf-name">I2 · Closed channel chatter</td>
-                <td className="sf-score zero">0/20</td>
-                <td>0 observations. Zero observed ≠ proof of absence.</td>
-              </tr>
-              <tr>
-                <td className="sf-name">I3 · High confidence signals</td>
-                <td className="sf-score">20/20</td>
-                <td>
-                  331 records at ≥0.7 confidence. Average confidence: 82%.
-                </td>
-              </tr>
-              <tr>
-                <td className="sf-name">I4 · Sentiment risks</td>
-                <td className="sf-score">20/20</td>
-                <td>
-                  30 raw records → 5 validated after entity filtering (see
-                  Appendix C.3)
-                </td>
-              </tr>
-              <tr>
-                <td className="sf-name">I5 · News volume</td>
-                <td className="sf-score">20/20</td>
-                <td>30 news articles surfaced</td>
-              </tr>
-              <tr>
-                <td className="layer-cell layer-z" rowSpan={5}>
-                  Z
-                </td>
-                <td className="sf-name">Z1 · Senior exec surface</td>
-                <td className="sf-score">20/20</td>
-                <td>
-                  6 senior mailboxes: t.schmeink, t.monschau, c.wrobel,
-                  e.boenisch, m.schaeffler, s.gersmeier
-                </td>
-              </tr>
-              <tr>
-                <td className="sf-name">Z2 · Active lookalike infra</td>
-                <td className="sf-score zero">0/20</td>
-                <td>0 confirmed phishing pages for pretext delivery</td>
-              </tr>
-              <tr>
-                <td className="sf-name">Z3 · Freshness of leaked context</td>
-                <td className="sf-score">20/20</td>
-                <td>
-                  Most recent: 2025-06-20 (Data Troll). h.beereboom
-                  circulating across 8 sources.
-                </td>
-              </tr>
-              <tr>
-                <td className="sf-name">Z4 · Critical findings count</td>
-                <td className="sf-score">20/20</td>
-                <td>4 Tier 1 findings (F-001 through F-004)</td>
-              </tr>
-              <tr>
-                <td className="sf-name">Z5 · Public narrative pressure</td>
-                <td className="sf-score">20/20</td>
-                <td>
-                  EU cartel penalty (T-303/02), DUH v NRW climate case, energy
-                  transition, hydrogen strategy, LPG pricing
-                </td>
-              </tr>
+              {
+                report?.appendixA?.factors?.map((f: any, indexF: number) => (
+                  <>
+                    {
+                      f?.subFactors?.map((sf: any, indexSF: number) => (
+                        <tr key={indexSF} >
+                          {
+                            indexSF === 0 && (
+                              <td className={`layer-cell layer-${f?.code?.toLowerCase()}`} rowSpan={5}>
+                                {f?.code}
+                              </td>
+                            )
+                          }
+                          <td className="sf-name">{sf?.id} · {sf?.subFactorName}</td>
+                          <td className="sf-score">{sf?.score}/{sf?.maxScore}</td>
+                          <td>{sf?.evidence}</td>
+                        </tr>
+                      ))
+                    }
+                  </>
+                ))
+              }
             </tbody>
           </table>
         </div>
@@ -3765,394 +3592,37 @@ const Page = async ({
             }}
           >
             <div>
-              <div
-                style={{
-                  fontFamily: '"Manrope",sans-serif',
-                  fontSize: "9.5px",
-                  letterSpacing: "0.18em",
-                  color: "var(--cyan-text)",
-                  textTransform: "uppercase",
-                  marginBottom: 8,
-                  fontWeight: 500,
-                  borderBottom: "1px solid var(--cyan)",
-                  paddingBottom: 5,
-                }}
-              >
-                A–F
-              </div>
-              <p
-                style={{
-                  padding: "5px 0",
-                  borderBottom: "1px solid var(--border)",
-                  margin: 0,
-                }}
-              >
-                <strong style={{ color: "var(--ink)" }}>
-                  Admiralty Code.
-                </strong>{" "}
-                NATO-style confidence rating combining source reliability
-                (A–F) with information credibility (1–6). A1 is the highest
-                grade.
-              </p>
-              <p
-                style={{
-                  padding: "5px 0",
-                  borderBottom: "1px solid var(--border)",
-                  margin: 0,
-                }}
-              >
-                <strong style={{ color: "var(--ink)" }}>ATT&amp;CK.</strong>{" "}
-                MITRE knowledge base of adversary tactics and techniques
-                observed in the wild. Used to map findings to specific
-                techniques (e.g. T1078 Valid Accounts).
-              </p>
-              <p
-                style={{
-                  padding: "5px 0",
-                  borderBottom: "1px solid var(--border)",
-                  margin: 0,
-                }}
-              >
-                <strong style={{ color: "var(--ink)" }}>BEC.</strong> Business
-                Email Compromise. Fraud carried out by impersonating a trusted
-                internal or external party in email.
-              </p>
-              <p
-                style={{
-                  padding: "5px 0",
-                  borderBottom: "1px solid var(--border)",
-                  margin: 0,
-                }}
-              >
-                <strong style={{ color: "var(--ink)" }}>BIMI.</strong> Brand
-                Indicators for Message Identification. DNS-published logo
-                policy that displays a brand logo next to authenticated email;
-                requires DMARC at p=quarantine or stricter.
-              </p>
-              <p
-                style={{
-                  padding: "5px 0",
-                  borderBottom: "1px solid var(--border)",
-                  margin: 0,
-                }}
-              >
-                <strong style={{ color: "var(--ink)" }}>BKA.</strong>{" "}
-                Bundeskriminalamt. The German Federal Criminal Police Office.
-              </p>
-              <p
-                style={{
-                  padding: "5px 0",
-                  borderBottom: "1px solid var(--border)",
-                  margin: 0,
-                }}
-              >
-                <strong style={{ color: "var(--ink)" }}>BSI.</strong>{" "}
-                Bundesamt für Sicherheit in der Informationstechnik. The
-                German Federal Office for Information Security.
-              </p>
-              <p
-                style={{
-                  padding: "5px 0",
-                  borderBottom: "1px solid var(--border)",
-                  margin: 0,
-                }}
-              >
-                <strong style={{ color: "var(--ink)" }}>CAA.</strong>{" "}
-                Certification Authority Authorisation. DNS record that
-                restricts which CAs are permitted to issue TLS certificates
-                for a domain.
-              </p>
-              <p
-                style={{
-                  padding: "5px 0",
-                  borderBottom: "1px solid var(--border)",
-                  margin: 0,
-                }}
-              >
-                <strong style={{ color: "var(--ink)" }}>CT logs.</strong>{" "}
-                Certificate Transparency logs. Append-only public records of
-                every issued TLS certificate; useful for discovering
-                subdomains and impersonation.
-              </p>
-              <p
-                style={{
-                  padding: "5px 0",
-                  borderBottom: "1px solid var(--border)",
-                  margin: 0,
-                }}
-              >
-                <strong style={{ color: "var(--ink)" }}>D3FEND.</strong> MITRE
-                knowledge graph of defensive techniques. Counterpart to
-                ATT&amp;CK; each defence is mapped to the offensive techniques
-                it neutralises.
-              </p>
-              <p
-                style={{
-                  padding: "5px 0",
-                  borderBottom: "1px solid var(--border)",
-                  margin: 0,
-                }}
-              >
-                <strong style={{ color: "var(--ink)" }}>DKIM.</strong>{" "}
-                DomainKeys Identified Mail. Cryptographic signature attached
-                to outbound mail, validated against a DNS-published public
-                key.
-              </p>
-              <p
-                style={{
-                  padding: "5px 0",
-                  borderBottom: "1px solid var(--border)",
-                  margin: 0,
-                }}
-              >
-                <strong style={{ color: "var(--ink)" }}>DMARC.</strong>{" "}
-                Domain-based Message Authentication, Reporting, and
-                Conformance. Email policy combining SPF and DKIM;{" "}
-                <code className="mono">p=none</code> reports only,{" "}
-                <code className="mono">p=quarantine</code> sends suspicious
-                mail to spam, <code className="mono">p=reject</code> blocks
-                it.
-              </p>
-              <p
-                style={{
-                  padding: "5px 0",
-                  borderBottom: "1px solid var(--border)",
-                  margin: 0,
-                }}
-              >
-                <strong style={{ color: "var(--ink)" }}>DNSSEC.</strong> DNS
-                Security Extensions. Cryptographic chain (DS, DNSKEY, RRSIG
-                records) that proves DNS responses have not been tampered
-                with.
-              </p>
-              <p
-                style={{
-                  padding: "5px 0",
-                  borderBottom: "1px solid var(--border)",
-                  margin: 0,
-                }}
-              >
-                <strong style={{ color: "var(--ink)" }}>DORA.</strong> Digital
-                Operational Resilience Act. EU regulation on ICT risk
-                management for financial entities; effective January 2025.
-              </p>
-              <p style={{ padding: "5px 0", margin: 0 }}>
-                <strong style={{ color: "var(--ink)" }}>EDR.</strong> Endpoint
-                Detection and Response. Agent-based defensive software running
-                on workstations and servers.
-              </p>
+
+              {
+                report?.appendixL?.entries.slice(0, Math.ceil(report?.appendixL?.entries?.length / 2))?.map((entry: any, index: number) => (
+                  <p key={index} style={{
+                    padding: "5px 0",
+                    borderBottom: "1px solid var(--border)",
+                    margin: 0,
+                  }}>
+                    <strong style={{ color: "var(--ink)" }}>{entry?.term}.</strong> {entry?.definition}
+                  </p>
+                ))
+              }
             </div>
             <div>
-              <div
-                style={{
-                  fontFamily: '"Manrope",sans-serif',
-                  fontSize: "9.5px",
-                  letterSpacing: "0.18em",
-                  color: "var(--cyan-text)",
-                  textTransform: "uppercase",
-                  marginBottom: 8,
-                  fontWeight: 500,
-                  borderBottom: "1px solid var(--cyan)",
-                  paddingBottom: 5,
-                }}
-              >
-                G–Z
-              </div>
-              <p
-                style={{
-                  padding: "5px 0",
-                  borderBottom: "1px solid var(--border)",
-                  margin: 0,
-                }}
-              >
-                <strong style={{ color: "var(--ink)" }}>FIDO2.</strong> Open
-                authentication standard combining a hardware security key with
-                the WebAuthn browser API; resistant to phishing and credential
-                stuffing.
-              </p>
-              <p
-                style={{
-                  padding: "5px 0",
-                  borderBottom: "1px solid var(--border)",
-                  margin: 0,
-                }}
-              >
-                <strong style={{ color: "var(--ink)" }}>HIRR.</strong> HORIZON
-                Index Reproducibility and Risk formula. Weighted combination
-                of the five HORIZON layers:{" "}
-                <code className="mono">
-                  Hx0.10 + Ox0.25 + Rx0.30 + Ix0.20 + Zx0.15
-                </code>
-                .
-              </p>
-              <p
-                style={{
-                  padding: "5px 0",
-                  borderBottom: "1px solid var(--border)",
-                  margin: 0,
-                }}
-              >
-                <strong style={{ color: "var(--ink)" }}>HORIZON.</strong>{" "}
-                K2K-proprietary five-layer attack-chain decomposition:
-                Harvestable, Operable, Reproducible, Intent-signal,
-                Zero-friction pretext. Each layer scored 0–100.
-              </p>
-              <p
-                style={{
-                  padding: "5px 0",
-                  borderBottom: "1px solid var(--border)",
-                  margin: 0,
-                }}
-              >
-                <strong style={{ color: "var(--ink)" }}>IAB.</strong> Initial
-                Access Broker. Threat actor that sells access to compromised
-                networks rather than exploiting them directly.
-              </p>
-              <p
-                style={{
-                  padding: "5px 0",
-                  borderBottom: "1px solid var(--border)",
-                  margin: 0,
-                }}
-              >
-                <strong style={{ color: "var(--ink)" }}>IOC.</strong>{" "}
-                Indicator of Compromise. Discrete artefact (IP, domain, hash,
-                email) that signals adversary activity. See Appendix H.
-              </p>
-              <p
-                style={{
-                  padding: "5px 0",
-                  borderBottom: "1px solid var(--border)",
-                  margin: 0,
-                }}
-              >
-                <strong style={{ color: "var(--ink)" }}>KRITIS.</strong>{" "}
-                Kritische Infrastrukturen. German classification of critical
-                infrastructure operators subject to heightened cybersecurity
-                obligations under the BSI-Gesetz.
-              </p>
-              {/* <p
-                style={{
-                  padding: "5px 0",
-                  borderBottom: "1px solid var(--border)",
-                  margin: 0,
-                }}
-              >
-                <strong style={{ color: "var(--ink)" }}>LPG.</strong>{" "}
-                Liquefied Petroleum Gas. Propane and butane delivered in
-                tanks; a Westfalen product line.
-              </p> */}
-              <p
-                style={{
-                  padding: "5px 0",
-                  borderBottom: "1px solid var(--border)",
-                  margin: 0,
-                }}
-              >
-                <strong style={{ color: "var(--ink)" }}>MFA.</strong>{" "}
-                Multi-Factor Authentication. Login requirement combining
-                something you know, have, and/or are.
-              </p>
-              <p
-                style={{
-                  padding: "5px 0",
-                  borderBottom: "1px solid var(--border)",
-                  margin: 0,
-                }}
-              >
-                <strong style={{ color: "var(--ink)" }}>MTA-STS.</strong> Mail
-                Transfer Agent Strict Transport Security. Policy declaring
-                that inbound mail must be delivered over authenticated TLS.
-              </p>
-              <p
-                style={{
-                  padding: "5px 0",
-                  borderBottom: "1px solid var(--border)",
-                  margin: 0,
-                }}
-              >
-                <strong style={{ color: "var(--ink)" }}>MX record.</strong>{" "}
-                DNS record listing the mail servers that accept email for a
-                domain. Presence indicates the domain is email-capable.
-              </p>
-              <p
-                style={{
-                  padding: "5px 0",
-                  borderBottom: "1px solid var(--border)",
-                  margin: 0,
-                }}
-              >
-                <strong style={{ color: "var(--ink)" }}>NIS2.</strong> Network
-                and Information Security Directive 2. EU directive on
-                cybersecurity for essential and important entities; transposed
-                into national law in 2024.
-              </p>
-              <p
-                style={{
-                  padding: "5px 0",
-                  borderBottom: "1px solid var(--border)",
-                  margin: 0,
-                }}
-              >
-                <strong style={{ color: "var(--ink)" }}>OWA.</strong> Outlook
-                Web Access. The browser interface for Microsoft Exchange
-                mailboxes; a frequent credential-stuffing target.
-              </p>
-              <p
-                style={{
-                  padding: "5px 0",
-                  borderBottom: "1px solid var(--border)",
-                  margin: 0,
-                }}
-              >
-                <strong style={{ color: "var(--ink)" }}>RRSIG.</strong>{" "}
-                Resource Record Signature. Cryptographic signature record in
-                DNSSEC. Absence means zone responses can be forged.
-              </p>
-              <p
-                style={{
-                  padding: "5px 0",
-                  borderBottom: "1px solid var(--border)",
-                  margin: 0,
-                }}
-              >
-                <strong style={{ color: "var(--ink)" }}>
-                  Shodan / Censys.
-                </strong>{" "}
-                Internet-wide scanning services that index every reachable
-                host on the public internet; used here to enumerate exposed
-                services.
-              </p>
-              <p
-                style={{
-                  padding: "5px 0",
-                  borderBottom: "1px solid var(--border)",
-                  margin: 0,
-                }}
-              >
-                <strong style={{ color: "var(--ink)" }}>SOAR.</strong>{" "}
-                Security Orchestration, Automation, and Response. Tooling that
-                consumes IOC feeds and triggers automated containment.
-              </p>
-              <p
-                style={{
-                  padding: "5px 0",
-                  borderBottom: "1px solid var(--border)",
-                  margin: 0,
-                }}
-              >
-                <strong style={{ color: "var(--ink)" }}>SPF.</strong> Sender
-                Policy Framework. DNS record listing IPs authorised to send
-                mail for a domain.
-              </p>
-              <p style={{ padding: "5px 0", margin: 0 }}>
-                <strong style={{ color: "var(--ink)" }}>Stealer log.</strong>{" "}
-                Output from infostealer malware (RedLine, Raccoon, Vidar,
-                etc.) sold on criminal markets; contains saved-browser
-                credentials, cookies, and session tokens harvested from
-                infected endpoints.
-              </p>
+              {
+                report?.appendixL?.entries?.slice(Math.ceil(report?.appendixL?.entries?.length / 2))?.map((entry: any, index: number) => (
+                  <p key={index} style={{
+                    padding: "5px 0",
+                    borderBottom: "1px solid var(--border)",
+                    margin: 0,
+                  }}>
+                    <strong style={{ color: "var(--ink)" }}>{entry?.term}.</strong> {entry?.definition}
+                  </p>
+                ))
+              }
             </div>
+
+
+
+
+
           </div>
         </div>
         {/* <div className="page-footer">
@@ -4279,7 +3749,6 @@ const Page = async ({
               gridTemplateColumns: "1fr 1fr",
               gap: 1,
               background: "var(--border)",
-              border: "1px solid red",
               borderRadius: 7,
               overflow: "hidden",
               marginTop: 14,

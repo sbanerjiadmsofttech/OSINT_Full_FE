@@ -1076,6 +1076,12 @@ body {
 .rubric-tbl .layer-z {
   background: var(--green);
 }
+.rubric-tbl .layer-o2 {
+  background: #9b59b6;
+}
+.rubric-tbl .layer-n {
+  background: #f7ca18;
+}
 .rubric-tbl .sf-name {
   color: var(--ink);
   font-weight: 500;
