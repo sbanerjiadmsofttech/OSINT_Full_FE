@@ -4,7 +4,7 @@ import React from "react";
 import reportData from "./report-new.json";
 import Link from "next/link";
 import { MarkdownText } from "@/components/report/MarkdownText";
-import { writeFile } from "fs/promises";
+// import { writeFile } from "fs/promises";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -72,7 +72,7 @@ const Page = async ({
   // const report = {}
 
 
-  await writeFile("report-new-2.json", JSON.stringify(report, null, 2));
+  // await writeFile("report-new-2.json", JSON.stringify(report, null, 2));
 
   return (
     <>
@@ -469,7 +469,7 @@ const Page = async ({
           <div>02 / 32</div>
         </div> */}
       </section>
-      {/* ============ PAGE 3 · TABLE OF CONTENTS ============ */}
+      {/* ============ PAGE 4 · TABLE OF CONTENTS ============ */}
       <section className="page" data-screen-label="03 Table of Contents">
         <div className="page-body">
           <div className="sec-head">
@@ -894,7 +894,7 @@ const Page = async ({
           <div>03 / 32</div>
         </div> */}
       </section>
-      {/* ============ PAGE 2 · EXECUTIVE BRIEFING ============ */}
+      {/* ============ PAGE 5 · EXECUTIVE BRIEFING ============ */}
       <section className="page" data-screen-label="02 Executive Briefing">
 
         <div className="page-body">
@@ -991,7 +991,7 @@ const Page = async ({
           <div>04 / 32</div>
         </div> */}
       </section>
-      {/* ============ PAGE 3 · EXECUTIVE VERDICT &amp; HORIZON INDEX ============ */}
+      {/* ============ PAGE 6 · EXECUTIVE VERDICT &amp; HORIZON INDEX ============ */}
       <section className="page" data-screen-label="03 HORIZON Index">
         {/* <div className="page-header">
           <img
@@ -1510,13 +1510,10 @@ const Page = async ({
             </div>
             <div>
               <div className="sec-title">
-                Active Campaigns Targeting <em>{report?.target?.name}'s Sector Profile</em>
+                Active Campaigns Targeting <em>{report?.meta?.domain}'s Sector Profile</em>
               </div>
               <div className="sec-lede">
-                Each card maps to specific findings above. These are observed
-                campaigns, not theoretical risks, drawn from BKA, BSI, ENISA,
-                and partner reporting on European energy, industrial gas, and
-                mobility operators.
+                Each card maps to specific findings above. These are observed campaigns, not theoretical risks, drawn from NCSC, ENISA, and partner reporting on Technology and SaaS operators.
               </div>
             </div>
           </div>
@@ -1752,7 +1749,7 @@ const Page = async ({
             </thead>
             <tbody>
               <tr>
-                <td className="layer-cell layer-h" rowSpan={5}>
+                <td className="layer-cell layer-h" rowSpan={4}>
                   H
                 </td>
                 <td className="sf-name">H1 · Named employee enumeration</td>
