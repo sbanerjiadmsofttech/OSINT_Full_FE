@@ -78,8 +78,10 @@ function buildReportUrl(origin, body) {
     url.searchParams.set("searchQuery", String(body.searchQuery));
   if (body?.inputType)
     url.searchParams.set("inputType", String(body.inputType));
-  if (body?.useCases) url.searchParams.set("useCases", String(body.useCases));
-  return url.toString();
+  if (body?.usecases) url.searchParams.set("useCases", body.usecases.join(","));
+  const reportUrl = url.toString();
+  console.log("reportUrl", reportUrl);
+  return reportUrl;
 }
 
 const REPORT_MANROPE_WEIGHTS = [400, 500, 600, 700];

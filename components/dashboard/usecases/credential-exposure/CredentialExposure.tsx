@@ -140,59 +140,140 @@ const CredentialExposure = () => {
     setBreachDataOpen(true);
   };
 
-  const downloadPDF = async () => {
+  // const downloadPDF = async () => {
+  //   setIsDownloading(true);
+  //   try {
+  //     const res = await fetch("/api/generateDashboardPdf", {
+  //       method: "POST",
+  //       headers: {
+  //         "Content-Type": "application/json",
+  //       },
+  //       body: JSON.stringify({ sessionId, usecases: ["credential_exposure"] }),
+  //     });
+
+  //     if (res.ok) {
+  //       const data = await res.json();
+  //       if (data.status && data.pdfBase64) {
+  //         // Decode base64 to Uint8Array
+  //         const pdfData = data.pdfBase64;
+  //         const byteArray = Uint8Array.from(atob(pdfData), (char) =>
+  //           char.charCodeAt(0)
+  //         );
+
+  //         // Simply create the Blob and download, skipping pdf-lib because the pdf could be encrypted.
+  //         const blob = new Blob([byteArray], { type: "application/pdf" });
+  //         const url = URL.createObjectURL(blob);
+  //         const link = document.createElement("a");
+  //         link.href = url;
+  //         link.download =
+  //           "report-" +
+  //           searchQuery +
+  //           "-" +
+  //           new Date().toLocaleString("en-US", {
+  //             year: "numeric",
+  //             month: "short",
+  //             day: "numeric",
+  //             hour: "2-digit",
+  //             minute: "2-digit",
+  //             second: "2-digit",
+  //           }) +
+  //           ".pdf";
+  //         document.body.appendChild(link);
+  //         link.click();
+  //         document.body.removeChild(link);
+  //         URL.revokeObjectURL(url);
+  //       } else {
+  //         console.error("Failed to generate PDF");
+  //       }
+  //     } else {
+  //       console.error("Failed to generate PDF");
+  //     }
+  //   } catch (e) {
+  //     console.error("Error while downloading PDF", e);
+  //   }
+  //   setIsDownloading(false);
+  // };
+
+
+  const reportPdfDateLabel = () =>
+    new Date().toLocaleString("en-GB", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+
+  const downloadReportPdfFromApi = async (
+    extraBody: Record<string, unknown> = {},
+  ) => {
     setIsDownloading(true);
     try {
-      const res = await fetch("/api/generateDashboardPdf", {
+      const res = await fetch("/api/generate-pdf-report", {
         method: "POST",
+        credentials: "include",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ sessionId, usecases: ["credential_exposure"] }),
+        body: JSON.stringify({
+          sessionId,
+          searchQuery,
+          inputType,
+          date: reportPdfDateLabel(),
+          usecases: ["credential_exposure"],
+          ...extraBody,
+        }),
       });
 
-      if (res.ok) {
-        const data = await res.json();
-        if (data.status && data.pdfBase64) {
-          // Decode base64 to Uint8Array
-          const pdfData = data.pdfBase64;
-          const byteArray = Uint8Array.from(atob(pdfData), (char) =>
-            char.charCodeAt(0)
-          );
-
-          // Simply create the Blob and download, skipping pdf-lib because the pdf could be encrypted.
-          const blob = new Blob([byteArray], { type: "application/pdf" });
-          const url = URL.createObjectURL(blob);
-          const link = document.createElement("a");
-          link.href = url;
-          link.download =
-            "report-" +
-            searchQuery +
-            "-" +
-            new Date().toLocaleString("en-US", {
-              year: "numeric",
-              month: "short",
-              day: "numeric",
-              hour: "2-digit",
-              minute: "2-digit",
-              second: "2-digit",
-            }) +
-            ".pdf";
-          document.body.appendChild(link);
-          link.click();
-          document.body.removeChild(link);
-          URL.revokeObjectURL(url);
-        } else {
-          console.error("Failed to generate PDF");
+      const contentType = res.headers.get("content-type") ?? "";
+      if (!res.ok) {
+        let message = "Failed to generate PDF";
+        try {
+          const errData = await res.json();
+          message = errData?.error || message;
+        } catch {
+          // keep fallback message
         }
-      } else {
-        console.error("Failed to generate PDF");
+        throw new Error(message);
       }
+
+      if (!contentType.includes("application/pdf")) {
+        let message = "Server did not return a PDF file";
+        try {
+          const errData = await res.json();
+          message = errData?.error || message;
+        } catch {
+          // keep fallback message
+        }
+        throw new Error(message);
+      }
+
+      const blob = await res.blob();
+      if (!blob || blob.size === 0) {
+        throw new Error("Received empty PDF response");
+      }
+
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      const safeQuery = String(searchQuery || "report")
+        .replace(/[^\w.-]+/g, "-")
+        .replace(/-+/g, "-");
+      const prefix = extraBody.isWeekly ? "weekly-report" : "report";
+      link.href = url;
+      link.download = `${prefix}-${safeQuery}-${new Date()
+        .toISOString()
+        .replace(/[:.]/g, "-")}.pdf`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
     } catch (e) {
       console.error("Error while downloading PDF", e);
+    } finally {
+      setIsDownloading(false);
     }
-    setIsDownloading(false);
   };
+
 
   useEffect(() => {
     if (data?.credential_exposure && sessionId) {
@@ -248,7 +329,7 @@ const CredentialExposure = () => {
                           ? "Download report is available for premium users only"
                           : ""
                       }
-                      onClick={downloadPDF}
+                      onClick={() => downloadReportPdfFromApi()}
                     >
                       <Download className="w-5 h-5 bg-white rounded-full p-1 text-[--theme-color]" />
                       {isDownloading ? "Downloading..." : "Download Report"}
