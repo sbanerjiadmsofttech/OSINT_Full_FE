@@ -92,10 +92,7 @@ const Page = async ({
             Review
           </h1>
           <p className="lede">
-            Executive security assessment across identity, domain,
-            infrastructure, and ATT&amp;CK signals, enriched with
-            sector-specific threat intelligence for European energy,
-            industrial gases, and mobility operators.
+            Executive security assessment across identity, domain, infrastructure, and ATT&CK signals, enriched with sector-specific threat intelligence for Technology and SaaS organisations.
           </p>
           <div className="cover-meta-grid">
             <div className="cmg-cell">

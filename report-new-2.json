@@ -7,7 +7,7 @@
     "country": "",
     "inputType": "domain",
     "scanDate": "2026-06-03T06:16:56.452609",
-    "generatedAt": "2026-06-04T09:33:00.964303+00:00",
+    "generatedAt": "2026-06-04T09:49:58.713262+00:00",
     "reportDate": "2026.06.03",
     "engagementRef": "K2K-HZR-SCLOWY-20260603",
     "documentReference": "K2K-HZR-SCLOWY-20260603 · 2026.06.03",
@@ -31,7 +31,7 @@
   "horizonIndex": {
     "overallScore": 76,
     "band": "Elevated / 65-79",
-    "verdict": "The organisation presents an elevated threat posture, with a Horizon Integrated Risk Rating of 76 and 164 total credential exposures spanning breaches from 2011 through 2020 across dozens of staff mailboxes. The single most pressing exposure is the lookalike domain **sclawy.com**, which is actively hosting what visual analysis characterises as a suspicious Google Sign-In page — a classic credential-harvesting construct — and carries live MX records capable of receiving phishing replies. Within 0–72 hours, all sclowy.com account holders should be required to rotate passwords and enrol in MFA, while the security team submits a takedown or abuse report against sclawy.com and monitors authentication logs for anomalous login attempts originating from that domain's infrastructure.",
+    "verdict": "The organisation presents an elevated threat posture, with a Horizon Integrated Risk Rating of 76 and 164 total credential exposures spanning breaches from 2011 through 2020 across dozens of staff mailboxes. The single most pressing exposure is the lookalike domain **sclawy.com**, which is actively resolving, carries MX records capable of receiving mail, and displays a spoofed Google Sign-In page — a configuration consistent with live credential-harvesting infrastructure targeting the organisation's users. Eight senior mailboxes are confirmed in breach data, including the Head of Human Resources and a Managing Director, materially raising the risk of targeted spear-phishing or business email compromise. Within 72 hours, the sclawy.com domain should be reported for takedown and all senior staff mailboxes should undergo forced password rotation with MFA enforcement.",
     "layers": [
       {
         "code": "H",
@@ -364,8 +364,8 @@
       }
     ],
     "executiveCallout": {
-      "headline": "FIVE OF SEVEN LAYERS SCORE HIGH OR CRITICAL — HIRR 76 (ELEVATED)",
-      "body": "Harvestable (100) and Network Reachability (100) reach maximum scores; Operable Access (80), Intent-signal (70), and Organisational Leverage (70) are elevated. Six lookalike domains are active, five of which are email-capable, including one classified as Suspicious/Phishing. A total of 164 credential exposures span 2011–2020, with 17 password exposures recorded and 5 senior identities surfaced in breach data. The composite HIRR score of 76 places the organisation in the Elevated band.",
+      "headline": "THREE OF FIVE LAYERS SCORE HIGH OR CRITICAL",
+      "body": "Harvestable (100), Network Reachability (100), Operable Access (80) are at or near maximum exposure for their layer scores. Brand and impersonation telemetry shows 6 lookalike domain(s) and 1 material finding(s) with phishing or impersonation language in Tier 1. This external profile warrants prioritised review for Purna sri jayachandra against Logistics / Mobility campaign patterns and the current HORIZON band (Elevated / 65-79).",
       "severityLayerCounts": {
         "CRITICAL": 2,
         "HIGH": 3,
@@ -392,7 +392,7 @@
         "rank": 1,
         "severity": "HIGH",
         "title": "Recent breach presence: UnderArmour",
-        "detail": "Two corporate email addresses appear in breach data linked to recent sources, indicating active harvesting of organisational credentials. Operational-layer placement reflects direct exposure of usable account material that lowers the barrier to initial access.",
+        "detail": "Two corporate email addresses appear in breach data linked to recent sources, indicating active harvesting of organisational credentials. Persistent exposure across multiple breach repositories elevates the risk of credential-stuffing or targeted phishing against the domain.",
         "refs": [
           "F-001"
         ]
@@ -402,7 +402,7 @@
         "rank": 2,
         "severity": "HIGH",
         "title": "Targeted phishing preparation against employees",
-        "detail": "Enumerated senior mailboxes and harvested credentials create the preconditions for targeted spear-phishing, with 8 senior identities surfaced across breach data. The operational-layer classification reflects the readiness of adversary inputs rather than a confirmed intrusion.",
+        "detail": "Enumerated senior mailboxes in breach data, combined with 8 senior identities surfaced, provide adversaries with high-value targeting material for business email compromise. The MITRESight hypothesis flags credential phishing preparation as a high-severity threat with downstream incident response cost implications.",
         "refs": [
           "F-002"
         ]
@@ -412,7 +412,7 @@
         "rank": 3,
         "severity": "HIGH",
         "title": "Critical Risk Exposures",
-        "detail": "The payload records zero critical-risk exposures within the last year, representing a data gap rather than confirmed safety. This finding is retained at the operational tier because the absence of recent plaintext passwords cannot be independently verified from the available evidence.",
+        "detail": "The payload records zero accounts with password exposures within the last year, yet the finding is flagged critical, representing a data gap that warrants verification rather than dismissal. Any confirmed recent plaintext exposure would immediately elevate account-compromise risk to the highest tier.",
         "refs": [
           "F-003"
         ]
@@ -422,7 +422,7 @@
         "rank": 4,
         "severity": "HIGH",
         "title": "Accounts with repeated breaches",
-        "detail": "At least one account, jan.zarzycki@sclowy.com, appears with the same plaintext password across LinkedIn (2012), Adobe (2013), AntiPublic (2016), ExploitIn (2016), and Collection1 (2019). Persistent reuse across five breach sources materially elevates credential-stuffing risk and warrants operational-tier prioritisation.",
+        "detail": "At least one account, jan.zarzycki@sclowy.com, appears across breach sources spanning 2012 through 2019 with the same plaintext password, indicating persistent credential reuse over multiple years. Repeated exposure of identical credentials substantially increases the probability of successful account takeover via credential-stuffing.",
         "refs": [
           "F-004"
         ]
@@ -504,9 +504,9 @@
     "scenarios": [
       {
         "id": "SCEN-1",
-        "severity": "HIGH",
-        "title": "Credential Stuffing via Persistently Reused Passwords",
-        "narrative": "Multiple sclowy.com accounts appear across successive breach corpora spanning 2012 through 2020, with plaintext passwords such as 'Pa55word' and 'Charlotte1' recurring unchanged across LinkedIn, Adobe, Collection1, Cit0day, and other sources. An adversary aggregating these credential sets could mount automated stuffing attacks against the organisation's exposed OWA, webmail, and VPN endpoints.",
+        "severity": "CRITICAL",
+        "title": "Credential Stuffing via Reused Plaintext Passwords",
+        "narrative": "Multiple corporate accounts, including jan.zarzycki@sclowy.com and peter.tolhurst@sclowy.com, have had identical plaintext passwords such as 'Pa55word' and 'Charlotte1' exposed across at least six separate breach sources spanning 2012 to 2020. An adversary aggregating these credential sets could conduct automated stuffing attacks against exposed portals including owa.sclowy.com and webmail.sclowy.com.",
         "findingRefs": [
           "F-001",
           "F-002",
@@ -521,8 +521,8 @@
       {
         "id": "SCEN-2",
         "severity": "HIGH",
-        "title": "Spear-Phishing Targeting Senior Mailboxes",
-        "narrative": "Eight senior mailboxes appear in breach data alongside a lookalike domain (sclawy.com) assessed as displaying suspicious or phishing-like content, providing adversaries with both verified contact addresses and a ready delivery infrastructure. The combination of harvested organisational context from Apollo and PDL enrichment datasets and a plausible spoofed sender domain materially lowers the barrier to a targeted business-email-compromise campaign.",
+        "title": "Spear-Phishing of Senior Executives via Lookalike Domain",
+        "narrative": "Eight senior mailboxes appear in breach data, and the lookalike domain sclawy.com has been assessed as hosting a suspicious Google credential-harvesting page. Combined with 29 identities enriched via Apollo and a HIRR score of 76, targeted pretexting against surfaced senior roles such as Head of Human Resources or Managing Director is a plausible near-term threat.",
         "findingRefs": [
           "F-001",
           "F-002",
@@ -537,8 +537,8 @@
       {
         "id": "SCEN-3",
         "severity": "HIGH",
-        "title": "Unauthorised Access via Exposed Remote-Access Portals",
-        "narrative": "Publicly reachable subdomains including vpn.hkg.sclowy.com, vpn2.hkg.sclowy.com, uk.vpn.sclowy.com, and owa.sclowy.com present network entry points that can be targeted with the plaintext and hashed credentials already circulating in breach corpora. A failed DNS check (NS-003) and an expired SSL certificate on hko.sclowy.com further indicate gaps in perimeter hygiene that reduce detection likelihood.",
+        "title": "VPN Gateway Compromise via Exposed Remote Access Subdomains",
+        "narrative": "Multiple VPN subdomains—including vpn.hkg.sclowy.com, vpn2.hkg.sclowy.com, hk.vpn.sclowy.com, and uk.vpn.sclowy.com—are publicly enumerated and reachable, with one SSL certificate already expired. An adversary holding breached credentials could attempt authentication against these endpoints, particularly given the absence of confirmed MFA enforcement across exposed accounts.",
         "findingRefs": [
           "F-001",
           "F-002",
@@ -967,13 +967,13 @@
     ],
     "narrativeKey": {
       "0-72h": {
-        "text": "A single identity-team action targeting valid-account abuse paths is isolated here because credential exposure data shows accounts with repeated breach appearances, creating an immediate window for adversary reuse. Grouping it alone signals that containment and monitoring of those specific accounts cannot wait, enabling leadership to authorise emergency access controls before broader remediation begins."
+        "text": "A single identity-team action—monitoring account abuse paths—is isolated here because breached credential data, including plaintext passwords appearing across multiple breach sources for the same accounts, creates an immediate window for credential-stuffing or account takeover. Containing this path within 72 hours enables leadership to decide whether emergency access suspension or forced re-authentication is warranted before broader remediation begins."
       },
       "30d": {
-        "text": "Nine actions spanning authentication hardening, DNS and messaging infrastructure, public-facing application patching, and external service reduction are grouped here because the scan data surfaces active lookalike domains with mail capability, 33 enumerated subdomains including privileged VPN endpoints, and a failed DNS check—conditions that collectively lower the cost of phishing and initial access. Completing these within thirty days enables leadership to assess whether the elevated HIRR score of 76 can be materially reduced before adversary preparation matures."
+        "text": "Nine actions spanning identity hardening, DNS and messaging infrastructure, public-facing application patching, and external service reduction are grouped here because they address the structural conditions—33 enumerated subdomains, 5 email-capable lookalike domains including one classified as suspicious/phishing, and 164 total credential exposures—that adversaries are actively positioned to exploit. Completing these within 30 days gives the board a defensible posture baseline against the HIRR score of 76 before it deteriorates further."
       },
       "90d": {
-        "text": "Improving visibility into external reconnaissance is deferred to ninety days because it is a detection-capability build rather than an immediate containment measure; the payload records 191 evidence records collected and 6 technique occurrences, indicating reconnaissance is already occurring but not yet at a stage requiring instant response. Completing this tier enables leadership to decide whether a sustained threat-intelligence programme is warranted given the organisation's ongoing breach exposure history."
+        "text": "Improving visibility into external reconnaissance is deferred to 90 days because it is a detection-maturity investment rather than an acute containment measure; the payload records 191 evidence records collected and 6 technique occurrences, indicating reconnaissance is already underway but not yet operationalized. Completing this tier enables leadership to commission a sustained threat-intelligence program with measurable coverage metrics."
       }
     }
   },
@@ -6324,8 +6324,8 @@
       }
     ],
     "narratives": {
-      "readingTheCurve": "The 2018 spike, at 49 breach-year incidents, is the dominant feature of the timeline. The 2018–2019 cluster totals 95 breach-year incidents and reflects legacy bulk-dump reuse risk rather than targeted endpoint compromise. Incidents from 2024 onward account for 27 of the observed yearly bucket totals; when corroborated with endpoint telemetry, this pattern is associated with stealer-log and infostealer-era circulation.",
-      "implicationForResponse": "Rows dated 2024 onward warrant triage with endpoint corroboration—EDR logs and mail-trace—where available. The 27 incident-year events in that recent window represent the priority response surface. Older rows, comprising the remaining bulk of the timeline, can generally be addressed through credential rotation and password-reuse monitoring, preserving incident-response capacity for the more operationally significant recent exposures.",
+      "readingTheCurve": "The **2018** spike (**49** incidents in a single year**) is the dominant shape in the exported timeline. The **2018–2019** cluster totals **95** breach-year incidents and usually reflects legacy bulk-dump reuse risk rather than targeted endpoint compromise. Incidents from **2024** onward account for **27** of the observed yearly bucket totals in this view, a pattern often associated with stealer-log and infostealer-era circulation when corroborated with endpoint telemetry.",
+      "implicationForResponse": "Rows dated **2024** onward should be triaged with endpoint corroboration (EDR / mail-trace) where available; older rows can usually be handled with credential rotation and reuse monitoring alone. This split keeps incident-response capacity focused on the **27** incident-year events in the recent window starting **2024**.",
       "stats": {
         "byYear": {
           "2011": 2,
