@@ -603,7 +603,7 @@ const Page = async ({
                   </tr>
                   <tr style={{ borderTop: "1px solid var(--border)" }}>
                     <td style={{ padding: "8px 0 4px", color: "var(--ink)" }}>
-                      <strong>3. Findings Register (58)</strong>
+                      <strong>3. Findings Register ({report?.findingsRegister?.credentialExposure?.length + report?.findingsRegister?.spoofedDomainsSentiment?.length + report?.findingsRegister?.dnsEmailSecurity?.length + report?.findingsRegister?.infrastructure?.length + report?.findingsRegister?.mitreSightAttack?.length + report?.findingsRegister?.complianceAndReputation?.length})</strong>
                     </td>
                   </tr>
                   <tr>
@@ -1580,7 +1580,7 @@ const Page = async ({
               </div>
               <div className="sec-lede">
                 Every action is cross-referenced to a finding number. The
-                0–72h column addresses Tier 1 findings directly; subsequent
+                0–12h column addresses Tier 1 findings directly; subsequent
                 columns close out medium-severity gaps and move the programme
                 onto continuous monitoring.
               </div>
